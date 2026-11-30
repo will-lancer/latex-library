@@ -16,10 +16,10 @@ within a large Euclidean spacetime volume $\Omega$ is then
 \frac{\displaystyle\sum_\nu f(\nu)\int_\nu[d\phi]\,
 \exp\bigl(I_\Omega[\phi]\bigr)\mathcal O[\phi]}
 {\displaystyle\sum_\nu f(\nu)\int_\nu[d\phi]\,
-\exp\bigl(I_\Omega[\phi]\bigr)}.
+\exp\bigl(I_\Omega[\phi]\bigr)},
 \tag{23.6.1}\label{eq:23.6.1}
 \end{equation}
-Here $\phi$ stands for all the fields of the theory; the subscript $\nu$
+where $\phi$ stands for all the fields of the theory; the subscript $\nu$
 on the integrals over $\phi$ indicates that we are to include only
 configurations of winding number $\nu$; and $I_\Omega[\phi]$ is the
 integral of the Lagrangian density over the spacetime volume $\Omega$.
@@ -97,7 +97,7 @@ The inclusion of a term \eqref{eq:23.6.6} in the Lagrangian density would
 violate $P$ and $CP$ conservation. We could of course simply set
 $\theta=0$, but this would invalidate what in
 \hyperref[sec:18.7]{Section 18.7} was scored as one of the successes of
-quantum chromodynamics: it made it automatic for $P$ and $CP$ to be
+quantum chromodynamics: it made it \emph{automatic} for $P$ and $CP$ to be
 conserved by the strong interactions even though they are evidently
 violated by the weak interactions.
 
@@ -226,7 +226,7 @@ involving $\phi$ are
 +\cdots,
 \tag{23.6.16}\label{eq:23.6.16}
 \end{equation}
-where $M=F_\phi/A$ and ``$\cdots$'' denotes possible interactions
+where $M\equiv F_\phi/A$ and ``$\cdots$'' denotes possible interactions
 involving derivatives of $\phi$. Comparing Eqs.~\eqref{eq:23.6.16} and
 \eqref{eq:23.6.6}, we see that, for a constant $\phi$, all observables
 will be functions not of $\theta$ and $\phi$ separately, but only of
@@ -255,7 +255,7 @@ $d$ quarks up to order $1/M$, is of the form
 &-\frac{\ii f_u}{M}\partial_\mu\phi\,
 \bar u\gamma_5\gamma^\mu u
 -\frac{\ii f_d}{M}\partial_\mu\phi\,
-\bar \dd\gamma_5\gamma^\mu d,
+\bar d\gamma_5\gamma^\mu d,
 \tag{23.6.17}\label{eq:23.6.17}
 \end{align}
 where $f_u$ and $f_d$ are dimensionless coupling constants, expected to
@@ -275,17 +275,17 @@ and change the mass term in the low energy quantum chromodynamic
 Lagrangian density to
 \begin{align}
 \mathcal L_m={}&-m_u\bar u
-\exp[-ic_u(\theta+\phi/M)\gamma_5]u
+\exp[-\ii c_u(\theta+\phi/M)\gamma_5]u
 \notag\\
 &-m_d\bar d
-\exp[-ic_d(\theta+\phi/M)\gamma_5]d.
+\exp[-\ii c_d(\theta+\phi/M)\gamma_5]d.
 \tag{23.6.19}\label{eq:23.6.19}
 \end{align}
 In addition, from the kinematic part of the quark Lagrangian we pick up
 a derivative interaction term
 \begin{equation}
 \frac{\ii c_u}{2M}(\bar u\gamma^\mu\gamma_5)u\,\partial_\mu\phi
-+\frac{\ii c_d}{2M}(\bar \dd\gamma^\mu\gamma_5)\dd\,\partial_\mu\phi,
++\frac{\ii c_d}{2M}(\bar d\gamma^\mu\gamma_5)d\,\partial_\mu\phi,
 \tag{23.6.20}\label{eq:23.6.20}
 \end{equation}
 so that $f_u$ and $f_d$ in Eq.~\eqref{eq:23.6.17} are replaced with
@@ -295,18 +295,18 @@ for low-energy pions and axions, we follow the procedure of
 place of protons and neutrons), and make the replacements:
 \begin{alignat}{2}
 \bar u u&\longrightarrow v\cos(\pi^0/F_\pi),\qquad&
-\bar \dd d&\longrightarrow v\cos(\pi^0/F_\pi),
+\bar d d&\longrightarrow v\cos(\pi^0/F_\pi),
 \notag\\
-\bar u\gamma_5u&\longrightarrow iv\sin(\pi^0/F_\pi),&
-\bar \dd\gamma_5d&\longrightarrow-iv\sin(\pi^0/F_\pi),
+\bar u\gamma_5u&\longrightarrow \ii v\sin(\pi^0/F_\pi),&
+\bar d\gamma_5d&\longrightarrow-\ii v\sin(\pi^0/F_\pi),
 \notag\\
 \ii\bar u\gamma^\mu\gamma_5u&\longrightarrow
 \frac12F_\pi\partial^\mu\pi^0+\cdots,\qquad&
-\ii\bar \dd\gamma^\mu\gamma_5d&\longrightarrow
-\frac12F_\pi\partial^\mu\pi^0+\cdots.
+\ii\bar d\gamma^\mu\gamma_5d&\longrightarrow
+\frac12F_\pi\partial^\mu\pi^0+\cdots,
 \tag{23.6.21}\label{eq:23.6.21}
 \end{alignat}
-where $v$ is the constant $v=\langle\bar u u\rangle=\langle\bar \dd \dd\rangle$,
+where $v$ is the constant $v=\langle\bar u u\rangle=\langle\bar d d\rangle$,
 and ``$\cdots$'' denotes terms that do not have the one-pion pole. From
 Eqs.~\eqref{eq:23.6.19} and \eqref{eq:23.6.20} we find the effective
 pion-axion Lagrangian
@@ -330,7 +330,7 @@ expectation value
 Since $c_u$ and $c_d$ are arbitrary except for the condition that
 $c_u+c_d=1$, we are free to eliminate the
 $\partial_\mu\phi'\partial^\mu\pi^0$ cross term by taking
-$c_u=\frac12+f_u-f_d$ and $c_d=\frac12+f_d-f_u$, so that
+$c_u=1/2+f_u-f_d$ and $c_d=1/2+f_d-f_u$, so that
 $f'_u=f'_d$. The quadratic part of the Lagrangian \eqref{eq:23.6.22} is
 \begin{equation}
 \mathcal L_{\mathrm{quad}}=
@@ -372,8 +372,8 @@ because of the one-pion pole this is the dominant axion-hadron coupling.
 We see that the ratio of the axion and pion production interaction
 amplitudes will typically be of order $F_\pi/M$. The fact that axions
 are not observed in such collisions indicates that $M>3\ \mathrm{TeV}$,
-in contradiction with the original expectation
-~\hyperref[ch23-ref-30]{[30]},~\hyperref[ch23-ref-31]{[31]} that the
+in contradiction with the original
+expectation~\hyperref[ch23-ref-30]{[30]},~\hyperref[ch23-ref-31]{[31]} that the
 anomalous $U(1)$ symmetry is spontaneously broken by the same scalar
 vacuum expectation values of order $0.3\ \mathrm{TeV}$ that break the
 electroweak $SU(2)\times U(1)$ symmetry. It is possible to explain why
@@ -397,6 +397,6 @@ phase space ratio of order $(m_a/m_\pi)^3$, or
 Hence for $M>10^7\ \mathrm{GeV}$ the axion lifetime is expected to be
 longer than about $10^{24}\ \mathrm{s}$, which is ample time for the
 axion to travel even cosmological distances before decaying.}
-Cosmological arguments suggest~\hyperref[ch23-ref-36]{[36]} an upper
+Cosmological arguments suggest~\hyperref[ch23-ref-36]{[36]} an \emph{upper}
 bound $M<10^{12}\ \mathrm{GeV}$, leaving an open but narrow window of
 allowed axion parameters.

@@ -142,14 +142,14 @@ This is the \emph{ac Josephson effect}~\hyperref[ch21-ref-40]{[40]}. It is possi
 
 As pointed out at the end of \hyperref[sec:19.6]{Section 19.6}, the description of a system with broken symmetry in terms of Goldstone modes alone becomes inadequate when a system is brought close to the point where the broken symmetry becomes unbroken. Under these circumstances the Goldstone mode is accompanied with other modes that have nearly zero frequency in the long-wavelength limit, which together with the Goldstone mode forms a linear representation, usually irreducible, of the symmetry group, known as the order parameter. It is plausible to assume that a uniform superconductor in slowly varying external fields is described by a local order parameter, because any non-locality would be characterized by microscopic distance scales (such as the mean electron--electron spacing) that are much smaller than the scales of distances over which the electromagnetic and Goldstone boson fields are assumed to be varying. For superconductivity there is no doubt about the nature of this order parameter. The only non-trivial irreducible linear representation of the group $U(1)$ is a real two-vector $\psi_n$, or equivalently a Goldstone mode $\phi$ and modulus field $\rho$, with
 \begin{equation}
-\psi_1+\ii\psi_2=\rho\exp(2ie\phi/\hbar)\equiv\psi.
+\psi_1+\ii\psi_2=\rho\exp(2\ii e\phi/\hbar)\equiv\psi.
 \tag{21.6.20}\label{eq:21.6.20}
 \end{equation}
 The coefficient of $\ii\phi$ in the exponential must be $2e/\hbar$ in order that a gauge transformation with $\Lambda=\pi\hbar/e$ (and with no smaller $\Lambda$) should leave $\psi_n$ invariant. For a nearly uniform time-independent system close to the symmetry-breaking transition, the order parameter is small and slowly varying in space, and so the Lagrangian in an external vector potential $\mathbf A$ may be approximated (from now on using natural units with $\hbar=1$) by
 \begin{equation}
 L_S\simeq\int \dd^3x\left[
 -\frac12\left(
-\boldsymbol\nabla\psi_n-2ie\,t_{nm}\mathbf A\psi_m
+\boldsymbol\nabla\psi_n-2\ii e\,t_{nm}\mathbf A\psi_m
 \right)^2
 +\frac12m^2\psi_n\psi_n
 -\frac14g(\psi_n\psi_n)^2
@@ -160,7 +160,7 @@ where $t$ is the Hermitian $U(1)$ generator
 \[
 t=\begin{pmatrix}
 0&-\ii\\
-i&0
+\ii&0
 \end{pmatrix},
 \]
 and $g$ must be taken positive to give a bounded Hamiltonian. This is the \emph{Ginzburg--Landau} theory of superconductivity~\hyperref[ch21-ref-41]{[41]}. It has been derived by Gor'kov~\hyperref[ch21-ref-42]{[42]} from the microscopic theory of superconductivity presented below, in the case of a short-range potential and a temperature close to the critical temperature at which the material loses its superconductivity.
@@ -187,7 +187,7 @@ The field equations are then
 +4e^2\rho(\boldsymbol\nabla\phi-\mathbf A)^2.
 \tag{21.6.24}\label{eq:21.6.24}
 \end{equation}
-The $U(1)$ symmetry is broken if these field equations are satisfied for $\rho\ne0$, which in a field-free homogeneous material will be the case if $m^2>0$, in which case $\rho$ takes the value $\langle\rho\rangle=m/\sqrt g$. The penetration depth $\lambda$ was defined earlier as the inverse square root of the coefficient of $-\frac12(\boldsymbol\nabla\phi-\mathbf A)^2$, so here
+The $U(1)$ symmetry is broken if these field equations are satisfied for $\rho\ne0$, which in a field-free homogeneous material will be the case if $m^2>0$, in which case $\rho$ takes the value $\langle\rho\rangle=m/\sqrt g$. The penetration depth $\lambda$ was defined earlier as the inverse square root of the coefficient of $-(1/2)(\boldsymbol\nabla\phi-\mathbf A)^2$, so here
 \begin{equation}
 \lambda=\frac{1}{\sqrt{4e^2\langle\rho\rangle^2}}
 =\frac{\sqrt g}{2em}.
@@ -231,9 +231,9 @@ W_V\simeq\mathcal N\pi\xi^2\Delta
 \end{cases}
 \tag{21.6.29}\label{eq:21.6.29}
 \end{equation}
-(Numerical factors like $\frac12$ and $\pi$ are kept here to remind the reader of the origin of these expressions, but should not be taken literally.) For comparison, the energy per volume of the normal metal exceeds that in the superconducting state by $W_N=+\Delta$, and the energy per volume required to expel all magnetic fields from a superconductor is $W_S=B^2/2$. We can decide which state is present at a given magnetic field by checking which of $W_S$, $W_N$, or $W_V$ is smallest.
+(Numerical factors like $1/2$ and $\pi$ are kept here to remind the reader of the origin of these expressions, but should not be taken literally.) For comparison, the energy per volume of the normal metal exceeds that in the superconducting state by $W_N=+\Delta$, and the energy per volume required to expel all magnetic fields from a superconductor is $W_S=B^2/2$. We can decide which state is present at a given magnetic field by checking which of $W_S$, $W_N$, or $W_V$ is smallest.
 
-In type I superconductors we must distinguish between magnetic fields less or greater than the critical field $B_c=\sqrt{2\Delta}$. Recalling that $\mathcal N<1/\pi\xi^2$, and here $\xi>\lambda$, we also have $\mathcal N<1/\pi\lambda^2$. Hence for $B<B_c$ Eq.~\eqref{eq:21.6.29} gives $W_V>\frac12B^2+\mathcal N\pi(\xi^2-\lambda^2)\Delta>W_S$, so there can be no vortex lines. Also, for such fields $W_N>W_S$, so the material is superconducting. On the other hand, for $B>B_c$ Eq.~\eqref{eq:21.6.29} implies that $W_V>\Delta[1+\mathcal N\pi(\xi^2-\lambda^2)]>W_N$, so here again there are no vortex lines. Also for such fields $W_S>W_N$, so the material is in its normal state.
+In type I superconductors we must distinguish between magnetic fields less or greater than the critical field $B_c\equiv\sqrt{2\Delta}$. Recalling that $\mathcal N<1/\pi\xi^2$, and here $\xi>\lambda$, we also have $\mathcal N<1/\pi\lambda^2$. Hence for $B<B_c$ Eq.~\eqref{eq:21.6.29} gives $W_V>B^2/2+\mathcal N\pi(\xi^2-\lambda^2)\Delta>W_S$, so there can be no vortex lines. Also, for such fields $W_N>W_S$, so the material is superconducting. On the other hand, for $B>B_c$ Eq.~\eqref{eq:21.6.29} implies that $W_V>\Delta[1+\mathcal N\pi(\xi^2-\lambda^2)]>W_N$, so here again there are no vortex lines. Also for such fields $W_S>W_N$, so the material is in its normal state.
 
 In type II superconductors we need to distinguish between magnetic fields in three ranges: $B<B_{c1}$, $B_{c1}<B<B_{c2}$, and $B>B_{c2}$, where $B_{c1}$ and $B_{c2}$ are a pair of critical fields, of order
 \[
@@ -241,7 +241,7 @@ B_{c1}\approx\sqrt{2\Delta}\,\xi/\lambda,
 \qquad
 B_{c2}\approx\sqrt{2\Delta}\,\lambda/\xi.
 \]
-As we have seen, for type II superconductors the only stable vortex lines are those with the minimum flux\footnote{The derivation of flux quantization given above for an isolated vortex line is not fully applicable here. As we shall see, the separation of the vortex lines for $B>B_{c1}$ is less than the penetration depth $\lambda$, so it is not possible to find a contour $\mathcal C$ on which $\mathbf A-\boldsymbol\nabla\phi=0$ by simply drawing a circle around the vortex line at a distance from the vortex much greater than $\lambda$. Instead, it is necessary to appeal to considerations of continuity. (M. Tinkham, private communication.) Suppose we draw an arbitrary continuous curve between the centers of any two vortex lines. As shown below, on this curve the vector $\mathbf A-\boldsymbol\nabla\phi$ will be very large close to either vortex, but pointing to opposite sides of the curve. Thus there is at least one point on each such curve where $\mathbf A-\boldsymbol\nabla\phi=0$. Because $\mathbf A-\boldsymbol\nabla\phi$ is gauge-invariant, it must be continuous, so there is a closed contour $\mathcal C$ around each vortex line where $\mathbf A-\boldsymbol\nabla\phi=0$.} $\pi/e$, so in a magnetic field $B$ we should put the number of vortices per area $\mathcal N$ in Eq.~\eqref{eq:21.6.9} equal to $eB/\pi$. For $B<B_{c1}$ we can use Eq.~\eqref{eq:21.6.8} to show that $eB/\pi<1/\pi\lambda^2$. The coefficient of the vortex density in Eq.~\eqref{eq:21.6.9} is therefore the positive quantity $\pi\xi^2\Delta-\frac12B^2\lambda^2$, so here $W_V>W_S$, and there are no vortex lines for $B<B_{c1}$. Also, for such fields $W_N>W_S$, so the material is entirely superconducting. For $B>B_{c1}$, Eq.~\eqref{eq:21.6.28} shows that the vortex density $\mathcal N=eB/\pi$ is greater than $1/\pi\lambda^2$, so in the vortex state the magnetic field completely penetrates the superconductor, and the energy per volume is given by Eqs.~\eqref{eq:21.6.29} and \eqref{eq:21.6.28} as
+As we have seen, for type II superconductors the only stable vortex lines are those with the minimum flux\footnote{The derivation of flux quantization given above for an isolated vortex line is not fully applicable here. As we shall see, the separation of the vortex lines for $B>B_{c1}$ is less than the penetration depth $\lambda$, so it is not possible to find a contour $\mathcal C$ on which $\mathbf A-\boldsymbol\nabla\phi=0$ by simply drawing a circle around the vortex line at a distance from the vortex much greater than $\lambda$. Instead, it is necessary to appeal to considerations of continuity. (M. Tinkham, private communication.) Suppose we draw an arbitrary continuous curve between the centers of any two vortex lines. As shown below, on this curve the vector $\mathbf A-\boldsymbol\nabla\phi$ will be very large close to either vortex, but pointing to opposite sides of the curve. Thus there is at least one point on each such curve where $\mathbf A-\boldsymbol\nabla\phi=0$. Because $\mathbf A-\boldsymbol\nabla\phi$ is gauge-invariant, it must be continuous, so there is a closed contour $\mathcal C$ around each vortex line where $\mathbf A-\boldsymbol\nabla\phi=0$.} $\pi/e$, so in a magnetic field $B$ we should put the number of vortices per area $\mathcal N$ in Eq.~\eqref{eq:21.6.29} equal to $eB/\pi$. For $B<B_{c1}$ we can use Eq.~\eqref{eq:21.6.28} to show that $eB/\pi<1/\pi\lambda^2$. The coefficient of the vortex density in Eq.~\eqref{eq:21.6.29} is therefore the positive quantity $\pi\xi^2\Delta-B^2\lambda^2/2$, so here $W_V>W_S$, and there are no vortex lines for $B<B_{c1}$. Also, for such fields $W_N>W_S$, so the material is entirely superconducting. For $B>B_{c1}$, Eq.~\eqref{eq:21.6.28} shows that the vortex density $\mathcal N=eB/\pi$ is greater than $1/\pi\lambda^2$, so in the vortex state the magnetic field completely penetrates the superconductor, and the energy per volume is given by Eqs.~\eqref{eq:21.6.29} and \eqref{eq:21.6.28} as
 \[
 W_V\simeq\mathcal N\pi\xi^2\Delta
 =eB\xi^2\Delta
@@ -291,7 +291,7 @@ Eq.~\eqref{eq:21.6.34} has the general solution
 A(r)=\frac{Br}{2}+\frac{C}{2er},
 \tag{21.6.36}\label{eq:21.6.36}
 \end{equation}
-where $B$ is a constant that according to Eq.~\eqref{eq:21.6.31} is the magnetic field along the vortex line, and $C$ is a real constant that is so far arbitrary. Using this in Eq.~\eqref{eq:21.6.35} shows that for $r\to0$, the solution for $\rho(r)$ is a linear combination of $r^{|C|}$ and $r^{-|C|}$. The order parameter $\rho\exp(2ie\phi)$ must be a smooth function of position, so we can conclude that $|C|$ is a positive integer $\ell$, with $\rho\propto r^\ell$ and $\phi=\pm\ell\varphi/2e+\text{constant}$ for $r\to0$. Note that this solution for $\phi$ is consistent with Eq.~\eqref{eq:21.6.36} with $C=\pm\ell$; the azimuthal component of $\boldsymbol\nabla\phi$ approaches $\pm\ell/2er$, while analyticity requires the azimuthal component of $\mathbf A$ to vanish as $r\to0$. By a non-singular gauge transformation we can arrange that $\phi=\pm\ell\varphi/2e$ everywhere, so by the same reasoning as in Eq.~\eqref{eq:21.6.12} the magnetic flux carried by a single vortex line in a superconductor much larger than the penetration depth is $\pm\pi\ell/e$. We see not only that, as expected, the order parameter vanishes at the center of the vortex line, but that it vanishes with a power of $r$ equal to the magnitude of the magnetic flux in units of $\pi/e$.
+where $B$ is a constant that according to Eq.~\eqref{eq:21.6.31} is the magnetic field along the vortex line, and $C$ is a real constant that is so far arbitrary. Using this in Eq.~\eqref{eq:21.6.35} shows that for $r\to0$, the solution for $\rho(r)$ is a linear combination of $r^{|C|}$ and $r^{-|C|}$. The order parameter $\rho\exp(2\ii e\phi)$ must be a smooth function of position, so we can conclude that $|C|$ is a positive integer $\ell$, with $\rho\propto r^\ell$ and $\phi=\pm\ell\varphi/2e+\text{constant}$ for $r\to0$. Note that this solution for $\phi$ is consistent with Eq.~\eqref{eq:21.6.36} with $C=\pm\ell$; the azimuthal component of $\boldsymbol\nabla\phi$ approaches $\pm\ell/2er$, while analyticity requires the azimuthal component of $\mathbf A$ to vanish as $r\to0$. By a non-singular gauge transformation we can arrange that $\phi=\pm\ell\varphi/2e$ everywhere, so by the same reasoning as in Eq.~\eqref{eq:21.6.12} the magnetic flux carried by a single vortex line in a superconductor much larger than the penetration depth is $\pm\pi\ell/e$. We see not only that, as expected, the order parameter vanishes at the center of the vortex line, but that it vanishes with a power of $r$ equal to the magnitude of the magnetic flux in units of $\pi/e$.
 
 This solution for $\phi$ obeys the `quantization' condition that $\phi(2\pi)-\phi(0)$ is an integral multiple of $\pi/e$, which implies the quantization of magnetic flux. In the theory of Goldstone boson and electromagnetic fields based on Eq.~\eqref{eq:21.6.5} this condition on $\phi$ has to be imposed by hand on the solution of the field equations, while the Ginzburg--Landau equations `know' about this condition, because these equations are based on an appropriate choice of order parameter.
 
@@ -299,7 +299,7 @@ This solution for $\phi$ obeys the `quantization' condition that $\phi(2\pi)-\ph
 * \quad * \quad *
 \end{center}
 
-Although the most dramatic properties of superconductors can be derived directly from the assumption that electromagnetic gauge invariance is spontaneously broken, a microscopic theory of superconductivity is needed to understand how and when this occurs. The derivation of the microscopic superconductivity theory of Bardeen, Cooper, and Schrieffer~\hyperref[ch21-ref-37]{[37]} has been recast~[\hyperref[ch21-ref-44]{44},\hyperref[ch21-ref-44a]{44a}] in the language of effective field theory, using power-counting methods similar to those that we have used here in \hyperref[sec:19.5]{Sections 19.5} and \hyperref[sec:21.4]{21.4}. For this purpose, suppose we integrate out the degrees of freedom associated with the ions in a superconductor,\footnote{Strictly speaking, it is not possible to integrate out all degrees of freedom except electrons, because the phonon is a Goldstone boson whose frequency vanishes for very large wavelengths, like a massless particle in relativistic theories. However those effects of phonon interactions that cannot be represented as effective electron--electron interactions are suppressed by inverse factors of the ion masses.} leaving only an effective interaction among electrons. For simplicity, we shall work at zero temperature, and at first assume no external field, so that the Lagrangian is invariant under translations and the time reversal operation $T$. We shall also assume spin-independent forces, so that the Lagrangian is invariant under $SU(2)$ transformations that act on spin indices alone, but we shall not need to assume invariance under rotations acting on momenta. Electrons are then characterized by a momentum $\mathbf p$ and spin index $s=\pm\frac12$, and are described by annihilation and creation operators $a_{\mathbf p,s}(t)$ and $a^\dagger_{\mathbf p,s}(t)$, with a Lagrangian of form
+Although the most dramatic properties of superconductors can be derived directly from the assumption that electromagnetic gauge invariance is spontaneously broken, a microscopic theory of superconductivity is needed to understand how and when this occurs. The derivation of the microscopic superconductivity theory of Bardeen, Cooper, and Schrieffer~\hyperref[ch21-ref-37]{[37]} has been recast~[\hyperref[ch21-ref-44]{44},\hyperref[ch21-ref-44a]{44a}] in the language of effective field theory, using power-counting methods similar to those that we have used here in \hyperref[sec:19.5]{Sections 19.5} and \hyperref[sec:21.4]{21.4}. For this purpose, suppose we integrate out the degrees of freedom associated with the ions in a superconductor,\footnote{Strictly speaking, it is not possible to integrate out all degrees of freedom except electrons, because the phonon is a Goldstone boson whose frequency vanishes for very large wavelengths, like a massless particle in relativistic theories. However those effects of phonon interactions that cannot be represented as effective electron--electron interactions are suppressed by inverse factors of the ion masses.} leaving only an effective interaction among electrons. For simplicity, we shall work at zero temperature, and at first assume no external field, so that the Lagrangian is invariant under translations and the time reversal operation $T$. We shall also assume spin-independent forces, so that the Lagrangian is invariant under $SU(2)$ transformations that act on spin indices alone, but we shall not need to assume invariance under rotations acting on momenta. Electrons are then characterized by a momentum $\mathbf p$ and spin index $s=\pm1/2$, and are described by annihilation and creation operators $a_{\mathbf p,s}(t)$ and $a^\dagger_{\mathbf p,s}(t)$, with a Lagrangian of form
 \begin{align}
 L={}&-\sum_s\int \dd^3p\,
 a^\dagger_{\mathbf p,s}(t)
@@ -338,7 +338,7 @@ E(\mathbf p)=v_F(\mathbf k)\ell,
 \end{equation}
 where
 \begin{equation}
-v_F(\mathbf k)=
+v_F(\mathbf k)\equiv
 \left.
 \widehat{\mathbf n}(\mathbf k)\cdot
 \left(\boldsymbol\nabla_{\mathbf p}E(\mathbf p)\right)
@@ -373,7 +373,7 @@ L=1-\frac12E+\frac12\sum_i V_i(n_i-2).
 \end{equation}
 Terms in the action with $n_i=2$ just serve to change the function $E(\mathbf p)$, and hence to shift the Fermi surface. True interactions have $n_i>2$, and so it appears from Eqs.~\eqref{eq:21.6.43} and \eqref{eq:21.6.46} that they yield terms in the matrix element that make relatively negligible contributions for $\kappa\to0$. In the language of \hyperref[sec:18.5]{Section 18.5}, this would mean that all interactions are irrelevant operators. This is why electrons near the Fermi surface in normal metals behave pretty much like free particles.
 
-There is, however, an exception to this conclusion. If a pair of electron lines disappears into the vacuum, then translation invariance requires the momenta of these two lines to be equal in magnitude and opposite in direction, so if one momentum is near the Fermi surface, then the other is also. (Time reversal invariance requires that $E(\mathbf p)$ is even in $\mathbf p$, so even though the Fermi surface is generally not spherical, it is still true that if $E(\mathbf p)=0$ then $E(-\mathbf p)=0$.) The integral over the momentum $\mathbf p$ of one of these lines is then over a shell of thickness $\kappa$, or in other words over two $\mathbf k$s and one $\ell$. For each interaction involving two such lines, we have one rather than two integrals over $\ell$s, so that instead of reducing the order of magnitude of the matrix element by a factor $\kappa$ as indicated in Eqs.~\eqref{eq:21.6.43} and \eqref{eq:21.6.46}, such an interaction has no effect on the order of magnitude of the matrix element. In other words, interactions involving four electron operators become marginal rather than irrelevant if they act between electron lines that eventually disappear into the vacuum.
+There is, however, an exception to this conclusion. If a pair of electron lines disappears into the vacuum, then translation invariance requires the momenta of these two lines to be equal in magnitude and opposite in direction, so if one momentum is near the Fermi surface, then the other is also. (Time reversal invariance requires that $E(\mathbf p)$ is even in $\mathbf p$, so even though the Fermi surface is generally not spherical, it is still true that if $E(\mathbf p)=0$ then $E(-\mathbf p)=0$.) The integral over the momentum $\mathbf p$ of one of these lines is then over a shell of thickness $\kappa$, or in other words over two $\mathbf k$s and \emph{one} $\ell$. For each interaction involving two such lines, we have one rather than two integrals over $\ell$s, so that instead of reducing the order of magnitude of the matrix element by a factor $\kappa$ as indicated in Eqs.~\eqref{eq:21.6.43} and \eqref{eq:21.6.46}, such an interaction has no effect on the order of magnitude of the matrix element. In other words, interactions involving four electron operators become marginal rather than irrelevant if they act between electron lines that eventually disappear into the vacuum.
 
 To see the consequences of this exception, it is convenient to use a trick, known as the Hubbard--Stratonovich transformation~\hyperref[ch21-ref-45]{[45]}, that was mentioned briefly in \hyperref[sec:10.7]{Section 10.7}. We are now going to include slowly varying external electromagnetic fields, so it will be convenient to work in coordinate space. Gauge invariance tells us that the Lagrangian \eqref{eq:21.6.37} then becomes
 \begin{align}
@@ -601,7 +601,7 @@ V[\Psi]\equiv-\Gamma[\Psi]/\mathcal V_4
 \notag\\
 &+\frac{\ii}{(2\pi)^4}\int \dd\omega\,\dd^3p\,
 \ln\left(
-1+\frac{|\Delta(\mathbf p)|^2}
+1-\frac{|\Delta(\mathbf p)|^2}
 {\omega^2-E^2(\mathbf p)+\ii\epsilon}
 \right)
 \tag{21.6.67}\label{eq:21.6.67}
@@ -670,7 +670,7 @@ V_\mu^{-1}(\mathbf k',\mathbf k)
 \left.
 \frac{\delta^2V[\Delta]}
 {\delta\Delta^*(\mathbf k')\delta\Delta(\mathbf k)}
-\right|_{\Delta(\mathbf k)=\Delta(\mathbf k')=\mu},
+\right|_{\Delta(\mathbf k)=\Delta(\mathbf k)^*=\mu},
 \tag{21.6.72}\label{eq:21.6.72}
 \end{equation}
 where $\mu$ is a sliding renormalization scale, like that introduced in \hyperref[sec:18.2]{Section 18.2}. By expressing the original electron--electron potential in terms of $V_\mu$, Eq.~\eqref{eq:21.6.71} becomes
@@ -681,17 +681,16 @@ V[\Delta]
 \notag\\
 &-\frac{1}{(2\pi)^3}\int_0^\kappa \dd\ell
 \int_{\mathcal S}\dd^2k\,
-\left[
+\biggl[
 \sqrt{\ell^2v_F^2(\mathbf k)+|\Delta(\mathbf k)|^2}
 -\ell v_F(\mathbf k)
-\right.
 \notag\\
-&\hspace{11em}\left.
+&\hspace{11em}
 -\frac{|\Delta(\mathbf k)|^2}
 {2[\ell^2v_F^2(\mathbf k)+\mu^2]^{1/2}}
 +\frac{\mu^2|\Delta(\mathbf k)|^2}
 {4[\ell^2v_F^2(\mathbf k)+\mu^2]^{3/2}}
-\right].
+\biggr].
 \tag{21.6.73}\label{eq:21.6.73}
 \end{align}
 The integral over $\ell$ now converges if we take the cutoff $\kappa$ to infinity, and yields
@@ -819,15 +818,14 @@ The effective action is then given by using Eq.~\eqref{eq:21.6.83} in Eq.~\eqref
 where now
 \begin{align}
 \mathcal A_{\mathbf x't',\mathbf xt}
-={}&\left[
+={}&\biggl[
 -\ii\frac{\partial}{\partial t}
 +eA_0(\mathbf x,t)-e\dot\phi(\mathbf x,t)
-\right.
 \notag\\
-&\left.\qquad
+&\qquad
 +E\{-\ii\boldsymbol\nabla+e\mathbf A(\mathbf x,t)
 -e\boldsymbol\nabla\phi(\mathbf x,t)\}
-\right]
+\biggr]
 \delta^3(\mathbf x'-\mathbf x)\delta(t'-t),
 \tag{21.6.85}\label{eq:21.6.85}\\
 \mathcal B_{\mathbf x't',\mathbf xt}

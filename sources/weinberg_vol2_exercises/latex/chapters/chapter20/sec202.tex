@@ -7,7 +7,7 @@ development, and may be omitted in a first reading.}
 We shall now consider the simplest example of the operator product expansion:
 the asymptotic behavior of an $(n+2)$-point Feynman amplitude in the theory
 of a single real scalar field $\phi(x)$ with mass $m$ and interaction
-Lagrangian density $-\frac{1}{24}g\phi^4$, when a large four-momentum $k$
+Lagrangian density $-(1/24)g\phi^4$, when a large four-momentum $k$
 flows in one line and out another, with all other external lines held at
 fixed momentum. This will lead us to a perturbative proof of the leading term
 in the operator product expansion in this case, but our real purpose here
@@ -18,7 +18,7 @@ will discuss the extension of these results to the general case.
 Let us define $\Gamma(k;p_1\cdots p_n)$ as the sum of all connected graphs
 for the $n$-particle scattering amplitude, whose external lines carry
 incoming momenta $k$, $p-k$, and outgoing momenta $p_1\cdots p_n$, where
-$p=p_1+p_2+\cdots+p_n$. (It will be convenient to specify further that
+$p\equiv p_1+p_2+\cdots+p_n$. (It will be convenient to specify further that
 $\Gamma(k;p_1\cdots p_n)$ includes propagators for the external lines with
 momenta $k$ and $p-k$, but not for those with the fixed momenta
 $p_1\cdots p_n$.) We wish to show that in any finite order of perturbation
@@ -145,7 +145,7 @@ $\Gamma(k;k',p-k')$ is given by a single vertex with two attached bare
 propagators
 \[
  \Gamma(k;k',p-k')
- =\frac{ig}{(2\pi)^4(k^2+m^2)((p-k)^2+m^2)}
+ =\frac{\ii g}{(2\pi)^4(k^2+m^2)((p-k)^2+m^2)}
  \qquad(\text{lowest order}),
 \]
 for which it is easy to verify an asymptotic behavior of form
@@ -286,7 +286,7 @@ coupling, defined as the Feynman amplitude at
 $s=t=u=-4\mu^2/3$. This has the asymptotic behavior
 \begin{align}
  \Gamma(k;k',p-k')\longrightarrow{}&
- \frac{ig}{(2\pi)^4(k^2)^2}
+ \frac{\ii g}{(2\pi)^4(k^2)^2}
  \left\{1-\frac{g}{32\pi^2}\int_0^1\dd x
  \left[
  \ln\left(\frac{m^2+4x(1-x)\mu^2/3}
@@ -301,7 +301,7 @@ $s=t=u=-4\mu^2/3$. This has the asymptotic behavior
 \end{align}
 To order $g^2$, this agrees with Eq.~\eqref{eq:20.2.5} if we take
 \begin{align}
- U_{\phi^2}(k)={}&\frac{ig}{(2\pi)^4(k^2)^2}
+ U_{\phi^2}(k)={}&\frac{\ii g}{(2\pi)^4(k^2)^2}
  \left\{1-\frac{g}{16\pi^2}\int_0^1\dd x\,
  \ln\left(\frac{m^2+4x(1-x)\mu^2/3}
  {m^2+k^2x(1-x)}\right)+\cdots\right\},

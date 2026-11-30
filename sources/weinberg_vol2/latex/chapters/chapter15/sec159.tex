@@ -10,7 +10,7 @@ Batalin--Fradkin--Vilkovisky formalism~\hyperref[ch15-ref-20]{[20]}, which had
 been derived in the Hamiltonian framework. (The two schemes have been proved
 perturbatively equivalent~\hyperref[ch15-ref-21]{[21]}.) As we shall see in
 Section 17.1, the same formal machinery had been developed even earlier by
-Zinn--Justin~\hyperref[ch15-ref-22]{[22]} in order to deal with the
+Zinn-Justin~\hyperref[ch15-ref-22]{[22]} in order to deal with the
 renormalization of gauge theories. There are at least three areas where this
 formalism has proved invaluable:
 
@@ -29,7 +29,7 @@ general gauge theories, including those with open or reducible gauge symmetry
 algebras.
 
 \item[(ii)] As mentioned above, essential aspects of the
-Batalin--Vilkovisky formalism were originally developed by Zinn--Justin in
+Batalin--Vilkovisky formalism were originally developed by Zinn-Justin in
 order to prove the renormalizability of gauge theories. The crucial point, to
 be explained in Section 17.1, is that although the sum of all
 one-particle-irreducible diagrams in a background field does not obey the BRST
@@ -42,16 +42,15 @@ effects. It is used for this purpose in Section 22.6.
 \end{enumerate}
 
 The starting point of the Batalin--Vilkovisky formalism is the introduction of
-what are called ``antifields,'' one for each field in the theory. We let
+what are called `antifields,' one for each field in the theory. We let
 $\chi^n$ run over all the fields $\phi^r$, $\omega^A$, $\omega^{*A}$, and
-$h^A$, and for each $\chi^n$ we introduce an external antifield
-$\chi_n^{\ddagger}$, with the same Bose or Fermi statistics and opposite ghost
-number as that of the BRST-transformed field $s\chi^n$.
-\footnote{The symbol $\ddagger$ is used here in place of the more usual $*$ in
+$h^A$, and for each $\chi^n$ we introduce an external antifield\footnote{The symbol $\ddagger$ is used here in place of the more usual $*$ in
 order to emphasize that it has nothing whatever to do with complex
 conjugation or charge conjugation. In particular, the antighost field
 $\omega^{*A}$ is \emph{not} the same as the antifield
 $\omega_A^{\ddagger}$ of $\omega^A$.}
+$\chi_n^{\ddagger}$, with the same Bose or Fermi statistics and opposite ghost
+number as that of the BRST-transformed field $s\chi^n$.
 That is, $\chi_n^{\ddagger}$ has the opposite statistics to $\chi^n$, and a
 ghost number equal to $-\operatorname{gh}(\chi^n)-1$, where
 $\operatorname{gh}(\chi^n)$ is the ghost number of $\chi^n$. In the simplest
@@ -59,7 +58,7 @@ cases, including Yang--Mills theories and quantum gravity, the original
 gauge-invariant action $I[\phi]$ is supplemented with a term coupling the
 antifields $\chi_n^{\ddagger}$ to the $s\chi^n$, giving an action
 \begin{equation}
-S[\chi,\chi^{\ddagger}]=I[\phi]+(s\chi^n)\chi_n^{\ddagger}.
+S[\chi,\chi^{\ddagger}]\equiv I[\phi]+(s\chi^n)\chi_n^{\ddagger}.
 \tag{15.9.1}\label{eq:15.9.1}
 \end{equation}
 This satisfies what is called the \emph{master equation}
@@ -86,7 +85,7 @@ condition of nilpotence:
 The $\chi_n^{\ddagger}$ are external fields, and must be given suitable values
 before we use $S[\chi,\chi^{\ddagger}]$ to calculate the $S$-matrix. For this
 purpose, we introduce an arbitrary fermionic functional $\Psi[\chi]$ with
-ghost number $-1$, and set
+ghost number $-1$, and set%
 \footnote{It is not necessary to distinguish between left- and
 right-differentiation here, because either $\chi^n$ or
 $\delta\Psi/\delta\chi^n$ must be bosonic.}
@@ -119,7 +118,7 @@ their antifields.) As above, we take the statistics of $\chi_n^{\ddagger}$ to
 be opposite to that of $\chi^n$, and its ghost number equal to
 $-\operatorname{gh}(\chi^n)-1$, and we require $S[\chi,\chi^{\ddagger}]$ to be
 a bosonic operator of ghost number zero. Because $\omega^{*A}$ and $h_A$ have
-linear BRST transformations they are unaffected by the complications affecting
+\emph{linear} BRST transformations they are unaffected by the complications affecting
 the other $\chi^n$ (in this connection, see Section 16.4), so they and their
 antifields enter in the action $S[\chi,\chi^{\ddagger}]$ in the same way as in
 Eq.~\eqref{eq:15.9.1}. That is,
@@ -134,7 +133,7 @@ $\omega^{*A}$, with ghost numbers $-1$, $-2$, and $0$, respectively, and
 $S_{\min}[\phi,\omega,\phi^{\ddagger},\omega^{\ddagger}]$ is some bosonic
 functional of ghost number zero. The last term in \eqref{eq:15.9.7} has no
 effect on the master equation, so $S_{\min}$ satisfies the master equation by
-itself.
+itself.%
 \footnote{The fields $\phi^r$, $\omega^A$, $\phi_r^{\ddagger}$,
 $\omega_A^{\ddagger}$ are sometimes called \emph{minimal variables}, while
 fields like $\omega^{*A}$ and $h_A$ which together with their antifields enter
@@ -269,7 +268,7 @@ The generalized BRST transformation is defined by
 \end{equation}
 where $\theta$ is a fermionic infinitesimal constant. (When $S$ is of the form
 \eqref{eq:15.9.1}, the transformation of $\chi$ is the same as the original
-BRST transformation $\delta_\theta\chi^n=\theta s\chi^n$.) To evaluate the
+BRST transformation $\widehat\delta_\theta\chi^n=\theta s\chi^n$.) To evaluate the
 effect of this transformation on general functionals, we note that the
 antibracket acts as a derivative, in the sense that
 \begin{equation}
@@ -350,8 +349,8 @@ $\chi_n^{\ddagger\prime}\equiv
 \chi_n^{\ddagger}-\delta\Psi/\delta\chi^n$.
 
 The transformation \eqref{eq:15.9.23} is a special case of what are usually
-called canonical transformations, and will here be called ``anticanonical
-transformations'' to distinguish them from the canonical transformations of
+called canonical transformations, and will here be called `anticanonical
+transformations' to distinguish them from the canonical transformations of
 Chapter 7. An anticanonical transformation is any transformation of fields and
 antifields, finite or infinitesimal, that leaves unchanged the fundamental
 antibracket relations:
@@ -389,9 +388,9 @@ true for the transformed fields and antifields.
 
 To calculate the $S$-matrix we must give some definite value to the
 antifields. As in the simple case of closed gauge algebras where $S$ is of the
-linear form \eqref{eq:15.9.5}, we can do this by taking the antifields in the
+linear form \eqref{eq:15.9.1}, we can do this by taking the antifields in the
 form \eqref{eq:15.9.5}; that is, we calculate the $S$-matrix using the
-``gauge-fixed'' action
+`gauge-fixed' action
 \begin{equation}
 I_\Psi[\chi]=S\left[\chi,\frac{\delta\Psi[\chi]}{\delta\chi}\right],
 \tag{15.9.28}\label{eq:15.9.28}
@@ -404,7 +403,7 @@ The gauge-fixed action is invariant under a BRST transformation that acts on
 fields $\chi^n$ alone:
 \begin{equation}
 \delta_\theta\chi^n=\theta s\chi^n,
-\qquad
+\qquad\text{where}\qquad
 s\chi^n=\left.
 \frac{\delta_R S[\chi,\chi^{\ddagger}]}{\delta\chi_n^{\ddagger}}
 \right|_{\chi^{\ddagger}=\delta\Psi/\delta\chi}.
@@ -427,7 +426,7 @@ sI_\Psi[\chi]
 \right)\right|_{\chi^{\ddagger}=\delta\Psi/\delta\chi}.
 \end{align*}
 The first term on the right-hand side vanishes as a result of the master
-equation, and the second because the summand is antisymmetric
+equation, and the second because the summand is antisymmetric%
 \footnote{For $\chi^m$ and $\chi^n$ both bosonic this is because
 $\delta S/\delta\chi_m^{\ddagger}$ and
 $\delta S/\delta\chi_n^{\ddagger}$ anticommute. For one of $\chi^m$ and
@@ -489,7 +488,8 @@ Under a shift $\delta\Psi[\chi]$ in $\Psi[\chi]$, this changes by an amount
 Integrating by parts in field space, this becomes
 \begin{align}
 \delta Z={}&\int\left[\prod \dd\chi\right]\exp(\ii I_\Psi[\chi])
-\left.
+\notag\\
+&\times\left.
 \left\{
 \frac{\delta_R S[\chi,\chi^{\ddagger}]}
 {\delta\chi_n^{\ddagger}}
@@ -535,7 +535,7 @@ to a change $\delta\Psi$ in $\Psi$ is
 \exp(\ii I_\Psi[\chi])
 \frac{\delta_R\mathcal O[\chi]}{\delta\chi^n}
 \left.
-\left(-\frac{\delta_R S(\chi,\chi^{\ddagger})}
+\left(\frac{\delta_R S(\chi,\chi^{\ddagger})}
 {\delta\chi_n^{\ddagger}}\right)
 \right|_{\chi^{\ddagger}=\delta\Psi/\delta\chi}
 \delta\Psi[\chi].
@@ -543,12 +543,12 @@ to a change $\delta\Psi$ in $\Psi$ is
 \end{equation}
 The coefficient of the exponential in the integrand in Eq.~\eqref{eq:15.9.36}
 is just $s\mathcal O[\chi]$. We see that expectation values of operators that
-are invariant
+are invariant%
 \footnote{For open gauge theories there are generally no operators other than
 constants that are invariant under the transformations
 \eqref{eq:15.9.16}--\eqref{eq:15.9.17}. Instead one should consider operators
 $\mathcal O(\chi,\chi^{\ddagger})$ that are invariant under the nilpotent
-``quantum BRST operator'' $\sigma$, defined by
+`quantum BRST operator' $\sigma$, defined by
 $\sigma\mathcal O=(\mathcal O,S)-\ii\Delta\mathcal O$. Where $\mathcal O$ depends
 only on $\chi$, this condition reduces to Eq.~\eqref{eq:15.9.36}. If
 $\sigma\mathcal O=0$ then the expectation value of

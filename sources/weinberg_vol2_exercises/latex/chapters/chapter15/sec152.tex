@@ -36,7 +36,7 @@ with the invariance condition:
 On the other hand, the Lagrangian may not depend on the gauge field itself,
 except insofar as it appears in $F^a_{\mu\nu}$ and in gauge-covariant
 derivatives $D_\mu$. In particular, a mass term
-$-\frac12m^2_{ab}A^a_\mu A^{b\mu}$ is ruled out.
+$-(1/2)m^2_{ab}A^a_\mu A^{b\mu}$ is ruled out.
 
 We shall concentrate now on the terms in the Lagrangian that depend only on
 $F^a_{\mu\nu}$. Just as in electrodynamics, for any massless particle of
@@ -76,12 +76,12 @@ transforms according to a non-trivial representation (in this case the adjoint
 representation) of the gauge group. This is in contrast to the case of
 electrodynamics, where the photon does not carry electric charge, the quantum
 number with which it interacts, and it is consequently possible to introduce a
-kinematic term $-\frac14F_{\mu\nu}F^{\mu\nu}$ for the electromagnetic field that
+kinematic term $-(1/4)F_{\mu\nu}F^{\mu\nu}$ for the electromagnetic field that
 does not entail interactions.
 
 The numerical matrix $g_{ab}$ may be taken symmetric, and must be taken
 real to give a real Lagrangian. In order for this term to satisfy the
-gauge-invariance requirement \eqref{eq:15.2.2}, we must have for all $u$:
+gauge-invariance requirement \eqref{eq:15.2.2}, we must have for all $d$:
 \[
  g_{ab}F^a_{\mu\nu}C^b{}_{cd}
  F^{c\mu\nu}=0 .
@@ -100,7 +100,7 @@ $g_{ab}$ in the Lagrangian \eqref{eq:15.2.3} must be positive-definite.
 (That is, $g_{ab}u^a u^b$ is positive for all real $u$, and
 vanishes for some real $u$ only if $u^a=0$ for all $a$.) This is
 analogous to the requirement that in the kinematic Lagrangian
-$-\frac12Z\partial_\mu\phi\partial^\mu\phi-\frac12m^2\phi^2$ for a real scalar
+$-(1/2)Z\partial_\mu\phi\partial^\mu\phi-(1/2)m^2\phi^2$ for a real scalar
 field $\phi$, the constant $Z$ must be positive-definite.
 
 These requirements on the matrix $g_{ab}$ have far reaching
@@ -127,16 +127,16 @@ implications. They form one of a set of three equivalent conditions:
  real linear combinations $t_i=\mathcal S_{ia}t_a$ of the generators
  $t_a$ of $\mathcal G$, such that $\mathcal H$ is itself a Lie algebra, in
  the sense that the commutators of the $t_i$ with each other are of the form
- $[t_i,t_j]=ic^k{}_{ij}t_k$. A subalgebra $\mathcal H$ is called invariant if
+ $[t_i,t_j]=\ii c^k{}_{ij}t_k$. A subalgebra $\mathcal H$ is called \emph{invariant} if
  the commutator of any element of the whole algebra $\mathcal G$ with any
  element of the subalgebra $\mathcal H$ is in the subalgebra $\mathcal H$. A
- simple Lie algebra is one without invariant subalgebras. A $U(1)$ subalgebra
+ \emph{simple} Lie algebra is one without invariant subalgebras. A $U(1)$ subalgebra
  of $\mathcal G$ is one with just a single generator that commutes with all
- generators of the whole algebra $\mathcal G$. A semi-simple Lie algebra is one
+ generators of the whole algebra $\mathcal G$. A \emph{semi-simple} Lie algebra is one
  that has no invariant Abelian subalgebras, i.e., invariant subalgebras whose
  generators all commute with each other. Semi-simple Lie algebras are direct
  sums of simple (but not $U(1)$) Lie algebras. A simple or semi-simple Lie
- algebra is said to be compact if the matrix
+ algebra is said to be \emph{compact} if the matrix
  $\operatorname{Tr}\{t^A_a t^A_b\}
  =-C^c{}_{ad}C^d{}_{bc}$ is positive-definite.
  The meaning and importance of the properties of simplicity and compactness
@@ -178,7 +178,7 @@ This is not a positive matrix, so the Lie algebra is not compact. It is in fact
 the Lie algebra of the non-compact group $O(2,1)$, the Lorentz group in two space
 and one time dimensions.
 
-Two sets of generators that differ by a real non-singular linear transformation
+Two sets of generators that differ by a \emph{real} non-singular linear transformation
 are considered to span the same Lie algebra, and generate the same group. This is
 not true for complex linear transformations of generators. In particular, any
 simple Lie algebra can be put into a compact form by a change of phase of the
@@ -197,7 +197,7 @@ Eq. (15.A.10) is real, symmetric, and non-singular, so that by a real orthogonal
 transformation it may be put in a diagonal form with non-zero elements along the
 main diagonal. It is then only necessary to multiply all the generators that
 correspond in this basis to the negative diagonal elements of $g_{ab}$ by factors
-$i$.
+$\ii$.
 
 We note without proof that the finite-dimensional representations of compact Lie
 groups are all unitary, and the finite-dimensional representations of compact Lie
@@ -206,7 +206,7 @@ the only Lie algebras that can have any non-trivial representation by independen
 finite-dimensional Hermitian matrices $t_a$ are direct sums of $U(1)$ and
 compact simple Lie algebras. To show this, we may simply define
 \[
- g_{ab}=\operatorname{Tr}\{t_a t_b\} .
+ g_{ab}\equiv\operatorname{Tr}\{t_a t_b\} .
 \]
 This matrix is obviously positive-definite, because
 $g_{ab}u^a u^b=\operatorname{Tr}\{(u^a t_a)^2\}$
@@ -216,7 +216,7 @@ assumed independent. Furthermore this $g_{ab}$ satisfies the invariance
 condition \eqref{eq:15.2.4}, as can be seen by multiplying the commutation
 relation \eqref{eq:15.1.2} with $t_d$ and taking the trace; this gives
 \[
- iC^c{}_{ab}\operatorname{Tr}\{t_c t_d\}
+ \ii C^c{}_{ab}\operatorname{Tr}\{t_c t_d\}
  =\operatorname{Tr}\{[t_a,t_b]t_d\}
  =\operatorname{Tr}\{t_d t_a t_b-t_b t_a t_d\} ,
 \]
@@ -233,7 +233,7 @@ in Appendix A of this chapter we have shown that this result is equivalent to a
 condition on the Lie algebra, that it is a direct sum of compact simple and
 $U(1)$ subalgebras. For our purposes, the important thing about this result is
 that the simple Lie algebras are all of certain limited types and dimensionalities.
-For instance, it is easy to see that these is no simple Lie algebra with less than
+For instance, it is easy to see that there is no simple Lie algebra with less than
 three generators, because in one or two dimensions there can be no non-zero
 totally antisymmetric structure constants with three indices. With three
 generators, an invariant subalgebra can be avoided by taking $C^3{}_{12}$,
@@ -278,15 +278,15 @@ but then in order to keep the same formulas \eqref{eq:15.1.10} and
 \eqref{eq:15.1.13} for $D_\mu\psi$ and $F_a^{\mu\nu}$, we must also
 redefine the matrices $t_a$ and the structure constants
 \begin{equation}
- t_{ma}\longrightarrow\widetilde t_{ma}\equiv g_m t_{ma} ,
+ t_{ma}\longrightarrow\widetilde t_{ma}=g_m t_{ma} ,
  \tag{15.2.7}\label{eq:15.2.7}
 \end{equation}
 \begin{equation}
- C^{(m)c}{}_{ab}\longrightarrow\widetilde C^{(m)c}{}_{ab}
- \equiv g_m C^{(m)c}{}_{ab} .
+ C^{(m)}_{cab}\longrightarrow\widetilde C^{(m)}_{cab}
+ =g_m C^{(m)}_{cab} .
  \tag{15.2.8}\label{eq:15.2.8}
 \end{equation}
-That is, we can always define the scale of the gauge fields (now dropping the
+That is, we can always \emph{define} the scale of the gauge fields (now dropping the
 tildes) so that $g_m$ in Eq.~\eqref{eq:15.2.5} is unity:
 \begin{equation}
  g_{ab}=\delta_{ab} ,
@@ -294,7 +294,7 @@ tildes) so that $g_m$ in Eq.~\eqref{eq:15.2.5} is unity:
 \end{equation}
 but then the transformation matrices $t_a$ and the structure constants
 $C_{abc}$ contain an unknown multiplicative factor $g_m$ for each
-simple or $U(1)$ subalgebra. These factors are the coupling constants of the gauge
+simple or $U(1)$ subalgebra. These factors are the \emph{coupling constants} of the gauge
 theory. Alternatively, it is sometimes more convenient to adopt some fixed though
 arbitrary normalization for the $t_a$ and structure constants within each
 simple or $U(1)$ subalgebra, in which case the coupling constants appear in the

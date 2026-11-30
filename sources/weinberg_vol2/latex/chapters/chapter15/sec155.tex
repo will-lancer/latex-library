@@ -38,7 +38,7 @@ and $\mathcal F$ is the `matrix':
 \begin{equation}
   \mathcal F_{a x,b y}[\phi]
   \equiv\left.\frac{\delta f_a[\phi_\lambda;x]}
-  {\delta\lambda^b(y)}\right|_{\lambda=0}.
+  {\delta\lambda_b(y)}\right|_{\lambda=0}.
   \tag{15.5.3}\label{eq:15.5.3}
 \end{equation}
 (In accordance with our usual notation for functionals of functions or of
@@ -146,7 +146,7 @@ where
 Now, Eq.~\eqref{eq:15.5.3} gives
 \begin{equation}
   \mathcal F_{a x,b y}[\phi_\Lambda]
-  \equiv\left.\frac{\delta f_a[(\phi_\Lambda)_\lambda;x]}
+  =\left.\frac{\delta f_a[(\phi_\Lambda)_\lambda;x]}
   {\delta\lambda^b(y)}\right|_{\lambda=0}.
   \tag{15.5.12}\label{eq:15.5.12}
 \end{equation}
@@ -177,7 +177,7 @@ where
 and
 \begin{equation}
   \mathcal R^{c z}{}_{b y}[\Lambda]
-  \equiv\left.\frac{\delta\widetilde\Lambda^c(z;\Lambda,\lambda)}
+  =\left.\frac{\delta\widetilde\Lambda^c(z;\Lambda,\lambda)}
   {\delta\lambda^b(y)}\right|_{\lambda=0}.
   \tag{15.5.16}\label{eq:15.5.16}
 \end{equation}
@@ -203,7 +203,7 @@ then
   \operatorname{Det}\mathcal J[\phi,\Lambda]
   B\bigl[f[\phi_\Lambda]\bigr]
   \notag\\
-  &=\int\left[\prod_{a,x}\dd f_a(x)\right]B[f]=C,
+  &=\int\left[\prod_{a,x}\dd f_a(x)\right]B[f]\equiv C,
   \tag{15.5.19}\label{eq:15.5.19}
 \end{align}
 which is clearly independent of $\phi$. (Eq.~\eqref{eq:15.5.18} may be
@@ -250,7 +250,7 @@ that
   \propto{}&\int\left[\prod_{\ell,x}\dd\psi_\ell(x)\right]
   \left[\prod_{a,\mu,x}\dd A_a^\mu(x)\right]
   \notag\\
-  &\cdot\mathcal O_A\mathcal O_B\cdots\exp\{\ii I+\epsilon\text{ terms}\}
+  &\times\mathcal O_A\mathcal O_B\cdots\exp\{\ii I+\epsilon\text{ terms}\}
   B\bigl[f[A,\psi]\bigr]\operatorname{Det}\mathcal F[A,\psi]
   \tag{15.5.21}\label{eq:15.5.21}
 \end{align}
@@ -336,7 +336,7 @@ be specific, the trilinear interaction term in $\mathcal L$
 \end{equation*}
 corresponds to a vertex to which are attached three vector boson lines. If
 these lines carry (incoming) momenta $p$, $q$, $k$ and Lorentz and gauge-field
-indices $\mu\alpha$, $\nu\beta$, $\lambda\gamma$, then according to the
+indices $\mu a$, $\nu b$, $\lambda c$, then according to the
 momentum-space Feynman rules, the contribution of such a vertex to the
 integrand is
 \begin{multline}
@@ -353,10 +353,10 @@ Also, the $A^4$ interaction term in $\mathcal L$,
 \end{equation*}
 corresponds to a vertex to which are attached four vector boson lines. If these
 lines carry (incoming) momenta $p$, $q$, $k$, $\ell$, and Lorentz and gauge
-indices $\mu\alpha$, $\nu\beta$, $\rho\gamma$, and $\sigma\delta$, then the
+indices $\mu a$, $\nu b$, $\rho c$, and $\sigma d$, then the
 contribution of such a vertex to the integrand is
 \begin{align}
-  \ii(2\pi)^4\delta^4(p+q+k+\ell)\mathbin{\cdot}
+  \ii(2\pi)^4\delta^4(p+q+k+\ell)\times
   \bigl[{}&-C_{eab}C_{ecd}
   (\eta_{\mu\rho}\eta_{\nu\sigma}-\eta_{\mu\sigma}\eta_{\nu\rho})
   \notag\\

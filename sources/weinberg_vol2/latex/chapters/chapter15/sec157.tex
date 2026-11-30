@@ -14,12 +14,12 @@ We have seen in Eqs.~\eqref{eq:15.6.3} and \eqref{eq:15.6.4} that the Feynman ru
  \tag{15.7.1}\label{eq:15.7.1}
 \end{equation}
 \begin{equation}
- \mathcal L_{\mathrm{MOD}}=\mathcal L-\frac{1}{2\xi}f_a f_a+\omega_a^*\Delta_a,
+ \mathcal L_{\mathrm{MOD}}\equiv\mathcal L-\frac{1}{2\xi}f_a f_a+\omega_a^*\Delta_a,
  \tag{15.7.2}\label{eq:15.7.2}
 \end{equation}
 where we have now introduced the quantity
 \begin{equation}
- \Delta_a(x)=\int \dd^4y\,\mathcal F_{a x,b y}[A,\psi]\,\omega_b(y).
+ \Delta_a(x)\equiv\int \dd^4y\,\mathcal F_{a x,b y}[A,\psi]\,\omega_b(y).
  \tag{15.7.3}\label{eq:15.7.3}
 \end{equation}
 This is for the choice
@@ -39,7 +39,7 @@ We must now do our path integrals over the field $h_a$ (often known as a `Nakani
  I_{\mathrm{NEW}}=\int \dd^4x\left(\mathcal L+\omega_a^*\Delta_a+h_a f_a+\frac{1}{2}\xi h_a h_a\right).
  \tag{15.7.6}\label{eq:15.7.6}
 \end{equation}
-This modified action is not gauge-invariant---indeed, it had better not be, if we are to be able to use it in path integrals. However, it is invariant under a `BRST' symmetry transformation, parameterized by an infinitesimal constant $\theta$ that \emph{anticommutes} with $\omega_a$, $\omega_a^*$, and all fermionic matter fields. For a given $\theta$, the BRST transformation is
+This modified action is not gauge-invariant---indeed, it had better not be, if we are to be able to use it in path integrals. However, it \emph{is} invariant under a `BRST' symmetry transformation, parameterized by an infinitesimal constant $\theta$ that \emph{anticommutes} with $\omega_a$, $\omega_a^*$, and all fermionic matter fields. For a given $\theta$, the BRST transformation is
 \begin{align}
  \delta_\theta\psi&=\ii t_a\theta\omega_a\psi,
  &&\tag{15.7.7}\label{eq:15.7.7}\\
@@ -53,7 +53,7 @@ This modified action is not gauge-invariant---indeed, it had better not be, if w
  \delta_\theta h_a&=0.
  &&\tag{15.7.11}\label{eq:15.7.11}
 \end{align}
-(Recall that in fermionic path integrals, there is no connection between $\omega_a$ and $\omega_a^*$, so that Eq.~\eqref{eq:15.7.9} does not need to be the adjoint of Eq.~\eqref{eq:15.7.10}.) Because $h_a$ is BRST-invariant, we could if we like replace the Gaussian factor $\exp(\tfrac{1}{2}\ii\xi\int h_a h_a)$ in Eq.~\eqref{eq:15.7.5} with an arbitrary smooth functional of $h_a$, yielding an arbitrary functional $B[f]$, without affecting the BRST invariance of the action. However, for the purposes of diagrammatic calculation and renormalization it will help to leave $B[f]$ as a Gaussian.
+(Recall that in fermionic path integrals, there is no connection between $\omega_a$ and $\omega_a^*$, so that Eq.~\eqref{eq:15.7.9} does not need to be the adjoint of Eq.~\eqref{eq:15.7.10}.) Because $h_a$ is BRST-invariant, we could if we like replace the Gaussian factor $\exp((1/2)\ii\xi\int h_a h_a)$ in Eq.~\eqref{eq:15.7.5} with an arbitrary smooth functional of $h_a$, yielding an arbitrary functional $B[f]$, without affecting the BRST invariance of the action. However, for the purposes of diagrammatic calculation and renormalization it will help to leave $B[f]$ as a Gaussian.
 
 In checking the invariance of the action \eqref{eq:15.7.1}, it will be very useful first to note that the transformation \eqref{eq:15.7.7}--\eqref{eq:15.7.11} is \emph{nilpotent}; that is, if $F$ is any functional of $\psi$, $A$, $\omega$, $\omega^*$, and $h$, and we define $sF$ by
 \begin{equation}
@@ -75,12 +75,12 @@ It is straightforward to verify this nilpotence when $\delta_\theta$ acts on a s
 \begin{align*}
  \delta_\theta s\psi
  &=\ii t_a\delta_\theta(\omega_a\psi)
- =-\frac{1}{2}iC_{abc}t_a\theta\omega_b\omega_c\psi
+ =-\frac{1}{2}\ii C_{abc}t_a\theta\omega_b\omega_c\psi
  -t_a t_b\omega_a\theta\omega_b\psi\\
- &=-\frac{1}{2}iC_{abc}t_a\theta\omega_b\omega_c\psi
+ &=-\frac{1}{2}\ii C_{abc}t_a\theta\omega_b\omega_c\psi
  +t_a t_b\theta\omega_a\omega_b\psi.
 \end{align*}
-The product $\omega_a\omega_b$ in the second term on the right is antisymmetric in $a$ and $b$, so we can replace $t_a t_b$ in this term with $\tfrac{1}{2}[t_a,t_b]$, and this term thus cancels the first term:
+The product $\omega_a\omega_b$ in the second term on the right is antisymmetric in $a$ and $b$, so we can replace $t_a t_b$ in this term with $(1/2)[t_a,t_b]$, and this term thus cancels the first term:
 \begin{equation}
  ss\psi=0.
  \tag{15.7.15}\label{eq:15.7.15}
@@ -95,11 +95,11 @@ Next, acting on a gauge field, we have
  +C_{abc}A_{b\mu}\delta_\theta\omega_c\\
  &=\theta\Bigl(-\frac{1}{2}C_{abc}\partial_\mu(\omega_b\omega_c)
  +C_{abc}(\partial_\mu\omega_b)\omega_c
- +C_{abc}C_{bde}A_{\dd\mu}\omega_e\omega_c
+ +C_{abc}C_{bde}A_{d\mu}\omega_e\omega_c
  -\frac{1}{2}C_{abc}C_{cde}A_{b\mu}\omega_d\omega_e\Bigr)\\
  &=\theta\Bigl(\frac{1}{2}C_{abc}(\partial_\mu\omega_b)\omega_c
  +\frac{1}{2}C_{abc}(\partial_\mu\omega_c)\omega_b
- -C_{abc}C_{cde}A_{\dd\mu}\omega_e\omega_b
+ -C_{abc}C_{cde}A_{d\mu}\omega_e\omega_b
  -\frac{1}{2}C_{abc}C_{cde}A_{b\mu}\omega_d\omega_e\Bigr).
 \end{align*}
 The first two terms of the final expression cancel because $C_{abc}$ is antisymmetric in $b$ and $c$, and the third and fourth terms cancel because of the Jacobi identity \eqref{eq:15.1.5}, so
@@ -215,12 +215,12 @@ Eq.~\eqref{eq:15.7.25} shows that the physical content of any gauge theory is co
 \]
 or in other words,
 \begin{equation}
- [Q,\Phi]_{\mp}=is\Phi,
+ [Q,\Phi]_{\mp}=\ii s\Phi,
  \tag{15.7.28}\label{eq:15.7.28}
 \end{equation}
 the sign being $-$ or $+$ according as $\Phi$ is bosonic or fermionic. The nilpotence of the BRST transformation then gives
 \[
- 0=-ss\Phi=[Q,[Q,\Phi]_{\mp}]_+=[Q^2,\Phi]_-.
+ 0=-ss\Phi=[Q,[Q,\Phi]_{\mp}]_{\pm}=[Q^2,\Phi]_-.
 \]
 For this to be satisfied for all operators $\Phi$, it is necessary for $Q^2$ either to vanish or be proportional to the unit operator. But $Q^2$ cannot be proportional to the unit operator, since it has a non-vanishing ghost quantum number\footnote{Recall that the ghost quantum number is defined as $+1$ for $\omega_a$, $-1$ for $\omega_a^*$, and 0 for all gauge and matter fields.}, so it must vanish:
 \begin{equation}
@@ -238,7 +238,7 @@ In order for this to vanish for all changes $\widetilde\delta\Psi$ in $\Psi$, it
  \bra{\alpha}Q=Q\ket{\beta}=0.
  \tag{15.7.31}\label{eq:15.7.31}
 \end{equation}
-Thus physical states are in the kernel of the nilpotent operator $Q$. Two physical states that differ only by a state vector in the image of $Q$, that is, of form $Q\ket{\cdots}$, evidently have the same matrix element with all other physical states, and are therefore physically equivalent. Hence independent physical states correspond to states in the kernel of $Q$, modulo the image of $Q$---that is, they correspond to the cohomology of $Q$.
+Thus physical states are in the kernel of the nilpotent operator $Q$. Two physical states that differ only by a state vector in the image of $Q$, that is, of form $Q\ket{\cdots}$, evidently have the same matrix element with all other physical states, and are therefore physically equivalent. Hence \emph{independent} physical states correspond to states in the kernel of $Q$, modulo the image of $Q$---that is, they correspond to the cohomology of $Q$.
 
 To see how this works in practice, let us consider the simple example of pure electrodynamics.\footnote{Eqs.~\eqref{eq:15.6.11} and \eqref{eq:15.6.7} show that because the structure constants vanish in electrodynamics, the ghosts here are not coupled to other fields. Nevertheless, electrodynamics provides a good example of the use of BRST symmetry in identifying physical states. Indeed, in analyzing the physicality conditions on `in' and `out' states we ignore interactions, so for this purpose a non-Abelian gauge theory is treated like several copies of quantum electrodynamics.} Taking the gauge-fixing function as $f=\partial_\mu A^\mu$ and integrating over the auxiliary field $h$, the BRST transformation \eqref{eq:15.7.8}--\eqref{eq:15.7.10} is here
 \begin{equation}
@@ -269,7 +269,7 @@ Consider any state $\ket{\psi}$ satisfying the physicality condition \eqref{eq:1
  Q\ket{\psi}=0.
  \tag{15.7.35}\label{eq:15.7.35}
 \end{equation}
-The states $\ket{e,\psi}=e_\mu a^{\mu*}(\mathbf p)\ket{\psi}$ with one additional photon then satisfy the physicality condition $Q\ket{e,\psi}=0$ if $e_\mu p^\mu=0$. Also, the state $\ket{\psi}'=b^*(\mathbf p)\ket{\psi}$ satisfies
+The states $\ket{e,\psi}=e_\mu a^{\mu*}(\mathbf p)\ket{\psi}$ with one additional photon then satisfy the physicality condition $Q\ket{e,\psi}=0$ if $e_\mu p^\mu=0$. Also, the state $\ket{\psi}'\equiv b^*(\mathbf p)\ket{\psi}$ satisfies
 \begin{equation}
  Q\ket{\psi}'=p^\mu a_\mu^*(\mathbf p)\ket{\psi}/\xi,
  \tag{15.7.36}\label{eq:15.7.36}
@@ -303,7 +303,7 @@ Nevertheless we can rest assured that all amplitudes among physical states satis
 
 The Faddeev--Popov--De Witt formalism described so far necessarily yields an action that is bilinear in the ghost fields $\omega_a^*$ and $\omega_a$. This is adequate for renormalizable Yang--Mills theories with the gauge-fixing function $f_a=\partial_\mu A_a^\mu$, but not in more general cases. For instance, as we shall see in Section 17.2, in other gauges renormalizable Yang--Mills theories need $\omega^*\omega^*\omega\omega$ terms in the action Lagrangian density to serve as counterterms for the ultraviolet divergences in loop graphs with four external ghost lines.
 
-Fortunately the Faddeev--Popov--De Witt formalism represents only one way of generating a class of equivalent Lagrangians that yield the same unitary S-matrix. The BRST formalism provides a more general approach, that dispenses altogether with the Faddeev--Popov--De Witt formalism. In this approach, one takes the action to be the most general local functional of matter, gauge, $\omega^A$, $\omega^{*A}$ and $h^A$ fields with ghost number zero that is invariant under the BRST transformation \eqref{eq:15.7.7}--\eqref{eq:15.7.11} and under any other global symmetries of the theory. (For renormalizable theories one would also limit the Lagrangian density to operators of dimensionality four or less, but this restriction plays no role in the following discussion.) In the next section we shall prove, in a context more general than Yang--Mills theories, that the most general action of this sort is the sum of a functional of the matter and gauge fields (collectively called $\phi$) alone, plus a term given by the action of the BRST operator $s$ on an arbitrary functional $\Psi$ of ghost number $-1$:
+Fortunately the Faddeev--Popov--De Witt formalism represents only one way of generating a class of equivalent Lagrangians that yield the same unitary $S$-matrix. The BRST formalism provides a more general approach, that dispenses altogether with the Faddeev--Popov--De Witt formalism. In this approach, one takes the action to be the most general local functional of matter, gauge, $\omega^A$, $\omega^{*A}$ and $h^A$ fields with ghost number zero that is invariant under the BRST transformation \eqref{eq:15.7.7}--\eqref{eq:15.7.11} and under any other global symmetries of the theory. (For renormalizable theories one would also limit the Lagrangian density to operators of dimensionality four or less, but this restriction plays no role in the following discussion.) In the next section we shall prove, in a context more general than Yang--Mills theories, that the most general action of this sort is the sum of a functional of the matter and gauge fields (collectively called $\phi$) alone, plus a term given by the action of the BRST operator $s$ on an arbitrary functional $\Psi$ of ghost number $-1$:
 \begin{equation}
  I_{\mathrm{NEW}}[\phi,\omega,\omega^*,h]
  =I_0[\phi]+s\Psi[\phi,\omega,\omega^*,h],
@@ -311,16 +311,16 @@ Fortunately the Faddeev--Popov--De Witt formalism represents only one way of gen
 \end{equation}
 as for instance in the Faddeev--Popov--De Witt action \eqref{eq:15.7.25}, but with $s\Psi$ now not necessarily bilinear in ghost and antighost fields.
 
-By the same argument as before, the S-matrix elements for states that are annihilated by the BRST generator $Q$ are independent of the choice of $\Psi$ in Eq.~\eqref{eq:15.7.40}, so if there is any choice of $\Psi$ for which the ghosts decouple, then the ghosts decouple in general. In Yang--Mills theories, such a $\Psi$ is provided by quantization of the theory in axial gauge, so in such theories ghosts decouple for arbitrary choices of the functional $\Psi[\phi,\omega,\omega^*,h]$, not just those choices like \eqref{eq:15.7.25} that are generated by the Faddeev--Popov--De Witt formalism.
+By the same argument as before, the $S$-matrix elements for states that are annihilated by the BRST generator $Q$ are independent of the choice of $\Psi$ in Eq.~\eqref{eq:15.7.40}, so if there is any choice of $\Psi$ for which the ghosts decouple, then the ghosts decouple in general. In Yang--Mills theories, such a $\Psi$ is provided by quantization of the theory in axial gauge, so in such theories ghosts decouple for arbitrary choices of the functional $\Psi[\phi,\omega,\omega^*,h]$, not just those choices like \eqref{eq:15.7.25} that are generated by the Faddeev--Popov--De Witt formalism.
 
-We can go further, and free ourselves of all dependence on canonical quantization in Lorentz-non-invariant gauges like axial gauge. Again, take the action to be the most general functional of gauge, matter, $\omega^A$, $\omega^{*A}$ and $h^A$ fields with ghost number zero, that is invariant under the BRST transformation \eqref{eq:15.7.7}--\eqref{eq:15.7.11} and under any other global symmetries of the theory, including Lorentz invariance. From the BRST invariance of the action we can infer the existence of a conserved nilpotent BRST generator $Q$. With the ghost and antighost fields treated as Hermitian, $Q$ is also Hermitian. The space of physical states is defined as above as consisting of states annihilated by $Q$, with two states treated as equivalent if their difference is $Q$ acting on another state. It has been shown that for Yang--Mills theories this space is free of ghosts and antighosts and has a positive-definite norm, and that the S-matrix in this space is unitary~\hyperref[ch15-ref-13a]{[13a]}.
+We can go further, and free ourselves of all dependence on canonical quantization in Lorentz-non-invariant gauges like axial gauge. Again, take the action to be the most general functional of gauge, matter, $\omega^A$, $\omega^{*A}$ and $h^A$ fields with ghost number zero, that is invariant under the BRST transformation \eqref{eq:15.7.7}--\eqref{eq:15.7.11} and under any other global symmetries of the theory, including Lorentz invariance. From the BRST invariance of the action we can infer the existence of a conserved nilpotent BRST generator $Q$. With the ghost and antighost fields treated as Hermitian, $Q$ is also Hermitian. The space of physical states is defined as above as consisting of states annihilated by $Q$, with two states treated as equivalent if their difference is $Q$ acting on another state. It has been shown that for Yang--Mills theories this space is free of ghosts and antighosts and has a positive-definite norm, and that the $S$-matrix in this space is unitary~\hyperref[ch15-ref-13a]{[13a]}.
 
-This procedure is known as \emph{BRST quantization}. It has been extended to theories with other local symmetries, such as general relativity and string theories. Unfortunately, it seems so far to be necessary to give separate proofs in each case that the BRST-cohomology is ghost-free and that the S-matrix acting in this space is unitary. The key point in these proofs is that, for each negative-norm degree of freedom, such as the time components of the gauge fields in Yang--Mills theories, there is one local symmetry that allows this degree of freedom to be transformed away.
+This procedure is known as \emph{BRST quantization}. It has been extended to theories with other local symmetries, such as general relativity and string theories. Unfortunately, it seems so far to be necessary to give separate proofs in each case that the BRST-cohomology is ghost-free and that the $S$-matrix acting in this space is unitary. The key point in these proofs is that, for each negative-norm degree of freedom, such as the time components of the gauge fields in Yang--Mills theories, there is one local symmetry that allows this degree of freedom to be transformed away.
 
 \begin{center}
 $*\ *\ *$
 \end{center}
 
-Although we shall not use it here, there is a beautiful geometric interpretation~\hyperref[ch15-ref-14]{[14]} of the ghosts and the BRST symmetry that should be mentioned. The gauge fields $A_a^\mu$ may be written as one-forms $A_a=A_{a\mu}\dd x^\mu$, where $\dd x^\mu$ are a set of anticommuting c-numbers. (See Section 5.8.) This can be combined with the ghost to compose a one-form $\mathcal A_a=A_a+\omega_a$ in an extended space. Also, the ordinary exterior derivative $d=\dd x^\mu\partial/\partial x^\mu$ may be combined with the BRST operator $s$ to form an exterior derivative $\mathcal D=d+s$ in this space, which is nilpotent because $s^2=\dd^2=sd+\dd s=0$.
+Although we shall not use it here, there is a beautiful geometric interpretation~\hyperref[ch15-ref-14]{[14]} of the ghosts and the BRST symmetry that should be mentioned. The gauge fields $A_a^\mu$ may be written as one-forms $A_a\equiv A_{a\mu}\dd x^\mu$, where $\dd x^\mu$ are a set of anticommuting c-numbers. (See Section 5.8.) This can be combined with the ghost to compose a one-form $\mathcal A_a\equiv A_a+\omega_a$ in an extended space. Also, the ordinary exterior derivative $d\equiv\dd x^\mu\partial/\partial x^\mu$ may be combined with the BRST operator $s$ to form an exterior derivative $\mathcal D\equiv d+s$ in this space, which is nilpotent because $s^2=d^2=sd+ds=0$.
 
 The next chapter will introduce external field methods, which will be used along with the BRST symmetry in Chapter 17 to complete the proof of the renormalizability of non-Abelian gauge theories.

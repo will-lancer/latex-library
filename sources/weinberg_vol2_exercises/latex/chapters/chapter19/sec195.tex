@@ -8,10 +8,10 @@
 In Section 19.2 we learned how to calculate the amplitude for emission of a single low energy Goldstone boson $B$ in a transition $\alpha\to\beta+B$ by applying the condition of current conservation to the matrix element of the symmetry current between the states $\alpha$ and $\beta$. In this calculation we never had to use any information about the details of the broken symmetry group; current conservation was all we needed. A new element enters if we wish to calculate the matrix element for the emission and/or absorption of \emph{two} Goldstone bosons, as for instance in a Goldstone boson scattering process. Here we must apply the condition of current conservation to a matrix element like
 \[
 \OutBra{\beta}
-T\{J_1^{\mu_1}(x_1),J_2^{\mu_2}(x_2)\}
+T\{J_1^{\lambda_1}(x_1),J_2^{\lambda_2}(x_2)\}
 \InKet{\alpha},
 \]
-where the states $\alpha$ and $\beta$ contain the other particles besides the two Goldstone bosons participating in the reaction. But when we let the divergence operator $\partial/\partial x_1^{\mu_1}$ act on this matrix element we encounter a non-zero contribution from the derivative of the functions $\theta(x_1^0-x_2^0)$ and $\theta(x_2^0-x_1^0)$ that appear in the definition of the time-ordered product $T\{\cdots\}$. This contribution is equal to the matrix element of an equal-time commutator $\delta(x_1^0-x_2^0)[J_1^0(x_1),J_2^{\mu_2}(x_2)]$, whose value depends on the commutation relations of the group algebra. This makes such multi-Goldstone-boson processes specially interesting, because they can be used to decide experimentally on the nature of the broken symmetry group, in a way that is not possible for processes involving just a single Goldstone boson. Because of the appearance of such current commutators, this approach is known as the method of current algebra~\hyperref[ch19-ref-21]{[21]}.
+where the states $\alpha$ and $\beta$ contain the other particles besides the two Goldstone bosons participating in the reaction. But when we let the divergence operator $\partial/\partial x_1^{\lambda_1}$ act on this matrix element we encounter a non-zero contribution from the derivative of the functions $\theta(x_1^0-x_2^0)$ and $\theta(x_2^0-x_1^0)$ that appear in the definition of the time-ordered product $T\{\cdots\}$. This contribution is equal to the matrix element of an equal-time commutator $\delta(x_1^0-x_2^0)[J_1^0(x_1),J_2^{\lambda_2}(x_2)]$, whose value depends on the commutation relations of the group algebra. This makes such multi-Goldstone-boson processes specially interesting, because they can be used to decide experimentally on the nature of the broken symmetry group, in a way that is not possible for processes involving just a single Goldstone boson. Because of the appearance of such current commutators, this approach is known as the method of current algebra~\hyperref[ch19-ref-21]{[21]}.
 
 The current algebra method was used in early calculations of multi-Goldstone-boson amplitudes~\hyperref[ch19-ref-22]{[22]}. Unfortunately, such calculations are tedious, especially when three or more Goldstone bosons are involved, and it was also difficult to see how to deal with symmetries like the chiral symmetry of quantum chromodynamics that are not exact. For this reason a different and more physical calculational technique was introduced~\hyperref[ch19-ref-23]{[23]}, based on the use of effective Lagrangians: We simply calculate the Goldstone boson amplitudes by the methods of perturbation theory, using some Lagrangian for the Goldstone bosons and the other particles in the states $\alpha$ and $\beta$ that obeys the assumed broken symmetry.
 
@@ -71,7 +71,7 @@ If $\mathcal M^2$ is negative then $\sigma$ has a non-vanishing vacuum expectati
 
 In place of the field variables $\phi_n$, our variables now are $\sigma-|\mathcal M|/\sqrt{\lambda}$ and whatever other variables are needed to parameterize the rotation $R$. For instance, these parameters could be simply chosen as the $R_{a4}$ themselves (where $a,b,\ldots$ from now are isovector indices running over the values $1,2,3$), with $R_{44}$ given by the condition that $R$ is orthogonal. A different parameterization will give simpler final results, and was historically the first to be used for these purposes. It is to define
 \begin{equation}
-\zeta_a=\frac{\phi_a}{\phi_4+\sigma}
+\zeta_a\equiv\frac{\phi_a}{\phi_4+\sigma}
 \tag{19.5.7}\label{eq:19.5.7}
 \end{equation}
 and take
@@ -122,7 +122,7 @@ so the Lagrangian \eqref{eq:19.5.10} is manifestly isospin-invariant. On the oth
 \delta\phi_4=-2\boldsymbol{\epsilon}\cdot\boldsymbol{\phi}.
 \tag{19.5.13}\label{eq:19.5.13}
 \end{equation}
-From \eqref{eq:19.5.7}, we then find
+From Eq.~\eqref{eq:19.5.7}, we then find
 \begin{equation}
 \delta\boldsymbol{\zeta}
 =\boldsymbol{\epsilon}(1-\boldsymbol{\zeta}^2)
@@ -138,7 +138,7 @@ The Lagrangian \eqref{eq:19.5.10} is invariant under the broken symmetry transfo
 \times\boldsymbol D_\mu
 \tag{19.5.15}\label{eq:19.5.15}
 \end{equation}
-and \eqref{eq:19.5.10} is isospin-invariant. Because of the transformation rule \eqref{eq:19.5.15}, $\boldsymbol D_\mu$ is often called the \emph{covariant derivative} of the pion field.
+and Eq.~\eqref{eq:19.5.10} is isospin-invariant. Because of the transformation rule \eqref{eq:19.5.15}, $\boldsymbol D_\mu$ is often called the \emph{covariant derivative} of the pion field.
 
 The transformation rules \eqref{eq:19.5.12} and \eqref{eq:19.5.14} specify what is called a \emph{non-linear realization} of the group $SU(2)\times SU(2)$~\hyperref[ch19-ref-25]{[25]}. The general theory of non-linear realizations of Lie groups is given in the next section; we shall show there that, up to field redefinitions, the transformation rules \eqref{eq:19.5.12} and \eqref{eq:19.5.14} provide the most general realization of $SU(2)\times SU(2)$ in which the isospin $SU(2)$ subgroup is realized linearly on $\boldsymbol{\zeta}$.
 
@@ -169,7 +169,7 @@ for which the Lagrangian \eqref{eq:19.5.16} reads
 
 The factor $1/F$ acts as a coupling parameter that accompanies the interaction of each additional pion. Eq.~\eqref{eq:19.5.18} describes what is often called the `non-linear $\sigma$-model,' for the special case of $SU(2)\times SU(2)$ spontaneously broken to $SU(2)$.
 
-An important point: to derive \eqref{eq:19.5.18} it was not really necessary to start with the `linear $\sigma$-model' Lagrangian \eqref{eq:19.5.1}. Indeed, we did not need to start with \emph{any} specific theory. Eq.~\eqref{eq:19.5.18} can be used simply because it is invariant under the $SO(4)$ transformations \eqref{eq:19.5.12}, \eqref{eq:19.5.14}, and current algebra tells us that this is all we need to get the right results for low energy pion reaction amplitudes.
+An important point: to derive Eq.~\eqref{eq:19.5.18} it was not really necessary to start with the `linear $\sigma$-model' Lagrangian \eqref{eq:19.5.1}. Indeed, we did not need to start with \emph{any} specific theory. Eq.~\eqref{eq:19.5.18} can be used simply because it is invariant under the $SO(4)$ transformation \eqref{eq:19.5.12}, \eqref{eq:19.5.14}, and current algebra tells us that this is all we need to get the right results for low energy pion reaction amplitudes.
 
 Some years after the introduction of effective Lagrangians for soft pions, there emerged a different justification for the effective field theory technique~\hyperref[ch19-ref-26]{[26]}, one that does not rely on current algebra and allows calculations that are not limited to the limit of vanishingly small Goldstone boson energies. It is based on the realization (not yet formally embodied in a theorem) that when we calculate a physical amplitude from Feynman diagrams using the most general Lagrangian that involves the relevant degrees of freedom and satisfies the assumed symmetries of the theory, we are simply constructing the most general amplitude that is consistent with general principles of relativity, quantum mechanics, and the assumed symmetries. This was the point of view underlying Volume I of this book. In the present context, the `relevant' degrees of freedom are the Goldstone bosons themselves, together with the particles in the states $\alpha$ and $\beta$ and any other particle states that can be produced from them by interactions with low energy Goldstone bosons. By invoking this justification for effective field theories, we are freed from any need to wrestle with the complications of current algebra. More importantly, the modern effective field theory approach yields results that take us beyond the extreme low energy limit and allows a systematic treatment of any intrinsic symmetry breaking.
 
@@ -203,7 +203,7 @@ so we can eliminate $I$ and write
 \tag{19.5.22}\label{eq:19.5.22}
 \end{equation}
 
-The point of this is that each term here is positive; every interaction in \eqref{eq:19.5.19} has at least two derivatives, and of course $L\geq0$. Therefore the leading term of each process is of order $Q^2$, and arises solely from \emph{tree} graphs (that is, $L=0$) constructed solely from the term in \eqref{eq:19.5.19} with only two derivatives (that is, $V_i=0$ for $d_i\neq2$):
+The point of this is that each term here is positive; every interaction in Eq.~\eqref{eq:19.5.19} has at least two derivatives, and of course $L\geq0$. Therefore the leading term of each process is of order $Q^2$, and arises solely from \emph{tree} graphs (that is, $L=0$) constructed solely from the term in Eq.~\eqref{eq:19.5.19} with only two derivatives (that is, $V_i=0$ for $d_i\neq2$):
 \begin{equation}
 \mathcal L_2
 =-\frac{F^2}{2}\boldsymbol D_\mu\cdot\boldsymbol D^\mu
@@ -231,9 +231,9 @@ M_{abcd}^{(\nu=2)}
 \Big].
 \tag{19.5.25}\label{eq:19.5.25}
 \end{align}
-Here $a,b,c,d$ are the isovector indices of the pions $A,B,C,D$, respectively. (The effect of the finite pion mass will be taken up a little later in this section.) Using \eqref{eq:19.5.25} as the leading term does not depend on any assumption of the smallness of the coupling constant $\lambda$ in the original Lagrangian \eqref{eq:19.5.1}, or even on the validity of this formula for the Lagrangian, but only on the assumed smallness of the typical pion energy $Q$.
+Here $a,b,c,d$ are the isovector indices of the pions $A,B,C,D$, respectively. (The effect of the finite pion mass will be taken up a little later in this section.) Using Eq.~\eqref{eq:19.5.25} as the leading term does not depend on any assumption of the smallness of the coupling constant $\lambda$ in the original Lagrangian \eqref{eq:19.5.1}, or even on the validity of this formula for the Lagrangian, but only on the assumed smallness of the typical pion energy $Q$.
 
-The next term in the amplitude for any Goldstone boson reaction will be of order $Q^4$, and arises both from one-loop graphs involving only the Lagrangian \eqref{eq:19.5.16}, and also from tree graphs constructed solely from the interaction \eqref{eq:19.5.16} plus a single vertex arising from the $d=4$ terms in \eqref{eq:19.5.19}:
+The next term in the amplitude for any Goldstone boson reaction will be of order $Q^4$, and arises both from one-loop graphs involving only the Lagrangian \eqref{eq:19.5.16}, and also from tree graphs constructed solely from the interaction \eqref{eq:19.5.16} plus a single vertex arising from the $d=4$ terms in Eq.~\eqref{eq:19.5.19}:
 \begin{align}
 M_{abcd}^{(\nu=4)}
 ={}&\frac{\delta_{ab}\delta_{cd}}{F^4}
@@ -309,7 +309,7 @@ and so
 \right).
 \tag{19.5.30}\label{eq:19.5.30}
 \end{equation}
-(This $\boldsymbol A^\mu$ is the Noether current of the symmetry generated by $2\boldsymbol{\epsilon}$, which on the nucleon doublet is represented by $2\gamma_5\boldsymbol t=\gamma_5\boldsymbol{\tau}$.) After integrating out all other fields, and using \eqref{eq:19.5.17} to express $\boldsymbol{\zeta}$ in terms of the canonically normalized pion field $\boldsymbol{\pi}$, we find
+(This $\boldsymbol A^\mu$ is the Noether current of the symmetry generated by $2\mathbf{x}$, which on the nucleon doublet is represented by $2\gamma_5\boldsymbol t=\gamma_5\boldsymbol{\tau}$.) After integrating out all other fields, and using Eq.~\eqref{eq:19.5.17} to express $\boldsymbol{\zeta}$ in terms of the canonically normalized pion field $\boldsymbol{\pi}$, we find
 \begin{equation}
 \boldsymbol A^\mu
 =F\left[
@@ -327,9 +327,7 @@ Using our perturbative expansion in powers of the pion energy to calculate $\bra
 F_\pi=F.
 \tag{19.5.32}\label{eq:19.5.32}
 \end{equation}
-Furthermore Lorentz invariance and \eqref{eq:19.5.22} tell us that the higher-order corrections must be proportional to powers of $p_\pi^2/F_\pi^2$, which vanishes for a massless pion, so \eqref{eq:19.5.32} is actually exact in the limit $m_\pi\to0$.
-
-We may therefore guess that our perturbation expansion will be useful for pion energies that are less than an amount of order $2\pi F_\pi=1200\ \mathrm{MeV}$.
+Furthermore Lorentz invariance and Eq.~\eqref{eq:19.5.22} tell us that the higher-order corrections must be proportional to powers of $p_\pi^2/F_\pi^2$, which vanishes for a massless pion, so Eq.~\eqref{eq:19.5.32} is actually exact in the limit $m_\pi\to0$. We may therefore guess that our perturbation expansion will be useful for pion energies that are less than an amount of order $2\pi F_\pi=1200\ \mathrm{MeV}$.
 
 In order to make contact with experiment, we must deal with the fact that the pion mass is not zero. On the mass shell it is not possible for the time component of a pion four-momentum to be less than $m_\pi$, so in counting powers of the typical pion energy and momentum $Q$, we must regard $m_\pi$ as being of order $Q$. But we saw in the previous section that $m_\pi^2$ is proportional to a linear combination of quark masses, so our formula \eqref{eq:19.5.22} for the order $Q^\nu$ of a given Feynman diagram should be rewritten to read
 \begin{equation}
@@ -338,7 +336,7 @@ In order to make contact with experiment, we must deal with the fact that the pi
 \end{equation}
 where $m_i$ is the number of factors of quark masses in the interaction of type $i$.
 
-The interactions involving quark masses may be distinguished by their transformation properties under $SU(2)\times SU(2)$, or equivalently, under $SO(4)$. Eq.~\eqref{eq:19.4.34} shows that the terms of first order in quark masses transform as a linear combination of two scalars, the fourth component of a chiral four-vector $\Phi_n^+$, with coefficient $m_u+m_d$, and the third component of a different chiral four-vector $\Phi_n^-$, with coefficient $m_u-m_d$. Thus the terms $\Delta\mathcal L^+$ and $\Delta\mathcal L^-$ in the effective Lagrangian that are of first order in $m_u+m_d$ and $m_u-m_d$ must have the chiral transformation properties of the fourth and third components of chiral four-vectors, respectively, and of course be Lorentz scalars. One obvious candidate for a chiral four-vector whose fourth component is a scalar is the $\phi_n$ with which we started in this section. According to \eqref{eq:19.5.9}, its fourth component is just $\sigma(1-\boldsymbol{\zeta}^2)/(1+\boldsymbol{\zeta}^2)$. The factor $\sigma$ may be dropped, as it is a chiral scalar, and therefore has no effect on the chiral transformation properties of this quantity. We can fix the normalization of this term by requiring that the coefficient of $\boldsymbol{\pi}^2=F_\pi^2\boldsymbol{\zeta}^2$ be $-m_\pi^2/2$, so that, apart from an additive constant,
+The interactions involving quark masses may be distinguished by their transformation properties under $SU(2)\times SU(2)$, or equivalently, under $SO(4)$. Eq.~\eqref{eq:19.4.34} shows that the terms of first order in quark masses transform as a linear combination of two scalars, the fourth component of a chiral four-vector $\Phi_n^+$, with coefficient $m_u+m_d$, and the third component of a different chiral four-vector $\Phi_n^-$, with coefficient $m_u-m_d$. Thus the terms $\Delta\mathcal L^+$ and $\Delta\mathcal L^-$ in the effective Lagrangian that are of first order in $m_u+m_d$ and $m_u-m_d$ must have the chiral transformation properties of the fourth and third components of chiral four-vectors, respectively, and of course be Lorentz scalars. One obvious candidate for a chiral four-vector whose fourth component is a scalar is the $\phi_n$ with which we started in this section. According to Eq.~\eqref{eq:19.5.9}, its fourth component is just $\sigma(1-\boldsymbol{\zeta}^2)/(1+\boldsymbol{\zeta}^2)$. The factor $\sigma$ may be dropped, as it is a chiral scalar, and therefore has no effect on the chiral transformation properties of this quantity. We can fix the normalization of this term by requiring that the coefficient of $\boldsymbol{\pi}^2=F_\pi^2\boldsymbol{\zeta}^2$ be $-m_\pi^2/2$, so that, apart from an additive constant,
 \begin{equation}
 \Delta\mathcal L^+
 =-\frac{m_\pi^2F_\pi^2}{2}
@@ -350,7 +348,7 @@ The interactions involving quark masses may be distinguished by their transforma
 \end{equation}
 We shall see in the next section that this is the unique scalar function of the pion field without derivatives that transforms as the fourth component of a chiral four-vector. On the other hand, there is \emph{no} scalar function of the pion field without derivatives that transforms as the third component of a chiral four-vector because such a function, if the third component of a chiral four-vector, would have to be odd in the pion field, and therefore pseudoscalar rather than scalar. Thus \eqref{eq:19.5.34} is the only interaction with $d_i=0$ and $m_i=1$. It is striking that the isospin violating difference in the $u$ and $d$ quark masses has not only no effect on the pion masses, as we saw in the previous section, but also has no effect on any non-derivative multipion interaction.
 
-We are now in a position to do a realistic calculation of the leading $\nu=2$ terms in the pion-pion scattering amplitude. According to \eqref{eq:19.5.33}, these terms arise only from tree graphs constructed from the $d=2$, $m=0$ pion interaction in \eqref{eq:19.5.23} or from the $d=0$, $m=1$ pion interaction in \eqref{eq:19.5.34}. To this order, the invariant amplitude $M$ defined by \eqref{eq:19.5.24} is now
+We are now in a position to do a realistic calculation of the leading $\nu=2$ terms in the pion-pion scattering amplitude. According to Eq.~\eqref{eq:19.5.33}, these terms arise only from tree graphs constructed from the $d=2$, $m=0$ pion interaction in Eq.~\eqref{eq:19.5.23} or from the $d=0$, $m=1$ pion interaction in Eq.~\eqref{eq:19.5.34}. To this order, the invariant amplitude $M$ defined by Eq.~\eqref{eq:19.5.24} is now
 \begin{equation}
 M_{abcd}^{(\nu=2)}
 =4F_\pi^{-2}\left[
@@ -384,7 +382,7 @@ M_{ab,cd}^{(2)}
 \right),
 \tag{19.5.38}\label{eq:19.5.38}
 \end{equation}
-normalized so that $\operatorname{Tr}M^{(T)}=2T+1$. This result is usually expressed in terms of the scattering lengths. According to Sections 3.6 and 3.7, the scattering length $a_T$ for two pions in a state of isospin $T$ is given~\hyperref[ch19-ref-27]{[27]} by $1/32\pi m_\pi$ times the coefficient of $M^{(T)}$ in \eqref{eq:19.5.36}:
+normalized so that $\operatorname{Tr}M^{(T)}=2T+1$. This result is usually expressed in terms of the scattering lengths. According to Sections 3.6 and 3.7, the scattering length $a_T$ for two pions in a state of isospin $T$ is given~\hyperref[ch19-ref-27]{[27]} by $1/32\pi m_\pi$ times the coefficient of $M^{(T)}$ in Eq.~\eqref{eq:19.5.36}:
 \[
 a_0=\frac{7m_\pi}{8\pi F_\pi^2}=0.16m_\pi^{-1},
 \qquad
@@ -402,7 +400,7 @@ This formalism can be extended to describe the interactions of pions with nucleo
 \right)N,
 \tag{19.5.39}\label{eq:19.5.39}
 \end{equation}
-where $\boldsymbol t$ is the isospin matrix vector for isospin $1/2$ (that is, half the Pauli spinor $\boldsymbol{\tau}$.) This is invariant under chiral $SU(2)\times SU(2)$ transformations
+where $\boldsymbol t$ is the isospin matrix vector for isospin $1/2$ (that is, half the Pauli spinor $\boldsymbol{\tau}$.) This is invariant under chiral $SU(2)\times SU(2)$ transformations with
 \begin{equation}
 \delta\boldsymbol{\phi}=2\boldsymbol{\epsilon}\phi_4,
 \qquad
@@ -420,12 +418,12 @@ N\equiv
 {\sqrt{1+\boldsymbol{\zeta}^2}}\widetilde N
 \tag{19.5.42}\label{eq:19.5.42}
 \end{equation}
-with $\boldsymbol{\zeta}$ given again by \eqref{eq:19.5.7}. With this transformation the non-derivative term in \eqref{eq:19.5.39} now depends only on $\widetilde N$ and $\sigma$:
+with $\boldsymbol{\zeta}$ given again by Eq.~\eqref{eq:19.5.7}. With this transformation the non-derivative term in Eq.~\eqref{eq:19.5.39} now depends only on $\widetilde N$ and $\sigma$:
 \[
 \overline N[\phi_4+2\ii\boldsymbol t\cdot\boldsymbol{\phi}\gamma_5]N
 =\sigma\overline{\widetilde N}\widetilde N.
 \]
-On the other hand, the derivative term involves derivatives of the matrix in \eqref{eq:19.5.41}, yielding a nucleonic Lagrangian:
+On the other hand, the derivative term involves derivatives of the matrix in Eq.~\eqref{eq:19.5.41}, yielding a nucleonic Lagrangian:
 \begin{equation}
 \mathcal L_N
 =-\overline{\widetilde N}
@@ -456,7 +454,7 @@ or in terms of the canonically normalized pion field \eqref{eq:19.5.17}:
 
 Since $\sigma$ has a non-vanishing vacuum expectation value, we see that the nucleon here has a non-zero rest mass, a result that would be prohibited if the symmetry under the transformations \eqref{eq:19.5.40}, \eqref{eq:19.5.41} were unbroken.
 
-By its construction, the Lagrangian \eqref{eq:19.5.44} is chiral-invariant. This can also be seen directly, using the previously obtained chiral transformation properties of $\sigma$ and $\boldsymbol{\pi}$, and now also noting that under the chiral transformations \eqref{eq:19.5.40}, \eqref{eq:19.5.41}, the new nucleon field defined by \eqref{eq:19.5.42} transforms as
+By its construction, the Lagrangian \eqref{eq:19.5.44} is chiral-invariant. This can also be seen directly, using the previously obtained chiral transformation properties of $\sigma$ and $\boldsymbol{\pi}$, and now also noting that under the chiral transformations \eqref{eq:19.5.40}, \eqref{eq:19.5.41}, the new nucleon field defined by Eq.~\eqref{eq:19.5.42} transforms as
 \begin{equation}
 \delta\widetilde N
 =2\ii\boldsymbol t\cdot
@@ -464,7 +462,7 @@ By its construction, the Lagrangian \eqref{eq:19.5.44} is chiral-invariant. This
 \widetilde N.
 \tag{19.5.45}\label{eq:19.5.45}
 \end{equation}
-That is, under a chiral transformation $\widetilde N$ simply undergoes the same isospin rotation \eqref{eq:19.5.15} as the quantity $\boldsymbol D_\mu$, but of course in the $T=1/2$ representation. The isospin rotation parameter $\boldsymbol{\zeta}\times\boldsymbol{\epsilon}$ is spacetime-dependent, so derivatives of $\widetilde N$ do not have the same chiral transformation property, but it is straightforward to check that the combination of the first and third terms in \eqref{eq:19.5.43} behaves as a chiral-covariant derivative: that is,
+That is, under a chiral transformation $\widetilde N$ simply undergoes the same isospin rotation \eqref{eq:19.5.15} as the quantity $\boldsymbol D_\mu$, but of course in the $T=1/2$ representation. The isospin rotation parameter $\boldsymbol{\zeta}\times\boldsymbol{\epsilon}$ is spacetime-dependent, so derivatives of $\widetilde N$ do not have the same chiral transformation property, but it is straightforward to check that the combination of the first and third terms in Eq.~\eqref{eq:19.5.43} behaves as a chiral-covariant derivative: that is,
 \begin{equation}
 \delta\mathcal D_\mu\widetilde N
 =2\ii\boldsymbol t\cdot
@@ -492,7 +490,7 @@ Again, the specific Lagrangian with which we started here is not important. As i
 =-\overline{\widetilde N}
 \left[
 \sl{\mathcal D}+m_N
-+2ig_A\gamma_5\boldsymbol t\cdot\sl{\boldsymbol D}
++2\ii g_A\gamma_5\boldsymbol t\cdot\sl{\boldsymbol D}
 \right]\widetilde N
 \tag{19.5.48}\label{eq:19.5.48}
 \end{equation}
@@ -505,22 +503,22 @@ or in terms of the pion field \eqref{eq:19.5.17}:
 +\frac{2\ii\boldsymbol t\cdot
 (\boldsymbol{\pi}\times\sl{\partial}\boldsymbol{\pi})}
 {F_\pi^2[1+\boldsymbol{\pi}^2/F_\pi^2]}
-+\frac{2ig_A\gamma_5\boldsymbol t\cdot
++\frac{2\ii g_A\gamma_5\boldsymbol t\cdot
 \sl{\partial}\boldsymbol{\pi}}
 {F_\pi[1+\boldsymbol{\pi}^2/F_\pi^2]}
 \right]\widetilde N.
 \tag{19.5.49}\label{eq:19.5.49}
 \end{equation}
-Note that we have inserted an arbitrary constant $g_A$ in the last term in \eqref{eq:19.5.48} because this term is chiral symmetric by itself, and so chiral symmetry cannot dictate its coefficient. (This is in contrast with the third term in \eqref{eq:19.5.43}, whose coefficient is fixed by the condition that it and the first term together give a chiral invariant.) We can check that the constant $g_A$ inserted here is indeed the axial-vector coupling of beta decay by constructing the extra term in the axial-vector current that arises from the nucleonic Lagrangian \eqref{eq:19.5.48}. Alternatively, integrating by parts and using the Dirac equation, we find that the pion-nucleon interaction $-2ig_A\overline{\widetilde N}\gamma_5\boldsymbol t\cdot(\sl{\partial}\boldsymbol{\pi})\widetilde N/F_\pi$ is equivalent on the nucleon mass shell to an interaction $-4\ii m_Ng_A\overline{\widetilde N}\gamma_5\boldsymbol t\cdot\boldsymbol{\pi}\widetilde N/F_\pi$, corresponding to a pion-nucleon coupling constant
+Note that we have inserted an arbitrary constant $g_A$ in the last term in Eq.~\eqref{eq:19.5.48} because this term is chiral symmetric by itself, and so chiral symmetry cannot dictate its coefficient. (This is in contrast with the third term in Eq.~\eqref{eq:19.5.43}, whose coefficient is fixed by the condition that it and the first term together give a chiral invariant.) We can check that the constant $g_A$ inserted here is indeed the axial-vector coupling of beta decay by constructing the extra term in the axial-vector current that arises from the nucleonic Lagrangian \eqref{eq:19.5.48}. Alternatively, integrating by parts and using the Dirac equation, we find that the pion-nucleon interaction $-2\ii g_A\overline{\widetilde N}\gamma_5\boldsymbol t\cdot(\sl{\partial}\boldsymbol{\pi})\widetilde N/F_\pi$ is equivalent on the nucleon mass shell to an interaction $-4\ii m_Ng_A\overline{\widetilde N}\gamma_5\boldsymbol t\cdot\boldsymbol{\pi}\widetilde N/F_\pi$, corresponding to a pion-nucleon coupling constant
 \[
 G_{\pi N}=2m_Ng_A/F_\pi,
 \]
 which is just the Goldberger--Treiman relation \eqref{eq:19.4.33}.
 
-Incidentally, if we had used the Lagrangian \eqref{eq:19.5.44} in this calculation, we would have obtained the Goldberger--Treiman relation with $g_A=1$. However, this result is in fact an artifact of the particular form \eqref{eq:19.5.39} of the interaction with which we started. We might have included a non-renormalizable derivative coupling term\footnote{The left- and right-handed parts of the nucleon doublet transform according to the representations $(\tfrac12,0)$ and $(0,\tfrac12)$ of $SU(2)\times SU(2)$, respectively. The bilinear $\overline N\gamma_\mu\gamma_5N$ is thus a sum of terms quadratic in $(\tfrac12,0)$ or $(0,\tfrac12)$ terms, so it transforms like a direct sum of the $(1,0)$, $(0,0)$, and $(0,1)$ representations. In Eq.~\eqref{eq:19.5.50} we have coupled the $(1,0)+(0,1)$ terms in $\overline N\gamma_\mu\gamma_5N$ to the antisymmetric tensor formed from the $SU(2)\times SU(2)$ four-vectors $\phi_n$ and $\partial_\mu\phi_n$. Its invariance under the transformations \eqref{eq:19.5.40}, \eqref{eq:19.5.41} can of course be checked directly.}
+Incidentally, if we had used the Lagrangian \eqref{eq:19.5.44} in this calculation, we would have obtained the Goldberger--Treiman relation with $g_A=1$. However, this result is in fact an artifact of the particular form \eqref{eq:19.5.39} of the interaction with which we started. We might have included a non-renormalizable derivative coupling term\footnote{The left- and right-handed parts of the nucleon doublet transform according to the representations $(1/2,0)$ and $(0,1/2)$ of $SU(2)\times SU(2)$, respectively. The bilinear $\overline N\gamma_\mu\gamma_5N$ is thus a sum of terms quadratic in $(1/2,0)$ or $(0,1/2)$ terms, so it transforms like a direct sum of the $(1,0)$, $(0,0)$, and $(0,1)$ representations. In Eq.~\eqref{eq:19.5.50} we have coupled the $(1,0)+(0,1)$ terms in $\overline N\gamma_\mu\gamma_5N$ to the antisymmetric tensor formed from the $SU(2)\times SU(2)$ four-vectors $\phi_n$ and $\partial_\mu\phi_n$. Its invariance under the transformations \eqref{eq:19.5.40}, \eqref{eq:19.5.41} can of course be checked directly.}
 \begin{equation}
 \mathcal L'_N
-=ig'\overline N
+=\ii g'\overline N
 \left[
 \left(
 \boldsymbol t\cdot\boldsymbol{\phi}\,
@@ -548,7 +546,7 @@ Now let us consider how to use this Lagrangian to calculate amplitudes for react
 \frac{-\ii\sl{p}+m_N}{2p\cdot q}.
 \tag{19.5.51}\label{eq:19.5.51}
 \end{equation}
-(The neglected terms may be taken into account by including higher derivative terms in the nucleon Lagrangian.) Suppose again that all external pion four-momenta have components at most of order $Q$ and define all renormalized couplings at renormalization points of order $Q$, so that integrals converge in such a way that internal pion lines also have four-momenta $Q$. Then \eqref{eq:19.5.51} shows that internal nucleon lines make a contribution of order $1/Q$. A general Feynman diagram for such a process will make a contribution to the invariant amplitude of order $Q^\nu$, where now
+(The neglected terms may be taken into account by including higher derivative terms in the nucleon Lagrangian.) Suppose again that all external pion four-momenta have components at most of order $Q$ and define all renormalized couplings at renormalization points of order $Q$, so that integrals converge in such a way that internal pion lines also have four-momenta $Q$. Then Eq.~\eqref{eq:19.5.51} shows that internal nucleon lines make a contribution of order $1/Q$. A general Feynman diagram for such a process will make a contribution to the invariant amplitude of order $Q^\nu$, where now
 \begin{equation}
 \nu=\sum_iV_i(d_i+2m_i)-2I_\pi-I_N+4L.
 \tag{19.5.52}\label{eq:19.5.52}
@@ -569,7 +567,7 @@ where $n_i$ is the number of nucleon fields in interactions of type $i$, and $E_
 +2L-E_N+2.
 \tag{19.5.55}\label{eq:19.5.55}
 \end{equation}
-The important point here is that the coefficient $d_i+2m_i+\tfrac12n_i-2$ in the first term is always positive or zero. We have already seen that $d_i+2m_i\geq2$ for the purely pionic interactions with $n_i=0$, and inspection of \eqref{eq:19.5.49} shows that $d_i\geq1$ for the pion-nucleon interactions with $n_i=2$ and $m_i=0$. Any interaction with $n_i=2$ and $m_i\geq1$ or $n_i\geq4$ clearly also has $d_i\geq2$. Hence the leading terms for $Q\ll2\pi F_\pi$ are tree graphs (that is, $L=0$) for which all interactions have
+The important point here is that the coefficient $d_i+2m_i+n_i/2-2$ in the first term is always positive or zero. We have already seen that $d_i+2m_i\geq2$ for the purely pionic interactions with $n_i=0$, and inspection of \eqref{eq:19.5.49} shows that $d_i\geq1$ for the pion-nucleon interactions with $n_i=2$ and $m_i=0$. Any interaction with $n_i=2$ and $m_i\geq1$ or $n_i\geq4$ clearly also has $d_i\geq2$. Hence the leading terms for $Q\ll2\pi F_\pi$ are tree graphs (that is, $L=0$) for which all interactions have
 \[
 d_i+2m_i+\frac{n_i}{2}-2=0.
 \]
@@ -616,7 +614,7 @@ M_{ba}
 =-\frac{2\ii}{F_\pi^2}t_c\epsilon_{abc}
 \overline u(-\ii\sl{q}-\ii\sl{q}')u,
 \]
-where $q'$ and $q$ are the final and initial pion four-momenta and $b$ and $a$ are the corresponding isovector indices. Using \eqref{eq:19.5.57} and the momentum-space Dirac equation $(\ii\sl{p}+m_N)u=0$, this becomes
+where $q'$ and $q$ are the final and initial pion four-momenta and $b$ and $a$ are the corresponding isovector indices. Using Eq.~\eqref{eq:19.5.57} and the momentum-space Dirac equation $(\ii\sl{p}+m_N)u=0$, this becomes
 \begin{equation}
 M_{ba}
 =-\frac{4\ii m_\pi}{F_\pi^2}t_c\epsilon_{abc}
@@ -624,7 +622,7 @@ M_{ba}
 \boldsymbol t\cdot[\boldsymbol t^{(\pi)}]_{ba},
 \tag{19.5.58}\label{eq:19.5.58}
 \end{equation}
-where $[t_c^{(\pi)}]_{ba}\equiv-\ii\epsilon_{bac}$ is the pion isovector matrix. The matrix $\boldsymbol t\cdot\boldsymbol t^{(\pi)}$ has eigenvalues in states of total isospin $T$ equal to $\tfrac12[T(T+1)-2-\tfrac34]$, so in the two isospin states, $T=1/2$ and $T=3/2$, the invariant amplitudes are~\hyperref[ch19-ref-30]{[30]}
+where $[t_c^{(\pi)}]_{ba}\equiv-\ii\epsilon_{bac}$ is the pion isovector matrix. The matrix $\boldsymbol t\cdot\boldsymbol t^{(\pi)}$ has eigenvalues in states of total isospin $T$ equal to $(1/2)[T(T+1)-2-3/4]$, so in the two isospin states, $T=1/2$ and $T=3/2$, the invariant amplitudes are~\hyperref[ch19-ref-30]{[30]}
 \[
 M_{1/2}=4m_\pi/F_\pi^2,
 \qquad
@@ -645,7 +643,7 @@ a_{3/2}
 \end{equation}
 These are in reasonable agreement with the experimental values~\hyperref[ch19-ref-12]{[12]} $a_{1/2}=(0.173\mathbin{\pm}0.003)m_\pi^{-1}$ and $a_{3/2}=(-0.101\mathbin{\pm}0.004)m_\pi^{-1}$. (The results \eqref{eq:19.5.59} and \eqref{eq:19.5.60} are only supposed to be valid to lowest order in $m_\pi/m_N$, but we retain the factor $1+m_\pi/m_N$, because it arises just from the definition of the scattering lengths.)
 
-The corrections to the scattering lengths of next order in $m_\pi$ arise from several sources. There are the Born diagram graphs of Figures~\ref{fig:19.3}(a) and \ref{fig:19.3}(b), which are nominally of leading order but as we have seen at threshold are suppressed by an extra factor of $m_\pi/m_N$. There are additional tree graphs containing a vertex with two derivatives. Of special interest are tree graphs containing a vertex with no derivatives that arises from a symmetry-breaking interaction proportional to $m_\pi^2$. These interactions must have the chiral and spacetime transformation properties of the operators in \eqref{eq:19.4.34}: the fourth and third components of two different chiral four-vectors $\Phi_n^+$ and $\Phi_n^-$. There are two obvious candidates for such operators that are bilinear in the nucleon fields: a $\Phi_4^+$ term,
+The corrections to the scattering lengths of next order in $m_\pi$ arise from several sources. There are the Born diagram graphs of Figures~\ref{fig:19.3}(a) and \ref{fig:19.3}(b), which are nominally of leading order but as we have seen at threshold are suppressed by an extra factor of $m_\pi/m_N$. There are additional tree graphs containing a vertex with two derivatives. Of special interest are tree graphs containing a vertex with no derivatives that arises from a symmetry-breaking interaction proportional to $m_\pi^2$. These interactions must have the chiral and spacetime transformation properties of the operators in Eq.~\eqref{eq:19.4.34}: the fourth and third components of two different chiral four-vectors $\Phi_n^+$ and $\Phi_n^-$. There are two obvious candidates for such operators that are bilinear in the nucleon fields: a $\Phi_4^+$ term,
 \[
 \overline NN
 =\left(\frac{1-\boldsymbol{\zeta}^2}
@@ -693,7 +691,7 @@ and
 \overline{\widetilde N}\gamma_5\widetilde N.
 \tag{19.5.64}\label{eq:19.5.64}
 \end{equation}
-We shall show in the next section that these are the only operators with the transformation properties of the terms in \eqref{eq:19.4.34} that are bilinear in the nucleon fields. The operators \eqref{eq:19.5.62} and \eqref{eq:19.5.64} evidently provide isospin-conserving and isospin-violating corrections to the Goldberger--Treiman formula for the pion-nucleon couplings. The other two operators, \eqref{eq:19.5.61} and \eqref{eq:19.5.63}, contribute directly to both the nucleon mass and to low energy pion-nucleon scattering. From their contribution to the nucleon mass, we see that these latter terms enter into the effective Lagrangian in the form (now replacing $\boldsymbol{\zeta}$ with the conventionally normalized pion field):
+We shall show in the next section that these are the only operators with the transformation properties of the terms in Eq.~\eqref{eq:19.4.34} that are bilinear in the nucleon fields. The operators \eqref{eq:19.5.62} and \eqref{eq:19.5.64} evidently provide isospin-conserving and isospin-violating corrections to the Goldberger--Treiman formula for the pion-nucleon couplings. The other two operators, \eqref{eq:19.5.61} and \eqref{eq:19.5.63}, contribute directly to both the nucleon mass and to low energy pion-nucleon scattering. From their contribution to the nucleon mass, we see that these latter terms enter into the effective Lagrangian in the form (now replacing $\boldsymbol{\zeta}$ with the conventionally normalized pion field):
 \begin{align}
 \delta\mathcal L_{\mathrm{eff}}
 ={}&-\frac{\delta m_p+\delta m_n}{2}
@@ -719,9 +717,11 @@ where $\delta m_p$ and $\delta m_n$ are the contributions of the quark mass term
 (t_a\delta_{3b}+t_b\delta_{3a}).
 \tag{19.5.66}\label{eq:19.5.66}
 \end{equation}
-The first term in \eqref{eq:19.5.65} is often known as the `$\sigma$-term'. The second term is an isospin violating correction to the $\sigma$-term, which shows up only in processes involving neutral pions, such as the charge-exchange processes $\pi^++n\to\pi^0+p$ and $\pi^-+p\to\pi^0+n$. Even though it is not possible to measure the nucleon mass shifts $\delta m_{p,n}$ directly, we shall see in Section 19.7 that an $SU(3)$ symmetry allows their difference to be calculated from hyperon mass differences. This yields the result $\delta m_p-\delta m_n=-2.5\ \mathrm{MeV}$. Unfortunately, we still do not have a firm theoretical estimate of the coefficient $\delta m_p+\delta m_n$ of the first term in \eqref{eq:19.5.65}.
+The first term in Eq.~\eqref{eq:19.5.65} is often known as the `$\sigma$-term'. The second term is an isospin violating correction to the $\sigma$-term, which shows up only in processes involving neutral pions, such as the charge-exchange processes $\pi^++n\to\pi^0+p$ and $\pi^-+p\to\pi^0+n$. Even though it is not possible to measure the nucleon mass shifts $\delta m_{p,n}$ directly, we shall see in Section 19.7 that an $SU(3)$ symmetry allows their difference to be calculated from hyperon mass differences. This yields the result $\delta m_p-\delta m_n=-2.5\ \mathrm{MeV}$. Unfortunately, we still do not have a firm theoretical estimate of the coefficient $\delta m_p+\delta m_n$ of the first term in Eq.~\eqref{eq:19.5.65}.
 
-Eq.~\eqref{eq:19.4.34} shows that in quantum chromodynamics the coefficients $\delta m_p+\delta m_n$ and $\delta m_p-\delta m_n$ in \eqref{eq:19.5.66} are respectively proportional to $m_u+m_d$ and $m_u-m_d$. We shall see in Section 19.7 that $m_u$ and $m_d$ are not at all degenerate, so these coefficients are roughly of the same order of magnitude; the isospin-violating corrections to the $\sigma$-term are not much smaller than the $\sigma$-term itself. We see again that the reason that isospin conservation is such a good approximation in hadronic physics is not that the $u$ and $d$ quark masses are nearly equal, but just that they are small. The use here of Lagrangians like \eqref{eq:19.5.19} or \eqref{eq:19.5.49} is one example of the method of \emph{effective field theories}, already introduced in Section 12.3. Similar techniques have been employed to deal with meson and baryon interactions including strange particles (see Section 19.7), with quark and lepton interactions at energies below the scale of electroweak symmetry breaking (see Section 21.3), and even with superconductivity (see Section 21.6). In all these cases effective field theories provide the most convenient method for working out the consequences of symmetries and the general principles underlying quantum field theory.
+Eq.~\eqref{eq:19.4.34} shows that in quantum chromodynamics the coefficients $\delta m_p+\delta m_n$ and $\delta m_p-\delta m_n$ in Eq.~\eqref{eq:19.5.66} are respectively proportional to $m_u+m_d$ and $m_u-m_d$. We shall see in Section 19.7 that $m_u$ and $m_d$ are not at all degenerate, so these coefficients are roughly of the same order of magnitude; the isospin-violating corrections to the $\sigma$-term are not much smaller than the $\sigma$-term itself. We see again that the reason that isospin conservation is such a good approximation in hadronic physics is not that the $u$ and $d$ quark masses are nearly equal, but just that they are small.
+
+The use here of Lagrangians like \eqref{eq:19.5.19} or \eqref{eq:19.5.49} is one example of the method of \emph{effective field theories}, already introduced in Section 12.3. Similar techniques have been employed to deal with meson and baryon interactions including strange particles (see Section 19.7), with quark and lepton interactions at energies below the scale of electroweak symmetry breaking (see Section 21.3), and even with superconductivity (see Section 21.6). In all these cases effective field theories provide the most convenient method for working out the consequences of symmetries and the general principles underlying quantum field theory.
 
 \begin{center}
 $\ast\quad\ast\quad\ast$
@@ -763,7 +763,7 @@ f_{ba}(\omega)
 -\ii\frac{\omega}{\pi F_\pi^2}(1-g_A^2)\epsilon_{abc}t_c.
 \tag{19.5.68}\label{eq:19.5.68}
 \end{equation}
-In particular, for $\pi^+$--proton scattering, we must contract \eqref{eq:19.5.68} with $v_b^*v_a$, where $\boldsymbol v$ is the normalized isovector $(1,i,0)/\sqrt{2}$, and set $t_3=+\tfrac12$. The forward low energy $\pi^+$--proton scattering amplitude is then
+In particular, for $\pi^+$--proton scattering, we must contract Eq.~\eqref{eq:19.5.68} with $v_b^*v_a$, where $\boldsymbol v$ is the normalized isovector $(1,\ii,0)/\sqrt{2}$, and set $t_3=+1/2$. The forward low energy $\pi^+$--proton scattering amplitude is then
 \begin{equation}
 f_{\pi^+p}(\omega)
 \longrightarrow

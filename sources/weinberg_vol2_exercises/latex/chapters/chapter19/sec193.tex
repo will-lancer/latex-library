@@ -5,14 +5,14 @@
 
 In the previous section we dealt with exact symmetries of the action that do not leave the vacuum invariant, and are said to be spontaneously broken. We shall now consider the effect of adding small symmetry-breaking terms to the action in such a theory. Such spontaneously broken approximate symmetries are important in the theory of strong interactions, and in some areas of condensed matter physics. As we shall see, the spontaneous breakdown of an approximate symmetry does not lead to the appearance of massless Goldstone bosons, but of low-mass spinless particles, often called \emph{pseudo-Goldstone bosons}~\hyperref[ch19-ref-7]{[7]}.
 
-We continue here to treat translationally invariant theories, in which the effective action is expressed as in Eq.~\eqref{eq:19.2.8} in terms of an effective potential $V(\phi)$ that depends on a set of spacetime-independent scalar field expectation values $\phi_n$. For an action that obeys some set of approximate continuous symmetries with generators $t_a$, the effective potential may be written
+We continue here to treat translationally invariant theories, in which the effective action is expressed as in Eq.~\eqref{eq:19.2.3} in terms of an effective potential $V(\phi)$ that depends on a set of spacetime-independent scalar field expectation values $\phi_n$. For an action that obeys some set of approximate continuous symmetries with generators $t_a$, the effective potential may be written
 \begin{equation}
 V(\phi)=V_0(\phi)+V_1(\phi),
 \tag{19.3.1}\label{eq:19.3.1}
 \end{equation}
-where $V_0(\phi)$ satisfies the invariance condition\footnote{We denote general symmetry generators as $t_a$, $t_b$, etc., in contrast with the independent broken symmetry generators, for which the subscript $\alpha$ takes values $r$, $s$, etc.}
+where $V_0(\phi)$ satisfies the invariance condition\footnote{We denote general symmetry generators as $t_a$, $t_b$, etc., in contrast with the independent broken symmetry generators, for which the subscript $a$ takes values $r$, $s$, etc.}
 \begin{equation}
-\sum_{mn}\frac{\partial V_0(\phi)}{\partial\phi_n}(t_a)_{nm}\phi_m=0
+\sum_{nm}\frac{\partial V_0(\phi)}{\partial\phi_n}(t_a)_{nm}\phi_m=0
 \tag{19.3.2}\label{eq:19.3.2}
 \end{equation}
 and $V_1(\phi)$ is a small correction due to the symmetry breaking in the action. Suppose that this perturbation shifts the minimum of the potential from $\phi_0$, the minimum of $V_0(\phi)$, to $\bar\phi=\phi_0+\phi_1$, where $\phi_1$ is small, of first order in the symmetry-breaking perturbation. The equilibrium condition for the vacuum is then
@@ -30,7 +30,7 @@ $[\partial V_0(\phi)/\partial\phi_n]_{\phi=\phi_0}$, which vanishes because $\ph
 \end{equation}
 Eq.~\eqref{eq:19.2.6} holds here with $V$ replaced with the invariant term $V_0$ and $\bar\phi$ replaced with $\phi_0$:
 \begin{equation}
-\left.\sum_n\frac{\partial^2 V_0(\phi)}
+\left.\sum_{n\ell}\frac{\partial^2 V_0(\phi)}
 {\partial\phi_n\partial\phi_m}\right|_{\phi=\phi_0}
 (t_a)_{n\ell}\phi_{0\ell}=0.
 \tag{19.3.5}\label{eq:19.3.5}

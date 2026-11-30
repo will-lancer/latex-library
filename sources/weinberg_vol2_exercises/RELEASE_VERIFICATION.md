@@ -7,6 +7,24 @@ Canonical source: `../weinberg_vol2`
 Verified errata export:
 `../../weinberg-vol2-exercises.pdf`
 
+## 2026-11-30 scan proofread rebuild
+
+Every chapter of the canonical source was compared with the scanned book
+and the fixes were mirrored here. The inherited chapter files now match the
+canonical ones apart from the backmatter. The 17.5 trace is back to the
+original product form, and the canonical, prompt, and export hash manifests
+were regenerated.
+
+- Canonical PDF: 432 pages, SHA-256
+  `0dd7201aa83fd65909ea77f6fcf38e35e48ed7fcc9892262ca68d9f88a7378ff`,
+  zero overfull boxes.
+- Exercise PDF: 679 pages, SHA-256
+  `653ac1eef2ab1dad570182440246a82da43ddc1e0cc7201b6b13ae973a760469`,
+  zero overfull boxes.
+- The 76-assertion errata regression passes. The draft audit passes. The
+  strict gate is still blocked by the same pending source-fidelity records
+  and unused ledger entries as before.
+
 ## 2026-08-01 errata rebuild
 
 The 55 shared corrections in `../weinberg_vol2/ERRATA.md` were mirrored into

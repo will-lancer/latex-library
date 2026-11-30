@@ -49,12 +49,12 @@ $\phi\to-\phi$ tells us that the vacuum matrix elements of the Hamiltonian
 are
 \[
  \bra{\Omega_+}H\ket{\Omega_+}
- =\bra{\Omega_-}H\ket{\Omega_-}=a
+ =\bra{\Omega_-}H\ket{\Omega_-}\equiv a
 \]
 (with $a$ real) and
 \[
  \bra{\Omega_+}H\ket{\Omega_-}
- =\bra{\Omega_-}H\ket{\Omega_+}=b
+ =\bra{\Omega_-}H\ket{\Omega_+}\equiv b,
 \]
 (with $b$ real), so the eigenstates of the Hamiltonian are
 $\ket{\Omega_+}\pm\ket{\Omega_-}$, with energies $a\pm\lvert b\rvert$.
@@ -90,7 +90,7 @@ $a$ by a barrier penetration factor that for a spatial volume $\mathcal V$ is
 of the form $\exp(-C\mathcal V)$, where $C$ is a positive
 constant\footnote{For instance, by analogy with the classic wave mechanical
 problem of barrier penetration, for a Lagrangian density of the form
-$-\frac{1}{2}\partial_\mu\phi\partial^\mu\phi-V(\phi)$, we have
+$-(1/2)\partial_\mu\phi\partial^\mu\phi-V(\phi)$, we have
 $C=\int_{-\bar\phi}^{+\bar\phi}\sqrt{2V(\phi)}\,\dd\phi$. We will not bother to
 calculate the off-diagonal matrix element $b$ here, because we shall soon give
 a general argument that shows that it vanishes for infinite volume.}
@@ -175,7 +175,7 @@ $\bra{\Omega_u}A(\mathbf 0)\ket{\Omega_v}$,
 $\bra{\Omega_u}B(\mathbf 0)\ket{\Omega_v}$, etc., must all commute with one
 another. It follows that they can all be simultaneously diagonalized.
 Changing if necessary to this basis, we have then for every Hermitian local
-operator $A(x)$ of the theory
+operator $A(\mathbf x)$ of the theory
 \begin{equation}
  \bra{\Omega_u}A(\mathbf 0)\ket{\Omega_v}=\delta_{uv}a_v
  \tag{19.1.8}\label{eq:19.1.8}
@@ -203,5 +203,5 @@ principle requires that for the physical vacuum state $\ket{\Omega}$
 \end{equation}
 This condition is satisfied if we take the vacuum state $\ket{\Omega}$ to be
 any one of the states $\ket{\Omega_v}$ in the basis defined by
-\eqref{eq:19.1.8}, but not if we take it to be a general linear combination
+Eq.~\eqref{eq:19.1.8}, but not if we take it to be a general linear combination
 of several of the $\ket{\Omega_v}$s.

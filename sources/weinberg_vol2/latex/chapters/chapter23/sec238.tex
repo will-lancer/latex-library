@@ -68,7 +68,7 @@ Strictly speaking, a solution of this form is consistent with the boundary condi
  \right].
  \tag{23.8.8}\label{eq:23.8.8}
 \end{equation}
-It is crucial to determine the sign of $B$. For this purpose~\hyperref[ch23-ref-38]{[38]}, we use the same device that was used to prove Derrick's theorem in \hyperref[sec:23.1]{Section 23.1}, and consider the action \eqref{eq:23.8.8} for a modified field $\phi_R(\rho)=\phi(\rho/R)$. By rescaling the variable of integration, we find
+It is crucial to determine the sign of $B$. For this purpose~\hyperref[ch23-ref-38]{[38]}, we use the same device that was used to prove Derrick's theorem in \hyperref[sec:23.1]{Section 23.1}, and consider the action \eqref{eq:23.8.8} for a modified field $\phi_R(\rho)\equiv\phi(\rho/R)$. By rescaling the variable of integration, we find
 \begin{equation}
  S[\phi_R]=\int_0^\infty 2\pi^2\rho^3\dd\rho
  \left[
@@ -95,26 +95,26 @@ We have here not just a single one-bounce configuration at which the Euclidean a
  \mathcal VTA\exp(-B).
  \tag{23.8.12}\label{eq:23.8.12}
 \end{equation}
-The coefficient $A$ is proportional\footnote{Where a continuous symmetry $G$ is spontaneously broken to a subgroup $H$, there are additional collective coordinates giving the orientation of $H$ within $G$. The integration over these parameters yields an additional factor in $A$ equal to the volume of the coset space $G/H$.} to a product $\prod_n'\lambda_n^{-1/2}$, where the $\lambda_n$ are the eigenvalues of the kernel $\delta^2S[\phi]/\delta\phi(\mathbf x,t)\delta\phi(\mathbf x',t')$, and the prime indicates that we are to omit the zero eigenvalues, which correspond to changes in the collective coordinates $\mathbf x_0$ and $t_0$. Using Eq.~\eqref{eq:23.8.10}, we can see that the second derivative of Eq.~\eqref{eq:23.8.9} with respect to $R$ is negative at $R=1$, so there is at least one (and in fact just one~\hyperref[ch23-ref-39]{[39]}) negative eigenvalue, and hence to this order $A$ is imaginary. We will not attempt to calculate $A$ here, but will just note that $A$ unlike $\exp(-B)$ does not have a dramatic dependence on the parameters of the theory, so that we can estimate it on dimensional grounds to be roughly of order $iM^{-4}$, where $M$ is some characteristic mass scale of the theory.
+The coefficient $A$ is proportional\footnote{Where a continuous symmetry $G$ is spontaneously broken to a subgroup $H$, there are additional collective coordinates giving the orientation of $H$ within $G$. The integration over these parameters yields an additional factor in $A$ equal to the volume of the coset space $G/H$.} to a product $\prod_n'\lambda_n^{-1/2}$, where the $\lambda_n$ are the eigenvalues of the kernel $\delta^2S[\phi]/\delta\phi(\mathbf x,t)\delta\phi(\mathbf x',t')$, and the prime indicates that we are to omit the zero eigenvalues, which correspond to changes in the collective coordinates $\mathbf x_0$ and $t_0$. Using Eq.~\eqref{eq:23.8.10}, we can see that the second derivative of Eq.~\eqref{eq:23.8.9} with respect to $R$ is negative at $R=1$, so there is at least one (and in fact just one~\hyperref[ch23-ref-39]{[39]}) negative eigenvalue, and hence to this order $A$ is imaginary. We will not attempt to calculate $A$ here, but will just note that $A$ unlike $\exp(-B)$ does not have a dramatic dependence on the parameters of the theory, so that we can estimate it on dimensional grounds to be roughly of order $\ii M^{-4}$, where $M$ is some characteristic mass scale of the theory.
 
 For large $T$ and $\mathcal V$ we can find additional stationary configurations by superimposing any number $N$ of these bounce configurations, yielding a contribution that is the $N$th power of the quantity \eqref{eq:23.8.12}, divided by $N!$ to take account of the fact that in integrating over $N$ of the $\mathbf x_0$ and $t_0$ we are summing over configurations that only differ by permutations of the $N$ identical bounces. Summing over $N$ then gives the exponential of the quantity \eqref{eq:23.8.12}, so the energy \eqref{eq:23.8.2} is just the quantity \eqref{eq:23.8.12} divided by $-T$
 \begin{equation}
  E_0=-\mathcal VA\exp(-B).
  \tag{23.8.13}\label{eq:23.8.13}
 \end{equation}
-Since $A$ is of order $iM^{-4}$, the decay rate per volume of the false vacuum is thus of order
+Since $A$ is of order $\ii M^{-4}$, the decay rate per volume of the false vacuum is thus of order
 \begin{equation}
  \Gamma/\mathcal V\approx M^{-4}\exp(-B).
  \tag{23.8.14}\label{eq:23.8.14}
 \end{equation}
 Note that this is a decay rate per volume, because the decay does not occur by a change in the scalar field simultaneously everywhere in space, but by the occurrence of bubbles of true vacuum in a false vacuum background.
 
-The result \eqref{eq:23.8.14} is chiefly useful in the case where $B$ is large, so that barrier penetration is strongly suppressed, and we can estimate the suppression factor as simply $\exp(-B)$. Fortunately, the most natural circumstance in which $B$ is large is one in which it is possible to calculate $B$ in closed form. This is the case in which the energy $V(\langle\phi\rangle)=-\epsilon$ of the true vacuum is only slightly below the zero energy of the false vacuum, but $V(\phi)$ is positive and not small between $\phi=0$ and $\phi=\langle\phi\rangle$. To minimize the Euclidean action \eqref{eq:23.8.3} in this case, we must take $\phi$ to be near $\langle\phi\rangle$ within a four-dimensional ball with a large radius $R$, at which $\phi$ drops to zero within a shell of thickness given by some length $L\simeq M^{-1}$ characteristic of the potential in the limit $\epsilon\to0$. (This is sometimes called the `thin wall approximation,' but perhaps a better term would be the big bubble approximation.) The action \eqref{eq:23.8.3} in this approximation is
+The result \eqref{eq:23.8.14} is chiefly useful in the case where $B$ is large, so that barrier penetration is strongly suppressed, and we can estimate the suppression factor as simply $\exp(-B)$. Fortunately, the most natural circumstance in which $B$ is large is one in which it is possible to calculate $B$ in closed form. This is the case in which the energy $V(\langle\phi\rangle)\equiv-\epsilon$ of the true vacuum is only slightly below the zero energy of the false vacuum, but $V(\phi)$ is positive and not small between $\phi=0$ and $\phi=\langle\phi\rangle$. To minimize the Euclidean action \eqref{eq:23.8.3} in this case, we must take $\phi$ to be near $\langle\phi\rangle$ within a four-dimensional ball with a large radius $R$, at which $\phi$ drops to zero within a shell of thickness given by some length $L\approx M^{-1}$ characteristic of the potential in the limit $\epsilon\to0$. (This is sometimes called the `thin wall approximation,' but perhaps a better term would be the big bubble approximation.) The action \eqref{eq:23.8.3} in this approximation is
 \begin{equation}
  S(R)\simeq-\frac{1}{2}\pi^2R^4\epsilon+2\pi^2R^3\mathcal S,
  \tag{23.8.15}\label{eq:23.8.15}
 \end{equation}
-where $\mathcal S$ is a surface tension, equal to the shell contribution to the action per area. The second term on the left-hand side of Eq.~\eqref{eq:23.8.7} becomes negligible for $\rho\simeq R$, so this is now essentially a one-dimensional problem. We can therefore take the surface tension from Eq.~\eqref{eq:23.1.4}, which for a solution of the field equations is an equality, and in present notation reads
+where $\mathcal S$ is a surface tension, equal to the shell contribution to the action per area. The second term on the left-hand side of Eq.~\eqref{eq:23.8.7} becomes negligible for $\rho\approx R$, so this is now essentially a one-dimensional problem. We can therefore take the surface tension from Eq.~\eqref{eq:23.1.4}, which for a solution of the field equations is an equality, and in present notation reads
 \begin{equation}
  \mathcal S=\int_0^{\langle\phi\rangle}\sqrt{2V(f)}\,\dd f.
  \tag{23.8.16}\label{eq:23.8.16}

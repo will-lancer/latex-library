@@ -9,7 +9,7 @@
 \subsection{Ghosts}
 
 We now consider the effect of the factor $\operatorname{Det}\mathcal F$ in
-Eq.~\eqref{eq:15.5.22} on the Feynman rules for a non-Abelian gauge theory. In
+Eq.~\eqref{eq:15.5.21} on the Feynman rules for a non-Abelian gauge theory. In
 order to be able to treat this effect as a modification of the Feynman rules,
 recall that as shown in Section 9.5, the determinant of any matrix
 $\mathcal F_{a x,b y}$ may be expressed as a path integral
@@ -34,7 +34,7 @@ be bosonic, the path integral \eqref{eq:15.6.1} would have been proportional to
 $(\operatorname{Det}\mathcal F)^{-1}$.) The fields $\omega_a^*$ and
 $\omega_a$ are not necessarily related by complex conjugation; indeed,
 in Section 15.7 we shall see that for some purposes we need to assume that
-$\omega_a^*$ and $\omega_a$ are independent real variables. The
+$\omega_a^*$ and $\omega_a$ are independent \emph{real} variables. The
 whole effect of the factor $\operatorname{Det}\mathcal F$ is the same as that
 of including $I_{GH}(\omega,\omega^*)$ in the full effective action, and
 integrating over `fields' $\omega$ and $\omega^*$. That is, for arbitrary
@@ -44,7 +44,7 @@ gauge-fixing functionals $f_a(x)$,
   \propto{}&\int\left[\prod_{n,x}\dd\psi_n(x)\right]
   \left[\prod_{a,\mu,x}\dd A_{a\mu}(x)\right]
   \notag\\
-  &\mathbin{\cdot}\left[\prod_{a,x}
+  &\times\left[\prod_{a,x}
   \dd\omega_a(x)\dd\omega_a^*(x)\right]
   \exp\bigl(\ii I_{\mathrm{MOD}}[\psi,A,\omega,\omega^*]\bigr)
   \mathcal O_A\cdots,
@@ -104,7 +104,7 @@ gives:
 so that
 \begin{align}
   \mathcal F_{a x,b y}
-  &\equiv\left.\frac{\delta\,\partial_\mu A_{\lambda a}^\mu(x)}
+  &=\left.\frac{\delta\,\partial_\mu A_{\lambda a}^\mu(x)}
   {\delta\lambda_b(y)}\right|_{\lambda=0}
   \notag\\
   &=\Box\delta^4(x-y)\delta_{ab}
@@ -148,7 +148,7 @@ $a$, $b$, $c$ respectively, and the gauge field carries a vector
 index $\mu$, then the contribution of such a vertex to the integrand is given
 by the momentum-space Feynman rules as
 \begin{equation}
-  \ii(2\pi)^4\delta^4(p+q+k)\mathbin{\cdot}ip_\mu C_{abc}.
+  \ii(2\pi)^4\delta^4(p+q+k)\times\ii p_\mu C_{abc}.
   \tag{15.6.14}\label{eq:15.6.14}
 \end{equation}
 The ghosts propagate around loops, with single vector boson lines attached at
@@ -160,7 +160,7 @@ $\omega_a$, together with the associated antighost field
 $\omega_a^*$, represents something like a negative degree of freedom.
 These negative degrees of freedom are necessary because in using covariant
 gauge field propagators we are really over-counting; the physical degrees of
-freedom are the components of $A_a^\mu(x)$, less the parameters
+freedom are the components of $A_a^\mu(x)$, \emph{less} the parameters
 $\Lambda_a(x)$ needed to describe a gauge transformation.
 
 In summary, the modified action \eqref{eq:15.6.4} may be written in generalized

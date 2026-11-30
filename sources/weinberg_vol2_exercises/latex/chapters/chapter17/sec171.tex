@@ -1,8 +1,8 @@
 % Source: physical pp. 103--105 (printed pp. 80--82). Coverage: Section 17.1 from its heading through the paragraph before Section 17.2; Eqs. (17.1.1)--(17.1.11), one unnumbered derivation, citation [1], and one footnote. Figures/tables/dividers: none. Uncertainties: none.
-\subsection{The Zinn--Justin Equation}
+\subsection{The Zinn-Justin Equation}
 \label{sec:17.1}
 
-In this section the BRST symmetry described in Section 15.7 will be used to demonstrate a fundamental property of the quantum effective action, first derived by Zinn--Justin~\hyperref[ch17-ref-1]{[1]}. According to the general rules outlined in Section 16.4, the BRST invariance of the action $I[\chi]$ imposes on the effective action $\Gamma[\chi]$ the condition
+In this section the BRST symmetry described in Section 15.7 will be used to demonstrate a fundamental property of the quantum effective action, first derived by Zinn-Justin~\hyperref[ch17-ref-1]{[1]}. According to the general rules outlined in Section 16.4, the BRST invariance of the action $I[\chi]$ imposes on the effective action $\Gamma[\chi]$ the condition
 \begin{equation}
 \int \dd^4x\,\langle\Delta^n(x)\rangle_{J_\chi}
 \frac{\delta_L\Gamma[\chi]}{\delta\chi^n(x)}=0,
@@ -13,7 +13,7 @@ where the change in $\chi^n(x)$ under a BRST transformation with infinitesimal f
 \delta_\theta\chi^n(x)=\theta\Delta^n(x)
 \tag{17.1.2}\label{eq:17.1.2}
 \end{equation}
-and $\langle\cdots\rangle$ here denotes a vacuum expectation value taken in the presence of a current $J_\chi$ that makes the vacuum expectation value of the operator fields $X^n(x)$ equal to the c-number functions $\chi^n(x)$. The implied sum over $n$ runs over all of the fields in the BRST formalism; that is, over $\omega_a$, $\omega_a^*$, and $h_a$ as well as the gauge and matter fields that in Section 15.8 we have collectively called $\phi^r$. Because $\Delta^n(x)$ is quadratic in the fields when $\chi^n$ is a gauge or matter field or $\omega_a$, Eq.~\eqref{eq:17.1.1} does not in general tell us that the effective action is invariant under the same BRST transformations as the action itself.
+and $\langle\cdots\rangle$ here denotes a vacuum expectation value taken in the presence of a current $J_\chi$ that makes the vacuum expectation value of the operator fields $X^n(x)$ equal to the c-number functions $\chi^n(x)$. The implied sum over $n$ runs over all of the fields in the BRST formalism; that is, over $\omega_a$, $\omega_a^*$, and $h_a$ as well as the gauge and matter fields that in Section 15.8 we have collectively called $\phi^r$. Because $\Delta^n(x)$ is quadratic in the fields when $\chi^n$ is a gauge or matter field or $\omega_a$, Eq.~\eqref{eq:17.1.1} does \emph{not} in general tell us that the effective action is invariant under the same BRST transformations as the action itself.
 
 To handle this complication, we employ a trick that proves useful in dealing with any sort of nilpotent symmetry transformation. First, we introduce a set of c-number external fields $K_n(x)$, and define a new effective action by
 \begin{equation}
@@ -32,7 +32,7 @@ e^{\ii W[J,K]}\equiv
 and $J_{\chi,K}$ is the current required to give the fields the expectation values $\chi$ in the presence of the external fields $K$:
 \begin{equation}
 \left.\frac{\delta_R W[J,K]}{\delta J_n(x)}\right|_{J=J_{\chi,K}}
-=\chi^n(x).
+\equiv\chi^n(x).
 \tag{17.1.5}\label{eq:17.1.5}
 \end{equation}
 (The $K_n$ must have the same fermionic or bosonic statistics as $\Delta^n$, which is opposite to that of $\chi^n$.) Since the BRST transformation is nilpotent, the quantities $\Delta^n(x)$ are BRST-invariant, so in the same way as in Section 16.4 we can show that the new effective action $\Gamma[\chi,K]$ satisfies a BRST-invariance condition:
@@ -71,7 +71,7 @@ Using Eq.~\eqref{eq:17.1.5} we see that the last two terms cancel, and using the
 =\langle\Delta^n(x)\rangle_{J_{\chi,K},K}.
 \tag{17.1.8}\label{eq:17.1.8}
 \end{equation}
-The BRST symmetry condition \eqref{eq:17.1.6} may now be written as a simple condition, the Zinn--Justin equation, involving the effective action alone:
+The BRST symmetry condition \eqref{eq:17.1.6} may now be written as a simple condition, the \emph{Zinn-Justin equation}, involving the effective action alone:
 \begin{equation}
 \int \dd^4x\,
 \frac{\delta_R\Gamma[\chi,K]}{\delta K_n(x)}
@@ -94,4 +94,4 @@ where the antibracket is calculated here with $K_n$ in place of the antifield of
 \frac{\delta_L G[\chi,K]}{\delta\chi^n(x)}.
 \tag{17.1.11}\label{eq:17.1.11}
 \end{align}
-This is formally the same as the Batalin--Vilkovisky `master equation' discussed in Section 15.9, but appears here as a constraint on the quantum effective action $\Gamma[\chi,K]$ rather than on the fundamental action $S[\chi,\chi^{\ddagger}]$. The Zinn--Justin equation \eqref{eq:17.1.10} will be used in the next two sections to show how to renormalize gauge theories, and in Section 22.6 to study anomalies in these theories.
+This is formally the same as the Batalin--Vilkovisky `master equation' discussed in Section 15.9, but appears here as a constraint on the quantum effective action $\Gamma[\chi,K]$ rather than on the fundamental action $S[\chi,\chi^{\ddagger}]$. The Zinn-Justin equation \eqref{eq:17.1.10} will be used in the next two sections to show how to renormalize gauge theories, and in Section 22.6 to study anomalies in these theories.

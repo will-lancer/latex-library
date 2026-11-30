@@ -20,7 +20,7 @@ with
   D_\mu\psi&\equiv\partial_\mu\psi-\ii t_a A_{a\mu}\psi.
 \end{align*}
 We cannot immediately quantize this theory by setting commutators equal to
-$i$ times the corresponding Poisson brackets. The problem is one of
+$\ii$ times the corresponding Poisson brackets. The problem is one of
 constraints. In the terminology of Dirac, described in Section 7.6, there is
 a primary constraint that
 \begin{equation}
@@ -53,7 +53,7 @@ As in the case of electrodynamics, we deal with these constraints by choosing
 a gauge. The Coulomb gauge adopted for electrodynamics would lead to painful
 complications here,\footnote{In addition to purely algebraic complications,
 Coulomb gauge (like many other gauges) has a problem known as the Gribov
-ambiguity~\hyperref[ch15-ref-9]{[9]}: even with the condition that $A_a$
+ambiguity~\hyperref[ch15-ref-9]{[9]}: even with the condition that $\mathbf A_a$
 vanishes at spatial infinity, for each solution of the Coulomb gauge condition
 $\boldsymbol\nabla\cdot\mathbf A_a=0$ there are other solutions that differ
 by finite gauge transformations. The Gribov ambiguity will not bother us here,
@@ -68,9 +68,9 @@ The canonical variables of the gauge field are then $A_{a i}$, with $i$
 now running over the values 1 and 2, together with their canonical conjugates
 \begin{equation}
   \Pi_{a i}\equiv\frac{\partial\mathcal L}
-  {\partial(\partial_0A_{a i})}=-F_a^{0\ii}
+  {\partial(\partial_0A_{a i})}=-F_a^{0i}
   =\partial_0A_{a i}-\partial_iA_{a0}
-  +C_{abc}A_b^0A_{c i}.
+  +C_{abc}A_{b0}A_{c i}.
   \tag{15.4.5}\label{eq:15.4.5}
 \end{equation}
 The field $A_{a0}$ is not an independent canonical variable, but rather
@@ -117,11 +117,11 @@ proceed to the construction of a Hamiltonian. The Hamiltonian density is
   &=\Pi_{a i}\partial_0A_{a i}
   +\pi_\ell\partial_0\psi_\ell-\mathcal L
   \notag\\
- &=\Pi_{a i}\bigl(F_{a0\ii}+\partial_iA_{a0}
+ &=\Pi_{a i}\bigl(F_{a0i}+\partial_iA_{a0}
  -C_{abc}A_{b0}A_{c i}\bigr)
   +\pi_\ell\partial_0\psi_\ell
   \notag\\
-  &\quad-\frac12F_{a0\ii}F_{a0\ii}
+  &\quad-\frac12F_{a0i}F_{a0i}
   +\frac12F_{a ij}F_{a ij}
   +\frac12F_{a i3}F_{a i3}
   -\frac12F_{a03}F_{a03}-\mathcal L_M.
@@ -157,7 +157,7 @@ factor $\exp(\ii I)$, where
 in which the `$\epsilon$ terms' serve only to supply the correct imaginary
 infinitesimal terms in propagator denominators. (See Section 9.2.) We note that
 Eqs.~\eqref{eq:15.4.7} and \eqref{eq:15.4.9} give $A_a^0$ as a
-functional of the canonical variables, linear in $\Pi_{a i}$ and
+functional of the canonical variables, \emph{linear} in $\Pi_{a i}$ and
 $\pi_\ell$. Inspection of Eq.~\eqref{eq:15.4.11} shows then (assuming
 $\mathcal L_M$ to be no more than quadratic in $D_\mu\psi$) that the integrand
 of the complete action \eqref{eq:15.4.13} is no more than quadratic in
@@ -184,7 +184,7 @@ derivative of the action here is
   =-\frac{\partial\mathcal H}{\partial A_{a0}}
   =J_a^0+\partial_i\Pi_{a i}
   +C_{bac}\Pi_{b i}A_{c i}
-  -\partial_3^2A_a^0,
+  -\partial_3^2A_{a0},
 \end{equation*}
 so the stationary `point' of the action is the solution of the constraint
 equation \eqref{eq:15.4.7}. Hence, instead of using for $A_{a0}$ the
@@ -194,7 +194,7 @@ independent variable of integration.
 With $A_{a0}$ now regarded as an independent variable, the Hamiltonian
 $\int \dd^3x\,\mathcal H$ is evidently quadratic in $\Pi_{a i}$, with the
 coefficient of the second-order term $\Pi_{a i}(x)\Pi_{b j}(y)$ given
-by the field-independent kernel $\tfrac12\delta^4(x-y)\delta_{ij}$. Assuming
+by the field-independent kernel $(1/2)\delta^4(x-y)\delta_{ij}$. Assuming
 that the same is true for the matter variable $\pi_\ell$, we can evaluate path
 integrals over $\pi_\ell$ and $\Pi_{a i}$ up to a constant factor by
 simply setting $\pi_\ell$ and $\Pi_{a i}$ at the stationary `points' of
@@ -205,11 +205,11 @@ the action corresponding to Eq.~\eqref{eq:15.4.1}:
   0&=\frac{\delta I}{\delta\Pi_{a i}}
   =\partial_0A_{a i}-\Pi_{a i}-\partial_iA_{a0}
   +C_{abc}A_{b0}A_{c i}
-  =F_{a0\ii}-\Pi_{a i}.
+  =F_{a0i}-\Pi_{a i}.
 \end{align*}
 Inserting these back into Eq.~\eqref{eq:15.4.13} gives
 \begin{align}
-  I&=\int \dd^4x\left[\mathcal L_M+\frac12F_{a0\ii}F_{a0\ii}
+  I&=\int \dd^4x\left[\mathcal L_M+\frac12F_{a0i}F_{a0i}
   -\frac12F_{a ij}F_{a ij}
   -\frac12\partial_3A_{a i}\partial_3A_{a i}
   +\frac12(\partial_3A_{a0})^2\right]
@@ -220,8 +220,8 @@ Inserting these back into Eq.~\eqref{eq:15.4.13} gives
 where $\mathcal L$ is the Lagrangian \eqref{eq:15.3.1} with which we started!
 In other words, \emph{we are to do path integrals over $\psi_\ell(x)$ and all
 four components of $A_{a\mu}(x)$, with a manifestly covariant weighting
-factor $\exp(\ii I)$ given by Eqs.~\eqref{eq:15.4.14} and \eqref{eq:15.3.1}, but
-with the axial-gauge condition} enforced by inserting a factor
+factor} $\exp(\ii I)$ \emph{given by Eqs.~\eqref{eq:15.4.14} and \eqref{eq:15.3.1}}, but
+with the axial-gauge condition enforced by inserting a factor
 \begin{equation}
   \prod_{x,a}\delta\bigl(A_{a3}(x)\bigr).
   \tag{15.4.15}\label{eq:15.4.15}
@@ -232,7 +232,7 @@ As long as $\mathcal O_A$, $\mathcal O_B$, $\ldots$ are gauge-invariant, we have
   \propto{}&\int\left[\prod_{\ell,x}\dd\psi_\ell(x)\right]
   \left[\prod_{a,\mu,x}\dd A_{a\mu}(x)\right]
   \notag\\
-  &\cdot\mathcal O_A\mathcal O_B\cdots
+  &\times\mathcal O_A\mathcal O_B\cdots
   \exp\{\ii I+\epsilon\text{ terms}\}
   \prod_{x,a}\delta\bigl(A_{a3}(x)\bigr),
   \tag{15.4.16}\label{eq:15.4.16}

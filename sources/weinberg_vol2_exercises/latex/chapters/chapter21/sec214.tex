@@ -79,7 +79,7 @@ with $h$ in the unbroken subgroup $H$. We also need to work out the transformati
 \sum_A T_A A_{A\mu}
 \longrightarrow
 \sum_A T_A A'_{A\mu}
-=g\left[\sum_A T_A A_{A\mu}-ig^{-1}\partial_\mu g\right]g^{-1}.
+=g\left[\sum_A T_A A_{A\mu}-\ii g^{-1}\partial_\mu g\right]g^{-1}.
 \]
 Multiplying on the left and right by $\gamma^{-1}(\xi')$ and $\gamma(\xi')$ respectively, and using Eqs.~\eqref{eq:21.4.7}, \eqref{eq:21.4.8}, and \eqref{eq:21.4.11}, we can write this as
 \begin{align}
@@ -202,12 +202,12 @@ where
 -\partial_\nu\mathcal A_{b\mu}
 -\sum_{cd}
 \mathcal C_{bcd}
-\mathcal A_{c\mu}\mathcal A_{\dd\nu},
+\mathcal A_{c\mu}\mathcal A_{d\nu},
 \tag{21.4.24}\label{eq:21.4.24}
 \end{equation}
 with $\mathcal C_{bcd}$ the structure constant of the gauge group, related to the structure constant of $G$ by
 \begin{equation}
-\sum_{CD}C_{BCD}e_{c C}e_{\dd D}
+\sum_{CD}C_{BCD}e_{c C}e_{d D}
 =\sum_b\mathcal C_{bcd}e_{b B}.
 \tag{21.4.25}\label{eq:21.4.25}
 \end{equation}
@@ -288,7 +288,7 @@ Eq.~\eqref{eq:21.4.32} may also be understood on the basis of the continuity arg
 
 In general, we cannot calculate the $F_{rs}^2$ matrix, but we do know that it must be invariant under the unbroken subgroup $H$, in the sense that
 \[
-\sum_d\left[C_{isd}F_{\dd c}^2+C_{icd}F_{sd}^2\right]=0.
+\sum_d\left[C_{isd}F_{dc}^2+C_{icd}F_{sd}^2\right]=0.
 \]
 This condition allows us to put useful constraints on the gauge boson masses \eqref{eq:21.4.32}.
 
@@ -305,7 +305,7 @@ t=-\begin{pmatrix}0&0\\0&1\end{pmatrix}.
 \]
 The gauge generators are then given by
 \begin{equation}
-\mathbf{\mathcal T}=g\mathbf{x},
+\boldsymbol{\mathcal T}=g\mathbf{x},
 \qquad
 \mathcal T_y=g'(x_3-t).
 \tag{21.4.34}\label{eq:21.4.34}
@@ -318,9 +318,9 @@ e_{y3}=g'.
 \]
 Also, since $t$ subjects the three-vector $\mathbf{x}$ to a rotation around the three-axis, this unbroken symmetry requires the matrix $F_{rs}^2$ to have the non-zero components
 \[
-F_{11}^2=F_{22}^2=F_C^2,
+F_{11}^2=F_{22}^2\equiv F_C^2,
 \qquad
-F_{33}^2=F_N^2.
+F_{33}^2\equiv F_N^2.
 \]
 According to Eq.~\eqref{eq:21.4.32}, the mass squared matrix of the gauge bosons then has the non-vanishing elements
 \[
@@ -354,7 +354,7 @@ Any such symmetry is known as a `custodial' symmetry. It has the consequence tha
 \tag{21.4.36}\label{eq:21.4.36}
 \end{equation}
 
-For instance, in the absence of the gauge couplings, the Lagrangian \eqref{eq:21.3.28} for the scalar doublet $\phi$ in the simplest version of the $SU(2)\times U(1)$ electroweak theory may be written
+For instance, in the absence of the gauge couplings, the Lagrangian \eqref{eq:21.3.25} for the scalar doublet $\phi$ in the simplest version of the $SU(2)\times U(1)$ electroweak theory may be written
 \[
 \left(\mathcal L_\phi\right)_{g=g'=0}
 =-\frac{1}{2}\partial_\mu\phi_n\partial^\mu\phi_n
@@ -371,9 +371,9 @@ where
 \qquad
 \phi_4\equiv\mathop{\rm Re}\phi^0.
 \]
-This is automatically invariant under an `accidental' $SO(4)=SU(2)\times SU(2)$ global symmetry group, which is spontaneously broken by the vacuum expectation value of $\mathop{\rm Re}\phi^0$ down to an approximate unbroken $SO(3)$ custodial subgroup~\hyperref[ch21-ref-29]{[29]}. The result \eqref{eq:21.4.36} applies even if there is more than one scalar doublet, because even though in this case the mass and interaction terms in the scalar Lagrangian will not in general respect the custodial symmetry, it is only the kinematic term that enters in the derivation, and this always has the full $SO(4)$ symmetry.
+This is automatically invariant under an `accidental' $SO(4)\equiv SU(2)\times SU(2)$ global symmetry group, which is spontaneously broken by the vacuum expectation value of $\mathop{\rm Re}\phi^0$ down to an approximate unbroken $SO(3)$ custodial subgroup~\hyperref[ch21-ref-29]{[29]}. The result \eqref{eq:21.4.36} applies even if there is more than one scalar doublet, because even though in this case the mass and interaction terms in the scalar Lagrangian will not in general respect the custodial symmetry, it is only the kinematic term that enters in the derivation, and this always has the full $SO(4)$ symmetry.
 
-Custodial symmetries can be found in other theories. Consider for instance a theory with no scalar fields, but with new extra-strong vector gauge interactions~\hyperref[ch21-ref-30]{[30]}, called technicolor interactions, that act on a new $SU(2)\times U(1)$ doublet $(U_r,D_r)$ of `techniquarks' $U_r$ and $D_r$, with $r$ a technicolor index. As long as the left- and right-handed parts of both $U_r$ and $D_r$ all transform in the same way under the technicolor gauge group, the Lagrangian will be invariant in the limit of vanishing electroweak couplings under the group $SU(2)\times SU(2)$ of independent $SU(2)$ transformations on the left- and right-handed techniquark doublets. According to the arguments described in \hyperref[sec:19.9]{Section 19.9}, the subgroup $SU(2)_V$ consisting of simultaneous $SU(2)$ transformations on both the left- and right-handed techniquark doublets will not be spontaneously broken. It is reasonable to suppose that the technicolor interactions will produce a spontaneous breakdown of $SU(2)\times SU(2)$ to $SU(2)_V$, just as color interactions led to a spontaneous breakdown of the chiral $SU(2)\times SU(2)$ symmetry of quantum chromodynamics (for vanishing $u$ and $d$ quark masses) to its isospin subgroup. Under the unbroken $SU(2)_V$ symmetry the electroweak generator $\mathbf{x}$ or $\mathbf{\mathcal T}$ rotates as a three-vector, leading again to the relation $F_C=F_N$, and the consequent successful prediction of the relation between the $W$ and $Z$ masses.
+Custodial symmetries can be found in other theories. Consider for instance a theory with no scalar fields, but with new extra-strong vector gauge interactions~\hyperref[ch21-ref-30]{[30]}, called technicolor interactions, that act on a new $SU(2)\times U(1)$ doublet $(U_r,D_r)$ of `techniquarks' $U_r$ and $D_r$, with $r$ a technicolor index. As long as the left- and right-handed parts of both $U_r$ and $D_r$ all transform in the same way under the technicolor gauge group, the Lagrangian will be invariant in the limit of vanishing electroweak couplings under the group $SU(2)\times SU(2)$ of independent $SU(2)$ transformations on the left- and right-handed techniquark doublets. According to the arguments described in \hyperref[sec:19.9]{Section 19.9}, the subgroup $SU(2)_V$ consisting of simultaneous $SU(2)$ transformations on both the left- and right-handed techniquark doublets will not be spontaneously broken. It is reasonable to suppose that the technicolor interactions will produce a spontaneous breakdown of $SU(2)\times SU(2)$ to $SU(2)_V$, just as color interactions led to a spontaneous breakdown of the chiral $SU(2)\times SU(2)$ symmetry of quantum chromodynamics (for vanishing $u$ and $d$ quark masses) to its isospin subgroup. Under the unbroken $SU(2)_V$ symmetry the electroweak generator $\mathbf{x}$ or $\boldsymbol{\mathcal T}$ rotates as a three-vector, leading again to the relation $F_C=F_N$, and the consequent successful prediction of the relation between the $W$ and $Z$ masses.
 
 The technicolor idea is attractive, because it provides a natural mechanism for breaking the electroweak symmetry at a characteristic scale which is very much smaller than what is often supposed to be the fundamental scale of physics, generally assumed (as in string theories) to be of the order of the Planck mass, or about $10^{18}$ GeV. It is only necessary to suppose that just below the fundamental scale there is an unbroken gauge group consisting of the $SU(3)\times SU(2)\times U(1)$ of the strong and electroweak interactions, plus a technicolor gauge group, all with comparable small coupling constants. If the technicolor gauge interactions are asymptotically free the technicolor coupling like the QCD color coupling will increase slowly with decreasing energy, becoming strong at an energy much less than the fundamental scale. This energy where the technicolor coupling becomes strong would set the scale for the parameters $F_{rs}$ that appear in our formula, Eq.~\eqref{eq:21.4.32}, for the gauge boson masses, and would therefore presumably be of the order of 300 GeV. Since the increase of coupling with decreasing energy is logarithmic, a moderate difference in the beta-functions for technicolor and color can easily give rise to the three orders of magnitude difference between the energy scales where color and technicolor forces become strong.
 

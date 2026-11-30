@@ -41,16 +41,16 @@ Also, from the Jacobi identity
 \end{equation}
 we see that the $C$s satisfy the further constraint
 \begin{equation}
- 0=C^d{}_{ab}C^e{}_{\dd c}
-  +C^d{}_{ca}C^e{}_{\dd b}
-  +C^d{}_{bc}C^e{}_{\dd a} .
+ 0=C^d{}_{ab}C^e{}_{dc}
+  +C^d{}_{ca}C^e{}_{db}
+  +C^d{}_{bc}C^e{}_{da} .
  \tag{15.1.5}\label{eq:15.1.5}
 \end{equation}
 Any set of constants $C^c{}_{ab}$ that satisfy
 Eqs.~\eqref{eq:15.1.3} and \eqref{eq:15.1.5} define at least one set of matrices
 $t^A_a$:
 \begin{equation}
- (t^A_a)^b{}_c=-\ii C^b{}_{ca} ,
+ (t^A_a)^b{}_c\equiv-\ii C^b{}_{ca} ,
  \tag{15.1.6}\label{eq:15.1.6}
 \end{equation}
 that satisfy the commutation relations \eqref{eq:15.1.2} with structure constants
@@ -85,9 +85,9 @@ $t_a$ here furnish what we recognize as the spin $1/2$ representation of
 this Lie algebra. The matrices \eqref{eq:15.1.6} of the adjoint representation
 are here (in a basis with rows and columns labelled 1,2,3):
 \[
- t^A_1=\begin{pmatrix}0&0&0\\0&0&-\ii\\0&\ii&0\end{pmatrix},\qquad
- t^A_2=\begin{pmatrix}0&0&\ii\\0&0&0\\-\ii&0&0\end{pmatrix},\qquad
- t^A_3=\begin{pmatrix}0&-\ii&0\\\ii&0&0\\0&0&0\end{pmatrix} .
+ t^A_1=\begin{bmatrix}0&0&0\\0&0&-\ii\\0&\ii&0\end{bmatrix},\qquad
+ t^A_2=\begin{bmatrix}0&0&\ii\\0&0&0\\-\ii&0&0\end{bmatrix},\qquad
+ t^A_3=\begin{bmatrix}0&-\ii&0\\\ii&0&0\\0&0&0\end{bmatrix} .
 \]
 This is the spin 1 representation of the Lie algebra of the rotation group.
 
@@ -140,8 +140,8 @@ term, leaving us with
  \delta(D_\mu\psi)_\ell={}&\ii\epsilon^a(t_a)_\ell{}^m
  \partial_\mu\psi_m-\ii C^b{}_{ca}\epsilon^a
  A^c_\mu(t_b)_\ell{}^m\psi_m\\
- &{}+A^c_\mu(t_c)_\ell{}^m
- \ii\epsilon^a(t_a)_m{}^n\psi_n
+ &{}+A^c_\mu\epsilon^a(t_c)_\ell{}^m
+ (t_a)_m{}^n\psi_n
 \end{align*}
 or, using Eq.~\eqref{eq:15.1.2},
 \begin{equation}
@@ -177,7 +177,7 @@ transform just like a matter field that happens to belong to the adjoint
 representation:
 \begin{equation}
  \delta F^b_{\nu\mu}
- =\ii\epsilon^a(t^A_a)^b{}_c F^c_{\nu\mu}
+ \equiv\ii\epsilon^a(t^A_a)^b{}_c F^c_{\nu\mu}
  =\epsilon^a C^b{}_{ca}F^c_{\nu\mu} .
  \tag{15.1.14}\label{eq:15.1.14}
 \end{equation}
@@ -192,7 +192,7 @@ be parameterized by a set of real functions $\Lambda^a(x)$ so that it acts
 on a general matter field $\psi_\ell(x)$ through the matrix transformation
 \begin{equation}
  \psi_\ell(x)\longrightarrow\psi_{\ell\Lambda}(x)
- =\bigl[\exp(\ii t_a\Lambda^a(x))\bigr]_\ell{}^m\psi_m(x) .
+ =\bigl[\exp(\ii t_a\Lambda^a(x))\bigr]_{\ell m}\psi_m(x) .
  \tag{15.1.15}\label{eq:15.1.15}
 \end{equation}
 We want the covariant derivative to transform in the same way:
@@ -223,12 +223,12 @@ $\Lambda^a(x)$ is an infinitesimal $\epsilon^a(x)$.
 
 From Eq.~\eqref{eq:15.1.17}, we can see that by a suitable choice of
 $\Lambda^b(x)$, it is always possible to make $A^a_{\mu\Lambda}(x)$
-vanish at any one point, say $x=z$. (Simply take $\Lambda^a(z)$ to vanish,
+vanish at any \emph{one} point, say $x=z$. (Simply take $\Lambda^a(z)$ to vanish,
 and $\partial\Lambda^a(x)/\partial x^\mu=-A^a_\mu(x)$ at $x=z$.)
-Also, it is always possible to choose $\Lambda^b(x)$ so that any one
+Also, it is always possible to choose $\Lambda^b(x)$ so that any \emph{one}
 spacetime component of $A^a_{\mu\Lambda}(x)$ vanishes for all $a$
 everywhere in at least a finite domain around any given point. For instance, to
-make $A^a_{3\Lambda}(x)$ vanish, we must solve the set of ordinary
+make $A^a_{3\Lambda}(x)$ vanish, we must solve the set of \emph{ordinary}
 first-order differential equations for the parameters $\Lambda^b(x)$:
 \begin{equation}
  \partial_3\exp(\ii t_b\Lambda^b)
@@ -240,7 +240,7 @@ point.
 
 However, in general it is not possible to choose $\Lambda^a(x)$ to make all
 four components $A^a_{\mu\Lambda}(x)$ vanish in a finite region. For this
-purpose, we would have to be able to satisfy the partial differential equations
+purpose, we would have to be able to satisfy the \emph{partial} differential equations
 \begin{equation}
  \partial_\mu\exp(\ii t_b\Lambda^b)
  =-\ii\exp(\ii t_b\Lambda^b)t_a A^a_\mu ,
@@ -267,7 +267,7 @@ objects that transform covariantly under general coordinate transformations. Jus
 as we use the gauge field to construct covariant derivatives $D_\mu\psi_\ell$ of
 matter fields with the same gauge transformation properties as the matter fields
 themselves, so we use the affine connection $\Gamma^\mu{}_{\nu\lambda}(x)$ to
-construct covariant derivatives of tensors $T^{\rho\cdots}{}_{\kappa\lambda\cdots}$:
+construct covariant derivatives of tensors $T^{\rho\sigma\cdots}{}_{\kappa\lambda\cdots}$:
 \[
  T^{\rho\cdots}{}_{\kappa\cdots;\nu}
  \equiv\partial_\nu T^{\rho\cdots}{}_{\kappa\cdots}

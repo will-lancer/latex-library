@@ -82,7 +82,7 @@
   }{#1}%
 }
 \def\Weinberg@hyperref@unstar{%
-  \@ifnextchar[{
+  \@ifnextchar[{%
     \Weinberg@hyperref@unstar@label
   }{\Weinberg@hyperref@unstar@nolabel}%
 }
@@ -93,7 +93,7 @@
   \WeinbergOriginalHyperref{\WeinbergHyperrefText{#1}}%
 }
 \def\Weinberg@hyperref@star{%
-  \@ifnextchar[{
+  \@ifnextchar[{%
     \Weinberg@hyperref@star@label
   }{\Weinberg@hyperref@star@nolabel}%
 }

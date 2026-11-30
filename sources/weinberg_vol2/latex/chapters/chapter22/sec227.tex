@@ -53,10 +53,10 @@ where $G_b[x;A]$ is the anomaly function of the underlying theory, in
 which there are no Goldstone bosons, and $\mathcal T_b$ is a
 generator of the gauge group $G$, now acting on both gauge and Goldstone
 boson fields. (The index $b$ on $\mathcal T_b$ runs over values
-$i$ labelling a complete set of independent generators $Y_i$ of the
+$i$ labelling a complete set of independent generators $\mathcal Y_i$ of the
 unbroken symmetry subgroup $H$, together with values $r$ labelling a set
-of independent broken symmetry generators $X_r$; there is one Goldstone
-boson field $\xi_r$ for each $X_r$.)
+of independent broken symmetry generators $\mathcal X_r$; there is one Goldstone
+boson field $\xi_r$ for each $\mathcal X_r$.)
 
 Of course, Eq.~\eqref{eq:22.7.1} may also be used to study the
 interactions of Goldstone bosons with real weakly coupled gauge fields.
@@ -244,7 +244,7 @@ The structure constant terms in Eqs.~\eqref{eq:22.7.11} and
 \end{equation}
 Another straightforward calculation shows that
 \begin{equation}
- -\frac{\partial}{\partial t}[A_{-t\xi}(x)]_\mu
+ \frac{\partial}{\partial t}[A_{-t\xi}(x)]_\mu
  =\ii\left.
  \bigl(\mathcal T^A(\xi)A_\mu(x)\bigr)
  \right|_{A\to A_{-t\xi}},
@@ -256,11 +256,11 @@ $t$-derivative
  \begin{aligned}
  \mathcal T[\eta]\Gamma[\xi,A]
  &=-\int_0^1 \dd t\int \dd^4y\,\frac{\partial}{\partial t}
- \left\{[\eta_{-t\xi}(y)]_sG_s[y;A_{-t\xi}]\right\}
+ \Bigl\{[\eta_{-t\xi}(y)]_sG_s[y;A_{-t\xi}]\Bigr\}
  \\
- &=-\left[
+ &=-\biggl[
  [\eta_{-t\xi}(y)]_sG_s[y;A_{-t\xi}]
- \right]_{t=0}^{t=1}.
+ \biggr]_{t=0}^{t=1}.
  \end{aligned}
  \tag{22.7.16}\label{eq:22.7.16}
 \end{equation}
@@ -374,9 +374,9 @@ form \eqref{eq:22.3.38} for the anomaly:
  &\partial_\kappa A_\nu(x)\partial_\lambda A_\rho(x)
  -\frac{1}{2}\ii\partial_\kappa A_\nu(x)A_\lambda(x)A_\rho(x)
  \\
- &+\frac{1}{2}iA_\kappa(x)\partial_\nu A_\lambda(x)A_\rho(x)
- -\frac{1}{2}iA_\kappa(x)A_\nu(x)\partial_\lambda A_\rho(x)
- \Bigr]\Biggr\}.
+ &+\frac{1}{2}\ii A_\kappa(x)\partial_\nu A_\lambda(x)A_\rho(x)
+ -\frac{1}{2}\ii A_\kappa(x)A_\nu(x)\partial_\lambda A_\rho(x)
+ \Bigr]\Biggr\},
  \end{aligned}
  \tag{22.7.24}\label{eq:22.7.24}
 \end{equation}
@@ -446,7 +446,7 @@ anomaly-free, in which case the anomaly takes the Bardeen form
 \begin{equation}
  \begin{aligned}
  G_r[V,A]
- =\frac{in}{16\pi^2}\epsilon^{\mu\nu\rho\sigma}
+ =\frac{\ii n}{16\pi^2}\epsilon^{\mu\nu\rho\sigma}
  \operatorname{Tr}\Biggl\{t_r\Bigl[
  &V_{\mu\nu}V_{\rho\sigma}
  +\frac{1}{3}A_{\mu\nu}A_{\rho\sigma}
@@ -456,7 +456,7 @@ anomaly-free, in which case the anomaly takes the Bardeen form
  A_\mu A_\nu V_{\rho\sigma}
  +A_\mu V_{\rho\sigma}A_\nu
  +V_{\rho\sigma}A_\mu A_\nu
- \bigr)\Bigr]\Biggr\}.
+ \bigr)\Bigr]\Biggr\},
  \end{aligned}
  \tag{22.7.27}\label{eq:22.7.27}
 \end{equation}
@@ -499,10 +499,10 @@ difference yields the axial-vector term
 \begin{equation}
  \begin{aligned}
  [A_{-t\xi}(x)]_\mu
- ={}&-\frac{1}{2}i
+ ={}&-\frac{1}{2}\ii
  \bigl[\partial_\mu\exp(-\ii t\xi_rt_r)\bigr]\exp(\ii t\xi_rt_r)
  \\
- &+\frac{1}{2}i
+ &+\frac{1}{2}\ii
  \bigl[\partial_\mu\exp(\ii t\xi_rt_r)\bigr]\exp(-\ii t\xi_rt_r)
  \\
  ={}&\frac{1}{2}\ii\exp(\ii t\xi_rt_r)
@@ -547,7 +547,7 @@ becomes
 \begin{equation}
  \begin{aligned}
  \Gamma[\xi,0]
- ={}&-\frac{in}{240\pi^2}\epsilon^{ijklm}\int \dd^5z\,
+ ={}&-\frac{\ii n}{240\pi^2}\epsilon^{ijklm}\int \dd^5z\,
  \operatorname{Tr}\Bigl\{
  U^{-1}\bigl(\xi(z)\bigr)
  \bigl[\partial_iU\bigl(\xi(z)\bigr)\bigr]

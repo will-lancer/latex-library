@@ -60,8 +60,8 @@ again to $p_0$. Formally, we take
 \[
  p[z,c_1,c_2]\equiv
  \begin{cases}
-  p[2z,c_1],&0\leq z\leq\tfrac12,\\
-  p[2z-1,c_2],&\tfrac12\leq z\leq1.
+  p[2z,c_1],&0\leq z\leq\frac12,\\
+  p[2z-1,c_2],&\frac12\leq z\leq1.
  \end{cases}
 \]
 
@@ -96,8 +96,8 @@ check that $e\cdot c=c$, note that
 \[
  p[z,e,c]=
  \begin{cases}
-  p_0,&0\leq z\leq\tfrac12,\\
-  p[2z-1,c],&\tfrac12\leq z\leq1.
+  p_0,&0\leq z\leq\frac12,\\
+  p[2z-1,c],&\frac12\leq z\leq1.
  \end{cases}
 \]
 But this curve can be continuously deformed into $p[z,c]$ by taking
@@ -118,7 +118,7 @@ The `inverse' $c^{-1}$ of the equivalence class $c$ is the equivalence
 class that contains a curve $p^{-1}[z,c]$ which goes around the same path
 as the standard curve $p[z,c]$ but in the opposite direction; that is,
 \[
- p^{-1}[z,c]=p[1-z,c].
+ p^{-1}[z,c]\equiv p[1-z,c].
 \]
 This is not necessarily the same as the `standard' curve $p[z,c^{-1}]$,
 but by the definition of the equivalence class $c^{-1}$, the two curves
@@ -128,16 +128,16 @@ $p[z,c^{-1},c]$ may be deformed into
 \[
  p[z,c^{-1},c]\longrightarrow
  \begin{cases}
-  p[1-2z,c],&0\leq z\leq\tfrac12,\\
-  p[2z-1,c],&\tfrac12\leq z\leq1.
+  p[1-2z,c],&0\leq z\leq\frac12,\\
+  p[2z-1,c],&\frac12\leq z\leq1.
  \end{cases}
 \]
 But this curve can be continuously deformed into $p[z,e]=p_0$ by taking
 \[
  p(z,t)=
  \begin{cases}
-  p[1-2tz,c],&0\leq z\leq\tfrac12,\\
-  p[2tz+1-2t,c],&\tfrac12\leq z\leq1,
+  p[1-2tz,c],&0\leq z\leq\frac12,\\
+  p[2tz+1-2t,c],&\frac12\leq z\leq1,
  \end{cases}
 \]
 which is the same as $p[z,c^{-1},c]$ for $t=1$ and the same as $p[z,e]$
@@ -163,7 +163,7 @@ times around the circle from the base point and back again, and then $m$
 times around the circle from the base point and back again, so here
 multiplication is just addition:
 \begin{equation}
- c_n\cdot c_m=c_{n+m}.
+ c_n\cdot c_m=c_{n+m}
  \tag{23.2.1}\label{eq:23.2.1}
 \end{equation}
 and hence
@@ -275,8 +275,8 @@ equivalence class that contains the mapping
 \begin{equation}
  p(z_1,z_2,\ldots,z_d;c_1,c_2)=
  \begin{cases}
-  p(2z_1,z_2,\ldots,z_d;c_1),&0\leq z_1\leq\tfrac12,\\
-  p(2z_1-1,z_2,\ldots,z_d;c_2),&\tfrac12\leq z_1\leq1.
+  p(2z_1,z_2,\ldots,z_d;c_1),&0\leq z_1\leq\frac12,\\
+  p(2z_1-1,z_2,\ldots,z_d;c_2),&\frac12\leq z_1\leq1.
  \end{cases}
  \tag{23.2.6}\label{eq:23.2.6}
 \end{equation}
@@ -335,12 +335,12 @@ In this case there is just one sort of `monopole,' corresponding to the
 element $-\mathbf{1}$ of $\mathbb Z_2$, which can annihilate only in
 pairs. It is important to distinguish between this case and that in which
 $SO(n)$ is replaced with its simply connected covering group
-$\operatorname{Spin}(n)$, for which there are no monoples. We will come
+$\operatorname{Spin}(n)$, for which there are no monopoles. We will come
 back to this point at the end of the next section.
 
 Another example: we saw in the previous section that the skyrmions in
 quantum chromodynamics with $n$ light quarks correspond to elements of
-$\pi_3(SU(n))$, which according to the appendix is $\mathbb Z$. This
+$\pi_3(SU(n))$, which according to the appendix is $\mathbb Z$. Thus
 these skyrmions carry a conserved integer-valued quantum number $\nu$,
 which perhaps may be identified with baryon number. Similarly, recall
 from the previous section that the instantons in a gauge theory based on

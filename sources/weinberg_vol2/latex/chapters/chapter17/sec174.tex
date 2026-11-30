@@ -12,6 +12,7 @@ initial or final states, we are considering background ghost and antighost
 fields as well as gauge and matter fields in order to deal with parts of
 diagrams that have external ghost or antighost lines.
 
+\begingroup\sloppy
 As described in Section 16.1, $\Gamma[A,\psi,\omega,\omega^*]$ is the sum of
 connected one-particle-irreducible graphs for the vacuum--vacuum amplitude,
 calculated in a theory in which the quantum fields
@@ -28,6 +29,7 @@ f_a=\partial_\mu A_a^{\prime\mu}
 +C_{abc}A_b^\mu A'_{c\mu}.
 \label{eq:17.4.1}
 \end{equation}
+\endgroup
 The reason for this choice is that it makes the gauge-fixing term
 $f_a f_a$ invariant under a formal transformation, in which the
 background field $A_a^\mu$ transforms as a gauge field, while the
@@ -183,7 +185,7 @@ Of course, this is the same as the formal transformations
 \eqref{eq:17.4.10} in its effect on $A+A'$ and $\psi+\psi'$, and therefore
 also leaves the original Lagrangian $\mathcal L$ invariant. However, for our
 new choice \eqref{eq:17.4.1} of $f_a$, the term $f_a f_a$ does
-not depend only on $A+A'$, and is not invariant under \eqref{eq:17.4.16}
+\emph{not} depend only on $A+A'$, and is \emph{not} invariant under \eqref{eq:17.4.16}
 and \eqref{eq:17.4.17}. Instead,
 \begin{equation}
 \delta_{\mathrm{TRUE}}f_a
@@ -269,7 +271,7 @@ $I[A,\psi,\omega,\omega^*]$.
 This formal gauge invariance sets powerful constraints on the infinities
 that can occur in the effective action. The ultraviolet divergences in
 $\Gamma$ appear in the coefficients of terms whose dimensionalities are
-$[\mathrm{mass}]^d$ with $\dd\leq4$, but here these terms are invariant under
+$[\mathrm{mass}]^d$ with $d\leq4$, but here these terms are invariant under
 the background gauge transformations \eqref{eq:17.4.2},
 \eqref{eq:17.4.9}, \eqref{eq:17.4.24}, and \eqref{eq:17.4.26}. For
 instance, in a gauge theory based on a simple gauge group, with spin $1/2$

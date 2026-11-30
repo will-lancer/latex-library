@@ -171,7 +171,7 @@ states, this is
  \bra{\Omega}[J^\lambda(y),\phi_n(x)]\ket{\Omega}
  =(2\pi)^{-3}\int \dd^4p
  \left[\rho_n^\lambda(p)e^{\ii p\cdot(y-x)}
- -\widetilde\rho_n^\lambda(p)e^{\ii p\cdot(y-x)}\right],
+ -\widetilde\rho_n^\lambda(p)e^{\ii p\cdot(x-y)}\right],
  \tag{19.2.18}\label{eq:19.2.18}
 \end{equation}
 where, using translation invariance,
@@ -331,7 +331,7 @@ a technicality; spontaneously broken local symmetries do not lead to
 Goldstone bosons.
 
 It will be useful to look in a little more detail at how the coefficient of
-the delta-function in $\rho_N(\mu^2)$ is related to the properties of the
+the delta-function in $\rho_n(\mu^2)$ is related to the properties of the
 Goldstone boson. For a spin zero boson $B$ of four-momentum $q^\mu$, Lorentz
 invariance requires the matrix element of the current between the vacuum and
 one-particle states to take the form
@@ -341,7 +341,7 @@ one-particle states to take the form
  {(2\pi)^{3/2}\sqrt{2p_B^0}},
  \tag{19.2.34}\label{eq:19.2.34}
 \end{equation}
-where $\mathbf p_B$ is the momentum of $B$, $p_B^0=\lvert\mathbf p_B\rvert$
+where $\mathbf p_B$ is the momentum of $B$, $p_B^0\equiv\lvert\mathbf p_B\rvert$
 and $F$ is a constant coefficient with the dimensions of energy. (This is
 consistent with current conservation because $p_{B\lambda}p_B^\lambda=0$.)
 Also, the matrix element of the scalar field $\phi_n(y)$ between a
@@ -356,7 +356,7 @@ where $Z_n$ is a dimensionless constant. From Eqs.~\eqref{eq:19.2.34} and
 \eqref{eq:19.2.35}, we have then
 \begin{align*}
  (2\pi)^{-3}\ii\rho_n(-p^2)p^\lambda\theta(p^0)
- &=
+ &\equiv
  \int \dd^3p_B\,
  \bra{\Omega}J^\lambda(0)\ket{B}
  \bra{B}\phi_n(0)\ket{\Omega}\delta^4(p-p_B)
@@ -366,7 +366,7 @@ where $Z_n$ is a dimensionless constant. From Eqs.~\eqref{eq:19.2.34} and
  (2p^0)^{-1}p^\lambda FZ_n
  \\
  &=
- \theta(p^0)\delta(-p^2)(2\pi)^{-3}p^\lambda iFZ_n,
+ \theta(p^0)\delta(-p^2)(2\pi)^{-3}p^\lambda\ii FZ_n,
 \end{align*}
 so
 \begin{equation}
@@ -375,7 +375,7 @@ so
 \end{equation}
 Comparing with Eq.~\eqref{eq:19.2.33}, this gives
 \begin{equation}
- iFZ_n=-\sum_m t_{nm}\bra{\Omega}\phi_m(0)\ket{\Omega}.
+ \ii FZ_n=-\sum_m t_{nm}\bra{\Omega}\phi_m(0)\ket{\Omega}.
  \tag{19.2.37}\label{eq:19.2.37}
 \end{equation}
 
@@ -488,7 +488,7 @@ matrix element of the current.
 
 From Eq.~\eqref{eq:19.2.45}, we see that the conservation law
 $\partial_\mu J^\mu=0$ for the current $J^\mu$ requires
-\eqref{eq:19.2.48} to vanish when contracted with $q_\mu$, and so
+\eqref{eq:19.2.48} to vanish when contracted with $q^\mu$, and so
 \begin{equation}
  M_{\beta\alpha}=\frac{\ii}{F}q_\mu N^\mu_{\beta\alpha}.
  \tag{19.2.49}\label{eq:19.2.49}

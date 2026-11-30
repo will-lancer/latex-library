@@ -22,9 +22,9 @@ as an explicit editorial note, never as a silent rewrite of the prompt.
 
 ## Exercise-edition layout adjustments
 
-Long displays in Sections 15.7 and 17.5 are broken across additional lines in
-this independent copy. The adjustments remove inherited overfull boxes and
-do not change their mathematical content, symbols, or equation numbers.
+The inherited chapter sources match the canonical edition line for line.
+Only the chapter backmatter differs, where Weinberg's problem lists are
+replaced by the exercise hooks.
 
 The inherited Author and Subject Index entries retain Weinberg's printed
 source pagination. A visible note now distinguishes those source-page

@@ -56,7 +56,7 @@ with real infinitesimal coefficients $\epsilon_a$ that may depend on $g$. Hence 
 \bra{\Omega}\psi_m(0)\ket{\Omega}.
 \end{aligned}
 \]
-This must be satisfied for all variations, and thus for all $\epsilon_a$, so we see that Eq.~\eqref{eq:19.6.4} is satisfied for $\widetilde\psi(x)=\gamma^{-1}(x)\psi(x)$, as was to be shown. In the purely bosonic theory with Lagrangian \eqref{eq:19.4.1}, $\widetilde\psi_n$ was the four-vector field $(0,0,0,\sigma)$. This points in the direction of the vacuum expectation value $\bra{\Omega}\psi_n\ket{\Omega}$, but this is not always the case.
+This must be satisfied for all variations, and thus for all $\epsilon_a$, so we see that Eq.~\eqref{eq:19.6.4} is satisfied for $\widetilde\psi(x)=\gamma^{-1}(x)\psi(x)$, as was to be shown. In the purely bosonic theory with Lagrangian \eqref{eq:19.5.1}, $\widetilde\psi_n$ was the four-vector field $(0,0,0,\sigma)$. This points in the direction of the vacuum expectation value $\bra{\Omega}\psi_n\ket{\Omega}$, but this is not always the case.
 
 Incidentally, it is not necessary in dealing with complex fields to formulate the condition on $\widetilde\psi(x)$ explicitly in terms of its real and imaginary parts. If a set of fields $\chi(x)$ transform according to some complex representation of $G$ with Hermitian generators $T^a$, then in the real representation
 \[
@@ -76,10 +76,10 @@ the generators are
 \]
 The condition \eqref{eq:19.6.4} may then be expressed directly in terms of $T^a$ and $\chi(x)$ as
 \[
-\operatorname{Im}\left\{
+\operatorname{Im}\left(
 \widetilde\chi(x)^\dagger T^a
 \bra{\Omega}\chi(0)\ket{\Omega}
-\right\}=0.
+\right)=0.
 \]
 
 Because the Lagrangian is assumed to be only invariant under spacetime-independent $G$ transformations, it will be found after the transformation \eqref{eq:19.6.3} to depend on $\gamma(x)$ as well as on $\widetilde\psi(x)$, though always with at least one derivative in each $\gamma$-dependent term. As already remarked, the spacetime-dependent parameters needed to specify $\gamma(x)$ will play the role of Goldstone boson fields. We now have to consider how to parameterize $\gamma(x)$.
@@ -177,7 +177,7 @@ where $h$ is some element of the unbroken subgroup $H$. Using this in Eq.~\eqref
 with $\xi'(x)$ defined by Eq.~\eqref{eq:19.6.18}, and
 \begin{equation}
 \widetilde\psi'(x)
-=h\bigl(\xi(x),g\bigr)\widetilde\psi(x).
+\equiv h\bigl(\xi(x),g\bigr)\widetilde\psi(x).
 \tag{19.6.20}\label{eq:19.6.20}
 \end{equation}
 In the example at the beginning of the previous section, $\widetilde\psi$ consisted of a single isoscalar $\sigma$, and since this was invariant under the unbroken isospin subgroup, it was also chiral invariant. More generally, we find here that $\widetilde\psi(x)$ is not necessarily invariant under general $G$ transformations, but that its $G$ transformation depends only on its transformation under the unbroken subgroup $H$. We saw this in the previous section when we introduced the nucleon fields; under a general infinitesimal broken chiral symmetry, the fields $\widetilde N$ transformed according to the field-dependent isospin rotation \eqref{eq:19.5.45}.
@@ -451,47 +451,47 @@ D[h(\xi,g)]_{BC}\mathcal O_C[0,\widetilde\psi]
 \]
 as was to be shown.
 
-As an example, consider the group $SO(4)$ spontaneously broken to $SO(3)$ as in the previous section, and suppose we want to construct operators that transform according to the four-vector representation of $SO(4)$ out of the Goldstone boson field $\boldsymbol\xi(x)$ and the other fields $\widetilde\psi(x)$. According to \eqref{eq:19.6.43}, these must take the form
+As an example, consider the group $SO(4)$ spontaneously broken to $SO(3)$ as in the previous section, and suppose we want to construct operators that transform according to the four-vector representation of $SO(4)$ out of the Goldstone boson field $\boldsymbol\zeta(x)$ and the other fields $\widetilde\psi(x)$. According to \eqref{eq:19.6.43}, these must take the form
 \[
-\mathcal O_n[\boldsymbol\xi,\widetilde\psi]
-=R_{nm}(\boldsymbol\xi)\mathcal O_m[0,\widetilde\psi],
+\mathcal O_n[\boldsymbol\zeta,\widetilde\psi]
+=R_{nm}(\boldsymbol\zeta)\mathcal O_m[0,\widetilde\psi],
 \]
 where $R$ is the $SO(4)$ rotation defined by Eqs.~\eqref{eq:19.5.8} and \eqref{eq:19.5.9}:
 \[
-R_{r4}=\frac{2\xi_r}{1+\boldsymbol\xi^2},
+R_{r4}=\frac{2\zeta_r}{1+\boldsymbol\zeta^2},
 \qquad
-R_{44}=\frac{1-\boldsymbol\xi^2}{1+\boldsymbol\xi^2}.
+R_{44}=\frac{1-\boldsymbol\zeta^2}{1+\boldsymbol\zeta^2}.
 \]
 The condition that $R$ is an orthogonal matrix is satisfied if we choose its other components as
 \[
 R_{rs}=\delta_{rs}
--\frac{2\xi_r\xi_s}{1+\boldsymbol\xi^2},
+-\frac{2\zeta_r\zeta_s}{1+\boldsymbol\zeta^2},
 \qquad
-R_{4r}=-\frac{2\xi_r}{1+\boldsymbol\xi^2}.
+R_{4r}=-\frac{2\zeta_r}{1+\boldsymbol\zeta^2}.
 \]
 Thus any scalar (as opposed to pseudoscalar) operators that transform as the fourth and third components of chiral four-vectors must appear in the effective Lagrangian in the forms
 \[
-\Phi_4^+[\boldsymbol\xi,\widetilde\psi]
-=-\left(\frac{2\boldsymbol\xi}{1+\boldsymbol\xi^2}\right)
+\Phi_4^+[\boldsymbol\zeta,\widetilde\psi]
+=-\left(\frac{2\boldsymbol\zeta}{1+\boldsymbol\zeta^2}\right)
 \cdot\boldsymbol\Phi^+[0,\widetilde\psi]
-+\left(\frac{1-\boldsymbol\xi^2}{1+\boldsymbol\xi^2}\right)
++\left(\frac{1-\boldsymbol\zeta^2}{1+\boldsymbol\zeta^2}\right)
 \Phi_4^+[0,\widetilde\psi]
 \]
 and
 \[
 \begin{aligned}
-\Phi_3^-[\boldsymbol\xi,\widetilde\psi]
+\Phi_3^-[\boldsymbol\zeta,\widetilde\psi]
 ={}&\left[
 \Phi_3^-[0,\widetilde\psi]
--\left(\frac{2\xi_3}{1+\boldsymbol\xi^2}\right)
-\boldsymbol\xi\cdot\boldsymbol\Phi^-[0,\widetilde\psi]
+-\left(\frac{2\zeta_3}{1+\boldsymbol\zeta^2}\right)
+\boldsymbol\zeta\cdot\boldsymbol\Phi^-[0,\widetilde\psi]
 \right]
 \\
-&+\left(\frac{2\xi_3}{1+\boldsymbol\xi^2}\right)
+&+\left(\frac{2\zeta_3}{1+\boldsymbol\zeta^2}\right)
 \Phi_4^-[0,\widetilde\psi].
 \end{aligned}
 \]
-The only condition on the operators $\boldsymbol\Phi^+[0,\widetilde\psi]$, $\Phi_4^+[0,\widetilde\psi]$, $\boldsymbol\Phi^-[0,\widetilde\psi]$, and $\Phi_4^-[0,\widetilde\psi]$ is that they should transform under Lorentz and isospin transformations respectively as a pseudoscalar isovector, a scalar isoscalar, a scalar isovector, and a pseudoscalar isoscalar, but they do not have to be related in any way. For processes involving only pions we use an effective Lagrangian that involves no fields except the pion field $\boldsymbol\xi$, so the operators $\boldsymbol\Phi^+[0,\widetilde\psi]$, $\boldsymbol\Phi^-[0,\widetilde\psi]$, and $\Phi_4^-[0,\widetilde\psi]$ must all vanish, while $\Phi_4^+[0,\widetilde\psi]$ is just a numerical constant. We see as promised in the previous section that the only non-derivative chiral symmetry breaking operator in the effective Lagrangian is proportional to $(1-\boldsymbol\xi^2)/(1+\boldsymbol\xi^2)$, and hence to the operator \eqref{eq:19.5.34}. In order to include symmetry-breaking operators bilinear in the nucleon field, parity and isospin conservation require that we take
+The only condition on the operators $\boldsymbol\Phi^+[0,\widetilde\psi]$, $\Phi_4^+[0,\widetilde\psi]$, $\boldsymbol\Phi^-[0,\widetilde\psi]$, and $\Phi_4^-[0,\widetilde\psi]$ is that they should transform under Lorentz and isospin transformations respectively as a pseudoscalar isovector, a scalar isoscalar, a scalar isovector, and a pseudoscalar isoscalar, but they do not have to be related in any way. For processes involving only pions we use an effective Lagrangian that involves no fields except the pion field $\boldsymbol\zeta$, so the operators $\boldsymbol\Phi^+[0,\widetilde\psi]$, $\boldsymbol\Phi^-[0,\widetilde\psi]$, and $\Phi_4^-[0,\widetilde\psi]$ must all vanish, while $\Phi_4^+[0,\widetilde\psi]$ is just a numerical constant. We see as promised in the previous section that the only non-derivative chiral symmetry breaking operator in the effective Lagrangian is proportional to $(1-\boldsymbol\zeta^2)/(1+\boldsymbol\zeta^2)$, and hence to the operator \eqref{eq:19.5.34}. In order to include symmetry-breaking operators bilinear in the nucleon field, parity and isospin conservation require that we take
 \[
 \begin{aligned}
 \boldsymbol\Phi^+[0,\widetilde\psi]
@@ -527,7 +527,7 @@ In the absence of intrinsic symmetry breaking, the part of the Lagrangian that i
 =-\frac{1}{2}\sum_{rs}F^2_{rs}D_{r\mu}D_s^{\mu},
 \tag{19.6.46}\label{eq:19.6.46}
 \end{equation}
-with $F^2_{rs}$ some real positive-definite matrix. For \eqref{eq:19.6.12} and a large class of other parameterizations of the cosets, $\gamma(\xi)$ approaches $1+\ii\xi_rx_r$ for $\xi_r\to0$, so Eq.~\eqref{eq:19.6.14} shows that the linear term in $D_{r\mu}$ is just $\partial_\mu\xi_r$. The canonically normalized Goldstone boson fields $\pi_r$ with a kinematic Lagrangian $-\tfrac12\sum_r\partial_\mu\pi_r\partial^\mu\pi_r$ are then
+with $F^2_{rs}$ some real positive-definite matrix. For \eqref{eq:19.6.12} and a large class of other parameterizations of the cosets, $\gamma(\xi)$ approaches $1+\ii\xi_rx_r$ for $\xi_r\to0$, so Eq.~\eqref{eq:19.6.14} shows that the linear term in $D_{r\mu}$ is just $\partial_\mu\xi_r$. The canonically normalized Goldstone boson fields $\pi_r$ with a kinematic Lagrangian $-(1/2)\sum_r\partial_\mu\pi_r\partial^\mu\pi_r$ are then
 \begin{equation}
 \pi_r=\sum_sF_{rs}\xi_s.
 \tag{19.6.47}\label{eq:19.6.47}
@@ -542,6 +542,6 @@ We have seen how to construct theories of Goldstone boson fields by starting wit
 
 This happens when, by varying the temperature or turning on an external field of some sort, a system is brought close to a second-order transition, in which it smoothly goes from broken to unbroken symmetry. On one side of this transition the symmetry is broken, so we have massless Goldstone bosons, and various other massive excitations, not generally forming complete multiplets that would furnish linear representations of the broken symmetry group. On the other side of the transition the symmetry is unbroken, so here we have complete linear multiplets, not generally massless. If this transition is continuous, then very near the phase transition the Goldstone boson must form part of a complete linear multiplet of nearly massless excitations. Barring accidents or other symmetries, this multiplet will form an \emph{irreducible} representation of the broken symmetry group. This irreducible multiplet of fields, which become massless only just at the phase transition, is known as the \emph{order parameter}.
 
-This is a more precise definition of order parameters than usual. Often one speaks of an order parameter as any set of fields whose expectation values break the symmetry, but this is too vague---there is no one set of fields whose expectation values can be blamed for a broken symmetry. For instance, the $SU(2)\times SU(2)$ symmetry of quantum chromodynamics with massless $u$ and $d$ quarks is broken by the expectation value of $\bar uu+\bar \dd d$, which is the fourth component of a chiral four-vector, but quartic and higher powers of quark fields also have non-vanishing vacuum expectation values, and these belong to other representations of $SU(2)\times SU(2)$. In contrast, at a smooth phase transition at which $SU(2)\times SU(2)$ becomes unbroken the Goldstone boson becomes a member of just one massless representation of $SU(2)\times SU(2)$, and this provides an unambiguous definition of the order parameter.
+This is a more precise definition of order parameters than usual. Often one speaks of an order parameter as any set of fields whose expectation values break the symmetry, but this is too vague---there is no one set of fields whose expectation values can be blamed for a broken symmetry. For instance, the $SU(2)\times SU(2)$ symmetry of quantum chromodynamics with massless $u$ and $d$ quarks is broken by the expectation value of $\bar uu+\bar d d$, which is the fourth component of a chiral four-vector, but quartic and higher powers of quark fields also have non-vanishing vacuum expectation values, and these belong to other representations of $SU(2)\times SU(2)$. In contrast, at a smooth phase transition at which $SU(2)\times SU(2)$ becomes unbroken the Goldstone boson becomes a member of just one massless representation of $SU(2)\times SU(2)$, and this provides an unambiguous definition of the order parameter.
 
 It is important to identify the correct order parameters, both in order to calculate the critical exponents discussed in Section 18.5, and to deal with configurations like vortex lines or magnetic monopoles, where, as we shall see in Sections 21.6 and 23.3, there is a singularity at which the broken symmetry becomes unbroken. It is often assumed that the order parameter for the chiral $SU(2)\times SU(2)$ symmetry of quantum chromodynamics is a chiral four-vector, but this is not known to be the case~\hyperref[ch19-ref-32a]{[32a]}.

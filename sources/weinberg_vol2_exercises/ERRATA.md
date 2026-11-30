@@ -5,9 +5,10 @@ The exercise edition incorporates all corrections recorded in
 matching inherited chapter source while preserving the added exercises and
 solutions.
 
-One exercise-only corruption was also repaired: in Section 17.5, the
-determinant expansion's final two terms had accidentally been joined as a
-product and are again the two negative terms present in the audited original.
+An earlier exercise-only edit to Section 17.5 had rewritten the second
+one-loop trace as a difference of two negative terms. Checked against the
+scan, the original is the single product
+`tr{[M0^-1 M1]^2 M0^-1 M2}`, and this copy now matches the canonical source.
 
 The rebuilt 679-page exercise PDF has no LaTeX or reference errors, overfull
 boxes, PDF interpreter errors, or unembedded fonts. The strict exercise-content

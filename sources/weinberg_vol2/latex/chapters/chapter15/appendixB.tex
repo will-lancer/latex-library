@@ -58,17 +58,17 @@ is close to the identity would have $\operatorname{Det}\mathcal O=1$ anyway.)
 Any set of commuting imaginary antisymmetric $(2n+1)$-dimensional matrices may
 (by a common orthogonal transformation) be put in the form of a supermatrix
 \[
- \begin{pmatrix}
+ \begin{bmatrix}
   a_1\sigma_2&0&\cdots&0&0\\
   0&a_2\sigma_2&\cdots&0&0\\
   \vdots&\vdots&\ddots&\vdots&\vdots\\
   0&0&\cdots&a_n\sigma_2&0\\
   0&0&\cdots&0&0
- \end{pmatrix}
+ \end{bmatrix}
 \]
 where $\sigma_2$ is the usual $2\times2$ matrix
 \[
- \sigma_2=\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix}
+ \sigma_2=\begin{bmatrix}0&-\ii\\\ii&0\end{bmatrix}
 \]
 and $a_1,\ldots,a_n$ are real. The rank of $B_n$ is thus evidently $n$. An
 imaginary antisymmetric matrix is completely specified by the imaginary numbers
@@ -97,7 +97,7 @@ different real symmetric positive-definite matrices without changing the group.
 
 \noindent
 $C_n$: This is the algebra of the unitary symplectic group $USp(2n)$, the group
-of unitary matrices $\mathcal M$ that leave an antisymmetric non-singular matrix
+of unitary matrices $\mathcal M$ that leave an \emph{antisymmetric} non-singular matrix
 $\mathcal A$ invariant:
 \[
  \mathcal M^{\mathsf T}\mathcal A\mathcal M=\mathcal A ,
@@ -116,7 +116,7 @@ $\mathcal A$ may be written in the standard form
 \]
 where $\mathcal R$ is unitary and $\mathcal A_0$ is the supermatrix:
 \[
- \mathcal A_0=\begin{pmatrix}0&\mathbf{1}\\-\mathbf{1}&0\end{pmatrix} .
+ \mathcal A_0=\begin{bmatrix}0&\mathbf{1}\\-\mathbf{1}&0\end{bmatrix} .
 \]
 (Alternatively, we could take $\mathcal A_0$ as a block-diagonal supermatrix,
 with $\sigma_1$s along the main diagonal.) Hence $USp(2n)$ may be described as
@@ -139,10 +139,10 @@ where $\mathcal H$ is an infinitesimal matrix satisfying the conditions
 The most general $2n$-dimensional matrix $\mathcal H$ satisfying these conditions
 may be written as a supermatrix
 \[
- \mathcal H=\begin{pmatrix}
+ \mathcal H=\begin{bmatrix}
   \mathcal A&\mathcal B\\
   \mathcal B^*&-\mathcal A^*
- \end{pmatrix} ,
+ \end{bmatrix} ,
 \]
 where the $n$-dimensional complex submatrices $\mathcal A$, $\mathcal B$ satisfy
 \[
@@ -158,7 +158,7 @@ dimensionality of $C_n$ is the number $n^2$ of independent real parameters in th
 Hermitian matrix $\mathcal A$, plus the number $2n(n+1)/2$ of independent real
 parameters in the complex symmetric matrix $\mathcal B$
 \[
- d(C_n)=n^2+2\cdot n(n+1)/2=n(2n+1) .
+ d(C_n)=n^2+2\times n(n+1)/2=n(2n+1) .
 \]
 All of the $C_n$ algebras are simple.
 
@@ -168,12 +168,12 @@ all unitary orthogonal matrices in $2n$ dimensions. The discussion of $B_n$ can
 be carried over to $D_n$, except that here any set of commuting generators can
 be put in the form
 \[
- \begin{pmatrix}
+ \begin{bmatrix}
   a_1\sigma_2&0&\cdots&0\\
   0&a_2\sigma_2&\cdots&0\\
   \vdots&\vdots&\ddots&\vdots\\
   0&0&\cdots&a_n\sigma_2
- \end{pmatrix}
+ \end{bmatrix}
 \]
 so the rank is still $n$. Also, the dimensionality here is
 \[
@@ -196,13 +196,13 @@ These correspond to isomorphisms among Lie groups of which these are the
 algebras. However, isomorphisms like $B_1=A_1$, $B_2=C_2$, and $D_3=A_3$ do not
 mean that $SO(3)$ is isomorphic to $SU(2)$, or that $SO(5)$ is isomorphic to
 $USp(4)$, or that $SO(6)$ is isomorphic to $SU(4)$. Instead, $SU(2)$, $USp(4)$,
-and $SU(4)$ are the simply connected covering groups of $SO(3)$, $SO(5)$, and
+and $SU(4)$ are the simply connected \emph{covering groups} of $SO(3)$, $SO(5)$, and
 $SO(6)$. (Covering groups are discussed in Chapter 2.) Nevertheless, the
 isomorphisms of the Lie algebras make it especially easy to construct the
 double-valued fundamental spinor representations of $SO(3)$, $SO(5)$, and
 $SO(6)$; they are just the defining representations of $SU(2)$, $USp(4)$, and
 $SU(4)$, respectively. Also $SO(4)$ is isomorphic to $SO(3)\times SO(3)$, so its
 double-valued spinor representation is just the defining representation of
-$SU(2)\times SU(2)$. For $\dd\geq7$ the double-valued spinor representations of
+$SU(2)\times SU(2)$. For $d\geq7$ the double-valued spinor representations of
 $SO(d)$ must be constructed by other means. The simplest technique uses Clifford
 algebras, discussed in Section 5.4.

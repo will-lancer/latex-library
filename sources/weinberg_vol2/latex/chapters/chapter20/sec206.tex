@@ -12,10 +12,10 @@ Consider a process in which an electron of four-momentum $k$ collides with a nuc
 \frac12\sum_{\sigma_N}\sum_H
 \delta^4(p_H-p-q)
 \bra{H}J^\mu(0)\ket{N}
-\bra{H}J^\nu(0)\ket{N}^{*};
+\bra{H}J^\nu(0)\ket{N}^{*},
 \tag{20.6.1}\label{eq:20.6.1}
 \end{equation}
-where $J^\mu$ is the electromagnetic current (divided here by a factor $e$) and $q=k-k'$ is the momentum transfer from the electrons to the hadrons. Lorentz invariance tells us that $W^{\mu\nu}(q,p)$ must be a linear combination of $p^\mu p^\nu$, $p^\mu q^\nu$, $q^\mu p^\nu$, $q^\mu q^\nu$, and $\eta^{\mu\nu}$, with coefficients that can only depend on the two independent scalar functions of $q$ and $p$: $q^2$ and $\nu=-q\cdot p/m_N$. Current conservation requires that $q_\mu W^{\mu\nu}=q_\nu W^{\mu\nu}=0$, so $W^{\mu\nu}$ must take the form\footnote{The same formalism can be used for other deep-inelastic lepton scattering processes, such as $\nu_\mu+p\to\mu^-+H$, except that since parity is not conserved in these processes there is an additional term in $W^{\mu\nu}(q,p)$ proportional to $\epsilon^{\mu\nu\rho\sigma}p_\rho q_\sigma$. For simplicity, we will limit ourselves here to deep-inelastic electron scattering.}
+where $J^\mu$ is the electromagnetic current (divided here by a factor $e$) and $q=k-k'$ is the momentum transfer from the electrons to the hadrons. Lorentz invariance tells us that $W^{\mu\nu}(q,p)$ must be a linear combination of $p^\mu p^\nu$, $p^\mu q^\nu$, $q^\mu p^\nu$, $q^\mu q^\nu$, and $\eta^{\mu\nu}$, with coefficients that can only depend on the two independent scalar functions of $q$ and $p$: $q^2$ and $\nu\equiv-q\cdot p/m_N$. Current conservation requires that $q_\mu W^{\mu\nu}=q_\nu W^{\mu\nu}=0$, so $W$ must take the form\footnote{The same formalism can be used for other deep-inelastic lepton scattering processes, such as $\nu_\mu+p\to\mu^-+H$, except that since parity is not conserved in these processes there is an additional term in $W^{\mu\nu}(q,p)$ proportional to $\epsilon^{\mu\nu\rho\sigma}p_\rho q_\sigma$. For simplicity, we will limit ourselves here to deep-inelastic electron scattering.}
 \begin{align}
 W^{\mu\nu}(q,p)
 ={}&-\left(\frac{q^\mu q^\nu}{q^2}-\eta^{\mu\nu}\right)
@@ -32,7 +32,7 @@ Also, Eq.~\eqref{eq:20.6.1} shows that $W^{\mu\nu *}=W^{\nu\mu}$, so $W_1$ and $
 \frac{\dd^2\sigma}{\dd\Omega\,\dd\nu}
 =
 \left(\frac{\dd\sigma}{\dd\Omega}\right)_{\mathrm{MOTT}}
-\left(W_2+2W_1\tan^2\frac{\theta}{2}\right),
+\left(W_2+2W_1\tan^2(\theta/2)\right),
 \tag{20.6.3}\label{eq:20.6.3}
 \end{equation}
 where $\dd\Omega=\sin\theta\,\dd\theta\,\dd\phi$ is the solid angle into which the electron is scattered, and $(\dd\sigma/\dd\Omega)_{\mathrm{MOTT}}$ is the differential cross section for relativistic elastic scattering by a point spinless particle
@@ -45,7 +45,7 @@ where $\dd\Omega=\sin\theta\,\dd\theta\,\dd\phi$ is the solid angle into which t
 \end{equation}
 with $E_e=-k\cdot p/m_N$ the incident electron energy in the nucleon rest frame.
 
-One might expect that for fixed values of $-p_H^2=-q^2+2m_N\nu+m_N^2$, the differential cross section should fall off very rapidly as $q^2\to\infty$, because it should be proportional to the square of the form-factor for the transition from the nucleon to whatever particles or resonance have mass near $-p_H^2$. It was therefore somewhat of a surprise that, two years after the 1966 opening of the Stanford Linear Accelerator Center, a SLAC-MIT collaboration headed by Friedman, Kendall, and Taylor~\hyperref[ch20-ref-9]{[9]} discovered that in fact $\nu W_2(q^2,\nu)$ is roughly constant in $q^2$ for fixed values of $\omega=2m_N\nu/q^2>1$. (To be specific, $\nu W_2(q^2,\nu)$ for the proton was fitted to the curve $\nu W_2(q^2,\nu)\simeq0.35-0.004\omega$ for $E_e=10$, $13.5$, and $16\ \mathrm{GeV}$, and $\theta=6^\circ$ and $10^\circ$. These experiments were insensitive to $W_1$, because $\tan^2(10^\circ/2)=7.6\cdot10^{-3}$.) Note that in this limit $-p_H^2\to(\omega-1)q^2\to\infty$, which is why this is called `deep-inelastic' scattering.
+One might expect that for fixed values of $-p_H^2=-q^2+2m_N\nu+m_N^2$, the differential cross section should fall off very rapidly as $q^2\to\infty$, because it should be proportional to the square of the form-factor for the transition from the nucleon to whatever particles or resonance have mass near $-p_H^2$. It was therefore somewhat of a surprise that, two years after the 1966 opening of the Stanford Linear Accelerator Center, a SLAC-MIT collaboration headed by Friedman, Kendall, and Taylor~\hyperref[ch20-ref-9]{[9]} discovered that in fact $\nu W_2(q^2,\nu)$ is roughly constant in $q^2$ for fixed values of $\omega\equiv2m_N\nu/q^2>1$. (To be specific, $\nu W_2(q^2,\nu)$ for the proton was fitted to the curve $\nu W_2(q^2,\nu)\simeq0.35-0.004\omega$ for $E_e=10$, $13.5$, and $16\ \mathrm{GeV}$, and $\theta=6^\circ$ and $10^\circ$. These experiments were insensitive to $W_1$, because $\tan^2(10^\circ/2)=7.6\cdot10^{-3}$.) Note that in this limit $-p_H^2\to(\omega-1)q^2\to\infty$, which is why this is called `deep-inelastic' scattering.
 
 At about the same time Bjorken~\hyperref[ch20-ref-10]{[10]} was using current algebra to argue that $W_2(q^2,\nu)$ and $W_1(q^2,\nu)$ satisfy scaling laws: for $q^2$ and $\nu$ going to infinity together,
 \begin{equation}
@@ -54,12 +54,12 @@ At about the same time Bjorken~\hyperref[ch20-ref-10]{[10]} was using current al
 W_1(\nu,q^2)\longrightarrow F_1(\omega),
 \tag{20.6.5}\label{eq:20.6.5}
 \end{equation}
-where again $\omega=2m_N\nu/q^2$. A more intuitive explanation was given a little later by Feynman~\hyperref[ch20-ref-11]{[11]}. He supposed that in deep-inelastic scattering on a highly relativistic nucleon of momentum $p$, the nucleon behaves as if it consists of `partons' of various types labelled $i$, each with a probability $\mathcal F_i(x)\,\dd x$ of having momentum between $xp$ and $(x+\dd x)p$. Then for each $i$,
+where again $\omega\equiv2m_N\nu/q^2$. A more intuitive explanation was given a little later by Feynman~\hyperref[ch20-ref-11]{[11]}. He supposed that in deep-inelastic scattering on a highly relativistic nucleon of momentum $\mathbf p$, the nucleon behaves as if it consists of `partons' of various types labelled $i$, each with a probability $\mathcal F_i(x)\,\dd x$ of having momentum between $x\mathbf p$ and $(x+\dd x)\mathbf p$. Then for each $i$,
 \begin{equation}
 \int \dd x\,\mathcal F_i(x)=1.
 \tag{20.6.6}\label{eq:20.6.6}
 \end{equation}
-The condition that the nucleon has total momentum $p$ yields the additional sum rule
+The condition that the nucleon has total momentum $\mathbf p$ yields the additional sum rule
 \begin{equation}
 \int_0^1\sum_i\mathcal F_i(x)x\,\dd x=1.
 \tag{20.6.7}\label{eq:20.6.7}
@@ -71,9 +71,9 @@ For elastic scattering of an electron (with $m_e$ neglected) from a parton of fo
 +\frac{2m^2(k\cdot k')}{(k\cdot p)(k'\cdot p)}.
 \]}
 \begin{align}
-\frac{\dd^3\sigma}{\dd\Omega\,\dd\nu}
+\frac{\dd^2\sigma}{\dd\Omega\,\dd\nu}
 ={}&
-\left(\frac{\dd^2\sigma}{\dd\Omega}\right)_{\mathrm{MOTT}}
+\left(\frac{\dd\sigma}{\dd\Omega}\right)_{\mathrm{MOTT}}
 \sum_iQ_i^2\int_0^1\dd x\,\mathcal F_i(x)
 \left(1+\frac{q^2}{2m_N^2x^2}\tan^2\frac{\theta}{2}\right)
 \notag\\
@@ -141,7 +141,7 @@ None of the above phenomenology depends on any specific field theory. It was the
 To apply the operator product expansion to deep-inelastic scattering, first Fourier transform Eq.~\eqref{eq:20.6.1}. Using translation invariance and the completeness of the hadron states $\ket{H}$, this gives
 \begin{equation}
 \frac{m_N}{p_N^0}W^{\mu\nu}(q,p)
-=\frac{1}{2(2\pi)^4}\sum_{\sigma_N}
+\equiv\frac{1}{2(2\pi)^4}\sum_{\sigma_N}
 \int \dd^4z\,e^{-\ii q\cdot z}
 \bra{N}J^\nu(z)J^\mu(0)\ket{N}.
 \tag{20.6.14}\label{eq:20.6.14}
@@ -151,7 +151,7 @@ The asymptotic behavior of $W^{\mu\nu}(q,p)$ as $q\to\infty$ is therefore relate
 Feynman diagram calculations of the coefficient functions in operator product expansions refer directly not to the expansion for matrix elements like those appearing in Eq.~\eqref{eq:20.6.14} for $W^{\mu\nu}$, but rather to matrix elements of the two-point Green's function
 \begin{equation}
 \frac{m_N}{p_N^0}T^{\mu\nu}(q,p)
-=\frac{1}{2(2\pi)^4}\sum_{\sigma_N}
+\equiv\frac{1}{2(2\pi)^4}\sum_{\sigma_N}
 \int \dd^4z\,e^{-\ii q\cdot z}
 \bra{N}T\{J^\nu(z),J^\mu(0)\}\ket{N}.
 \tag{20.6.15}\label{eq:20.6.15}
@@ -198,25 +198,25 @@ We can categorize the operators that contribute to the operator product expansio
 \langle\mathcal O_{si}\rangle,
 \tag{20.6.19}\label{eq:20.6.19}
 \end{equation}
-where the $\langle\mathcal O_{si}\rangle$ are constant coefficients. Such an operator makes a contribution to $T^{\mu\nu}(q,p)$ proportional to $s$ factors of the four-vector $p$, and hence makes a contribution to $T_1(\nu,q^2)$ and $T_2(\nu,q^2)$ proportional to $\nu^s$ and $\nu^{s-2}$, respectively. (We are dropping terms involving $p^2$, because such terms will be suppressed by factors of $m_N^2/q^2$ or $m_N^2/p\cdot q$.) If we ignore logarithmic corrections, then in an asymptotically free theory the $q^2$ dependence of the coefficients is of the forms $(q^2)^{(-4+6-d(s,\ii)-s)/2}$ and $(q^2)^{(-4+6-d(s,\ii)-s+2)/2}$, respectively, where $d(s,\ii)$ is the dimensionality of the operator $\mathcal O_{si}$.\footnote{The $-4$ in the exponents arises from the integral over $z$ in Eq.~\eqref{eq:20.6.14}, and the $+6$ in these exponents is the dimensionality of the two electric current operators. The terms $-s/2$ and $-(s-2)/2$ serve to compensate for the powers of $q^\mu$ already in $\nu^s$ and $\nu^{s-2}$, respectively.} Using $\nu\propto q^2\omega$, we see that the contributions of an operator $\mathcal O_{si}$ to the structure functions are asymptotically of the forms
+where the $\langle\mathcal O_{si}\rangle$ are constant coefficients. Such an operator makes a contribution to $T^{\mu\nu}(q,p)$ proportional to $s$ factors of the four-vector $p$, and hence makes a contribution to $T_1(\nu,q^2)$ and $T_2(\nu,q^2)$ proportional to $\nu^s$ and $\nu^{s-2}$, respectively. (We are dropping terms involving $p^2$, because such terms will be suppressed by factors of $m_N^2/q^2$ or $m_N^2/p\cdot q$.) If we ignore logarithmic corrections, then in an asymptotically free theory the $q^2$ dependence of the coefficients is of the forms $(q^2)^{(-4+6-d(s,i)-s)/2}$ and $(q^2)^{(-4+6-d(s,i)-s+2)/2}$, respectively, where $d(s,i)$ is the dimensionality of the operator $\mathcal O_{si}$.\footnote{The $-4$ in the exponents arises from the integral over $z$ in Eq.~\eqref{eq:20.6.14}, and the $+6$ in these exponents is the dimensionality of the two electric current operators. The terms $-s/2$ and $-(s-2)/2$ serve to compensate for the powers of $q^\mu$ already in $\nu^s$ and $\nu^{s-2}$, respectively.} Using $\nu\propto q^2\omega$, we see that the contributions of an operator $\mathcal O_{si}$ to the structure functions are asymptotically of the forms
 \begin{equation}
 T_{1,si}\propto
-\nu^s(q^2)^{(2-d(s,\ii)-s)/2}
+\nu^s(q^2)^{(2-d(s,i)-s)/2}
 \propto
-\omega^s(q^2)^{(2-\tau(s,\ii))/2}
+\omega^s(q^2)^{(2-\tau(s,i))/2}
 \tag{20.6.20}\label{eq:20.6.20}
 \end{equation}
 and
 \begin{equation}
 \nu T_{2,si}\propto
-\nu^{s-1}(q^2)^{(4-d(s,\ii)-s)/2}
+\nu^{s-1}(q^2)^{(4-d(s,i)-s)/2}
 \propto
-\omega^{s-1}(q^2)^{(2-\tau(s,\ii))/2},
+\omega^{s-1}(q^2)^{(2-\tau(s,i))/2},
 \tag{20.6.21}\label{eq:20.6.21}
 \end{equation}
-where $\tau(s,\ii)$ is the `twist' of the operator $\mathcal O_{si}$, defined as~\hyperref[ch20-ref-14]{[14]}
+where $\tau(s,i)$ is the `twist' of the operator $\mathcal O_{si}$, defined as~\hyperref[ch20-ref-14]{[14]}
 \begin{equation}
-\tau(s,\ii)\equiv d(s,\ii)-s.
+\tau(s,i)\equiv d(s,i)-s.
 \tag{20.6.22}\label{eq:20.6.22}
 \end{equation}
 We see that the dominant terms in $T_1$ and $\nu T_2$ for $q^2\to\infty$ with fixed $\omega$ are contributed by operators of minimum twist. Also, Eq.~\eqref{eq:20.6.18} shows there are no terms in $T_r(\nu,q^2)$ of odd order in $\nu$, so the only operators $\mathcal O_{si}$ that can contribute here are those with even $s$.
@@ -225,7 +225,7 @@ The symmetric traceless tensors of rank $s$ with minimum dimensionality are the 
 \begin{equation}
 (\mathcal O_{sf})_{\mu_1\ldots\mu_s}
 \equiv
-\frac{i^{s-2}}{s!}\,
+\frac{\ii^{s-2}}{s!}\,
 \bar\psi_f\gamma_{\{\mu_1}
 \overleftrightarrow D_{\mu_2}\cdots
 \overleftrightarrow D_{\mu_s\}}\psi_f
@@ -235,7 +235,7 @@ and
 \begin{equation}
 (\mathcal O_{s0})_{\mu_1\ldots\mu_s}
 \equiv
-\frac{i^{s-2}}{2s!}\,
+\frac{\ii^{s-2}}{2s!}\,
 F_{a\nu\{\mu_1}
 \overleftrightarrow D_{\mu_3}\cdots
 \overleftrightarrow D_{\mu_s}
@@ -270,7 +270,7 @@ The operator product expansion coefficients are independent of the particular pr
 \bra{f',\sigma'}\mathcal O_{sf}^{\mu_1\ldots\mu_s}
 \ket{f'',\sigma''}
 =
-\frac{(-1)^si}{s!}
+\frac{(-1)^s\ii}{s!}
 \left(\bar u_{\sigma'}\gamma^{\{\mu_1}u_{\sigma''}\right)
 p^{\mu_2}\cdots p^{\mu_s\}}
 \delta_{ff'}\delta_{ff''},
@@ -286,7 +286,7 @@ Averaging Eq.~\eqref{eq:20.6.27} over $\sigma'=\sigma''$ and comparing the resul
 \langle\mathcal O_{sf}\rangle_{f'}\,
 \frac{m_f}{p^0}p^{\mu_1}p^{\mu_2}\cdots p^{\mu_s}
 =
-\delta_{ff'}\frac{(-1)^si}{2s!}
+\delta_{ff'}\frac{(-1)^s\ii}{2s!}
 \operatorname{Tr}\left\{
 \left(\frac{-\ii\sl p+m_f}{2p^0}\right)
 \gamma^{\{\mu_1}p^{\mu_2}\cdots p^{\mu_s\}}
@@ -446,6 +446,7 @@ where the matrix function $P_{ij}(z)$ is subject to the conditions
 \end{equation}
 (The factor $4\pi^2$ is conventional.)
 
+\begingroup\emergencystretch=2em
 The matrix $c_{ij}(s)$ was calculated in quantum chromodynamics by Georgi and Politzer~\hyperref[ch20-ref-16]{[16]} and Gross and Wilczek~\hyperref[ch20-ref-17]{[17]}. They assumed that there are $N$ flavors of quarks that are sufficiently light to be treated as massless, while quarks of all other flavors are treated as very heavy and integrated out, so that they can be ignored except for their effect on the strong coupling constant. Their results in the basis provided by the operators \eqref{eq:20.6.23} and \eqref{eq:20.6.24} are
 \begin{equation}
 c_{00}(s)
@@ -460,7 +461,8 @@ C_1\left[
 +\frac N3C_2
 \right\},
 \tag{20.6.47}\label{eq:20.6.47}
-\end{equation}
+\end{equation}%
+\endgroup
 \begin{equation}
 c_{f0}(s)
 =\frac{1}{\pi^2}C_2
@@ -503,6 +505,7 @@ C_3=\frac43.
 \tag{20.6.52}\label{eq:20.6.52}
 \end{equation}
 
+\begingroup\emergencystretch=2em
 These rather complicated results become simpler when expressed in term of the Altarelli--Parisi functions. It is straightforward to check that Eq.~\eqref{eq:20.6.46} is satisfied if
 \begin{equation}
 P_{ff'}
@@ -512,7 +515,8 @@ P_{ff'}
 +2\delta(1-x)
 \right],
 \tag{20.6.53}\label{eq:20.6.53}
-\end{equation}
+\end{equation}%
+\endgroup
 \begin{equation}
 P_{f0}=x^2-x+\frac12,
 \tag{20.6.54}\label{eq:20.6.54}
@@ -553,20 +557,20 @@ with eigenoperators given by all independent linear combinations of the operator
 \begin{equation}
 c(s)_{\mathrm{singlet}}
 =
-\begin{pmatrix}
+\begin{bmatrix}
 c_{00}(s)&c_{0f}(s)N\\
 c_{f0}(s)&c(s,\text{adjoint})
-\end{pmatrix}.
+\end{bmatrix}.
 \tag{20.6.59}\label{eq:20.6.59}
 \end{equation}
 For $s=2$ this matrix takes the form
 \begin{equation}
 c(2)_{\mathrm{singlet}}
 =
-\begin{pmatrix}
+\begin{bmatrix}
 NC_2/6\pi^2&NC_3/6\pi^2\\
 C_2/3\pi^2&C_3/3\pi^2
-\end{pmatrix}.
+\end{bmatrix}.
 \tag{20.6.60}\label{eq:20.6.60}
 \end{equation}
-This has one zero eigenvalue, corresponding to the linear combination of $\mathcal O_{20}^{\mu\nu}$ and $\sum_f\mathcal O_{2f}^{\mu\nu}$ that is equal to the energy-momentum tensor, which like $J^\mu$ is not renormalized. The other eigenvalue of the matrix \eqref{eq:20.6.36} is given by its trace, $NC_2/6\pi^2+C_3/3\pi^3$. Now, the minimum of the eigenvalues of $c_{ij}(s)$ for a given $s$ must be at least as large as the minimum of the eigenvalues of $c_{ij}(s')$ for any $s'<s$, because otherwise for sufficiently large $q^2$ the integral \eqref{eq:20.6.42} would eventually become larger for $s$ than for $s'$, in contradiction with the fact that this integral is a strictly decreasing function of $s$. Because the minimum eigenvalue for $s=2$ is zero, we can conclude that all of the other eigenvalues for $s>2$ are positive. In fact, they are all positive-definite, because there are no unrenormalized operators for $s>2$. Hence strict Bjorken scaling occurs only in the extreme limit where $g_q^2\to0$, where only the contribution of the energy-momentum tensor survives. The prediction of violations of strict Bjorken scaling have been confirmed experimentally by exhaustive studies of deep-inelastic electron-nucleon and muon-nucleon scattering.
+This has one zero eigenvalue, corresponding to the linear combination of $\mathcal O_{20}^{\mu\nu}$ and $\sum_f\mathcal O_{2f}^{\mu\nu}$ that is equal to the energy-momentum tensor, which like $J^\mu$ is not renormalized. The other eigenvalue of the matrix \eqref{eq:20.6.60} is given by its trace, $NC_2/6\pi^2+C_3/3\pi^2$. Now, the minimum of the eigenvalues of $c_{ij}(s)$ for a given $s$ must be at least as large as the minimum of the eigenvalues of $c_{ij}(s')$ for any $s'<s$, because otherwise for sufficiently large $q^2$ the integral \eqref{eq:20.6.42} would eventually become larger for $s$ than for $s'$, in contradiction with the fact that this integral is a strictly decreasing function of $s$. Because the minimum eigenvalue for $s=2$ is zero, we can conclude that all of the other eigenvalues for $s>2$ are positive. In fact, they are all positive-definite, because there are no unrenormalized operators for $s>2$. Hence strict Bjorken scaling occurs only in the extreme limit where $g_q^2\to0$, where only the contribution of the energy-momentum tensor survives. The prediction of violations of strict Bjorken scaling have been confirmed experimentally by exhaustive studies of deep-inelastic electron-nucleon and muon-nucleon scattering.

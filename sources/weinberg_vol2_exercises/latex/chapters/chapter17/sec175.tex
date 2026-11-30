@@ -1,5 +1,5 @@
 % Source: physical pp. 123--132 (printed pp. 100--109). Coverage: complete Section 17.5 through the paragraph before Problems; Eqs. (17.5.1)--(17.5.44), all unnumbered displays, Figure 17.1, and two footnotes. Uncertainties: none after full-resolution rendered-page review.
-\subsection{A One--Loop Calculation in Background Field Gauge}
+\subsection{A One-Loop Calculation in Background Field Gauge}
 
 As an exercise, we are now going to calculate the one-loop renormalization
 factor for the gauge coupling constant in a general non-Abelian gauge
@@ -93,15 +93,15 @@ with
 +C_{ceb}A_{e\lambda}(y)\right)\delta^4(x-y)
 \notag\\
 &-\left(-\delta_{ca}\frac{\partial}{\partial x^\nu}
-+C_{cda}A_{\dd\nu}(x)\right)
++C_{cda}A_{d\nu}(x)\right)
 \left(-\delta_{cb}\frac{\partial}{\partial y^\mu}
-+C_{ceb}A_e^\mu(y)\right)\delta^4(x-y)
++C_{ceb}A_{e\mu}(y)\right)\delta^4(x-y)
 \notag\\
 &+F_{c\mu\nu}(x)C_{cab}\delta^4(x-y)
 \notag\\
 &+\frac1\xi
 \left(-\delta_{ca}\frac{\partial}{\partial x^\mu}
-+C_{cda}A_{\dd\mu}(x)\right)
++C_{cda}A_{d\mu}(x)\right)
 \left(-\delta_{cb}\frac{\partial}{\partial y^\nu}
 +C_{ceb}A_{e\nu}(y)\right)\delta^4(x-y),
 \label{eq:17.5.7}
@@ -115,7 +115,7 @@ with
 \begin{align}
 \mathcal D^\omega_{xa,yb}\equiv{}&
 \left(-\delta_{ca}\frac{\partial}{\partial x^\lambda}
-+C_{cda}A_{\dd\lambda}(x)\right)
++C_{cda}A_{d\lambda}(x)\right)
 \left(-\delta_{cb}\frac{\partial}{\partial y_\lambda}
 +C_{ceb}A_e^\lambda(y)\right)\delta^4(x-y).
 \label{eq:17.5.9}
@@ -158,8 +158,8 @@ F_{a\mu\nu}=C_{abc}A_{b\mu}A_{c\nu},
 \label{eq:17.5.11}
 \end{equation}
 \begin{equation}
-D_\lambda F_{\dd\mu\nu}
-=C_{\dd ea}C_{abc}
+D_\lambda F_{d\mu\nu}
+=C_{dea}C_{abc}
 A_{e\lambda}A_{b\mu}A_{c\nu},
 \label{eq:17.5.12}
 \end{equation}
@@ -193,13 +193,13 @@ $q$-dependent matrices
 +A_{e\lambda}C_{ceb}\bigr)
 \notag\\
 &-\bigl(-\ii q_\nu\delta_{ca}
-+A_{\dd\nu}C_{cda}\bigr)
++A_{d\nu}C_{cda}\bigr)
 \bigl(\ii q_\mu\delta_{cb}
-+A_e^\mu C_{ceb}\bigr)
++A_{e\mu}C_{ceb}\bigr)
 +F_{c\mu\nu}C_{cab}
 \notag\\
 &+\frac1\xi\bigl(-\ii q_\mu\delta_{ca}
-+A_{\dd\mu}C_{cda}\bigr)
++A_{d\mu}C_{cda}\bigr)
 \bigl(\ii q_\nu\delta_{cb}
 +A_{e\nu}C_{ceb}\bigr)
 +\epsilon\text{ terms},
@@ -214,7 +214,7 @@ $q$-dependent matrices
 \begin{align}
 \mathcal M^\omega_{ab}(q)={}&
 \bigl(-\ii q_\lambda\delta_{ca}
-+A_{\dd\lambda}C_{cda}\bigr)
++A_{d\lambda}C_{cda}\bigr)
 \bigl(\ii q^\lambda\delta_{cb}
 +A_e^\lambda C_{ceb}\bigr)
 +\epsilon\text{ terms},
@@ -303,14 +303,14 @@ where $\mathcal A_\lambda$ is the matrix
 for which
 \begin{align*}
 [\mathcal A_\lambda,\mathcal A_\rho]_{ab}
-&=-C_{adc}C_{\dd be}
+&=-C_{adc}C_{dbe}
 (A_{c\lambda}A_{e\rho}-A_{c\rho}A_{e\lambda})\\
-&=-\bigl(C_{adc}C_{\dd be}
-+C_{ade}C_{\dd bc}\bigr)
+&=-\bigl(C_{adc}C_{dbe}
++C_{ade}C_{dbc}\bigr)
 A_{c\lambda}A_{e\rho}\\
-&=+C_{adb}C_{\dd ec}
+&=+C_{adb}C_{dec}
 A_{c\lambda}A_{e\rho}
-=C_{adb}F_{\dd\rho\lambda}.
+=C_{adb}F_{d\rho\lambda}.
 \end{align*}
 The integrals have the structure
 \begin{align*}
@@ -326,27 +326,20 @@ We then find, for $\xi=1$:
 \begin{align*}
 \int \dd^4q\,\operatorname{tr}\left\{
 \left[\mathcal M_0^A(q)^{-1}\mathcal M_2^A(q)\right]^2\right\}
-\notag\\[-2pt]
-={}&4\mathcal I\,\operatorname{tr}
-[\mathcal A^\lambda\mathcal A_\lambda\mathcal A^\eta\mathcal A_\eta]
-+4\mathcal I\,C_{cab}C_{\dd ab}
+&=4\mathcal I\,\operatorname{tr}
+[\mathcal A^\lambda\mathcal A_\lambda\mathcal A^\eta\mathcal A_\eta]\\
+&\quad+4\mathcal I\,C_{cab}C_{dab}
 F_{c\mu\nu}F_d^{\mu\nu},\\
 \int \dd^4q\,\operatorname{tr}\left\{
-\begin{aligned}
-&-\left[\mathcal M_0^A(q)^{-1}\mathcal M_1^A(q)\right]^2\\[-2pt]
-&\quad{}-\mathcal M_0^A(q)^{-1}\mathcal M_2^A(q)
-\end{aligned}\right\}
-\notag\\[-2pt]
-={}&4\mathcal I\,\operatorname{tr}
+\left[\mathcal M_0^A(q)^{-1}\mathcal M_1^A(q)\right]^2
+\mathcal M_0^A(q)^{-1}\mathcal M_2^A(q)\right\}
+&=4\mathcal I\,\operatorname{tr}
 [\mathcal A^\lambda\mathcal A_\lambda\mathcal A^\eta\mathcal A_\eta],\\
 \int \dd^4q\,\operatorname{tr}\left\{
 \left[\mathcal M_0^A(q)^{-1}\mathcal M_1^A(q)\right]^4\right\}
-\notag\\[-2pt]
-={}&\frac83\mathcal I\,\operatorname{tr}
-\left[\begin{aligned}
-&2\mathcal A^\lambda\mathcal A_\lambda\mathcal A^\eta\mathcal A_\eta\\[-2pt]
-&+\mathcal A^\lambda\mathcal A^\eta\mathcal A_\lambda\mathcal A_\eta
-\end{aligned}\right],
+&=\frac83\mathcal I\,\operatorname{tr}
+\bigl[2\mathcal A^\lambda\mathcal A_\lambda\mathcal A^\eta\mathcal A_\eta
++\mathcal A^\lambda\mathcal A^\eta\mathcal A_\lambda\mathcal A_\eta\bigr],
 \end{align*}
 where $\mathcal I$ is the divergent integral
 \begin{equation}
@@ -361,13 +354,13 @@ Eq.~\eqref{eq:17.5.20}, we have
 [\mathcal A^\lambda\mathcal A_\lambda\mathcal A^\eta\mathcal A_\eta
 -\mathcal A^\lambda\mathcal A^\eta\mathcal A_\lambda\mathcal A_\eta]
 \notag\\[-2pt]
-&-2\mathcal I\,C_{cab}C_{\dd ab}
+&-2\mathcal I\,C_{cab}C_{dab}
 F_{c\mu\nu}F_d^{\mu\nu}.
 \end{align*}
 Both terms are actually of the same form, and when combined yield
 \begin{equation}
 \int \dd^4q\left[\operatorname{tr}\ln\mathcal M^A(q)\right]_{A^4}
-=-\frac53\mathcal I\,C_{cab}C_{\dd ab}
+=-\frac53\mathcal I\,C_{cab}C_{dab}
 F_{c\mu\nu}F_d^{\mu\nu}.
 \label{eq:17.5.25}
 \end{equation}
@@ -386,23 +379,18 @@ We then find
 \begin{align*}
 \int \dd^4q\,\operatorname{tr}\left\{
 [\mathcal M_0^\omega(q)^{-1}\mathcal M_2^\omega(q)]^2\right\}
-\notag\\[-2pt]
 &=\mathcal I\,\operatorname{tr}
 [\mathcal A^\lambda\mathcal A_\lambda\mathcal A^\eta\mathcal A_\eta],\\
 \int \dd^4q\,\operatorname{tr}\left\{
 [\mathcal M_0^\omega(q)^{-1}\mathcal M_1^\omega(q)]^2
 \mathcal M_0^\omega(q)^{-1}\mathcal M_2^\omega(q)\right\}
-\notag\\[-2pt]
 &=\mathcal I\,\operatorname{tr}
 [\mathcal A^\lambda\mathcal A_\lambda\mathcal A^\eta\mathcal A_\eta],\\
 \int \dd^4q\,\operatorname{tr}\left\{
 [\mathcal M_0^\omega(q)^{-1}\mathcal M_1^\omega(q)]^4\right\}
-\notag\\[-2pt]
 &=\frac23\mathcal I\,\operatorname{tr}
-\left[\begin{aligned}
-&2\mathcal A^\lambda\mathcal A_\lambda\mathcal A^\eta\mathcal A_\eta\\[-2pt]
-&+\mathcal A^\lambda\mathcal A^\eta\mathcal A_\lambda\mathcal A_\eta
-\end{aligned}\right].
+[2\mathcal A^\lambda\mathcal A_\lambda\mathcal A^\eta\mathcal A_\eta
++\mathcal A^\lambda\mathcal A^\eta\mathcal A_\lambda\mathcal A_\eta].
 \end{align*}
 Thus for the ghost loop the integral of the quantity \eqref{eq:17.5.20} is
 \begin{align}
@@ -411,7 +399,7 @@ Thus for the ghost loop the integral of the quantity \eqref{eq:17.5.20} is
 [\mathcal A^\lambda\mathcal A_\lambda\mathcal A^\eta\mathcal A_\eta
 -\mathcal A^\lambda\mathcal A^\eta\mathcal A_\lambda\mathcal A_\eta]
 \notag\\
-={}&\frac1{12}\mathcal I\,C_{cab}C_{\dd ab}
+={}&\frac1{12}\mathcal I\,C_{cab}C_{dab}
 F_{c\mu\nu}F_d^{\mu\nu}.
 \label{eq:17.5.28}
 \end{align}
@@ -432,15 +420,15 @@ may drop the mass (which is negligible for large $q^\nu$) and write
 \begin{align}
 \int \dd^4q\left[\operatorname{Tr}\ln\mathcal M^\psi(q)\right]_{A^4}
 ={}&-\frac14\operatorname{Tr}\{t_a t_b t_c t_d\}
-A_{a\mu}A_{b\nu}A_{c\rho}A_{\dd\sigma}
+A_{a\mu}A_{b\nu}A_{c\rho}A_{d\sigma}
 \notag\\[-2pt]
 &\quad\cdot
 \int \dd^4q\,
 \frac{\operatorname{Tr}\{\sl q\gamma^\mu\sl q\gamma^\nu
-\sl q\gamma^\rho\sl q\gamma^\sigma\}}{(q^2-\ii\epsilon)^8}
+\sl q\gamma^\rho\sl q\gamma^\sigma\}}{(q^2-\ii\epsilon)^4}
 \notag\\
 ={}&-\frac{\mathcal I}{96}\operatorname{Tr}\{t_a t_b t_c t_d\}
-A_{a\mu}A_{b\nu}A_{c\rho}A_{\dd\sigma}
+A_{a\mu}A_{b\nu}A_{c\rho}A_{d\sigma}
 \notag\\
 &\quad\cdot\operatorname{Tr}\left\{
 \begin{aligned}
@@ -477,7 +465,7 @@ Eq.~\eqref{eq:17.5.29} then gives
 A_{a\mu}A_{b\nu}A_c^\mu A_d^\nu
 \notag\\
 ={}&-\frac13\mathcal I\,F_{c\mu\nu}F_d^{\mu\nu}
-\operatorname{Tr}\{t_c,t_d\}.
+\operatorname{Tr}\{t_c t_d\}.
 \label{eq:17.5.30}
 \end{align}
 Using Eqs.~\eqref{eq:17.5.25}, \eqref{eq:17.5.28}, and
@@ -486,8 +474,8 @@ Using Eqs.~\eqref{eq:17.5.25}, \eqref{eq:17.5.28}, and
 \Gamma_{A^4}^{(1\ \mathrm{loop})}
 =\frac{-\ii\mathcal I}{(2\pi)^4}\int \dd^4x\,F_{c\mu\nu}F_d^{\mu\nu}
 \left[\left(\frac56+\frac1{12}\right)
-C_{cab}C_{\dd ab}
--\frac13\operatorname{Tr}\{t_c,t_d\}\right],
+C_{cab}C_{dab}
+-\frac13\operatorname{Tr}\{t_c t_d\}\right],
 \label{eq:17.5.31}
 \end{equation}
 where we have expressed the momentum-space delta-function in
@@ -504,11 +492,11 @@ Let us now (for the first time in this section) use the assumed simplicity
 of the gauge group and irreducibility of the matter field multiplet. In this
 case
 \begin{equation}
-C_{cab}C_{\dd ab}=g^2C_1\delta_{cd},
+C_{cab}C_{dab}=g^2C_1\delta_{cd},
 \label{eq:17.5.33}
 \end{equation}
 \begin{equation}
-\operatorname{Tr}\{t_c,t_d\}=g^2C_2\delta_{cd},
+\operatorname{Tr}\{t_c t_d\}=g^2C_2\delta_{cd},
 \label{eq:17.5.34}
 \end{equation}
 where $g$ is the common gauge coupling constant appearing as a factor in
@@ -518,7 +506,7 @@ group provided by the matter multiplet. For instance, in the original
 Yang--Mills theory the gauge group is $SU(2)$ (or equivalently $SO(3)$) and
 the structure constants are
 \[
-C_{cab}=g\epsilon_{cab}
+C_{cab}=g\epsilon_{abc}
 \]
 with $a$, $b$, and $c$ running over the values 1, 2, 3.
 Comparing with Eq.~\eqref{eq:17.5.33}, we see that here
@@ -543,13 +531,13 @@ Returning now to the general case, Eqs.~\eqref{eq:17.5.33} and
 \eqref{eq:17.5.34} give
 \begin{equation}
 \Gamma_{A^4}^{(1\ \mathrm{loop})}
-=\frac{-ig^2\mathcal I}{(2\pi)^4}\int \dd^4x\,F_{c\mu\nu}F_c^{\mu\nu}
+=\frac{-\ii g^2\mathcal I}{(2\pi)^4}\int \dd^4x\,F_{c\mu\nu}F_c^{\mu\nu}
 \left[\frac{11}{12}C_1-\frac13C_2\right].
 \label{eq:17.5.36}
 \end{equation}
 That is, the infinite constant $L_A$ in Eq.~\eqref{eq:17.4.30} is
 \begin{equation}
-L_A=\frac{4ig^2\mathcal I}{(2\pi)^4}
+L_A=\frac{4\ii g^2\mathcal I}{(2\pi)^4}
 \left(\frac{11}{12}C_1-\frac13C_2\right).
 \label{eq:17.5.37}
 \end{equation}
@@ -618,7 +606,7 @@ value
 \mathcal I=-\ii\pi^2\left(\frac d2-1\right)\mu^{d-4}
 \frac{\pi}{\sin[(d/2-2)\pi]}.
 \]
-Analytically continuing to $\dd\to4$, this is
+Analytically continuing to $d\to4$, this is
 \begin{equation}
 \mathcal I\longrightarrow-2\ii\pi^2
 \left[\frac1{d-4}+\ln\mu+\cdots\right],
