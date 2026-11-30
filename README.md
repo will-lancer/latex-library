@@ -42,6 +42,7 @@ Books and lecture notes typeset in LaTeX. Choose a PDF below to read or download
 
 | Notes | PDF | Edition |
 | --- | --- | --- |
+| Joshua Achiam (OpenAI), *Spinning Up in Deep RL: Introduction to RL* | [PDF](pdfs/spinningup-rl-intro/spinningup-rl-intro.pdf) | [Project](sources/spinningup_rl_intro/README.md) |
 | Jared Kaplan, *Notes on Contemporary Machine Learning for Physicists* | [PDF](pdfs/kaplan-ml/kaplan-ml-jhep-no-exercises.pdf) | JHEP format, 96 pages, without exercises. PDF only. |
 
 ## Finance

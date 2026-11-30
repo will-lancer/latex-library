@@ -7,6 +7,7 @@ stay consistent across scripts that compare editions.
 
 | Book or notes | Source |
 | --- | --- |
+| Achiam, *Spinning Up in Deep RL: Introduction to RL* | [Project](spinningup_rl_intro/README.md) |
 | Atiyah and Macdonald | [Original text](unedited/atiyah-macdonald-commutative-algebra/latex/) · [Edited](atiyah-macdonald-commutative-algebra/latex/) |
 | Banks QFT | [Project](banks_qft/README.md) |
 | Grojnowski, *Introduction to Lie Algebras and their Representations* | [Project](grojnowski_lie_algebras/README.md) |

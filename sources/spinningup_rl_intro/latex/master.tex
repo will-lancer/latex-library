@@ -1,0 +1,139 @@
+\pdfoutput=1
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{jheppub}
+\usepackage{microtype}
+\usepackage[scaled=0.84]{beramono}  % monospace with a bold weight, for Pygments keywords
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{graphicx}
+\usepackage{cancel}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+
+% ------------------------------------------------------------------ colours
+% Taken from the Spinning Up stylesheet (docs/_static/css/modify.css) and the
+% Read the Docs theme it modifies.
+\definecolor{sumediumblue}{HTML}{2E95D3}   % links and admonition title bars
+\definecolor{suwarmgray}{HTML}{EEEDEE}     % admonition bodies
+\definecolor{sucodebg}{HTML}{F8F8F8}       % code block background
+\definecolor{sucodeborder}{HTML}{E1E4E5}   % code block border
+\definecolor{suliteral}{HTML}{E74C3C}      % inline literals
+\definecolor{sulinenobg}{HTML}{F0F0F0}     % line-number gutter
+% Pygments "default" style, used by the Spinning Up docs.
+\definecolor{pygkeyword}{HTML}{008000}
+\definecolor{pygcomment}{HTML}{408080}
+\definecolor{pygstring}{HTML}{BA2121}
+\definecolor{pygnumber}{HTML}{666666}
+% draw.io fills and strokes of the taxonomy figure.
+\definecolor{taxorangefill}{HTML}{FFE6CC}
+\definecolor{taxorangeline}{HTML}{D79B00}
+\definecolor{taxbluefill}{HTML}{DAE8FC}
+\definecolor{taxblueline}{HTML}{6C8EBF}
+
+\hypersetup{hypertexnames=false,colorlinks=true,linkcolor=black,citecolor=black,
+ urlcolor=sumediumblue,
+ pdftitle={Spinning Up in Deep RL: Introduction to RL},pdfauthor={Joshua Achiam},
+ pdfsubject={Key concepts in RL, kinds of RL algorithms, intro to policy optimization}}
+
+% ------------------------------------------------------------------ macros
+% \underE{x \sim P}{f(x)} is the expectation macro of the Spinning Up docs
+% (docs/conf.py). Rows of the subscript are separated with \\. The phantom P
+% keeps a short first row such as a \sim \pi from touching the E.
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\underE}[2]{\operatorname*{\E}_{\begin{subarray}{c}\vphantom{P}#1\end{subarray}}\left[#2\right]}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+% Inline code, as the Read the Docs theme shows it.
+\newcommand{\code}[1]{\texttt{\textcolor{suliteral}{#1}}}
+
+% ------------------------------------------------------------------ admonitions
+% Read the Docs admonitions under the Spinning Up stylesheet: a blue title bar
+% with white text over a warm grey body, square corners. The optional argument
+% takes tcolorbox keys, such as ams align* for a box that holds only an align*.
+\newtcolorbox{admonition}[2][]{enhanced,breakable,sharp corners,boxrule=0pt,
+  colback=suwarmgray,colframe=sumediumblue,coltitle=white,
+  fonttitle=\bfseries\sffamily,title={#2},
+  left=8pt,right=8pt,top=6pt,bottom=6pt,toptitle=3pt,bottomtitle=3pt,
+  before skip=10pt plus 2pt,after skip=10pt plus 2pt,
+  before upper={\setlength{\parskip}{4pt plus 1pt}},#1}
+\newenvironment{shouldknow}{\begin{admonition}{You Should Know}}{\end{admonition}}
+
+% ------------------------------------------------------------------ code blocks
+\lstdefinestyle{pygments}{language=Python,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{pygkeyword}\bfseries,
+  commentstyle=\color{pygcomment}\itshape,
+  stringstyle=\color{pygstring},
+  morekeywords={True,False,None},
+  showstringspaces=false,columns=fullflexible,keepspaces=true,
+  upquote=true,breaklines=false,
+  numberstyle=\ttfamily\footnotesize\color{pygnumber},numbersep=10pt}
+% pycode: a plain code block. pycodenum[<size>]{<first line>}: numbered from
+% <first line>, in \footnotesize unless <size> says otherwise.
+\newtcblisting{pycode}{enhanced,breakable,sharp corners,listing only,
+  colback=sucodebg,colframe=sucodeborder,boxrule=0.6pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,
+  before skip=8pt plus 2pt,after skip=8pt plus 2pt,
+  listing options={style=pygments}}
+\newtcblisting{pycodenum}[2][\footnotesize]{enhanced,breakable,sharp corners,listing only,
+  colback=sucodebg,colframe=sucodeborder,boxrule=0.6pt,
+  left=32pt,right=6pt,top=4pt,bottom=4pt,
+  before skip=8pt plus 2pt,after skip=8pt plus 2pt,
+  overlay={\begin{tcbclipinterior}\fill[sulinenobg] (frame.south west)
+    rectangle ([xshift=26pt]frame.north west);\end{tcbclipinterior}},
+  listing options={style=pygments,basicstyle=\ttfamily#1,numbers=left,firstnumber=#2}}
+
+% ------------------------------------------------------------------ layout
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlist{itemsep=2pt,parsep=0pt,topsep=4pt,partopsep=0pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{6pt plus 2pt minus 2pt}
+\setlength{\jot}{5pt}
+\setlength{\emergencystretch}{2.5em}
+\vfuzz=1pt % a split code block overshoots the page by 0.35pt
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=5000
+\renewcommand\afterProceedingsSpace{\vspace{20pt}}
+\renewcommand\afterTitleSpace{\vspace{14pt}}
+\renewcommand\afterRuleSpace{\vspace{16pt}}
+\renewcommand\afterEmailSpace{\vspace{24pt}}
+\numberwithin{equation}{section}
+
+\title{Spinning Up in Deep RL: Introduction to RL}
+\subheader{The ``Introduction to RL'' part of the Spinning Up documentation}
+\author{Joshua Achiam}
+\affiliation{OpenAI}
+\abstract{OpenAI's Spinning Up is an educational resource on deep reinforcement
+learning. This edition sets its three-part introduction to RL in JHEP format.
+Part~1 lays out the language and notation of the subject, from states and
+policies through value functions and the Bellman equations. Part~2 sorts modern
+RL algorithms by what they learn and how. Part~3 derives the policy gradient,
+shows how to drop and add terms to it without changing its expectation, and
+connects the results to short PyTorch programs. The two optional proofs that
+Part~3 links to appear as appendices. The text follows commit \texttt{038665d}
+of \href{https://github.com/openai/spinningup}{\texttt{openai/spinningup}},
+released under the MIT license.}
+\setcounter{tocdepth}{2}
+
+\begin{document}
+\maketitle
+\raggedbottom
+
+\input{parts/part1}
+\input{parts/part2}
+\input{parts/part3}
+
+\appendix
+\input{parts/extra}
+
+\end{document}

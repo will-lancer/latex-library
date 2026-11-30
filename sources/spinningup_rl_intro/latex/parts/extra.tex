@@ -1,0 +1,134 @@
+% Extra material linked from Part 3 (docs/spinningup/extra_pg_proof1.rst and
+% extra_pg_proof2.rst). Both pages carry the title "Extra Material" online.
+
+\section{Proof for Don't Let the Past Distract You}\label{app:proof1}
+
+In this subsection, we will prove that actions should not be reinforced for rewards obtained in the past.
+
+Expand out $R(\tau)$ in the expression for the \hyperref[sec:simplest-pg]{simplest policy gradient} to obtain:
+\begin{equation}
+\begin{split}
+\nabla_{\theta} J(\pi_{\theta}) &= \underE{\tau \sim \pi_{\theta}}{\sum_{t=0}^{T} \nabla_{\theta} \log \pi_{\theta}(a_t |s_t) R(\tau)} \\
+&= \underE{\tau \sim \pi_{\theta}}{\sum_{t=0}^{T} \nabla_{\theta} \log \pi_{\theta}(a_t |s_t) \sum_{t'=0}^T R(s_{t'}, a_{t'}, s_{t'+1})} \\
+&= \sum_{t=0}^{T} \sum_{t'=0}^T \underE{\tau \sim \pi_{\theta}}{\nabla_{\theta} \log \pi_{\theta}(a_t |s_t) R(s_{t'}, a_{t'}, s_{t'+1})},
+\end{split}
+\end{equation}
+and consider the term
+\begin{equation}
+\underE{\tau \sim \pi_{\theta}}{f(t,t')} = \underE{\tau \sim \pi_{\theta}}{\nabla_{\theta} \log \pi_{\theta}(a_t |s_t) R(s_{t'}, a_{t'}, s_{t'+1})}.
+\end{equation}
+We will show that for the case of $t' < t$ (the reward comes before the action being reinforced), this term is zero. This is a complete proof of the original claim, because after dropping terms with $t' < t$ from the expression, we are left with the reward-to-go form of the policy gradient, as desired:
+\begin{equation}
+\nabla_{\theta} J(\pi_{\theta}) = \underE{\tau \sim \pi_{\theta}}{\sum_{t=0}^{T} \nabla_{\theta} \log \pi_{\theta}(a_t |s_t) \sum_{t'=t}^T R(s_{t'}, a_{t'}, s_{t'+1})}
+\end{equation}
+
+\textbf{1. Using the Marginal Distribution.} To proceed, we have to break down the expectation in $\underE{\tau \sim \pi_{\theta}}{f(t,t')}$. It's an expectation over trajectories, but the expression inside the expectation only deals with a few states and actions: $s_t$, $a_t$, $s_{t'}$, $a_{t'}$, and $s_{t'+1}$. So in computing the expectation, we only need to worry about the \href{https://en.wikipedia.org/wiki/Marginal_distribution}{marginal distribution} over these random variables.
+
+We derive:
+\begin{equation}
+\begin{split}
+\underE{\tau \sim \pi_{\theta}}{f(t,t')} &= \int_{\tau} P(\tau|\pi_{\theta}) f(t,t') \\
+&= \int_{s_t, a_t, s_{t'}, a_{t'}, s_{t'+1}} P(s_t, a_t, s_{t'}, a_{t'}, s_{t'+1} | \pi_{\theta}) f(t,t') \\
+&= \underE{s_t, a_t, s_{t'}, a_{t'}, s_{t'+1} \sim \pi_{\theta}}{f(t,t')}.
+\end{split}
+\end{equation}
+
+\textbf{2. Probability Chain Rule.} Joint distributions can be calculated in terms of conditional and marginal probabilities via \href{https://en.wikipedia.org/wiki/Chain_rule_(probability)}{chain rule of probability}: $P(A,B) = P(B|A) P(A)$. Here, we use this rule to compute
+\begin{equation}
+P(s_t, a_t, s_{t'}, a_{t'}, s_{t'+1} | \pi_{\theta}) = P(s_t, a_t | \pi_{\theta}, s_{t'}, a_{t'}, s_{t'+1}) P(s_{t'}, a_{t'}, s_{t'+1} | \pi_{\theta})
+\end{equation}
+
+\textbf{3. Separating Expectations Over Multiple Random Variables.} If we have an expectation over two random variables $A$ and $B$, we can split it into an inner and outer expectation, where the inner expectation treats the variable from the outer expectation as a constant. Our ability to make this split relies on probability chain rule. Mathematically:
+\begin{equation}
+\begin{split}
+\underE{A,B}{f(A,B)} &= \int_{A,B} P(A,B) f(A,B) \\
+&= \int_{A} \int_B P(B|A) P(A) f(A,B) \\
+&= \int_A P(A) \int_B P(B|A) f(A,B) \\
+&= \int_A P(A) \underE{B}{f(A,B) \middle| A} \\
+&= \underE{A}{\underE{B}{f(A,B) \middle| A} }
+\end{split}
+\end{equation}
+An expectation over $s_t, a_t, s_{t'}, a_{t'}, s_{t'+1}$ can thus be expressed by
+\begin{equation}
+\begin{split}
+\underE{\tau \sim \pi_{\theta}}{f(t,t')} &= \underE{s_t, a_t, s_{t'}, a_{t'}, s_{t'+1} \sim \pi_{\theta}}{f(t,t')} \\
+&= \underE{s_{t'}, a_{t'}, s_{t'+1} \sim \pi_{\theta}}{\underE{s_t, a_t \sim \pi_{\theta}}{f(t,t') \middle| s_{t'}, a_{t'}, s_{t'+1}}}
+\end{split}
+\end{equation}
+
+\textbf{4. Constants Can Be Pulled Outside of Expectations.} If a term inside an expectation is constant with respect to the variable being expected over, it can be pulled outside of the expectation. To give an example, consider again an expectation over two random variables $A$ and $B$, where this time, $f(A,B) = h(A) g(B)$. Then, using the result from before:
+\begin{equation}
+\begin{split}
+\underE{A,B}{f(A,B)} &= \underE{A}{\underE{B}{f(A,B) \middle| A}} \\
+&= \underE{A}{\underE{B}{h(A) g(B) \middle| A}}\\
+&= \underE{A}{h(A) \underE{B}{g(B) \middle| A}}.
+\end{split}
+\end{equation}
+The function in our expectation decomposes this way, allowing us to write:
+\begin{equation}
+\begin{split}
+\underE{\tau \sim \pi_{\theta}}{f(t,t')} &= \underE{s_{t'}, a_{t'}, s_{t'+1} \sim \pi_{\theta}}{\underE{s_t, a_t \sim \pi_{\theta}}{f(t,t') \middle| s_{t'}, a_{t'}, s_{t'+1}}} \\
+&= \underE{s_{t'}, a_{t'}, s_{t'+1} \sim \pi_{\theta}}{\underE{s_t, a_t \sim \pi_{\theta}}{\nabla_{\theta} \log \pi_{\theta}(a_t |s_t) R(s_{t'}, a_{t'}, s_{t'+1}) \middle| s_{t'}, a_{t'}, s_{t'+1}}} \\
+&= \underE{s_{t'}, a_{t'}, s_{t'+1} \sim \pi_{\theta}}{R(s_{t'}, a_{t'}, s_{t'+1}) \underE{s_t, a_t \sim \pi_{\theta}}{\nabla_{\theta} \log \pi_{\theta}(a_t |s_t) \middle| s_{t'}, a_{t'}, s_{t'+1}}}.
+\end{split}
+\end{equation}
+
+\textbf{5. Applying the EGLP Lemma.} The last step in our proof relies on the \hyperref[sec:eglp]{EGLP lemma}. At this point, we will only worry about the innermost expectation,
+\begin{equation}
+\underE{s_t, a_t \sim \pi_{\theta}}{\nabla_{\theta} \log \pi_{\theta}(a_t |s_t) \middle| s_{t'}, a_{t'}, s_{t'+1}} = \int_{s_t, a_t} P(s_t, a_t | \pi_{\theta}, s_{t'}, a_{t'}, s_{t'+1}) \nabla_{\theta} \log \pi_{\theta}(a_t |s_t).
+\end{equation}
+We now have to make a distinction between two cases: $t' < t$, the case where the reward happened before the action, and $t' \geq t$, where it didn't.
+
+\textbf{Case One: Reward Before Action.} If $t' < t$, then the conditional probabilities for actions at $a_t$ come from the policy:
+\begin{equation}
+P(s_t, a_t | \pi_{\theta}, s_{t'}, a_{t'}, s_{t'+1}) = \pi_{\theta}(a_t | s_t) P(s_t | \pi_{\theta}, s_{t'}, a_{t'}, s_{t'+1}),
+\end{equation}
+the innermost expectation can be broken down farther into
+\begin{equation}
+\begin{split}
+&\underE{s_t, a_t \sim \pi_{\theta}}{\nabla_{\theta} \log \pi_{\theta}(a_t |s_t) \middle| s_{t'}, a_{t'}, s_{t'+1}} \\
+&\qquad= \int_{s_t, a_t} P(s_t, a_t | \pi_{\theta}, s_{t'}, a_{t'}, s_{t'+1}) \nabla_{\theta} \log \pi_{\theta}(a_t |s_t) \\
+&\qquad= \int_{s_t} P(s_t | \pi_{\theta}, s_{t'}, a_{t'}, s_{t'+1}) \int_{a_t} \pi_{\theta}(a_t | s_t) \nabla_{\theta} \log \pi_{\theta}(a_t |s_t) \\
+&\qquad= \underE{s_t \sim \pi_{\theta}}{ \underE{a_t \sim \pi_{\theta}}{\nabla_{\theta} \log \pi_{\theta}(a_t |s_t) \middle| s_t } \middle| s_{t'}, a_{t'}, s_{t'+1}}.
+\end{split}
+\end{equation}
+The EGLP lemma says that
+\begin{equation}
+\underE{a_t \sim \pi_{\theta}}{\nabla_{\theta} \log \pi_{\theta}(a_t |s_t) \middle| s_t } = 0,
+\end{equation}
+allowing us to conclude that for $t' < t$, $\underE{\tau \sim \pi_{\theta}}{f(t,t')} = 0$.
+
+\textbf{Case Two: Reward After Action.} What about the $t' \geq t$ case, though? Why doesn't the same logic apply? In this case, the conditional probabilities for $a_t$ can't be broken down the same way, because you're conditioning \textbf{on the future.} Think about it like this: let's say that every day, in the morning, you make a choice between going for a jog and going to work early, and you have a 50-50 chance of each option. If you condition on a future where you went to work early, what are the odds that you went for a jog? Clearly, you didn't. But if you're conditioning on the past---before you made the decision---what are the odds that you will later go for a jog? Now it's back to 50-50.
+
+So in the case where $t' \geq t$, the conditional distribution over actions $a_t$ is \textbf{not} $\pi(a_t|s_t)$, and the EGLP lemma does not apply.
+
+\section{Proof for Using Q-Function in Policy Gradient Formula}\label{app:proof2}
+
+In this section, we will show that
+\begin{equation}
+\nabla_{\theta} J(\pi_{\theta}) = \underE{\tau \sim \pi_{\theta}}{\sum_{t=0}^{T} \left( \nabla_{\theta} \log \pi_{\theta}(a_t |s_t)\right) Q^{\pi_{\theta}}(s_t, a_t)},
+\end{equation}
+for the finite-horizon undiscounted return setting. (An analogous result holds in the infinite-horizon discounted case using basically the same proof.)
+
+The proof of this claim depends on the \href{https://en.wikipedia.org/wiki/Law_of_total_expectation}{law of iterated expectations}. First, let's rewrite the expression for the policy gradient, starting from the reward-to-go form (using the notation $\hat{R}_t = \sum_{t'=t}^T R(s_{t'}, a_{t'}, s_{t'+1})$ to help shorten things):
+\begin{equation}
+\begin{split}
+\nabla_{\theta} J(\pi_{\theta}) &= \underE{\tau \sim \pi_{\theta}}{\sum_{t=0}^{T} \nabla_{\theta} \log \pi_{\theta}(a_t |s_t) \hat{R}_t} \\
+&= \sum_{t=0}^{T} \underE{\tau \sim \pi_{\theta}}{\nabla_{\theta} \log \pi_{\theta}(a_t |s_t) \hat{R}_t}
+\end{split}
+\end{equation}
+Define $\tau_{:t} = (s_0, a_0, \ldots, s_t, a_t)$ as the trajectory up to time $t$, and $\tau_{t:}$ as the remainder of the trajectory after that. By the law of iterated expectations, we can break up the preceding expression into:
+\begin{equation}
+\nabla_{\theta} J(\pi_{\theta}) = \sum_{t=0}^{T} \underE{\tau_{:t} \sim \pi_{\theta}}{ \underE{\tau_{t:} \sim \pi_{\theta}}{ \left. \nabla_{\theta} \log \pi_{\theta}(a_t |s_t) \hat{R}_t \right| \tau_{:t}}}
+\end{equation}
+The grad-log-prob is constant with respect to the inner expectation (because it depends on $s_t$ and $a_t$, which the inner expectation conditions on as fixed in $\tau_{:t}$), so it can be pulled out, leaving:
+\begin{equation}
+\nabla_{\theta} J(\pi_{\theta}) = \sum_{t=0}^{T} \underE{\tau_{:t} \sim \pi_{\theta}}{ \nabla_{\theta} \log \pi_{\theta}(a_t |s_t) \underE{\tau_{t:} \sim \pi_{\theta}}{ \left. \hat{R}_t \right| \tau_{:t}}}
+\end{equation}
+In Markov Decision Processes, the future only depends on the most recent state and action. As a result, the inner expectation---which expects over the future, conditioned on the entirety of the past (everything up to time $t$)---is equal to the same expectation if it only conditioned on the last timestep (just $(s_t,a_t)$):
+\begin{equation}
+\underE{\tau_{t:} \sim \pi_{\theta}}{ \left. \hat{R}_t \right| \tau_{:t}} = \underE{\tau_{t:} \sim \pi_{\theta}}{ \left. \hat{R}_t \right| s_t, a_t},
+\end{equation}
+which is the \emph{definition} of $Q^{\pi_{\theta}}(s_t, a_t)$: the expected return, starting from state $s_t$ and action $a_t$, when acting on-policy for the rest of the trajectory.
+
+The result follows immediately.

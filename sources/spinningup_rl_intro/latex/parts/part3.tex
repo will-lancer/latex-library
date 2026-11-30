@@ -1,0 +1,367 @@
+% Part 3: Intro to Policy Optimization (docs/spinningup/rl_intro3.rst)
+\section{Intro to Policy Optimization}\label{sec:part3}
+
+In this section, we'll discuss the mathematical foundations of policy optimization algorithms, and connect the material to sample code. We will cover three key results in the theory of \textbf{policy gradients}:
+\begin{itemize}
+\item \hyperref[sec:simplest-pg]{the simplest equation} describing the gradient of policy performance with respect to policy parameters,
+\item a rule which allows us to \hyperref[sec:past]{drop useless terms} from that expression,
+\item and a rule which allows us to \hyperref[sec:baselines]{add useful terms} to that expression.
+\end{itemize}
+In the end, we'll tie those results together and describe the advantage-based expression for the policy gradient---the version we use in our \href{https://spinningup.openai.com/en/latest/algorithms/vpg.html}{Vanilla Policy Gradient} implementation.
+
+\subsection{Deriving the Simplest Policy Gradient}\label{sec:simplest-pg}
+
+Here, we consider the case of a stochastic, parameterized policy, $\pi_{\theta}$. We aim to maximize the expected return $J(\pi_{\theta}) = \underE{\tau \sim \pi_{\theta}}{R(\tau)}$. For the purposes of this derivation, we'll take $R(\tau)$ to give the \hyperref[sec:reward-return]{finite-horizon undiscounted return}, but the derivation for the infinite-horizon discounted return setting is almost identical.
+
+We would like to optimize the policy by gradient ascent, eg
+\begin{equation}
+\theta_{k+1} = \theta_k + \alpha \left. \nabla_{\theta} J(\pi_{\theta}) \right|_{\theta_k}.
+\end{equation}
+The gradient of policy performance, $\nabla_{\theta} J(\pi_{\theta})$, is called the \textbf{policy gradient}, and algorithms that optimize the policy this way are called \textbf{policy gradient algorithms.} (Examples include Vanilla Policy Gradient and TRPO. PPO is often referred to as a policy gradient algorithm, though this is slightly inaccurate.)
+
+To actually use this algorithm, we need an expression for the policy gradient which we can numerically compute. This involves two steps: 1) deriving the analytical gradient of policy performance, which turns out to have the form of an expected value, and then 2) forming a sample estimate of that expected value, which can be computed with data from a finite number of agent-environment interaction steps.
+
+In this subsection, we'll find the simplest form of that expression. In later subsections, we'll show how to improve on the simplest form to get the version we actually use in standard policy gradient implementations.
+
+We'll begin by laying out a few facts which are useful for deriving the analytical gradient.
+
+\textbf{1. Probability of a Trajectory.} The probability of a trajectory $\tau = (s_0, a_0, \ldots, s_{T+1})$ given that actions come from $\pi_{\theta}$ is
+\begin{equation}
+P(\tau|\theta) = \rho_0 (s_0) \prod_{t=0}^{T} P(s_{t+1}|s_t, a_t) \pi_{\theta}(a_t |s_t).
+\end{equation}
+
+\textbf{2. The Log-Derivative Trick.} The log-derivative trick is based on a simple rule from calculus: the derivative of $\log x$ with respect to $x$ is $1/x$. When rearranged and combined with chain rule, we get:
+\begin{equation}
+\nabla_{\theta} P(\tau | \theta) = P(\tau | \theta) \nabla_{\theta} \log P(\tau | \theta).
+\end{equation}
+
+\textbf{3. Log-Probability of a Trajectory.} The log-prob of a trajectory is just
+\begin{equation}
+\log P(\tau|\theta) = \log \rho_0 (s_0) + \sum_{t=0}^{T} \left( \log P(s_{t+1}|s_t, a_t) + \log \pi_{\theta}(a_t |s_t)\right).
+\end{equation}
+
+\textbf{4. Gradients of Environment Functions.} The environment has no dependence on $\theta$, so gradients of $\rho_0(s_0)$, $P(s_{t+1}|s_t, a_t)$, and $R(\tau)$ are zero.
+
+\textbf{5. Grad-Log-Prob of a Trajectory.} The gradient of the log-prob of a trajectory is thus
+\begin{equation}
+\begin{split}
+\nabla_{\theta} \log P(\tau | \theta) &= \cancel{\nabla_{\theta} \log \rho_0 (s_0)} + \sum_{t=0}^{T} \left( \cancel{\nabla_{\theta} \log P(s_{t+1}|s_t, a_t)} + \nabla_{\theta} \log \pi_{\theta}(a_t |s_t)\right) \\
+&= \sum_{t=0}^{T} \nabla_{\theta} \log \pi_{\theta}(a_t |s_t).
+\end{split}
+\end{equation}
+
+Putting it all together, we derive the following:
+
+\begin{admonition}[ams align*]{Derivation for Basic Policy Gradient}
+\nabla_{\theta} J(\pi_{\theta}) &= \nabla_{\theta} \underE{\tau \sim \pi_{\theta}}{R(\tau)} & \\
+&= \nabla_{\theta} \int_{\tau} P(\tau|\theta) R(\tau) & & \text{Expand expectation} \\
+&= \int_{\tau} \nabla_{\theta} P(\tau|\theta) R(\tau) & & \text{Bring gradient under integral} \\
+&= \int_{\tau} P(\tau|\theta) \nabla_{\theta} \log P(\tau|\theta) R(\tau) & & \text{Log-derivative trick} \\
+&= \underE{\tau \sim \pi_{\theta}}{\nabla_{\theta} \log P(\tau|\theta) R(\tau)} & & \text{Return to expectation form} \\
+\therefore \nabla_{\theta} J(\pi_{\theta}) &= \underE{\tau \sim \pi_{\theta}}{\sum_{t=0}^{T} \nabla_{\theta} \log \pi_{\theta}(a_t |s_t) R(\tau)} & & \text{Expression for grad-log-prob}
+\end{admonition}
+
+This is an expectation, which means that we can estimate it with a sample mean. If we collect a set of trajectories $\mathcal{D} = \{\tau_i\}_{i=1,\ldots,N}$ where each trajectory is obtained by letting the agent act in the environment using the policy $\pi_{\theta}$, the policy gradient can be estimated with
+\begin{equation}
+\hat{g} = \frac{1}{|\mathcal{D}|} \sum_{\tau \in \mathcal{D}} \sum_{t=0}^{T} \nabla_{\theta} \log \pi_{\theta}(a_t |s_t) R(\tau),
+\end{equation}
+where $|\mathcal{D}|$ is the number of trajectories in $\mathcal{D}$ (here, $N$).
+
+This last expression is the simplest version of the computable expression we desired. Assuming that we have represented our policy in a way which allows us to calculate $\nabla_{\theta} \log \pi_{\theta}(a|s)$, and if we are able to run the policy in the environment to collect the trajectory dataset, we can compute the policy gradient and take an update step.
+
+\subsection{Implementing the Simplest Policy Gradient}
+
+We give a short PyTorch implementation of this simple version of the policy gradient algorithm in \code{spinup/examples/pytorch/pg\_math/1\_simple\_pg.py}. (It can also be viewed \href{https://github.com/openai/spinningup/blob/master/spinup/examples/pytorch/pg_math/1_simple_pg.py}{on github}.) It is only 128 lines long, so we highly recommend reading through it in depth. While we won't go through the entirety of the code here, we'll highlight and explain a few important pieces.
+
+\begin{shouldknow}
+This section was previously written with a Tensorflow example. The old Tensorflow section can be found \href{https://spinningup.openai.com/en/latest/spinningup/extra_tf_pg_implementation.html\#implementing-the-simplest-policy-gradient}{here}.
+\end{shouldknow}
+
+\textbf{1. Making the Policy Network.}
+\begin{pycodenum}{30}
+# make core of policy network
+logits_net = mlp(sizes=[obs_dim]+hidden_sizes+[n_acts])
+
+# make function to compute action distribution
+def get_policy(obs):
+    logits = logits_net(obs)
+    return Categorical(logits=logits)
+
+# make action selection function (outputs int actions, sampled from policy)
+def get_action(obs):
+    return get_policy(obs).sample().item()
+\end{pycodenum}
+This block builds modules and functions for using a feedforward neural network categorical policy. (See the \hyperref[sec:stochastic-policies]{Stochastic Policies} section in Part~1 for a refresher.) The output from the \code{logits\_net} module can be used to construct log-probabilities and probabilities for actions, and the \code{get\_action} function samples actions based on probabilities computed from the logits. (Note: this particular \code{get\_action} function assumes that there will only be one \code{obs} provided, and therefore only one integer action output. That's why it uses \code{.item()}, which is used to \href{https://pytorch.org/docs/stable/tensors.html\#torch.Tensor.item}{get the contents of a Tensor with only one element}.)
+
+A lot of work in this example is getting done by the \code{Categorical} object on L36. This is a PyTorch \code{Distribution} object that wraps up some mathematical functions associated with probability distributions. In particular, it has a method for sampling from the distribution (which we use on L40) and a method for computing log probabilities of given samples (which we use later). Since PyTorch distributions are really useful for RL, check out \href{https://pytorch.org/docs/stable/distributions.html}{their documentation} to get a feel for how they work.
+
+\begin{shouldknow}
+Friendly reminder! When we talk about a categorical distribution having ``logits,'' what we mean is that the probabilities for each outcome are given by the Softmax function of the logits. That is, the probability for action $j$ under a categorical distribution with logits $x_j$ is:
+\begin{equation}
+p_j = \frac{\exp(x_j)}{\sum_{i} \exp(x_i)}
+\end{equation}
+\end{shouldknow}
+
+\textbf{2. Making the Loss Function.}
+\begin{pycodenum}{42}
+# make loss function whose gradient, for the right data, is policy gradient
+def compute_loss(obs, act, weights):
+    logp = get_policy(obs).log_prob(act)
+    return -(logp * weights).mean()
+\end{pycodenum}
+In this block, we build a ``loss'' function for the policy gradient algorithm. When the right data is plugged in, the gradient of this loss is equal to the policy gradient. The right data means a set of (state, action, weight) tuples collected while acting according to the current policy, where the weight for a state-action pair is the return from the episode to which it belongs. (Although as we will show in later subsections, there are other values you can plug in for the weight which also work correctly.)
+
+\begin{shouldknow}
+Even though we describe this as a loss function, it is \textbf{not} a loss function in the typical sense from supervised learning. There are two main differences from standard loss functions.
+
+\textbf{1. The data distribution depends on the parameters.} A loss function is usually defined on a fixed data distribution which is independent of the parameters we aim to optimize. Not so here, where the data must be sampled on the most recent policy.
+
+\textbf{2. It doesn't measure performance.} A loss function usually evaluates the performance metric that we care about. Here, we care about expected return, $J(\pi_{\theta})$, but our ``loss'' function does not approximate this at all, even in expectation. This ``loss'' function is only useful to us because, when evaluated at the current parameters, with data generated by the current parameters, it has the negative gradient of performance.
+
+But after that first step of gradient descent, there is no more connection to performance. This means that minimizing this ``loss'' function, for a given batch of data, has \emph{no} guarantee whatsoever of improving expected return. You can send this loss to $-\infty$ and policy performance could crater; in fact, it usually will. Sometimes a deep RL researcher might describe this outcome as the policy ``overfitting'' to a batch of data. This is descriptive, but should not be taken literally because it does not refer to generalization error.
+
+We raise this point because it is common for ML practitioners to interpret a loss function as a useful signal during training---``if the loss goes down, all is well.'' In policy gradients, this intuition is wrong, and you should only care about average return. The loss function means nothing.
+\end{shouldknow}
+
+\begin{shouldknow}
+The approach used here to make the \code{logp} tensor---calling the \code{log\_prob} method of a PyTorch \code{Categorical} object---may require some modification to work with other kinds of distribution objects.
+
+For example, if you are using a \href{https://pytorch.org/docs/stable/distributions.html\#normal}{Normal distribution} (for a diagonal Gaussian policy), the output from calling \code{policy.log\_prob(act)} will give you a Tensor containing separate log probabilities for each component of each vector-valued action. That is to say, you put in a Tensor of shape \code{(batch, act\_dim)}, and get out a Tensor of shape \code{(batch, act\_dim)}, when what you need for making an RL loss is a Tensor of shape \code{(batch,)}. In that case, you would sum up the log probabilities of the action components to get the log probabilities of the actions. That is, you would compute:
+\begin{pycode}
+logp = get_policy(obs).log_prob(act).sum(axis=-1)
+\end{pycode}
+\end{shouldknow}
+
+\textbf{3. Running One Epoch of Training.}
+\begin{pycodenum}[\fontsize{7.6}{9.4}\selectfont]{50}
+# for training policy
+def train_one_epoch():
+    # make some empty lists for logging.
+    batch_obs = []          # for observations
+    batch_acts = []         # for actions
+    batch_weights = []      # for R(tau) weighting in policy gradient
+    batch_rets = []         # for measuring episode returns
+    batch_lens = []         # for measuring episode lengths
+
+    # reset episode-specific variables
+    obs = env.reset()       # first obs comes from starting distribution
+    done = False            # signal from environment that episode is over
+    ep_rews = []            # list for rewards accrued throughout ep
+
+    # render first episode of each epoch
+    finished_rendering_this_epoch = False
+
+    # collect experience by acting in the environment with current policy
+    while True:
+
+        # rendering
+        if (not finished_rendering_this_epoch) and render:
+            env.render()
+
+        # save obs
+        batch_obs.append(obs.copy())
+
+        # act in the environment
+        act = get_action(torch.as_tensor(obs, dtype=torch.float32))
+        obs, rew, done, _ = env.step(act)
+
+        # save action, reward
+        batch_acts.append(act)
+        ep_rews.append(rew)
+
+        if done:
+            # if episode is over, record info about episode
+            ep_ret, ep_len = sum(ep_rews), len(ep_rews)
+            batch_rets.append(ep_ret)
+            batch_lens.append(ep_len)
+
+            # the weight for each logprob(a|s) is R(tau)
+            batch_weights += [ep_ret] * ep_len
+
+            # reset episode-specific variables
+            obs, done, ep_rews = env.reset(), False, []
+
+            # won't render again this epoch
+            finished_rendering_this_epoch = True
+
+            # end experience loop if we have enough of it
+            if len(batch_obs) > batch_size:
+                break
+
+    # take a single policy gradient update step
+    optimizer.zero_grad()
+    batch_loss = compute_loss(obs=torch.as_tensor(batch_obs, dtype=torch.float32),
+                              act=torch.as_tensor(batch_acts, dtype=torch.int32),
+                              weights=torch.as_tensor(batch_weights, dtype=torch.float32)
+                              )
+    batch_loss.backward()
+    optimizer.step()
+    return batch_loss, batch_rets, batch_lens
+\end{pycodenum}
+The \code{train\_one\_epoch()} function runs one ``epoch'' of policy gradient, which we define to be
+\begin{enumerate}[label=\arabic*),leftmargin=*]
+\item the experience collection step (L67--102), where the agent acts for some number of episodes in the environment using the most recent policy, followed by
+\item a single policy gradient update step (L104--111).
+\end{enumerate}
+The main loop of the algorithm just repeatedly calls \code{train\_one\_epoch()}.
+
+\begin{shouldknow}
+If you aren't already familiar with optimization in PyTorch, observe the pattern for taking one gradient descent step as shown in lines 104--111. First, clear the gradient buffers. Then, compute the loss function. Then, compute a backward pass on the loss function; this accumulates fresh gradients into the gradient buffers. Finally, take a step with the optimizer.
+\end{shouldknow}
+
+\subsection{Expected Grad-Log-Prob Lemma}\label{sec:eglp}
+
+In this subsection, we will derive an intermediate result which is extensively used throughout the theory of policy gradients. We will call it the Expected Grad-Log-Prob (EGLP) lemma.\footnote{The author of this article is not aware of this lemma being given a standard name anywhere in the literature. But given how often it comes up, it seems pretty worthwhile to give it some kind of name for ease of reference.}
+
+\textbf{EGLP Lemma.} Suppose that $P_{\theta}$ is a parameterized probability distribution over a random variable, $x$. Then:
+\begin{equation}
+\underE{x \sim P_{\theta}}{\nabla_{\theta} \log P_{\theta}(x)} = 0.
+\end{equation}
+
+\begin{admonition}{Proof}
+Recall that all probability distributions are \emph{normalized}:
+\begin{equation}
+\int_x P_{\theta}(x) = 1.
+\end{equation}
+Take the gradient of both sides of the normalization condition:
+\begin{equation}
+\nabla_{\theta} \int_x P_{\theta}(x) = \nabla_{\theta} 1 = 0.
+\end{equation}
+Use the log derivative trick to get:
+\begin{equation}
+\begin{split}
+0 &= \nabla_{\theta} \int_x P_{\theta}(x) \\
+&= \int_x \nabla_{\theta} P_{\theta}(x) \\
+&= \int_x P_{\theta}(x) \nabla_{\theta} \log P_{\theta}(x) \\
+\therefore 0 &= \underE{x \sim P_{\theta}}{\nabla_{\theta} \log P_{\theta}(x)}.
+\end{split}
+\end{equation}
+\end{admonition}
+
+\subsection{Don't Let the Past Distract You}\label{sec:past}
+
+Examine our most recent expression for the policy gradient:
+\begin{equation}
+\nabla_{\theta} J(\pi_{\theta}) = \underE{\tau \sim \pi_{\theta}}{\sum_{t=0}^{T} \nabla_{\theta} \log \pi_{\theta}(a_t |s_t) R(\tau)}.
+\end{equation}
+Taking a step with this gradient pushes up the log-probabilities of each action in proportion to $R(\tau)$, the sum of \emph{all rewards ever obtained}. But this doesn't make much sense.
+
+Agents should really only reinforce actions on the basis of their \emph{consequences}. Rewards obtained before taking an action have no bearing on how good that action was: only rewards that come \emph{after}.
+
+It turns out that this intuition shows up in the math, and we can show that the policy gradient can also be expressed by
+\begin{equation}
+\nabla_{\theta} J(\pi_{\theta}) = \underE{\tau \sim \pi_{\theta}}{\sum_{t=0}^{T} \nabla_{\theta} \log \pi_{\theta}(a_t |s_t) \sum_{t'=t}^T R(s_{t'}, a_{t'}, s_{t'+1})}.
+\end{equation}
+In this form, actions are only reinforced based on rewards obtained after they are taken.
+
+We'll call this form the ``reward-to-go policy gradient,'' because the sum of rewards after a point in a trajectory,
+\begin{equation}
+\hat{R}_t \doteq \sum_{t'=t}^T R(s_{t'}, a_{t'}, s_{t'+1}),
+\end{equation}
+is called the \textbf{reward-to-go} from that point, and this policy gradient expression depends on the reward-to-go from state-action pairs.
+
+\begin{shouldknow}
+\textbf{But how is this better?} A key problem with policy gradients is how many sample trajectories are needed to get a low-variance sample estimate for them. The formula we started with included terms for reinforcing actions proportional to past rewards, all of which had zero mean, but nonzero variance: as a result, they would just add noise to sample estimates of the policy gradient. By removing them, we reduce the number of sample trajectories needed.
+\end{shouldknow}
+
+An (optional) proof of this claim can be found in appendix~\ref{app:proof1}, and it ultimately depends on the EGLP lemma.
+
+\subsection{Implementing Reward-to-Go Policy Gradient}
+
+We give a short PyTorch implementation of the reward-to-go policy gradient in \code{spinup/examples/pytorch/pg\_math/2\_rtg\_pg.py}. (It can also be viewed \href{https://github.com/openai/spinningup/blob/master/spinup/examples/pytorch/pg_math/2_rtg_pg.py}{on github}.)
+
+The only thing that has changed from \code{1\_simple\_pg.py} is that we now use different weights in the loss function. The code modification is very slight: we add a new function, and change two other lines. The new function is:
+\begin{pycodenum}{17}
+def reward_to_go(rews):
+    n = len(rews)
+    rtgs = np.zeros_like(rews)
+    for i in reversed(range(n)):
+        rtgs[i] = rews[i] + (rtgs[i+1] if i+1 < n else 0)
+    return rtgs
+\end{pycodenum}
+And then we tweak the old L91--92 from:
+\begin{pycodenum}{91}
+                # the weight for each logprob(a|s) is R(tau)
+                batch_weights += [ep_ret] * ep_len
+\end{pycodenum}
+to:
+\begin{pycodenum}{98}
+                # the weight for each logprob(a_t|s_t) is reward-to-go from t
+                batch_weights += list(reward_to_go(ep_rews))
+\end{pycodenum}
+
+\begin{shouldknow}
+This section was previously written with a Tensorflow example. The old Tensorflow section can be found \href{https://spinningup.openai.com/en/latest/spinningup/extra_tf_pg_implementation.html\#implementing-reward-to-go-policy-gradient}{here}.
+\end{shouldknow}
+
+\subsection{Baselines in Policy Gradients}\label{sec:baselines}
+
+An immediate consequence of the EGLP lemma is that for any function $b$ which only depends on state,
+\begin{equation}
+\underE{a_t \sim \pi_{\theta}}{\nabla_{\theta} \log \pi_{\theta}(a_t|s_t) b(s_t)} = 0.
+\end{equation}
+This allows us to add or subtract any number of terms like this from our expression for the policy gradient, without changing it in expectation:
+\begin{equation}
+\nabla_{\theta} J(\pi_{\theta}) = \underE{\tau \sim \pi_{\theta}}{\sum_{t=0}^{T} \nabla_{\theta} \log \pi_{\theta}(a_t |s_t) \left(\sum_{t'=t}^T R(s_{t'}, a_{t'}, s_{t'+1}) - b(s_t)\right)}.
+\end{equation}
+Any function $b$ used in this way is called a \textbf{baseline}.
+
+The most common choice of baseline is the \hyperref[sec:value-functions]{on-policy value function} $V^{\pi}(s_t)$. Recall that this is the average return an agent gets if it starts in state $s_t$ and then acts according to policy $\pi$ for the rest of its life.
+
+Empirically, the choice $b(s_t) = V^{\pi}(s_t)$ has the desirable effect of reducing variance in the sample estimate for the policy gradient. This results in faster and more stable policy learning. It is also appealing from a conceptual angle: it encodes the intuition that if an agent gets what it expected, it should ``feel'' neutral about it.
+
+\begin{shouldknow}
+In practice, $V^{\pi}(s_t)$ cannot be computed exactly, so it has to be approximated. This is usually done with a neural network, $V_{\phi}(s_t)$, which is updated concurrently with the policy (so that the value network always approximates the value function of the most recent policy).
+
+The simplest method for learning $V_{\phi}$, used in most implementations of policy optimization algorithms (including VPG, TRPO, PPO, and A2C), is to minimize a mean-squared-error objective:
+\begin{equation}
+\phi_k = \argmin_{\phi} \underE{s_t, \hat{R}_t \sim \pi_k}{\left( V_{\phi}(s_t) - \hat{R}_t \right)^2},
+\end{equation}
+where $\pi_k$ is the policy at epoch $k$. This is done with one or more steps of gradient descent, starting from the previous value parameters $\phi_{k-1}$.
+\end{shouldknow}
+
+\subsection{Other Forms of the Policy Gradient}
+
+What we have seen so far is that the policy gradient has the general form
+\begin{equation}
+\nabla_{\theta} J(\pi_{\theta}) = \underE{\tau \sim \pi_{\theta}}{\sum_{t=0}^{T} \nabla_{\theta} \log \pi_{\theta}(a_t |s_t) \Phi_t},
+\end{equation}
+where $\Phi_t$ could be any of
+\begin{equation}
+\Phi_t = R(\tau),
+\end{equation}
+or
+\begin{equation}
+\Phi_t = \sum_{t'=t}^T R(s_{t'}, a_{t'}, s_{t'+1}),
+\end{equation}
+or
+\begin{equation}
+\Phi_t = \sum_{t'=t}^T R(s_{t'}, a_{t'}, s_{t'+1}) - b(s_t).
+\end{equation}
+All of these choices lead to the same expected value for the policy gradient, despite having different variances. It turns out that there are two more valid choices of weights $\Phi_t$ which are important to know.
+
+\textbf{1. On-Policy Action-Value Function.} The choice
+\begin{equation}
+\Phi_t = Q^{\pi_{\theta}}(s_t, a_t)
+\end{equation}
+is also valid. See appendix~\ref{app:proof2} for an (optional) proof of this claim.
+
+\textbf{2. The Advantage Function.} Recall that the \hyperref[sec:advantage]{advantage of an action}, defined by $A^{\pi}(s_t,a_t) = Q^{\pi}(s_t,a_t) - V^{\pi}(s_t)$, describes how much better or worse it is than other actions on average (relative to the current policy). This choice,
+\begin{equation}
+\Phi_t = A^{\pi_{\theta}}(s_t, a_t)
+\end{equation}
+is also valid. The proof is that it's equivalent to using $\Phi_t = Q^{\pi_{\theta}}(s_t, a_t)$ and then using a value function baseline, which we are always free to do.
+
+\begin{shouldknow}
+The formulation of policy gradients with advantage functions is extremely common, and there are many different ways of estimating the advantage function used by different algorithms.
+\end{shouldknow}
+
+\begin{shouldknow}
+For a more detailed treatment of this topic, you should read the paper on \href{https://arxiv.org/abs/1506.02438}{Generalized Advantage Estimation} (GAE), which goes into depth about different choices of $\Phi_t$ in the background sections.
+
+That paper then goes on to describe GAE, a method for approximating the advantage function in policy optimization algorithms which enjoys widespread use. For instance, Spinning Up's implementations of VPG, TRPO, and PPO make use of it. As a result, we strongly advise you to study it.
+\end{shouldknow}
+
+\subsection{Recap}
+
+In this chapter, we described the basic theory of policy gradient methods and connected some of the early results to code examples. The interested student should continue from here by studying how the later results (value function baselines and the advantage formulation of policy gradients) translate into Spinning Up's implementation of \href{https://spinningup.openai.com/en/latest/algorithms/vpg.html}{Vanilla Policy Gradient}.
