@@ -8,16 +8,16 @@ The inherited Author and Subject Index entries reproduce Weinberg's **printed-so
 
 | Chapter | Title | Source printed pages | Live chapter pages | W exercises | W solutions | S exercises | S solutions | References |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|
-| 24 | Historical Introduction | 1–24 | 7–28 / 11–32 | 24 / 28 | 25 / 29 | 27 / 31 | 27 / 31 | 27 / 31 |
-| 25 | Supersymmetry Algebras | 25–54 | 29–73 / 33–77 | 54 / 58 | 54 / 58 | 56 / 60 | 62 / 66 | 73 / 77 |
-| 26 | Supersymmetric Field Theories | 55–112 | 74–144 / 78–148 | 124 / 128 | 125 / 129 | 128 / 132 | 134 / 138 | 143 / 147 |
-| 27 | Supersymmetric Gauge Theories | 113–178 | 145–224 / 149–228 | 199 / 203 | 200 / 204 | 204 / 208 | 210 / 214 | 222 / 226 |
-| 28 | Supersymmetric Versions of the Standard Model | 179–247 | 225–308 / 229–312 | 276 / 280 | 277 / 281 | 280 / 284 | 287 / 291 | 302 / 306 |
-| 29 | Beyond Perturbation Theory | 248–306 | 309–383 / 313–387 | 358 / 362 | 358 / 362 | 360 / 364 | 367 / 371 | 382 / 386 |
-| 30 | Supergraphs | 307–317 | 384–407 / 388–411 | 391 / 395 | 392 / 396 | 393 / 397 | 397 / 401 | 407 / 411 |
-| 31 | Supergravity | 318–381 | 408–484 / 412–488 | 461 / 465 | 462 / 466 | 466 / 470 | 471 / 475 | 482 / 486 |
-| 32 | Supersymmetry Algebras in Higher Dimensions | 382–410 | 485–528 / 489–532 | 506 / 510 | 506 / 510 | 510 / 514 | 515 / 519 | 527 / 531 |
+| 24 | Historical Introduction | 1–24 | 8–29 / 12–33 | 25 / 29 | 26 / 30 | 28 / 32 | 28 / 32 | 28 / 32 |
+| 25 | Supersymmetry Algebras | 25–54 | 30–74 / 34–78 | 55 / 59 | 55 / 59 | 57 / 61 | 63 / 67 | 74 / 78 |
+| 26 | Supersymmetric Field Theories | 55–112 | 75–145 / 79–149 | 125 / 129 | 126 / 130 | 129 / 133 | 135 / 139 | 144 / 148 |
+| 27 | Supersymmetric Gauge Theories | 113–178 | 146–225 / 150–229 | 200 / 204 | 201 / 205 | 205 / 209 | 211 / 215 | 223 / 227 |
+| 28 | Supersymmetric Versions of the Standard Model | 179–247 | 226–309 / 230–313 | 277 / 281 | 278 / 282 | 281 / 285 | 288 / 292 | 303 / 307 |
+| 29 | Beyond Perturbation Theory | 248–306 | 310–384 / 314–388 | 359 / 363 | 359 / 363 | 361 / 365 | 368 / 372 | 383 / 387 |
+| 30 | Supergraphs | 307–317 | 385–408 / 389–412 | 392 / 396 | 393 / 397 | 394 / 398 | 398 / 402 | 408 / 412 |
+| 31 | Supergravity | 318–381 | 409–485 / 413–489 | 462 / 466 | 463 / 467 | 467 / 471 | 472 / 476 | 483 / 487 |
+| 32 | Supersymmetry Algebras in Higher Dimensions | 382–410 | 486–529 / 490–533 | 507 / 511 | 507 / 511 | 511 / 515 | 516 / 520 | 528 / 532 |
 
-Live inherited-index starts: Author Index p. 529 / PDF 533; Subject Index p. 534 / PDF 538.
+Live inherited-index starts: Author Index p. 530 / PDF 534; Subject Index p. 535 / PDF 539.
 
-Completed PDF page count: 541.
+Completed PDF page count: 542.
