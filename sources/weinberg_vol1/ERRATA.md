@@ -91,3 +91,29 @@ made silently and that are recorded here for the first time.
 | 12.2–12.5 | (12.2.13) `u(p,\sigma)`; `\eta^{\mu\nu}` in the counterterm after (12.2.18); Λ in (12.4.3), (12.4.4); `\partial\mathcal G` in (12.4.8); single index in (12.5.7), (12.5.8); Zimmermann; “may therefore be violated.” |
 | 13.2–13.5 | Pole `v_m\cdot q`; bound `E_T`; (13.5.8) `G^\nu(p',p+q)`; `M^{ik}` after (13.5.13); index order in (13.4.2). |
 | 14.1, 14.3 | (14.1.33) `n/(2j+1)`; Fig. 14.2 caption “intermediate”; “so that they.” |
+
+## 2026-12-01 reference-list check
+
+Every journal citation in the chapter reference lists was looked up in
+Crossref. *Physical Review*, *Physical Review Letters* and *Reviews of Modern
+Physics* citations were resolved directly from their DOIs. A citation was
+changed only when the DOI record's authors and title match the citing text
+and differ from it in volume, page or year.
+
+| Location | Correction |
+|---|---|
+| Chapter 1 refs. | Marshak–Bethe *Phys. Rev.* **77**, 506 → **72**, 506 (1947); Serber *Phys. Rev.* **43**, 49 → **48**, 49 (1935); Jordan–Klein *Z. f. Phys.* **45**, 751 (1929) → (1927); Breit *Phys. Rev.* **71**, 984 → **72**, 984 (1947). |
+| Chapter 5 refs. | Burgoyne *Nuovo Cimento* **8**, 807 → 607 (1958). |
+| Chapter 9 refs. | Laidlaw–DeWitt *Phys. Rev.* **D3**, 1375 (1970) → (1971). |
+| Chapter 10 refs. | “M. J. Vaughan” → “M. T. Vaughn,” and *Phys. Rev.* **1254**, 1258 → **124**, 1258 (1961). |
+| Chapter 11 refs. | Suura–Wichmann *Phys. Rev.* **105**, 1930 (1967) → (1957). |
+| Chapter 12 refs. | Weinberg *Phys. Rev.* **118**, 838 (1959) → (1960); Sakata–Umezawa–Kamefuchi *Prog. Theor. Phys.* **7**, 327 → 377 (1952). |
+| Chapter 13 refs. | Weinberg *Phys. Rev.* **140**, B515 → B516 (1965). |
+| 10.4 | “Greens function(s)” → “Green's function(s)” twice, the spelling used everywhere else. |
+
+Left as printed because the intended paper cannot be identified from the
+citation alone: Pauli, *Z. f. Phys.* **37**, 263 (1926) in Chapter 1 Ref. 19
+(that page begins a Heisenberg–Jordan paper); Koba–Tomonaga,
+*Prog. Theor. Phys.* **3/3**, 290 (1948); and the year of the Faddeev
+translation in *Theor. Math. Phys.* **1**, 1. Bethe–Salpeter, *Phys. Rev.*
+**82**, 309 (1951), is the APS meeting abstract, which has no DOI of its own.

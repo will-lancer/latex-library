@@ -32,6 +32,50 @@ CHECKS = {
         "a unconventional renormalization point",
         "an unconventional renormalization point",
     ),
+    "latex/chapters/chapter10/sec104.tex": (
+        "momentum space Greens functions",
+        "momentum space Green's functions",
+        "consider the Greens function for an electric current",
+        "consider the Green's function for an electric current",
+    ),
+    "latex/chapters/chapter01/backmatter.tex": (
+        r"\emph{Phys. Rev.} \textbf{77}, 506",
+        r"\emph{Phys. Rev.} \textbf{72}, 506",
+        r"\emph{Phys. Rev.} \textbf{43}, 49",
+        r"\emph{Phys. Rev.} \textbf{48}, 49",
+        r"\textbf{45}, 751 (1929)",
+        r"\textbf{45}, 751 (1927)",
+        r"\textbf{71}, 984",
+        r"\textbf{72}, 984",
+    ),
+    "latex/chapters/chapter05/backmatter.tex": (
+        r"\textbf{8}, 807 (1958)",
+        r"\textbf{8}, 607 (1958)",
+    ),
+    "latex/chapters/chapter09/backmatter.tex": (
+        "1375 (1970)",
+        "1375 (1971)",
+    ),
+    "latex/chapters/chapter10/backmatter.tex": (
+        "M. J. Vaughan",
+        "M. T. Vaughn",
+        r"\textbf{1254}, 1258",
+        r"\textbf{124}, 1258",
+    ),
+    "latex/chapters/chapter11/backmatter.tex": (
+        "1930 (1967)",
+        "1930 (1957)",
+    ),
+    "latex/chapters/chapter12/backmatter.tex": (
+        r"\textbf{118}, 838 (1959)",
+        r"\textbf{118}, 838 (1960)",
+        r"\textbf{7}, 327 (1952)",
+        r"\textbf{7}, 377 (1952)",
+    ),
+    "latex/chapters/chapter13/backmatter.tex": (
+        r"\textbf{140}, B515",
+        r"\textbf{140}, B516",
+    ),
 }
 
 

@@ -20,3 +20,10 @@ The canonical tree was proofread page by page against the scanned book. Every
 correction listed in the 2026-12-01 section of `../weinberg_vol1/ERRATA.md` is
 applied to the matching chapter files here and to the Weinberg problem
 statements in `latex/exercises/chapterNN/weinberg-exercises.tex`.
+
+## 2026-12-01 reference-list check
+
+The reference-list corrections and the Section 10.4 spelling fix in the
+section of the same name in `../weinberg_vol1/ERRATA.md` are applied to the
+matching chapter files here. No problem statement or solution changed.
+`audit_errata.py` checks every one of them in both editions.
