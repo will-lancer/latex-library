@@ -27,3 +27,14 @@ The reference-list corrections and the Section 10.4 spelling fix in the
 section of the same name in `../weinberg_vol1/ERRATA.md` are applied to the
 matching chapter files here. No problem statement or solution changed.
 `audit_errata.py` checks every one of them in both editions.
+
+## 2026-12-01 exercise-edition skim
+
+The exercise edition was skimmed for broken commands, unmatched delimiters,
+mistaken spacing, source line breaks inside a sentence, placeholder text, and
+small typos. No scan comparison was made. One typesetting error was corrected.
+
+- Chapter 12, supplementary solution S.11: the compound
+  “integration-by-parts” was split across a source line as “integration-”
+  followed by “by-parts”, which typesets as “integration- by-parts”. The
+  lines are joined.

@@ -7,6 +7,24 @@ Canonical source: `../weinberg_vol1`
 Verified errata export:
 `../../weinberg-vol1-exercises.pdf`
 
+## 2026-12-01 exercise-edition skim
+
+The Chapter 12 S.11 source correction in `ERRATA.md` was compiled with the
+same `latexmk -g -pdf -interaction=nonstopmode -halt-on-error master.tex`
+invocation as `build_and_verify.sh`. The run produced 844 pages, with no
+LaTeX errors, undefined references, or overfull boxes. Text extraction shows
+“integration-by-parts” without the stray space, and Ghostscript accepted the
+file.
+
+`./build_and_verify.sh` still stops before compilation: the draft audit fails
+on the already known Chapter 10 S.7, S.12, and S.13 title mismatches. This
+environment's TeX Live 2023 also embeds 16 unsubset Type 3 fonts, so the
+PDF fails the script's embedded-and-subset font gate. The catalogue export
+and the canonical-source, canonical-export, and Weinberg-prompt hash manifests
+were left unchanged. The catalogue PDF remains the 844-page file recorded
+below, SHA-256
+`c6ac89bac411d42bfdffeb2bf60c622e842aa2728dc0992bae84f1734fb67cc7`.
+
 ## 2026-12-01 scan proofread and reference-list rebuild
 
 Both editions were rebuilt after the scan proofread and the reference-list
