@@ -24,3 +24,10 @@ line breaks. The canonical-source and prompt hash manifests are refreshed to
 match. The fix of `A² + B²` to `A² − B²` in Eqs. (24.2.9), (24.2.10) and
 (26.1.22), which this edition already had, is now in the canonical edition as
 well.
+
+## Reference-list check (2026-12-01)
+
+The citation, author-name and author-index corrections in the section of the
+same name in `../weinberg_vol3/ERRATA.md` are applied to the inherited
+reference lists and `latex/backmatter/indexes.tex`. No exercise prompt or
+solution changed. `../weinberg_vol3/verify_errata.py` checks this edition too.

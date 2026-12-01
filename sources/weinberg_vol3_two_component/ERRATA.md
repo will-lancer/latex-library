@@ -184,6 +184,13 @@ printed form, since Eqs. (31.7.31)–(31.7.47) use `φ_s`.
   its expected strings still used `i` and plain `d` where the source uses
   `\ii` and `\dd`. The expectations are updated; every check passes.
 
+## Reference-list check (2026-12-01)
+
+The citation, author-name and author-index corrections listed in the section
+of the same name in `../weinberg_vol3/ERRATA.md` are applied here as well, to
+the reference lists and `latex/backmatter/indexes.tex`.
+`../weinberg_vol3/verify_errata.py` checks this edition alongside the other two.
+
 ## Regression coverage
 
 The review also added explicit tests for the barred Grassmann derivative,

@@ -155,6 +155,47 @@ printed form, since Eqs. (31.7.31)–(31.7.47) use `φ_s`.
 - The author index regains the italic page numbers that mark reference
   pages, plus the spellings Binétruy, Pène and Pontón.
 
+## Reference-list check (2026-12-01)
+
+Every journal citation in the reference lists was looked up in Crossref, and
+every *Physical Review* and *Physical Review Letters* citation was resolved
+from its DOI. A citation was changed only when the DOI record's authors and
+title match the citing text. `verify_errata.py` checks each item below in the
+four-component, exercise and two-component editions.
+
+- Chapter 26 Ref. 2: Wess–Zumino *Nucl. Phys.* B70, 13 → 39 (1974).
+- Chapter 27 Ref. 9: Harada–Sakai “*Prob. Theor. Phys.* 67, 67” →
+  *Prog. Theor. Phys.* 67, 1877 (1982).
+- Chapter 27 Ref. 12: the superfield paper is by Grimm, Sohnius and Wess, not
+  Scherk, and is *Nucl. Phys.* B133, 275 (1978), not B113, 77 (1977).
+  Brink–Schwarz–Scherk B113 → B121, 77 (1977); Sohnius–Stelle–West B113 →
+  B173, 127 (1980); “A. Halperin” → “A. Galperin”; “*Prima JETP*” →
+  *Pis'ma Zh. Eksp. Teor. Fiz.*
+- Chapter 27 Ref. 15: Julia–Zee D11, 2227 is dated 1975 and Bais–Primack D13,
+  819 is dated 1976.
+- Chapter 27 Ref. 19: Brink–Lindgren–Nilsson *Phys. Lett.* 123B, 328 → 323.
+- Chapter 28 refs.: Antoniadis, Arkani-Hamed, Dimopoulos and Dvali appeared in
+  *Phys. Lett.* B436, 257, not “*Phys. Rev. Lett.* B436”; Farrar–Weinberg D27,
+  1731 → 2732 (1983); Weinberg *Phys. Rev. Lett.* 48, 1303 is dated 1982;
+  Georgi–Randall B276, 241 is dated 1986; Manohar–Georgi B238 → B234, 189;
+  Dimopoulos–Raby B192, 353 is dated 1981; Dimopoulos–Giudice–Pomarol 389B, 37
+  is dated 1996; Nath–Chamseddine–Arnowitt D32, 2385 → 2348;
+  “H. Furstmann” → “H. Fürstenau.”
+- Chapters 28 and 31: “A. Pomerol” → “A. Pomarol,” five times.
+- Chapter 29 Ref. 1: Witten *Nucl. Phys.* B185, 513 → B188, 513 (1981).
+- Chapter 30 Ref. 1: “G. Leibrandt” → “G. Leibbrandt.”
+- Chapter 31 Ref. 19: Izawa–Yanagida *Prog. Theor. Phys.* 94, 1105 (1995) →
+  95, 829 (1996).
+- Chapter 32 Ref. 3: Brower–Friedman D7, 535 is dated 1973.
+- Author index: Halperin's entry is merged into Galperin (pp. 177, 306); Wess
+  gains p. 177 for the Grimm–Sohnius–Wess paper; Leibbrandt, Pomarol and
+  Fürstenau are respelled.
+
+Left as printed: Mohapatra–Riotto, *Phys. Rev.* D55, 1 (1997), in Chapter 28
+Ref. 4a, since no paper starts on that page and the authors have two 1997
+papers in D55; and Lykken's D54, 3693, which omits the Rapid Communication
+prefix R but is otherwise correct.
+
 ## Verification
 
 The four-component PDF rebuilds to 373 pages with no LaTeX errors, no
