@@ -42,7 +42,7 @@ coordinate labels, usually taken as \(1,2,3\). Where specifically indicated,
 they run over values \(1,2,3,4\), with \(x^4=\ii t\).
 
 Greek indices \(\mu,\nu\), etc.\ from the middle of the Greek alphabet
-generally run over the four spacetime coordinate labels \(0,1,2,3\), with
+generally run over the four spacetime coordinate labels \(1,2,3,0\), with
 \(x^0\) the time coordinate. Where it is necessary to distinguish between
 spacetime coordinates in a general coordinate system and in a locally inertial
 system, indices \(\mu,\nu\), etc.\ are used for the former and \(a,b\), etc.\
@@ -67,8 +67,8 @@ an empty group is not inserted between the scripts.
 
 Repeated indices are generally summed, unless otherwise indicated.
 
-The spacetime metric \(\eta_{\mu\nu}\) is diagonal, with
-\(\eta_{\mu\nu}=\operatorname{diag}(-1,+1,+1,+1)\).
+The spacetime metric \(\eta_{\mu\nu}\) is diagonal, with elements
+\(\eta_{11}=\eta_{22}=\eta_{33}=1\), \(\eta_{00}=-1\).
 
 The d'Alembertian is defined as
 \(\Box\equiv\eta^{\mu\nu}\partial^2/\partial x^\mu\partial x^\nu
@@ -83,25 +83,25 @@ defined quantity or field, not an on-shell mode energy.
 The `Levi--Civita tensor' \(\epsilon^{\mu\nu\rho\sigma}\) is defined as the
 totally antisymmetric quantity with \(\epsilon^{0123}=+1\).
 
-Dirac matrices \(\gamma^\mu\) are defined so that
-\(\gamma^\mu\gamma^\nu+\gamma^\nu\gamma^\mu=2\eta^{\mu\nu}\). Also,
-\(\gamma_5=\ii\gamma^0\gamma^1\gamma^2\gamma^3\), and
+Dirac matrices \(\gamma_\mu\) are defined so that
+\(\gamma_\mu\gamma_\nu+\gamma_\nu\gamma_\mu=2\eta_{\mu\nu}\). Also,
+\(\gamma_5=\ii\gamma_0\gamma_1\gamma_2\gamma_3\), and
 \(\beta=\ii\gamma^0=\gamma_4\). Where explicit matrices are needed, they are
 given by the block matrices
 \[
   \gamma^0=-\ii
-  \begin{pmatrix}
-    0 & \mathbf{1}\\
-    \mathbf{1} & 0
-  \end{pmatrix},
+  \begin{bmatrix}
+    \mathbf{0} & \mathbf{1}\\
+    \mathbf{1} & \mathbf{0}
+  \end{bmatrix},
   \qquad
   \gamma^i=-\ii
-  \begin{pmatrix}
-    0 & \sigma^i\\
-    -\sigma^i & 0
-  \end{pmatrix},
+  \begin{bmatrix}
+    \mathbf{0} & \sigma^i\\
+    -\sigma^i & \mathbf{0}
+  \end{bmatrix},
 \]
-where \(\mathbf{1}\) is the unit \(2\times2\) matrix, \(0\) is the
+where \(\mathbf{1}\) is the unit \(2\times2\) matrix, \(\mathbf{0}\) is the
 \(2\times2\) matrix with elements zero, and the components of \(\boldsymbol
 \sigma\) are the usual Pauli matrices
 \[
@@ -114,7 +114,7 @@ where \(\mathbf{1}\) is the unit \(2\times2\) matrix, \(0\) is the
   \sigma_2=
   \begin{pmatrix}
     0 & -\ii\\
-    i & 0
+    \ii & 0
   \end{pmatrix},
   \qquad
   \sigma_3=
@@ -126,16 +126,16 @@ where \(\mathbf{1}\) is the unit \(2\times2\) matrix, \(0\) is the
 We also frequently make use of the \(4\times4\) block matrices
 \[
   \gamma_5=
-  \begin{pmatrix}
-    \mathbf{1} & 0\\
-    0 & -\mathbf{1}
-  \end{pmatrix},
+  \begin{bmatrix}
+    \mathbf{1} & \mathbf{0}\\
+    \mathbf{0} & -\mathbf{1}
+  \end{bmatrix},
   \qquad
   \epsilon=
-  \begin{pmatrix}
+  \begin{bmatrix}
     e & 0\\
     0 & e
-  \end{pmatrix},
+  \end{bmatrix},
 \]
 where \(e\) is again the antisymmetric \(2\times2\) matrix \(\ii\sigma_2\).
 For instance, our phase convention for four-component Majorana spinors \(s\)

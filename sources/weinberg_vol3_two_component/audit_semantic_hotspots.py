@@ -100,7 +100,7 @@ def main() -> int:
     require_contains(
         "published Wess-Zumino chiral combination",
         chapter24,
-        r"\partial_\mu(A+iB)",
+        r"\partial_\mu(A+\iiB)",
     )
 
     projection = tagged_equation(
@@ -110,7 +110,7 @@ def main() -> int:
     require_contains(
         "two-component F-to-D projection sign",
         projection,
-        r"=-2\intd^4x\,[h]_D",
+        r"=-2\int\dd^4x\,[h]_D",
     )
 
     grassmann_derivatives = tagged_equation(
@@ -190,7 +190,7 @@ def main() -> int:
     require_contains(
         "superspace variation factor and spacetime measure",
         chapter266,
-        r"=-\frac14\sum_n\intd^4x\intd^2\theta\,d^2\bar\theta\,"
+        r"=-\frac14\sum_n\int\dd^4x\int\dd^2\theta\,\dd^2\bar\theta\,"
         r"\deltaS_n\barD^2",
     )
 
@@ -224,7 +224,7 @@ def main() -> int:
         "gauge-superderivative commutator sign",
         chapter272,
         r"[\barD^2,D_\alpha]"
-        r"=-4i\sigma^\mu_{\alpha\dot\alpha}"
+        r"=-4\ii\sigma^\mu_{\alpha\dot\alpha}"
         r"\partial_\mu\barD^{\dot\alpha}",
     )
 
@@ -235,7 +235,7 @@ def main() -> int:
     require_contains(
         "non-Abelian field-strength normalization",
         nonabelian_strength,
-        r"\equiv{}\frac{i}{4}\barD^2",
+        r"\equiv{}\frac{\ii}{4}\barD^2",
     )
 
     gauge_kinetic_components = tagged_equation(

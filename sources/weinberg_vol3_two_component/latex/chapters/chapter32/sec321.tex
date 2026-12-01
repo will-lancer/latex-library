@@ -9,6 +9,8 @@
 % slips in the source.
 % Direct products use \times; \cdot is reserved for ordinary or scalar
 % multiplication and inner products.
+% Eq. (32.1.27) uses S^{\pm T}, as derived from Eq. (32.1.25) and as the
+% following positivity statement requires (the source prints S^{\mp T}).
 % Uncertainties: none.
 
 \subsection{General Supersymmetry Algebras}
@@ -66,7 +68,7 @@ to the values \(\sigma_{d1},\sigma_{23},\ldots\) that they destroy:
 Since the finite-dimensional representations of \(O(d)\) are all unitary,
 the \(\sigma\)s are all real.
 
-Let us focus on one of these quantum numbers, \(\sigma_{d1}\equiv w\), and
+Let us focus on one of these quantum numbers, \(\sigma_{d1}\equiv w\) and
 refer to any fermionic or bosonic operator \(O\) as having \textit{weight}
 \(w\) if
 \begin{equation}
@@ -102,7 +104,7 @@ Coleman--Mandula theorem, it is at most a linear combination of \(P_\mu\),
 which shows that \(P_0\pm P_1\) has weight \(w=\pm1\), while the other
 components \(P_2,P_3,\ldots,P_{d-1}\) all have weight zero. In the same
 way, the commutation relation \eqref{eq:2.4.12} of the \(J_{\mu\nu}\) with
-each other show that \(J_{0\ii}\pm J_{1\ii}\) with \(i=2,3,\ldots,d-1\) have
+each other show that \(J_{0i}\pm J_{1i}\) with \(i=2,3,\ldots,d-1\) have
 weight \(w=\pm1\), the \(J_{ij}\) with both \(i\) and \(j\) between 2 and
 \(d-1\) have weight zero, \(J_{10}\) has weight zero, and of course all
 scalars have weight zero. We conclude then that all bosonic symmetry
@@ -173,12 +175,12 @@ and \(J_{\mu\nu}\). We now want to show that the \(Z_{nm}\) are
 commute with the \(Q_\ell\) and each other as well as with the \(P_\mu\)
 and \(J_{\mu\nu}\) and all other symmetry generators.
 
-To prove this for \(\dd\geq4\), note that for a given \(Z_{nm}\) to be
+To prove this for \(d\geq4\), note that for a given \(Z_{nm}\) to be
 non-zero, since it is a scalar all of the \(\sigma\)s in
 Eq.~\eqref{eq:32.1.1} must be opposite for \(Q_n\) and \(Q_m\). Consider
 another fermionic symmetry generator \(Q_\ell\), for which the \(\sigma\)s
 of Eq.~\eqref{eq:32.1.1} are not all the same as those of either \(Q_n\)
-or \(Q_m\). (For \(\dd\geq4\) there is always such a \(Q_\ell\) in each set
+or \(Q_m\). (For \(d\geq4\) there is always such a \(Q_\ell\) in each set
 of \(Q\)s forming an irreducible spinor representation of \(O(d)\).) We
 apply the super-Jacobi identity
 \begin{equation}
@@ -448,7 +450,7 @@ supersymmetry, and
   \tag{32.1.19}\label{eq:32.1.19}
 \end{equation}
 where
-\(\gamma_{d+1}=i^{d/2-1}\gamma_1\cdots\gamma_{d-1}\gamma_0\). With this
+\(\gamma_{d+1}\equiv i^{d/2-1}\gamma_1\cdots\gamma_{d-1}\gamma_0\). With this
 notation, the Lorentz transformation properties of the \(Q\)s imply that
 \begin{equation}
   [J_{\mu\nu},Q_{\alpha r}^{\pm}]
@@ -525,7 +527,7 @@ Eqs.~\eqref{eq:32.A.28} and \eqref{eq:32.A.29} with \(d=2n\) gives
 For \(d=0\pmod 8\) and \(d=4\pmod 8\)
 Eq.~\eqref{eq:32.1.25} relates one irreducible representation to another,
 and we may choose bases in which \(\mathcal S^\pm=\mathbf{1}\) for
-\(d=0\pmod 8\) and \(\mathcal S^\pm=\mp\mathbf{1}\) for
+\(d=0\pmod 8\) and \(\mathcal S^\pm=\pm\mathbf{1}\) for
 \(d=4\pmod 8\). For \(d=2\pmod 8\) Eq.~\eqref{eq:32.1.25} relates real
 representations to themselves, and we may choose bases with
 \(\mathcal S^\pm=\mathbf{1}\). For \(d=6\pmod 8\)
@@ -546,7 +548,7 @@ Eq.~\eqref{eq:32.1.25} to rewrite the anticommutation relations
   \left(\frac{1\pm\gamma_{d+1}}{2}\right)
   \gamma_\lambda\beta P^\lambda
   \mathcal C(\mathcal C\beta)^{\mathrm T-1}
-  (g^\pm\mathcal S^{\mp\mathrm T})_{rs}\,,
+  (g^\pm\mathcal S^{\pm\mathrm T})_{rs}\,,
   \tag{32.1.27}\label{eq:32.1.27}
 \end{equation}
 \begin{equation}
@@ -568,7 +570,7 @@ For \(d=0\pmod 8\) we can adopt a basis with
 \(z^{+\dagger}=z^-\); for \(d=2\pmod 8\) we can adopt a basis with
 \(\mathcal S^\pm=\mathbf{1}\), \(g^\pm=-\mathbf{1}\), and
 \(z^{+\dagger}=z^-\); for \(d=4\pmod 8\) we can adopt a basis with
-\(\mathcal S^\pm=\mp\mathbf{1}\), \(g^\pm=\mp\mathbf{1}\), and
+\(\mathcal S^\pm=\pm\mathbf{1}\), \(g^\pm=\mp\mathbf{1}\), and
 \(z^{+\dagger}=-z^-\); and for \(d=6\pmod 8\) we can adopt a basis with
 \(\mathcal S^\pm=\Omega^\pm\), \(g^\pm=\Omega^\pm\), and
 \((z^+\Omega^-)^\dagger=z^-\Omega^+\).
@@ -614,14 +616,14 @@ and symmetry conditions are as follows:~\hyperref[ch32-ref-6b]{[6b]}
 \medskip
 \noindent \(d=2\pmod 8\)
 \begin{equation}
-  \{Q_r^\pm,Q_s^{\mp\mathrm T}\}
+  \{Q_r^\pm,Q_s^{\pm\mathrm T}\}
   =-\ii\delta_{rs}
   \left(\frac{1\pm\gamma_{d+1}}{2}\right)
   \gamma^\lambda\mathcal C P_\lambda\,,
   \tag{32.1.34}\label{eq:32.1.34}
 \end{equation}
 \begin{equation}
-  \{Q_r^\pm,Q_s^{\pm\mathrm T}\}
+  \{Q_r^\pm,Q_s^{\mp\mathrm T}\}
   =z_{rs}^{\pm}
   \left(\frac{1\pm\gamma_{d+1}}{2}\right)\mathcal C\,,
   \tag{32.1.35}\label{eq:32.1.35}
@@ -629,7 +631,7 @@ and symmetry conditions are as follows:~\hyperref[ch32-ref-6b]{[6b]}
 \begin{equation}
   \mathcal C\beta Q_r^{\pm*}=Q_r^\pm\,,
   \qquad
-  z_{rs}^{\pm}=-z_{rs}^{\pm*}=-z_{sr}^{\pm}\,.
+  z_{rs}^{\pm}=-z_{rs}^{\pm*}=-z_{sr}^{\mp}\,.
   \tag{32.1.36}\label{eq:32.1.36}
 \end{equation}
 
@@ -662,7 +664,7 @@ and symmetry conditions are as follows:~\hyperref[ch32-ref-6b]{[6b]}
   \tag{32.1.40}\label{eq:32.1.40}
 \end{equation}
 \begin{equation}
-  \mathcal C\beta Q_r^{\pm*}=\mp Q_r^\mp\,,
+  \mathcal C\beta Q_r^{\pm*}=\pm Q_r^\mp\,,
   \qquad
   z_{rs}^{\pm}=z_{rs}^{\mp*}=-z_{sr}^{\pm}\,.
   \tag{32.1.41}\label{eq:32.1.41}
@@ -705,7 +707,7 @@ and symmetry conditions are as follows:~\hyperref[ch32-ref-6b]{[6b]}
   =\sum_s\Omega_{rs}^{\pm}Q_s^\pm\,,
   \qquad
   z_{rs}^{\pm*}
-  =\Omega^\mp z_{rs}^{\pm}\Omega^\pm
+  =\Omega^\pm z_{rs}^{\pm}\Omega^\mp
   =z_{sr}^{\mp}\,.
   \tag{32.1.46}\label{eq:32.1.46}
 \end{equation}

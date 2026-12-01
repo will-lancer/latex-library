@@ -79,8 +79,8 @@ Eqs.~\eqref{eq:26.2.6} and \eqref{eq:26.2.1} together with the generalized
 Jacobi identities \eqref{eq:25.1.5} show that
 \begin{equation}
   [\{Q_\alpha,\bar Q_{\dot\beta}\},S]
-  =-\{\SuperQ_\alpha,\bar{\SuperQ}_{\dot\beta}\}S
-  =2\ii\sigma^\mu_{\alpha\dot\beta}\partial_\mu S
+  =\{\SuperQ_\alpha,\bar{\SuperQ}_{\dot\beta}\}S
+  =-2\ii\sigma^\mu_{\alpha\dot\beta}\partial_\mu S
   =-2\sigma^\mu_{\alpha\dot\beta}[P_\mu,S]\,,
   \tag{26.2.7}\label{eq:26.2.7}
 \end{equation}
@@ -292,7 +292,7 @@ $S_2$ that both satisfy the transformation rule \eqref{eq:26.2.8}, their
 product $S\equiv S_1S_2$ satisfies
 \begin{equation}
   \begin{aligned}
-  \delta S&=-\ii[\xi Q+\bar\xi\bar Q,S_1S_2]
+  \delta S&\equiv-\ii[\xi Q+\bar\xi\bar Q,S_1S_2]
   =(\delta S_1)S_2+S_1(\delta S_2)\\
   &=\bigl((\xi\SuperQ+\bar\xi\bar{\SuperQ})S_1\bigr)S_2
     +S_1\bigl((\xi\SuperQ+\bar\xi\bar{\SuperQ})S_2\bigr)
@@ -479,7 +479,7 @@ Lagrangians for massless fields of spins zero and $1/2$; the final three terms
 are harmless; but the terms involving $D$ or $\lambda$ have the disastrous
 effect in path integrals of constraining $C$ and $\omega$ to vanish.
 Fortunately, as we shall see in the following section, there are constrained
-superfields from which we can construct physically sensible actions. The
+superfields from which we \emph{can} construct physically sensible actions. The
 introduction of these constrained superfields will also open up ways of
 constructing supersymmetric terms in the action that are not the
 $D$-components of functions of superfields.
@@ -494,7 +494,7 @@ relation \eqref{eq:26.2.1} and use the transformation property
   -\ii\gradedbracket{\bar Q_{\dot\alpha}}
     {P^{-1}S(x,\theta,\bar\theta)P}
     &=\SuperQ_\alpha P^{-1}S(x,\theta,\bar\theta)P,\\
-  i\gradedbracket{Q_\alpha}
+  \ii\gradedbracket{Q_\alpha}
     {P^{-1}S(x,\theta,\bar\theta)P}
     &=\bar{\SuperQ}_{\dot\alpha}
       P^{-1}S(x,\theta,\bar\theta)P .

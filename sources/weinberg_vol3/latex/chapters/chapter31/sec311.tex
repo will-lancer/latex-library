@@ -58,7 +58,7 @@ constant \(\kappa\) should be expressed in terms of Newton's constant \(G\)
 by \(\kappa=\sqrt{8\pi G}\). The closeness of the vierbein to the unit matrix
 is preserved by a small coordinate transformation
 \begin{equation}
-  x'^\mu\to x'^\mu+\xi^\mu(x)\,,
+  x^\mu\to x^\mu+\xi^\mu(x)\,,
   \tag{31.1.6}\label{eq:31.1.6}
 \end{equation}
 and also by small local Lorentz transformations
@@ -142,7 +142,7 @@ of a transformation of the whole metric superfield
   H_\mu(x,\theta)\to H_\mu(x,\theta)+\Delta_\mu(x,\theta)\,.
   \tag{31.1.14}\label{eq:31.1.14}
 \end{equation}
-Furthermore, a weak gravitational field \(h_{\mu\nu}\) interacts with an
+Furthermore, a \emph{weak} gravitational field \(h_{\mu\nu}\) interacts with an
 energy-momentum tensor \(T^{\mu\nu}\) which as we found in Section 26.7 is a
 linear combination of components of a real vector superfield \(\Theta^\mu\),
 so we expect the interaction of the whole superfield \(H_\mu\) with matter to
@@ -365,11 +365,11 @@ of \(\phi_{\mu\nu}\), \(\psi_\mu\), and \(b_\mu\), and find
   ={}&2\kappa\int \dd^4x\,[\Theta^\mu H_\mu]_D
   \\
   ={}&2\kappa\int \dd^4x\Bigl[
-    C^{H\sigma}\left(
+    C^{H\sigma}\left[
       \Box C_\sigma^\Theta
       -\partial_\sigma\partial^\rho C_\rho^\Theta
       +D_\sigma^\Theta
-    \right)
+    \right]
     +b^\sigma C_\sigma^\Theta
   \\
   &+\left(\bar\omega^{H\sigma}
@@ -387,10 +387,10 @@ of \(\phi_{\mu\nu}\), \(\psi_\mu\), and \(b_\mu\), and find
       \phi_{\nu\mu}\partial_\kappa C_\sigma^\Theta
   \\
   &-\phi^{\lambda\sigma}
-    \left(
+    \left[
       V_{\lambda\sigma}^\Theta
       -\eta_{\lambda\sigma}V^{\Theta\rho}{}_\rho
-    \right)
+    \right]
   \Bigr].
   \end{aligned}
   \tag{31.1.31}\label{eq:31.1.31}
@@ -487,40 +487,40 @@ Eq.~\eqref{eq:31.1.34}, thus confirming the normalization of the interaction
 
 We shall now check that Eqs.~\eqref{eq:31.1.17} and \eqref{eq:31.1.18} yield
 the conditions \eqref{eq:31.1.20}--\eqref{eq:31.1.23}. The superfield
-\(Y\equiv(\bar{\SuperD}\Xi)\) has the components
+\(\Upsilon\equiv(\bar{\SuperD}\Xi)\) has the components
 \[
   \begin{aligned}
-  C^Y&=-\ii\operatorname{Tr}(\epsilon\omega^\Xi)\,,
+  C^\Upsilon&=-\ii\operatorname{Tr}(\epsilon\omega^\Xi)\,,
   \\
-  \omega^Y
+  \omega^\Upsilon
   &=-\ii\gamma_5\sl{\partial}C^\Xi
     +M^\Xi-\ii\gamma_5N^\Xi+\sl{V}^\Xi\,,
   \\
-  M^Y&=-\operatorname{Tr}(\epsilon\gamma_5\lambda^\Xi)\,,
+  M^\Upsilon&=-\operatorname{Tr}(\epsilon\gamma_5\lambda^\Xi)\,,
   \\
-  N^Y&=\ii\operatorname{Tr}(\epsilon\lambda^\Xi)\,,
+  N^\Upsilon&=\ii\operatorname{Tr}(\epsilon\lambda^\Xi)\,,
   \\
-  V_\nu^Y
+  V_\nu^\Upsilon
   &=-\operatorname{Tr}(\epsilon\gamma_5\gamma_\nu\lambda^\Xi)
     -\frac12\operatorname{Tr}
       \bigl(\epsilon\gamma_5[\gamma_\nu,\sl{\partial}]\lambda^\Xi\bigr)\,,
   \\
-  \lambda^Y
+  \lambda^\Upsilon
   &=-\sl{\partial}M^\Xi-\ii\gamma_5\sl{\partial}N^\Xi
     -\ii\gamma_5(D^\Xi+\Box C^\Xi)-\partial_\nu V^{\Xi\nu}\,,
   \\
-  D^Y
+  D^\Upsilon
   &=\ii\operatorname{Tr}(\epsilon\sl{\partial}\lambda^\Xi)
     +\ii\operatorname{Tr}(\epsilon\Box\omega^\Xi)\,,
   \end{aligned}
 \]
 and the condition \eqref{eq:31.1.18} yields
 \[
-  M^Y=N^Y=D^Y+\Box C^Y
-  =\partial^\lambda V_\lambda^Y
-  =\lambda^Y+\sl{\partial}\omega^Y=0\,.
+  M^\Upsilon=N^\Upsilon=D^\Upsilon+\Box C^\Upsilon
+  =\partial^\lambda V_\lambda^\Upsilon
+  =\lambda^\Upsilon+\sl{\partial}\omega^\Upsilon=0\,.
 \]
-The vanishing of \(M^Y\) and \(N^Y\) tells us that \(\lambda^\Xi\) is a
+The vanishing of \(M^\Upsilon\) and \(N^\Upsilon\) tells us that \(\lambda^\Xi\) is a
 linear combination of the form
 \begin{equation}
   \lambda^\Xi\epsilon
@@ -528,13 +528,13 @@ linear combination of the form
    +k_{\mu\nu}[\gamma^\mu,\gamma^\nu]\,.
   \tag{31.1.35}\label{eq:31.1.35}
 \end{equation}
-The vanishing of \(\partial^\lambda V_\lambda^Y\) and
-\(D^Y+\Box C^Y\) then implies that
+The vanishing of \(\partial^\lambda V_\lambda^\Upsilon\) and
+\(D^\Upsilon+\Box C^\Upsilon\) then implies that
 \begin{equation}
   \partial_\mu f^\mu=\partial_\mu g^\mu=0\,.
   \tag{31.1.36}\label{eq:31.1.36}
 \end{equation}
-Also, the vanishing of \(\lambda^Y+\sl{\partial}\omega^Y\) yields
+Also, the vanishing of \(\lambda^\Upsilon+\sl{\partial}\omega^\Upsilon\) yields
 \begin{equation}
   D^\Xi
   =\frac{\ii}{2}\gamma_5[\gamma^\nu,\sl{\partial}]V_\nu^\Xi\,.

@@ -46,7 +46,7 @@ auxiliary fields takes the form:
     +\frac{2\ii}{3}
       (\sigma_\mu\bar\sigma_\rho)_\alpha{}^\beta b^\rho
   \right]\alpha_\beta\\
-  &+\frac{2}{3}(p-is)
+  &+\frac{2}{3}(p-\ii s)
     \sigma_{\mu\,\alpha\dot\alpha}\bar\alpha^{\dot\alpha},
   \qquad\text{and its complex conjugate},
   \end{aligned}
@@ -60,10 +60,10 @@ auxiliary fields takes the form:
     +\bar\alpha\bar\sigma_\mu L^\mu\right)\\
   &+\frac{\kappa}{2}\left\{
     \alpha\left[
-      ib^\nu\psi_\nu+(is-p)\sigma^\nu\bar\psi_\nu
+      \ii b^\nu\psi_\nu+(\ii s-p)\sigma^\nu\bar\psi_\nu
     \right]
     +\bar\alpha\left[
-      -ib^\nu\bar\psi_\nu+(is+p)\bar\sigma^\nu\psi_\nu
+      -\ii b^\nu\bar\psi_\nu+(\ii s+p)\bar\sigma^\nu\psi_\nu
     \right]\right\},
   \end{aligned}
   \tag{31.6.3}\label{eq:31.6.3}
@@ -126,7 +126,7 @@ gravitino field
   \omega_\mu^{ab}
   =e^a{}_\lambda e^b{}_{\nu;\mu}g^{\lambda\nu}
   +\frac{\kappa^2}{4}\left[
-    -ie^b{}_\nu\left(
+    -\ii e^b{}_\nu\left(
       \psi_\mu\sigma^a\bar\psi^\nu
       +\bar\psi_\mu\bar\sigma^a\psi^\nu\right)
     +e^a{}_\nu e^b{}_\rho
@@ -135,7 +135,7 @@ gravitino field
         +\bar\psi^\nu\bar\sigma_\mu\psi^\rho
       \right)\right\}\right.\\
   \left.
-    {}+ie^a{}_\nu\left(
+    {}+\ii e^a{}_\nu\left(
       \psi_\mu\sigma^b\bar\psi^\nu
       +\bar\psi_\mu\bar\sigma^b\psi^\nu\right)
   \right].
@@ -303,7 +303,7 @@ where the covariant derivatives here are
     {}-\frac{\kappa}{2}
       \left\{
         (-M+\ii N)\psi_{\mu\alpha}
-        -\left[\sigma^c(\mathcal D_cC+\ii V_c)
+        -\left[\sigma^\nu(\partial_\nu C+\ii V_\nu)
          \bar\psi_\mu\right]_\alpha
       \right\}
   \right],
@@ -434,7 +434,7 @@ transformations. With a little more work one can show that
   \tag{31.6.31}\label{eq:31.6.31}
 \end{equation}
 so the remaining condition, that
-\(V_\nu+\frac{1}{2}\kappa
+\(V_\nu+(1/2)\kappa
 (\psi_\nu\omega+\bar\psi_\nu\bar\zeta)\) is a spacetime gradient,
 is also supersymmetric. A supermultiplet of component fields satisfying
 Eq. \eqref{eq:31.6.30} is said to be \emph{chiral}. Just as in the case
@@ -522,7 +522,7 @@ so the integral of such a \(D\)-component is not suitable as a term in
 the action. Instead, from an arbitrary superfield \(S\) we can form a
 density whose integral \emph{is} supersymmetric
 \begin{multline}
-  [S]_D\equiv
+  [S]_D=
   e\Bigl[
     D^S+\frac{\kappa}{2}
       \left(
@@ -588,10 +588,10 @@ supermultiplet has
 so this gives nothing new.
 
 A more interesting example is provided by a \emph{left-chiral}
-supermultiplet \(\mathrm I\) whose only non-zero component is \(\phi=1\).
+supermultiplet \(\mathbf I\) whose only non-zero component is \(\phi=1\).
 According to Eq. \eqref{eq:31.6.42}, this supermultiplet has
 \begin{equation}
-  \operatorname{Re}[\mathrm I]_{\mathcal F}
+  \operatorname{Re}[\mathbf I]_{\mathcal F}
   =e\left[
     -\kappa^2\left(
       \psi_\mu\sigma^{\mu\nu}\psi_\nu
@@ -600,7 +600,7 @@ According to Eq. \eqref{eq:31.6.42}, this supermultiplet has
   \right].
   \tag{31.6.44}\label{eq:31.6.44}
 \end{equation}
-If a term \(c\int \dd^4x\,\operatorname{Re}[\mathrm I]_{\mathcal F}\)
+If a term \(c\int \dd^4x\,\operatorname{Re}[\mathbf I]_{\mathcal F}\)
 appears in the Lagrangian density with a real coefficient \(c\), then
 the sum of this term and the supergravity action \eqref{eq:31.6.11} is
 stationary with respect to variation of auxiliary fields at
@@ -727,9 +727,9 @@ the bosonic terms of the Lagrangian density \eqref{eq:31.6.49} as
     \right)\\
   +\frac{4\kappa e}{3}\operatorname{Re}\sum_n
     \frac{\partial K(\phi,\phi^*)}{\partial\phi_n}
-    \left[
-      \mathcal F_n(s+\ii p)+ib^\mu\partial_\mu\phi_n
-    \right]\\
+    \left(
+      \mathcal F_n(s+\ii p)+\ii b^\mu\partial_\mu\phi_n
+    \right)\\
   +2e\operatorname{Re}\left(
     \sum_n\frac{\partial f(\phi)}{\partial\phi_n}\mathcal F_n
     +2\kappa(s-\ii p)f(\phi)
@@ -754,24 +754,24 @@ This gives the auxiliary fields
   =\frac{\kappa^2}{3N}\sum_m
     (\mathcal G^{-1})_{mn}
     \frac{\partial K}{\partial\phi_m^*}
-    \left[
+    \left(
       -\sum_{k\ell}(\mathcal G^{-1})_{k\ell}
        \frac{\partial K}{\partial\phi_\ell}
        \left(\frac{\partial f}{\partial\phi_k}\right)^*
       +3f^*
-    \right]\\
+    \right)\\
   -\sum_m(\mathcal G^{-1})_{mn}
     \left(\frac{\partial f}{\partial\phi_m}\right)^*,
   \tag{31.6.58}\label{eq:31.6.58}
 \end{multline}
 \begin{equation}
   s-\ii p
-  =\frac{\kappa}{2N}\left[
+  =\frac{\kappa}{2N}\left(
     -\sum_{\ell k}(\mathcal G^{-1})_{k\ell}
       \frac{\partial K}{\partial\phi_\ell}
       \left(\frac{\partial f}{\partial\phi_k}\right)^*
     +3f^*
-  \right],
+  \right),
   \tag{31.6.59}\label{eq:31.6.59}
 \end{equation}
 \begin{equation}
@@ -842,13 +842,13 @@ The Einstein Lagrangian density is given in terms of the new metric by
   eg^{\mu\nu}R_{\mu\nu}
   =\left(1-\frac{\kappa^2}{3}K\right)^{-1}
     \widetilde e\,\widetilde g^{\mu\nu}
-    \left[
+    \left(
       \widetilde R_{\mu\nu}
       +\frac{3}{2}\partial_\mu
         \ln\left(1-\frac{\kappa^2}{3}K\right)
         \partial_\nu
         \ln\left(1-\frac{\kappa^2}{3}K\right)
-    \right],
+    \right),
 \]
 where \(\widetilde R_{\mu\nu}\) is the curvature tensor calculated using
 a metric \(\widetilde g_{\mu\nu}\) in place of \(g_{\mu\nu}\), and
@@ -856,7 +856,7 @@ a metric \(\widetilde g_{\mu\nu}\) in place of \(g_{\mu\nu}\), and
 straightforward calculation then gives the bosonic Lagrangian
 \eqref{eq:31.6.62} as
 \begin{multline}
-  \widetilde{\mathcal L}_{\mathrm{bosonic}}
+  \mathcal L_{\mathrm{bosonic}}
   =-\frac{\widetilde e}{2\kappa^2}
     \widetilde g^{\mu\nu}\widetilde R_{\mu\nu}\\
   -\widetilde e\,\widetilde g^{\mu\nu}
@@ -895,13 +895,13 @@ Kahler potential} \(d(\phi,\phi^*)\) in place of \(K(\phi,\phi^*)\),
 which we define by
 \begin{equation}
   1-\frac{\kappa^2}{3}K
-  \equiv\exp\left(-\frac{\kappa^2\dd}{3}\right).
+  \equiv\exp\left(-\frac{\kappa^2d}{3}\right).
   \tag{31.6.65}\label{eq:31.6.65}
 \end{equation}
 We also introduce a new metric on the scalar field space
 \begin{equation}
   g_{nm}\equiv
-  \frac{\partial^2\dd}{\partial\phi_n\partial\phi_m^*}.
+  \frac{\partial^2d}{\partial\phi_n\partial\phi_m^*}.
   \tag{31.6.66}\label{eq:31.6.66}
 \end{equation}
 The reciprocals of the new and old metrics are related by
@@ -927,7 +927,7 @@ The reciprocals of the new and old metrics are related by
 The bosonic Lagrangian density \eqref{eq:31.6.64} now takes the simpler
 form
 \begin{equation}
-  \widetilde{\mathcal L}_{\mathrm{bosonic}}
+  \mathcal L_{\mathrm{bosonic}}
   =-\frac{\widetilde e}{2\kappa^2}
     \widetilde g^{\mu\nu}\widetilde R_{\mu\nu}
    -\widetilde e\,\widetilde g^{\mu\nu}
@@ -948,7 +948,7 @@ and
 \begin{equation}
   L_m\equiv
   \frac{\partial f}{\partial\phi_m}
-  +\kappa^2f\frac{\partial \dd}{\partial\phi_m}.
+  +\kappa^2f\frac{\partial d}{\partial\phi_m}.
   \tag{31.6.69}\label{eq:31.6.69}
 \end{equation}
 
@@ -1003,13 +1003,13 @@ form
   \right]\\
   +\frac{1}{2}\operatorname{Re}\sum_{AB}f^{-1}_{AB}
     \left(
-      \sum_{nm}\frac{\partial \dd}{\partial\phi_n}
+      \sum_{nm}\frac{\partial d}{\partial\phi_n}
       (t_A)_{nm}\phi_m
-    \right)^*
+    \right)
     \left(
-      \sum_{k\ell}\frac{\partial \dd}{\partial\phi_k}
-      (t_B)_{k\ell}\phi_\ell
-    \right).
+      \sum_{kl}\frac{\partial d}{\partial\phi_k}
+      (t_B)_{kl}\phi_l
+    \right)^*.
   \tag{31.6.71}\label{eq:31.6.71}
 \end{multline}
 The form \eqref{eq:31.6.71} of the bosonic potential is simple enough to
@@ -1057,11 +1057,11 @@ The fermion terms are much more complicated. Here we will quote only
 the terms quadratic in the gaugino fields
 \begin{multline}
   \mathcal L_{\mathrm{gaugino}}^{(2)}/\widetilde e
-  \equiv
+  =
   \frac{\ii}{2}\operatorname{Re}\sum_{AB}f_{AB}
     \left(
-      \lambda_A\sigma^a\mathcal D_a\bar\lambda_B
-      +\bar\lambda_A\bar\sigma^a\mathcal D_a\lambda_B
+      \lambda_A\sigma^aD_a\bar\lambda_B
+      +\bar\lambda_A\bar\sigma^aD_a\lambda_B
     \right)\\
   +\frac{1}{2}\exp(\kappa^2d/2)
     \operatorname{Re}\sum_{mn}\sum_{AB}
@@ -1108,8 +1108,8 @@ and takes the form
       (t_A)_{nm}\phi_m
     \right)
     \left(
-      \sum_{k\ell}\frac{\partial\mathcal D}{\partial\phi_k}
-      (t_B)_{k\ell}\phi_\ell
+      \sum_{kl}\frac{\partial\mathcal D}{\partial\phi_k}
+      (t_B)_{kl}\phi_l
     \right)^*.
   \tag{31.6.77}\label{eq:31.6.77}
 \end{multline}

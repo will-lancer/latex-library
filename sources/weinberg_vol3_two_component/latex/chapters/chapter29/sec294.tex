@@ -33,14 +33,14 @@ The symmetry here is charge conjugation: the whole Lagrangian density is
 invariant under the charge conjugation transformation of the chiral and
 gauge superfields:
 \begin{equation}
-  C\Phi_\pm C^{-1}=\Phi_\mp\,,
+  \mathsf{C}\Phi_\pm\mathsf{C}^{-1}=\Phi_\mp\,,
   \qquad
-  CVC^{-1}=-V\,.
+  \mathsf{C}V\mathsf{C}^{-1}=-V\,.
   \tag{29.4.1}\label{eq:29.4.1}
 \end{equation}
 There is a massless fermion in the tree approximation, the photino, but if
-we take the vacuum to be even under \(C\) then the one-photino state is odd
-under \(C\), so these states are not related to each other by multiplication
+we take the vacuum to be even under \(\mathsf{C}\) then the one-photino state is odd
+under \(\mathsf{C}\), so these states are not related to each other by multiplication
 with the supersymmetry generator. The chiral fermion here has mass \(m\) in
 the tree approximation, so for small \(e\) it is not paired with the vacuum
 either. With no fermionic state available to pair with, the vacuum state must
@@ -53,15 +53,15 @@ massless, since it has no bosonic state with which to pair.
 Now, what about values of \(e\) that are so large that perturbation theory
 cannot be trusted at all? The Witten index itself is no help here, because it
 vanishes. Instead, let us consider the weighted Witten index,
-\(\operatorname{Tr}C(-1)^F\). We have seen that for small \(e\) and
+\(\operatorname{Tr}\mathsf{C}(-1)^F\). We have seen that for small \(e\) and
 \(\xi=0\) the vacuum has zero energy, and there are also two zero-energy
 states containing a zero-momentum photino of spin up or down, and a bosonic
 zero-energy state containing two zero-momentum photinos of opposite spin.
-The vacuum makes a contribution \(+1\) to \(\operatorname{Tr}C(-1)^F\);
-the two one-photino states make a contribution \(+2\) (because both \(C\)
+The vacuum makes a contribution \(+1\) to \(\operatorname{Tr}\mathsf{C}(-1)^F\);
+the two one-photino states make a contribution \(+2\) (because both \(\mathsf{C}\)
 and \((-1)^F\) are \(-1\)); and the two-photino state makes a contribution
 \(+1\), giving a weighted Witten index
-\(\operatorname{Tr}C(-1)^F=4\). This is independent of the value of \(e\),
+\(\operatorname{Tr}\mathsf{C}(-1)^F=4\). This is independent of the value of \(e\),
 so even for strong couplings the weighted Witten index is 4, and so
 supersymmetry is not broken.
 
@@ -91,10 +91,10 @@ we cannot remove the zero-momentum components of \(V_i(x)\) by a gauge
 transformation, we can freely shift them by amounts \(2\pi\ell_i/eL\). The
 tree-approximation Lagrangian (\emph{not} Lagrangian density) for the
 \(x^i\)-independent part of \(V_\mu\) in a gauge with \(V_0=0\) is simply
-\(-\frac12L^3\sum_i(\partial_0V_i)^2\), so the Hamiltonian is
-\(+\frac12L^{-3}\sum_i(\pi_i)^2\), where \(\pi_i\) is the canonical
+\(-(1/2)L^3\sum_i(\partial_0V_i)^2\), so the Hamiltonian is
+\(+(1/2)L^{-3}\sum_i(\pi_i)^2\), where \(\pi_i\) is the canonical
 conjugate to \(V_i\): \(\pi_i=L^3\partial_0V_i\). The wave function
-\(\Psi(V)\) for this field is then just like that of a free particle of unit
+\(\Psi(\mathbf{V})\) for this field is then just like that of a free particle of unit
 mass in three dimensions, in a box of linear dimensions \(2\pi/eL\) with
 periodic boundary conditions. The wave functions of definite energy are
 proportional to \(\exp(\ii\mathbf{k}\cdot\mathbf{V})\), with energy
@@ -212,7 +212,7 @@ in the structure constants \(C_{ABC}\).) Without chiral superfields, there
 is no other dependence on the auxiliary field \(D_A\); since it enters
 quadratically, it may be put equal to the value at which the Lagrangian is
 stationary, \(D_A=0\), and ignored from now on. Retaining only the
-\(x\)-independent modes, the effective Lagrangian becomes
+\(\mathbf{x}\)-independent modes, the effective Lagrangian becomes
 \begin{equation}
   \begin{aligned}
   \int \dd^3x\,\mathcal{L}
@@ -248,7 +248,7 @@ The gauge field configurations with zero energy in the tree approximation
 are those for which \(\sum_{BC}C_{ABC}V_{Bi}V_{Cj}=0\) for all \(A\),
 \(i\), and \(j\). This condition is always satisfied if \(V_{Bi}\) vanishes
 for all \(i\) except where \(t_B\) is in a Cartan subalgebra of the gauge
-Lie algebra.\footnote{A Cartan subalgebra is any subalgebra spanned by
+Lie algebra.\footnote{A \emph{Cartan subalgebra} is any subalgebra spanned by
 \(r\)-independent generators \(t_{\mathcal A}\) that commute with one
 another, that is, for which \(C_{A\mathcal A\mathcal B}\) vanishes for all
 \(t_A\) when \(t_{\mathcal A}\) and \(t_{\mathcal B}\) are in the Cartan
@@ -326,7 +326,7 @@ only in directions corresponding to the Cartan subalgebra, is invariant
 under the subgroup of the original gauge group consisting of elements
 \(h\) that leaves this subalgebra invariant, that is, for which
 \(h^{-1}t_{\mathcal A}h\) is a linear combination of the
-\(t_{\mathcal B}\). These form a finite group, known as the Weyl group.
+\(t_{\mathcal B}\). These form a finite group, known as the \emph{Weyl group}.
 For instance, in the defining representation of \(SU(N)\) the Weyl group
 consists of permutations of the \(N\) coordinate axes, together with
 multiplication by a phase needed to make the transformations unimodular.
@@ -426,7 +426,7 @@ sum of the components of each vector vanishes, so \(D(u)=S(u)=0\);
 \(S(u,x)S(v,w)\); and so on. The important point is that, even though the
 function \(D(u,v,\ldots)\) may not be symmetric in its arguments (because
 different products of \(S\)s may appear with different coefficients), the
-functions \(S(u,v,\ldots)\) are symmetric. In our case, the vectors are
+functions \(S(u,v,\ldots)\) \emph{are} symmetric. In our case, the vectors are
 the anticommuting quantities
 \(u(\dot\alpha)_i=\sum_{\mathcal A}
 \bar\lambda_{\mathcal A\dot\alpha}c_{\mathcal A i}\),
@@ -535,7 +535,7 @@ discrete symmetry group \(\mathbb{Z}_{2C_1}\) is spontaneously broken to
 its \(\mathbb{Z}_2\) subgroup, generated by a simple sign change of the
 gaugino multiplet. Then there would be \(C_1\) zero-energy states
 \(\ket{n}\), given by acting on any one vacuum state \(\ket{X}\) with the
-elements \(\exp(in\pi R/C_1)\) of \(\mathbb{Z}_{2C_1}\), with \(n\)
+elements \(\exp(\ii n\pi R/C_1)\) of \(\mathbb{Z}_{2C_1}\), with \(n\)
 running only over the values \(0,1,\ldots,C_1-1\) because we treat as
 equivalent any pair of states that differ only by action of the generator
 \(\exp(\ii\pi R)\) of \(\mathbb{Z}_2\). Since \(\ket{X}\) can only be a
@@ -543,7 +543,7 @@ linear combination of states with even values of \(R\), we can form
 \(C_1\) states with all values \(\mathcal{R}=0,2,\ldots,2C_1-2\) of \(R\)
 by taking the linear combinations
 \[
-  \sum_n\exp\left(\frac{in\pi\mathcal{R}}{C_1}\right)\ket{n}\,.
+  \sum_n\exp\left(\frac{\ii n\pi\mathcal{R}}{C_1}\right)\ket{n}\,.
 \]
 In particular, for \(SU(N)\) and \(USp(2N)\) these states are the same as
 the Weyl-invariant states encountered in the calculation of the Witten
@@ -578,7 +578,7 @@ zero energy go to infinity.)
 
 On the other hand, there is no difficulty in finding theories with
 left-chiral superfields subject to a symmetry that keeps them massless, in
-which supersymmetry is dynamically broken. For instance, consider an
+which supersymmetry \emph{is} dynamically broken. For instance, consider an
 \(SU(N_c)\) gauge theory with \(N_f\) left-chiral superfields \(Q_{ai}\)
 and \(N_f\) left-chiral superfields \(\bar Q_{ai}\) again in the \(N_c\)
 and \(\bar N_c\) representations of the gauge group, but now also with

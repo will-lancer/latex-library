@@ -25,7 +25,7 @@ be expressed as
 \end{equation}
 and its integral over the \(\xi\)s is defined simply by
 \begin{equation}
-  \int d^N\xi\,f(\xi)\equiv c\,.
+  \int \dd^N\xi\,f(\xi)\equiv c\,.
   \tag{26.6.2}\label{eq:26.6.2}
 \end{equation}
 The coefficient \(c\) may itself depend on other unintegrated c-number
@@ -39,19 +39,19 @@ of the variable \(\xi_n\) by a constant \(a_n\) changes the product
 \(\prod_n\xi_n\) only by terms involving fewer \(\xi\) factors, it does not
 affect the value of the integral
 \begin{equation}
-  \int d^N\xi\,f(\xi+a)=\int d^N\xi\,f(\xi)\,.
+  \int \dd^N\xi\,f(\xi+a)=\int \dd^N\xi\,f(\xi)\,.
   \tag{26.6.3}\label{eq:26.6.3}
 \end{equation}
 Also, as a special case of Eq.~\eqref{eq:26.6.2}, the integral over \(N\)
 fermionic parameters of a polynomial of order \(<N\) vanishes. Integrals over
 fermionic and bosonic parameters are strikingly different in the way they
 respond to change of variables: for bosonic parameters \(x_n\) we have
-\(d^Nx'=\operatorname{Det}(\partial x'/\partial x)\,d^Nx\), while for
+\(\dd^Nx'=\operatorname{Det}(\partial x'/\partial x)\,\dd^Nx\), while for
 fermionic parameters
 \begin{equation}
-  d^N\xi'
+  \dd^N\xi'
   =\left[\operatorname{Det}
-    \left(\frac{\partial\xi'}{\partial\xi}\right)\right]^{-1}d^N\xi\,.
+    \left(\frac{\partial\xi'}{\partial\xi}\right)\right]^{-1}\dd^N\xi\,.
   \tag{26.6.4}\label{eq:26.6.4}
 \end{equation}
 In particular, the dimensionality of \(\dd\xi\) is \emph{opposite} to the
@@ -69,7 +69,7 @@ contribution, so we may assume that \(\theta_3\) is third from the left and
 pick up a factor of 2, and \(\theta_4\) must then be the right-most. That is,
 \[
   -\frac14(\bar\theta\gamma_5\theta)^2
-  =-\frac14\cdot4\cdot2\cdot\theta_1\theta_2\theta_3\theta_4\,,
+  =-\frac14\times4\times2\times\theta_1\theta_2\theta_3\theta_4\,,
 \]
 so the coefficient of this function of \(\theta\) is \(-1/2\) the integral
 over \(\dd^4\theta\). Since this is the \(D\)-term up to a derivative, we have

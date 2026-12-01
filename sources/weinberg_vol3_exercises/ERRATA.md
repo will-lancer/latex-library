@@ -13,3 +13,14 @@ The rebuilt 541-page PDF has no LaTeX errors, undefined or duplicate
 references, overfull boxes, PDF interpreter errors, or unembedded fonts. The
 strict exercise-content gate remains blocked by pre-existing source-ledger and
 source-fidelity audit findings documented in `RELEASE_VERIFICATION.md`.
+
+## Second scan review (2026-12-01)
+
+The corrections listed under "Second scan review" in
+`../weinberg_vol3/ERRATA.md` are applied here too, to the inherited chapter
+sources and to the Weinberg problem prompts of Chapters 25, 28 and 32. The
+inherited displays in Sections 26.8, 27.4 and 27.9 keep this edition's own
+line breaks. The canonical-source and prompt hash manifests are refreshed to
+match. The fix of `A² + B²` to `A² − B²` in Eqs. (24.2.9), (24.2.10) and
+(26.1.22), which this edition already had, is now in the canonical edition as
+well.

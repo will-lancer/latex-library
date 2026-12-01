@@ -45,7 +45,7 @@ vanish.
 We will first consider the case of simple supersymmetry. By using the
 supersymmetry algebra \eqref{eq:25.2.31}, \eqref{eq:25.2.32}, we shall show
 that the general massive supermultiplet consists of a particle of spin
-$j+1/2$, a pair of particles of spin $j$, and a particle of spin $j-1/2$.
+$j+1/2$, a \emph{pair} of particles of spin $j$, and a particle of spin $j-1/2$.
 Where parity is conserved, the particles of spin $j\pm1/2$ have equal
 intrinsic parity, given by some phase $\eta$, while the two particles of spin
 $j$ have parities $+\ii\eta$ and $-\ii\eta$. Here $j$ is any integer or
@@ -102,17 +102,17 @@ transforms under rotations like a field that destroys a particle of spin
 $1/2$ and spin 3-component $a$, it is $\WeylQ_a^\dagger$ that transforms
 like a field that creates such a particle, and hence transforms like the
 particle itself. To put this formally,
-$[J_i,\WeylQ_a]=-\sum_b\frac12(\sigma_i)_{ab}\WeylQ_b$, so
+$[J_i,\WeylQ_a]=-\sum_b(1/2)(\sigma_i)_{ab}\WeylQ_b$, so
 $[J_i,\WeylQ_a^\dagger]
-=\sum_b\frac12(\sigma_i)_{ba}\WeylQ_b^\dagger$, which may be compared with
+=\sum_b(1/2)(\sigma_i)_{ba}\WeylQ_b^\dagger$, which may be compared with
 the transformation property of a spin $1/2$ particle,
-$J_i\ket{a}=\sum_b\frac12(\sigma_i)_{ba}\ket{b}$.}
+$J_i\ket{a}=\sum_b(1/2)(\sigma_i)_{ba}\ket{b}$.}
 $\WeylQ_a^\dagger$ to these states we can construct states of spin
 $j\pm1/2$:
 \begin{equation}
  \ket{j\pm1/2,\sigma}
  =\frac{1}{\sqrt{2M}}\sum_a
- C_{\frac12 j}(j\pm1/2,\sigma;a,\sigma-a)
+ C_{1/2\,j}(j\pm1/2,\sigma;a,\sigma-a)
  \WeylQ_a^\dagger\ket{j,\sigma-a},
 \tag{25.5.5}\label{eq:25.5.5}
 \end{equation}
@@ -137,10 +137,10 @@ $\WeylQ_a^\dagger$ anticommutes with itself, the only such non-zero states
 are formed by applying the operator
 $\WeylQ_{1/2}^\dagger\WeylQ_{-1/2}^\dagger
 =-\WeylQ_{-1/2}^\dagger\WeylQ_{1/2}^\dagger$. This operator may be written
-as $\frac12 e_{ab}\WeylQ_a^\dagger\WeylQ_b^\dagger$, which shows that it is
+as $(1/2)e_{ab}\WeylQ_a^\dagger\WeylQ_b^\dagger$, which shows that it is
 rotationally invariant, so this gives a second spin multiplet with spin $j$:
 \begin{equation}
- \ket{j,\sigma}^{\mathrm b}
+ \ket{j,\sigma}^\flat
  =\frac{1}{2M}\WeylQ_{1/2}^\dagger
  \WeylQ_{-1/2}^\dagger\ket{j,\sigma},
 \tag{25.5.7}\label{eq:25.5.7}
@@ -148,16 +148,16 @@ rotationally invariant, so this gives a second spin multiplet with spin $j$:
 which is distinguished from $\ket{j,\sigma}$ by the fact that instead of
 Eq.~\eqref{eq:25.5.3}, we have
 \begin{equation}
- \WeylQ_a^\dagger\ket{j,\sigma}^{\mathrm b}=0.
+ \WeylQ_a^\dagger\ket{j,\sigma}^\flat=0.
 \tag{25.5.8}\label{eq:25.5.8}
 \end{equation}
 Again using Eqs.~\eqref{eq:25.5.2}--\eqref{eq:25.5.4}, we find that these are
 also normalized states:
 \begin{equation}
- {}^{\mathrm b}\!\braket{j,\sigma'}{j,\sigma}^{\mathrm b}
+ {}^\flat\!\braket{j,\sigma'}{j,\sigma}^\flat
  =\delta_{\sigma'\sigma},
  \qquad
- \braket{j,\sigma'}{j,\sigma}^{\mathrm b}=0.
+ \braket{j,\sigma'}{j,\sigma}^\flat=0.
 \tag{25.5.9}\label{eq:25.5.9}
 \end{equation}
 It is then easy to show that the states constructed so far form a complete
@@ -167,7 +167,7 @@ as
 \begin{equation}
  \WeylQ_a^\dagger\ket{j,\sigma}
  =\sqrt{2M}\sum_{\pm}
- C_{\frac12 j}(j\pm1/2,\sigma+a;a,\sigma)
+ C_{1/2\,j}(j\pm1/2,\sigma+a;a,\sigma)
  \ket{j\pm1/2,\sigma+a}.
 \tag{25.5.10}\label{eq:25.5.10}
 \end{equation}
@@ -181,11 +181,11 @@ supermultiplet,
 so Eqs.~\eqref{eq:25.5.7} and \eqref{eq:25.5.3} give
 \begin{equation}
 \begin{aligned}
- \WeylQ_a\ket{j,\sigma}^{\mathrm b}
+ \WeylQ_a\ket{j,\sigma}^\flat
  &=\sum_b e_{ab}\WeylQ_b^\dagger\ket{j,\sigma}
  \\
  &=\sqrt{2M}\sum_b e_{ab}\sum_{\pm}
- C_{\frac12 j}(j\pm1/2,\sigma+b;b,\sigma)
+ C_{1/2\,j}(j\pm1/2,\sigma+b;b,\sigma)
  \ket{j\pm1/2,\sigma+b}.
 \end{aligned}
 \tag{25.5.12}\label{eq:25.5.12}
@@ -195,7 +195,7 @@ have
 \begin{equation}
  \WeylQ_a\ket{j\pm1/2,\sigma}
  =\sqrt{2M}\,
- C_{\frac12 j}(j\pm1/2,\sigma;a,\sigma-a)
+ C_{1/2\,j}(j\pm1/2,\sigma;a,\sigma-a)
  \ket{j,\sigma-a},
 \tag{25.5.13}\label{eq:25.5.13}
 \end{equation}
@@ -204,8 +204,8 @@ while Eqs.~\eqref{eq:25.5.5}, \eqref{eq:25.2.31}, and
 \begin{equation}
  \WeylQ_a^\dagger\ket{j\pm1/2,\sigma}
  =\sqrt{2M}\sum_b e_{ab}
- C_{\frac12 j}(j\pm1/2,\sigma;b,\sigma-b)
- \ket{j,\sigma-b}^{\mathrm b}.
+ C_{1/2\,j}(j\pm1/2,\sigma;b,\sigma-b)
+ \ket{j,\sigma-b}^\flat.
 \tag{25.5.14}\label{eq:25.5.14}
 \end{equation}
 Eqs.~\eqref{eq:25.5.3}, \eqref{eq:25.5.8}, \eqref{eq:25.5.10}, and
@@ -219,17 +219,17 @@ Eqs.~\eqref{eq:25.5.3}, \eqref{eq:25.5.8}, \eqref{eq:25.5.10}, and
 \begin{alignedat}{2}
  \WeylQ_a\ket{0,0}&=0,
  &\qquad
- \WeylQ_a^\dagger\ket{0,0}^{\mathrm b}&=0,
+ \WeylQ_a^\dagger\ket{0,0}^\flat&=0,
  \\
  \WeylQ_a^\dagger\ket{0,0}&=\sqrt{2M}\ket{1/2,a},
  &
- \WeylQ_a\ket{0,0}^{\mathrm b}
+ \WeylQ_a\ket{0,0}^\flat
  &=\sqrt{2M}\sum_b e_{ab}\ket{1/2,b},
  \\
  \WeylQ_a\ket{1/2,b}&=\sqrt{2M}\delta_{ab}\ket{0,0},
  &
  \WeylQ_a^\dagger\ket{1/2,b}
- &=\sqrt{2M}e_{ab}\ket{0,0}^{\mathrm b}.
+ &=\sqrt{2M}e_{ab}\ket{0,0}^\flat.
 \end{alignedat}
 \tag{25.5.15}\label{eq:25.5.15}
 \end{equation}
@@ -237,25 +237,25 @@ Eqs.~\eqref{eq:25.5.3}, \eqref{eq:25.5.8}, \eqref{eq:25.5.10}, and
 Now suppose that parity is conserved. Recall that the phase of the
 supersymmetry generator may be chosen so that the action of the parity
 operator on these generators is given by Eq.~\eqref{eq:25.3.13}. Then
-$\WeylQ_a^\dagger$ acting on $P\ket{j,\sigma}$ is a linear combination of the
-states $P\WeylQ_a\ket{j,\sigma}$, which vanish, and since
-$P\ket{j,\sigma}$ has the same rotation properties as
-$\ket{j,\sigma}^{\mathrm b}$, it must simply be proportional to it
+$\WeylQ_a^\dagger$ acting on $\mathsf{P}\ket{j,\sigma}$ is a linear combination of the
+states $\mathsf{P}\WeylQ_a\ket{j,\sigma}$, which vanish, and since
+$\mathsf{P}\ket{j,\sigma}$ has the same rotation properties as
+$\ket{j,\sigma}^\flat$, it must simply be proportional to it
 \begin{equation}
- P\ket{j,\sigma}=-\eta\ket{j,\sigma}^{\mathrm b}.
+ \mathsf{P}\ket{j,\sigma}=-\eta\ket{j,\sigma}^\flat.
 \tag{25.5.16}\label{eq:25.5.16}
 \end{equation}
-Since $P$ is unitary, $\eta$ is a phase factor, with $|\eta|=1$. A
-corresponding argument shows that $P\ket{j,\sigma}^{\mathrm b}$ is
+Since $\mathsf{P}$ is unitary, $\eta$ is a phase factor, with $|\eta|=1$. A
+corresponding argument shows that $\mathsf{P}\ket{j,\sigma}^\flat$ is
 proportional to $\ket{j,\sigma}$. To find the proportionality coefficient,
 we note that
 \[
 \begin{aligned}
- P\ket{j,\sigma}^{\mathrm b}
- &=(2M)^{-1}P\WeylQ_{1/2}^\dagger
+ \mathsf{P}\ket{j,\sigma}^\flat
+ &=(2M)^{-1}\mathsf{P}\WeylQ_{1/2}^\dagger
    \WeylQ_{-1/2}^\dagger\ket{j,\sigma}
  =-\eta(2M)^{-1}\WeylQ_{-1/2}\WeylQ_{1/2}
-   \ket{j,\sigma}^{\mathrm b}
+   \ket{j,\sigma}^\flat
  \\
  &=-\eta(2M)^{-2}
    \WeylQ_{-1/2}\WeylQ_{1/2}
@@ -267,26 +267,26 @@ We can then define states of spin $j$
 \begin{equation}
  \ket{j,\sigma}^{\pm}
  \equiv\frac{1}{\sqrt{2}}
- \left(\ket{j,\sigma}\pm \ii\ket{j,\sigma}^{\mathrm b}\right),
+ \left(\ket{j,\sigma}\pm \ii\ket{j,\sigma}^\flat\right),
 \tag{25.5.17}\label{eq:25.5.17}
 \end{equation}
 with definite parity
 \begin{equation}
- P\ket{j,\sigma}^{\pm}=\pm \ii\eta\ket{j,\sigma}^{\pm}.
+ \mathsf{P}\ket{j,\sigma}^{\pm}=\pm \ii\eta\ket{j,\sigma}^{\pm}.
 \tag{25.5.18}\label{eq:25.5.18}
 \end{equation}
 Finally, applying the parity operator to Eq.~\eqref{eq:25.5.5} and using
 Eqs.~\eqref{eq:25.3.13} and \eqref{eq:25.5.16} gives
 \[
- P\ket{j\pm1/2,\sigma}
+ \mathsf{P}\ket{j\pm1/2,\sigma}
  =-\frac{\eta}{\sqrt{2M}}\sum_a
- C_{\frac12 j}(j\pm1/2,\sigma;a,\sigma-a)
- \sum_b e_{ab}\WeylQ_b\ket{j,\sigma-a}^{\mathrm b}.
+ C_{1/2\,j}(j\pm1/2,\sigma;a,\sigma-a)
+ \sum_b e_{ab}\WeylQ_b\ket{j,\sigma-a}^\flat.
 \]
 Eq.~\eqref{eq:25.5.12} and the orthonormality property of the
 Clebsch--Gordan coefficients then yield
 \begin{equation}
- P\ket{j\pm1/2,\sigma}=\eta\ket{j\pm1/2,\sigma},
+ \mathsf{P}\ket{j\pm1/2,\sigma}=\eta\ket{j\pm1/2,\sigma},
 \tag{25.5.19}\label{eq:25.5.19}
 \end{equation}
 as was to be shown.
@@ -338,7 +338,7 @@ optimal) by setting $U=V$, in which case Eq.~\eqref{eq:25.5.21} becomes
 \tag{25.5.22}\label{eq:25.5.22}
 \end{equation}
 States for which $M$ equals the minimum value allowed by this inequality are
-known as BPS states, by analogy with the
+known as \emph{BPS} states, by analogy with the
 Bogomol'nyi--Prasad--Sommerfeld magnetic monopole configurations discussed in
 Section 23.3, whose mass also equals a lower bound on general monopole masses.
 In fact, this is more than an analogy; we will see in Section 27.9 that the

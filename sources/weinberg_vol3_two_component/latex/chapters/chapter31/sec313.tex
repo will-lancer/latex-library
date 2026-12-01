@@ -19,7 +19,7 @@ to first order in \(G\) but to all orders in all other interactions. (The
 original derivation of this formula will be given in Section 31.6.)
 
 First we must verify that the term
-\(-\frac12(\psi_\mu L^\mu+\bar\psi_\mu\bar L^\mu)\) in
+\(-(1/2)(\psi_\mu L^\mu+\bar\psi_\mu\bar L^\mu)\) in
 Eq.~\eqref{eq:31.2.9} is the correct
 free-field Lagrangian for a massless self-charge-conjugate particle of spin
 \(3/2\). The time-honored approach to the construction of suitable
@@ -40,9 +40,9 @@ singularities in the propagator inconsequential.
 
 A Weyl spinor field \(\psi^\mu_\alpha\), together with its conjugate
 \(\bar\psi^{\mu\dot\alpha}\), belongs to the
-\([(\frac12,0)+(0,\frac12)]\mathbin{\times}(\frac12,\frac12)\)
+\([(1/2,0)+(0,1/2)]\times(1/2,1/2)\)
 representation of the homogeneous Lorentz group. To isolate the
-\((1,\frac12)+(\frac12,1)\) parts of the free field, we impose the
+\((1,1/2)+(1/2,1)\) parts of the free field, we impose the
 irreducibility condition
 \begin{equation}
   \sigma_{\mu\,\alpha\dot\alpha}\bar\psi^{\mu\dot\alpha}=0\,,
@@ -97,7 +97,7 @@ they satisfy
    \left(\delta_{ij}\mathbf{1}
          +\frac13\sigma_i\bar\sigma_j\right)_{\alpha}{}^\beta,
   \qquad
-  P^{i0}=P^{0\ii}=P^{00}=0\,.
+  P^{i0}=P^{0i}=P^{00}=0\,.
   \tag{31.3.6}\label{eq:31.3.6}
 \end{equation}
 Apart from possible terms that vanish on the mass shell (and whose effect
@@ -180,13 +180,13 @@ so that the Lagrangian density \eqref{eq:31.3.8} is
   \tag{31.3.11}\label{eq:31.3.11}
 \end{equation}
 For \(m_g=0\) this result verifies that the term
-\(-\frac12(\psi_\mu L^\mu+\bar\psi_\mu\bar L^\mu)\) in
+\(-(1/2)(\psi_\mu L^\mu+\bar\psi_\mu\bar L^\mu)\) in
 Eq.~\eqref{eq:31.2.9} is the correct
 conventionally normalized free-field Lagrangian for a massless
 self-charge-conjugate particle of spin \(3/2\). In the limit \(m_g\to0\)
 the propagator given by Eqs.~\eqref{eq:31.3.5} and \eqref{eq:31.3.7} is
 singular (which just reflects the impossibility shown in Section 5.9 of
-forming a \((1,\frac12)+(\frac12,1)\) field from the creation and
+forming a \((1,1/2)+(1/2,1)\) field from the creation and
 annihilation operators for a massless particle of helicity \(\pm3/2\)),
 but the terms in Eq.~\eqref{eq:31.3.7} for \(P^{\mu\nu}(q)\) that blow up
 for \(m_g\to0\) are all proportional to \(q^\mu\) and/or \(q^\nu\), and
@@ -265,7 +265,7 @@ which it is broken must be much less than the Planck mass. In this case we
 may use a continuity argument to give a universal formula for the
 gravitino mass \(m_g\). According to Eq.~\eqref{eq:31.1.34}, the gravitino
 field \(\psi_\mu\) couples to the supersymmetry current \(S^\mu\) with a
-coupling constant \(\frac12\kappa=\frac12\sqrt{8\pi G}\), so the exchange
+coupling constant \(\kappa/2=\sqrt{8\pi G}/2\), so the exchange
 of a virtual gravitino of four-momentum \(q\) in a transition
 \(A+B\to C+D\) contributes to the invariant amplitude a term
 \begin{equation}
@@ -273,21 +273,21 @@ of a virtual gravitino of four-momentum \(q\) in a transition
   M(A+B\to C+D)
   ={}&\frac14(8\pi G)
   \Bigl\{
-  \OutBra{C}S_\mu^\alpha\InKet{A}\!{}_{N}
+  \langle C|S_\mu^\alpha|A\rangle_N
     \Delta^{\mu\nu}_{\alpha}{}^\beta(q)
-    \OutBra{D}S_{\nu\beta}\InKet{B}\!{}_{N}\\
+    \langle D|S_{\nu\beta}|B\rangle_N\\
   &\quad+
-  \OutBra{C}S_\mu^\alpha\InKet{A}\!{}_{N}
+  \langle C|S_\mu^\alpha|A\rangle_N
     \Delta^{\mu\nu}_{\alpha\dot\beta}(q)
-    \OutBra{D}\bar S_\nu^{\dot\beta}\InKet{B}\!{}_{N}\\
+    \langle D|\bar S_\nu^{\dot\beta}|B\rangle_N\\
   &\quad+
-  \OutBra{C}\bar S_{\mu\dot\alpha}\InKet{A}\!{}_{N}
+  \langle C|\bar S_{\mu\dot\alpha}|A\rangle_N
     \Delta^{\mu\nu\,\dot\alpha\beta}(q)
-    \OutBra{D}S_{\nu\beta}\InKet{B}\!{}_{N}\\
+    \langle D|S_{\nu\beta}|B\rangle_N\\
   &\quad+
-  \OutBra{C}\bar S_{\mu\dot\alpha}\InKet{A}\!{}_{N}
+  \langle C|\bar S_{\mu\dot\alpha}|A\rangle_N
     \Delta^{\mu\nu\,\dot\alpha}{}_{\dot\beta}(q)
-    \OutBra{D}\bar S_\nu^{\dot\beta}\InKet{B}\!{}_{N}
+    \langle D|\bar S_\nu^{\dot\beta}|B\rangle_N
   \Bigr\},
   \end{aligned}
   \tag{31.3.14}\label{eq:31.3.14}
@@ -306,13 +306,13 @@ terms in the propagator numerator \eqref{eq:31.3.7}
   \left(\frac{-2q^\mu q^\nu}{3m_g^2q^2}\right)\\
   &{}\cdot
   \Bigl[
-    \OutBra{C}S_\mu^\alpha\InKet{A}\!{}_{N}
+    \langle C|S_\mu^\alpha|A\rangle_N
       (q\cdot\sigma)_{\alpha\dot\beta}
-      \OutBra{D}\bar S_\nu^{\dot\beta}\InKet{B}\!{}_{N}\\
+      \langle D|\bar S_\nu^{\dot\beta}|B\rangle_N\\
   &\quad
-   +\OutBra{C}\bar S_{\mu\dot\alpha}\InKet{A}\!{}_{N}
+   +\langle C|\bar S_{\mu\dot\alpha}|A\rangle_N
       (q\cdot\bar\sigma)^{\dot\alpha\beta}
-      \OutBra{D}S_{\nu\beta}\InKet{B}\!{}_{N}
+      \langle D|S_{\nu\beta}|B\rangle_N
   \Bigr]\,.
   \end{aligned}
   \tag{31.3.15}\label{eq:31.3.15}
@@ -327,13 +327,13 @@ According to Eq.~\eqref{eq:29.2.10}, this is
   -\frac{q^\mu q^\nu}{F^2q^2}\\
   &{}\cdot
   \Bigl[
-    \OutBra{C}S_\mu^\alpha\InKet{A}\!{}_{N}
+    \langle C|S_\mu^\alpha|A\rangle_N
       (q\cdot\sigma)_{\alpha\dot\beta}
-      \OutBra{D}\bar S_\nu^{\dot\beta}\InKet{B}\!{}_{N}\\
+      \langle D|\bar S_\nu^{\dot\beta}|B\rangle_N\\
   &\quad
-   +\OutBra{C}\bar S_{\mu\dot\alpha}\InKet{A}\!{}_{N}
+   +\langle C|\bar S_{\mu\dot\alpha}|A\rangle_N
       (q\cdot\bar\sigma)^{\dot\alpha\beta}
-      \OutBra{D}S_{\nu\beta}\InKet{B}\!{}_{N}
+      \langle D|S_{\nu\beta}|B\rangle_N
   \Bigr]\,,
   \end{aligned}
   \tag{31.3.16}\label{eq:31.3.16}
@@ -358,7 +358,7 @@ matter fields must be balanced by the negative vacuum energy of
 gravitation and its interaction with the hidden sector fields, which is
 given in terms of \(\langle s\rangle\) and \(\langle p\rangle\) by
 Eqs.~\eqref{eq:31.2.18} and \eqref{eq:31.2.16} as
-\(-\frac43(\langle s\rangle^2+\langle p\rangle^2)\), so
+\(-(4/3)(\langle s\rangle^2+\langle p\rangle^2)\), so
 \begin{equation}
   F^2/2=\frac43\bigl(\langle s\rangle^2+\langle p\rangle^2\bigr).
   \tag{31.3.18}\label{eq:31.3.18}

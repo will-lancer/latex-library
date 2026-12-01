@@ -34,7 +34,7 @@ superpotential terms in Eq.~\eqref{eq:26.4.5} gives the Lagrangian density
   ={}&
   -\sum_n(D_\mu\phi)_n^*(D^\mu\phi)_n
   -\frac12\sum_n
-    \left(\bar\psi_n\gamma^\mu(D_\mu\psi_L)_n\right)
+    \left(\bar\psi_n\gamma^\mu(D_\mu\psi)_n\right)
   +\sum_n\mathcal{F}_n^*\mathcal{F}_n
   \\
   &-\operatorname{Re}\sum_{nm}
@@ -148,7 +148,7 @@ the potential
     \left(\xi_A+\sum_{nm}\phi_n^*(t_A)_{nm}\phi_m\right)^2\,.
   \tag{27.4.9}\label{eq:27.4.9}
 \end{equation}
-This potential is positive, so if there is a set of field values at which
+This potential is positive, so \textit{if} there is a set of field values at which
 \(V(\phi)\) vanishes, then this is automatically also a minimum of the
 potential. For \(V(\phi)\) to vanish at some field value
 \(\phi_n=\phi_{n0}\), it is necessary and sufficient that
@@ -216,7 +216,7 @@ More generally, it is easy to see that, even if the gauge group has \(U(1)\)
 factors and even if the superpotential involves gauge-invariant superfields,
 if there exists a set of scalar field values \(\phi_{n0}\) that satisfy
 Eq.~\eqref{eq:27.4.10}, then there is another that satisfies both
-Eq.~\eqref{eq:27.4.10} and Eq.~\eqref{eq:27.4.11}, provided only that the
+Eq.~\eqref{eq:27.4.10} \textit{and} Eq.~\eqref{eq:27.4.11}, provided only that the
 Fayet--Iliopoulos constants \(\xi_A\) all vanish. To show this, we note that
 since the superpotential \(f(\phi)\) does not involve \(\phi^*\), it is
 invariant not only under ordinary gauge transformations
@@ -559,7 +559,7 @@ boson of mass \(\mu\); and for each zero eigenvalue of this matrix there is
 one Majorana fermion and one self-charge-conjugate spin 1 boson of zero mass.
 It is not surprising that the particle multiplets for each zero or non-zero
 mass are just the same as we found by direct use of the supersymmetry algebra
-in Sections 25.4 and 25.5. What is a bit surprising is that the masses of the
+in Sections 25.4 and 25.5. What \textit{is} a bit surprising is that the masses of the
 gauge and chiral particles are unaffected by each other. The masses \(m\)
 that are given by eigenvalues of \((\mathcal{M}^*\mathcal{M})_{nm}\) and the
 particles with these masses are just what they would be in a theory of chiral
@@ -634,8 +634,8 @@ arises from the \(\lambda\)-component of
   \right.
   \\
   &\hspace{39mm}\left.
-    +2\left(\frac{\partial f(\phi)}{\partial\phi_n}\right)^*\psi_{nL}
-    +2\left(\frac{\partial f(\phi)}{\partial\phi_n}\right)\psi_{nR}
+    +2\left(\frac{\partial f(\phi)}{\partial\phi_n}\right)\psi_{nL}
+    +2\left(\frac{\partial f(\phi)}{\partial\phi_n}\right)^*\psi_{nR}
   \right].
   \end{aligned}
   \tag{27.4.39}\label{eq:27.4.39}
@@ -653,8 +653,8 @@ supersymmetry current:
     \gamma_5\gamma^\mu\lambda_A\phi_n^*\phi_m
   \\
   &+\frac1{\sqrt{2}}\sum_n\left[
-    (\sl{D}\phi)_n\gamma^\mu\psi_{nR}
-    +(\sl{D}\phi^*)_n\gamma^\mu\psi_{nL}
+    2(\sl{D}\phi)_n\gamma^\mu\psi_{nR}
+    +2(\sl{D}\phi^*)_n\gamma^\mu\psi_{nL}
   \right.
   \\
   &\hspace{31mm}\left.
@@ -710,7 +710,7 @@ The chiral gauge and scalar superfields are given by the expansions
   \lambda_{AL}(x_+)
   +\frac12\gamma^\mu\gamma^\nu\theta_Lf_{A\mu\nu}(x_+)
   +(\theta_L^{\mathsf T}\epsilon\theta_L)
-    \sl{\partial}\lambda_{AR}(x_+)
+    \sl{D}\lambda_{AR}(x_+)
   -\ii\theta_LD_A(x_+),
   \\
   \Phi_n(x,\theta)={}&
@@ -748,7 +748,7 @@ second order in \(\theta_L\) (and independent of \(\theta_R\)) in
   &+(\theta_L^{\mathsf T}\epsilon\theta_L)
   \sum_{AB}h_{AB}(\phi)
   \left[
-    -\left(\bar\lambda_A\sl{\partial}
+    -\left(\bar\lambda_A\sl{D}
       (1-\gamma_5)\lambda_B\right)
     -\frac12f_{A\mu\nu}f_B^{\mu\nu}
   \right.
@@ -776,7 +776,7 @@ with all fields now understood to be evaluated at \(x^\mu\) rather than
 \(x_+^\mu\). (The first and second terms on the right-hand side are taken
 from Eqs.~\eqref{eq:26.4.4} and \eqref{eq:27.3.16}, respectively.) Also, by
 writing \(\theta_{L\alpha}\theta_{L\beta}\) as
-\(\tfrac12\epsilon_{\alpha\beta}
+\((1/2)\epsilon_{\alpha\beta}
 (\theta_L^{\mathsf T}\epsilon\theta_L)\), the third term on the right-hand
 side can also be expressed as proportional to
 \((\theta_L^{\mathsf T}\epsilon\theta_L)\):
@@ -822,7 +822,7 @@ The \(\mathcal{F}\)-term is the coefficient of
   \\
   &+\sum_{AB}h_{AB}(\phi)
   \left[
-    -\left(\bar\lambda_A\sl{\partial}
+    -\left(\bar\lambda_A\sl{D}
       (1-\gamma_5)\lambda_B\right)
     -\frac12f_{A\mu\nu}f_B^{\mu\nu}
   \right.

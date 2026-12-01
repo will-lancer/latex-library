@@ -192,7 +192,7 @@ Eq.~\eqref{eq:27.3.24}, it is only instantons with positive winding number
 \(\nu\geq0\) that can make contributions to the effective Lagrangian that
 are holomorphic in \(T\) rather than \(T^*\), and these give rise to
 factors \(\exp(2\ii\pi\nu T)\). More generally, for \(T=\tau\) any power
-\(\exp(2ia\pi T)\) will depend on the gauge coupling through a factor
+\(\exp(2\ii a\pi T)\) will depend on the gauge coupling through a factor
 \(\exp(-8\pi^2a/g^2)\), so that \(a\) must be positive in order for
 non-perturbative effects to be suppressed for small \(g\). In consequence,
 non-perturbative effects enter in \(\mathcal{L}^{\#}_\lambda\) through
@@ -207,7 +207,7 @@ of these cases.
   \(C_1>C_2\)
 \end{center}
 
-Here the powers \(\exp(2ia\pi T)\) with \(a>0\) have positive-definite
+Here the powers \(\exp(2\ii a\pi T)\) with \(a>0\) have positive-definite
 values of \(R\), given by Eq.~\eqref{eq:29.3.7} as
 \(R=2(C_1-C_2)a\). Lorentz invariance tells us that if any term in
 \(\mathcal{B}_\lambda\) contains a factor \(W_{A\alpha}\), then it must
@@ -375,17 +375,17 @@ the Lagrangian underwent the change
   \mathcal{L}
   \longrightarrow
   \mathcal{L}
-  -\sum_d\frac{n(d)C_{2\dd}}{32\pi^2}
+  -\sum_d\frac{n(d)C_{2d}}{32\pi^2}
   \sum_A\epsilon_{\mu\nu\rho\sigma}
   f_A^{\mu\nu}f_A^{\rho\sigma}\varphi_d\,,
   \tag{29.3.18}\label{eq:29.3.18}
 \end{equation}
-where \(C_{2\dd}\) is the contribution to \(C_2\) of any one left-chiral
+where \(C_{2d}\) is the contribution to \(C_2\) of any one left-chiral
 scalar superfield belonging to the irreducible representation \(d\) of the
 gauge group. The symmetry is restored if we give \(T\) the transformation
 property
 \begin{equation}
-  T\longrightarrow T+n(d)C_{2\dd}\varphi_d/\pi\,.
+  T\longrightarrow T+n(d)C_{2d}\varphi_d/\pi\,.
   \tag{29.3.19}\label{eq:29.3.19}
 \end{equation}
 Since \(v_\lambda(\Phi)\) is accompanied in Eq.~\eqref{eq:29.3.9} by a
@@ -394,7 +394,7 @@ factor \(\exp(2\ii\pi T/(C_1-C_2))\), which undergoes the transformation
   \exp\left(\frac{2\ii\pi T}{C_1-C_2}\right)
   \longrightarrow
   \prod_d
-  \exp\left(\frac{+2\ii n(d)C_{2\dd}\varphi_d}{C_1-C_2}\right)
+  \exp\left(\frac{+2\ii n(d)C_{2d}\varphi_d}{C_1-C_2}\right)
   \exp\left(\frac{2\ii\pi T}{C_1-C_2}\right),
   \tag{29.3.20}\label{eq:29.3.20}
 \end{equation}
@@ -403,15 +403,15 @@ factor \(\exp(2\ii\pi T/(C_1-C_2))\), which undergoes the transformation
 we conclude that \emph{for each representation \(d\) of the gauge group
 furnished by the left-chiral scalars, \(v_\lambda(\Phi)\) must be a
 homogeneous function of the \(\Phi_{ai}^{(d)}\) of negative order
-\(-2n(d)C_{2\dd}/(C_1-C_2)\)}. (For instance, in generalized supersymmetric
+\(-2n(d)C_{2d}/(C_1-C_2)\)}. (For instance, in generalized supersymmetric
 quantum chromodynamics we have two irreducible representations of
 \(SU(N_c)\), the defining and antidefining representations, each with
-\(n(d)=N_f\) and \(C_{2\dd}=1/2\), so \(v_\lambda\) is a homogeneous
+\(n(d)=N_f\) and \(C_{2d}=1/2\), so \(v_\lambda\) is a homogeneous
 function of order \(-N_f/(N_c-N_f)\) in the \(Q\) belonging to the
 defining representation and of the same order in the \(\bar Q\) belonging
 to the antidefining representation. Thus it must be proportional to
 \(D^{-1/(N_c-N_f)}\), where \(D\) is the determinant introduced earlier.)
-In general \(C_2=\sum_d n(d)C_{2\dd}\), so \(v_\lambda(\Phi)\) is a
+In general \(C_2=\sum_d n(d)C_{2d}\), so \(v_\lambda(\Phi)\) is a
 homogeneous function of all the \(\Phi\)s, of order
 \(-2C_2/(C_1-C_2)\).
 \par
@@ -441,7 +441,7 @@ Therefore
   \tag{29.3.21}\label{eq:29.3.21}
 \end{equation}
 where \(H(\Phi)\) is a homogeneous function of order
-\(-2n(d)C_{2\dd}/(C_1-C_2)\) in the \(\Phi\)s that belong to each
+\(-2n(d)C_{2d}/(C_1-C_2)\) in the \(\Phi\)s that belong to each
 representation \(d\) of the gauge group and is independent of any
 parameters of the theory. We can rewrite Eq.~\eqref{eq:29.3.14} in the
 form
@@ -454,7 +454,7 @@ form
   \tag{29.3.22}\label{eq:29.3.22}
 \end{equation}
 where \(\Lambda\) is an energy parameter that characterizes the running
-gauge coupling, like the \(\Lambda\simeq200\ \mathrm{MeV}\) of quantum
+gauge coupling, like the \(\Lambda\approx200\ \mathrm{MeV}\) of quantum
 chromodynamics. Thus the last term in Eq.~\eqref{eq:29.3.15} is
 \begin{equation}
   \exp\left(\frac{2\ii\pi\tau_\lambda}{C_1-C_2}\right)
@@ -538,9 +538,9 @@ non-zero, then the \(\bar q_{ai}\) would furnish \(N_c\) non-zero
 orthogonal vectors with \(N_f\) components, which is impossible for
 \(N_f<N_c\), so \(k=0\). We can then put the \(\bar q_{ai}\) in the
 diagonal form \eqref{eq:29.3.26} by a series of unitary flavor
-transformations: first rotate \(\bar q_{1\ii}\) into the 1-direction; then
+transformations: first rotate \(\bar q_{1i}\) into the 1-direction; then
 keeping the 1-direction fixed, rotate in the space perpendicular to this
-direction to put \(\bar q_{2\ii}\) in the 2-direction; and so on; and then
+direction to put \(\bar q_{2i}\) in the 2-direction; and so on; and then
 perform a unimodular phase transformation so that all diagonal elements
 have the same phase. Eq.~\eqref{eq:29.3.27} then shows that the absolute
 values of the diagonal elements of \(q_{ai}\) and \(\bar q_{ai}\) are
@@ -625,7 +625,7 @@ of course \(C_2=C_1\).
 
 For \(C_2=C_1\) the function \(\exp(2\ii\pi T)\) has \(R=0\), so that its
 appearance in \(\mathcal{L}^{\#}_\lambda\) is not restricted by \(R\)
-invariance. The general form of the \(\mathcal{F}\)-term in
+invariance. The general form of the \(F\)-term in
 \(\mathcal{L}^{\#}_\lambda\) is given here by Eq.~\eqref{eq:29.3.9}, but
 with the last term absent:
 \begin{equation}
@@ -653,13 +653,13 @@ invariant under the combined transformations
   \qquad
   T\longrightarrow T+C_2\varphi/\pi\,,
   \qquad
-  Y_r\longrightarrow e^{-ir\varphi}Y_r\,.
+  Y_r\longrightarrow e^{-\ii r\varphi}Y_r\,.
   \tag{29.3.33}\label{eq:29.3.33}
 \end{equation}
 This symmetry tells us that a term in \(\mathcal{B}_\lambda\) that is of
 order \(\mathcal{N}_r\) in the coefficients of the term in the
 superpotential of order \(r\) in \(\Phi\) and proportional to
-\(\exp(2ai\pi T)\) must be of an order \(\mathcal{N}_\Phi\) in \(\Phi\),
+\(\exp(2a\ii\pi T)\) must be of an order \(\mathcal{N}_\Phi\) in \(\Phi\),
 given by
 \begin{equation}
   \mathcal{N}_\Phi

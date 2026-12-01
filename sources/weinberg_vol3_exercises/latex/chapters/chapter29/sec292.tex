@@ -111,17 +111,17 @@ current between the vacuum and a one-goldstino state
 helicity \(\lambda\), in the form\footnote{Lorentz invariance alone would
 yield this formula with independent coefficients \(F_L,F'_L\) and
 \(F_R,F'_R\) for the matrices proportional to \((1+\gamma_5)/2\) and
-\((1-\gamma_5)/2\), respectively. It is CPT invariance that imposes the
+\((1-\gamma_5)/2\), respectively. It is \textsf{CPT} invariance that imposes the
 relations \(F_R=F_L^*\) and \(F'_R=F_L'{}^*\). To see this, we must use the
-CPT-transformation properties of the supersymmetry current
+\textsf{CPT}-transformation properties of the supersymmetry current
 \[
-  \mathrm{CPT}\,S^\mu(x)(\mathrm{CPT})^{-1}
+  \mathsf{CPT}\,S^\mu(x)(\mathsf{CPT})^{-1}
   =-\gamma_5S^\mu(-x)^*
   =-\beta\epsilon S^\mu(-x)
 \]
 (see Section 5.8) and of the one-particle states
 \[
-  \mathrm{CPT}\ket{\mathbf p,\lambda}
+  \mathsf{CPT}\ket{\mathbf p,\lambda}
   =\chi_\lambda\ket{\mathbf p,-\lambda}
 \]
 with \(\chi_\lambda\) a phase factor that depends on how we define the
@@ -134,16 +134,16 @@ are related to those of the one-particle states by the definition
   =(2\pi)^{-3/2}\exp(\ii p\mathbin{\cdot}x)u(\mathbf p,\lambda)\,,
 \]
 where \(\psi_{\mathrm{REN}}(x)\) is a renormalized Majorana field, with
-CPT-transformation property
+\textsf{CPT}-transformation property
 \[
-  \mathrm{CPT}\,\psi_{\mathrm{REN}}(x)(\mathrm{CPT})^{-1}
+  \mathsf{CPT}\,\psi_{\mathrm{REN}}(x)(\mathsf{CPT})^{-1}
   =\gamma_5\psi_{\mathrm{REN}}(-x)^*
   =\beta\epsilon\psi_{\mathrm{REN}}(-x)\,,
 \]
 which yields
 \(u(\mathbf p,\lambda)=\chi_\lambda^*\beta\epsilon
 u^*(\mathbf p,-\lambda)\). Putting this together with the
-CPT-transformation properties of the supersymmetry current and
+\textsf{CPT}-transformation properties of the supersymmetry current and
 one-particle states yields the relations \(F_R=F_L^*\) and
 \(F'_R=F_L'{}^*\).}
 \begin{equation}
@@ -188,7 +188,7 @@ calculation, we then have
     \right)
     \gamma^0\frac{-\ii\sl{p}\beta}{2p^0}(\gamma^0)^\dagger
   \\
-  &{}\cdot
+  &
     \left(
       F^*\frac{1+\gamma_5}{2}
       +F\frac{1-\gamma_5}{2}
@@ -246,13 +246,13 @@ of the process \(X\to Y\). In the limit \(p^\mu\to0\), the contribution
 of these poles in Eq.~\eqref{eq:29.2.10} would dominate the amplitudes for
 emission or absorption of soft goldstinos. But for such poles to arise,
 the goldstino would have to be emitted in a transition between a pair of
-degenerate particles of opposite statistics, which are not likely to
+\emph{degenerate} particles of opposite statistics, which are not likely to
 appear in theories in which supersymmetry is spontaneously broken. The
 interactions of soft goldstinos differ in this respect from the
 interactions of soft pions, photons, or gravitons.}
 \begin{equation}
   M(X\to Y+g)
-  \xrightarrow[p^\mu\to0]{}
+  \to
   -\ii\left\{
     \left(\frac{1+\gamma_5}{2F}\right)
     +\left(\frac{1-\gamma_5}{2F^*}\right)
@@ -522,11 +522,11 @@ invariance tells us that the matrix element of a general fermion field
 (not just the renormalized goldstino field) in Eq.~\eqref{eq:29.2.13}
 takes the form\footnote{Again, Lorentz invariance would allow independent
 coefficients \(N_L\) and \(N_R\) for \((1+\gamma_5)\) and
-\((1-\gamma_5)\), respectively. Using the CPT transformation of the
+\((1-\gamma_5)\), respectively. Using the \textsf{CPT} transformation of the
 one-particle state and the reality property of the coefficient functions
-discussed in the first footnote of this section, and the CPT
+discussed in the first footnote of this section, and the \textsf{CPT}
 transformation of a general fermion field,
-\(\mathrm{CPT}\,\psi(x)(\mathrm{CPT})^{-1}
+\(\mathsf{CPT}\,\psi(x)(\mathsf{CPT})^{-1}
 =\beta\epsilon\psi(-x)\), we find that \(N_L=N_R^*\).}
 \begin{equation}
   \bra{\mathrm{VAC}}\psi(0)\ket{\mathbf p,\lambda}
@@ -554,7 +554,10 @@ Together with Eq.~\eqref{eq:29.2.7}, this yields
   \theta(p^0)\delta(p^2)\sl{p}
   \left[\gamma^\mu F+\ii p^\mu F'\right]\,,
 \]
-The subscript 1 indicates the one-goldstino contribution. Comparison with
+\begingroup
+\emergencystretch=1em
+with the subscript 1 indicating the one-goldstino contribution. Comparing
+this with
 Eq.~\eqref{eq:29.2.15} shows that
 \begin{equation}
   \begin{aligned}
@@ -569,6 +572,7 @@ Eq.~\eqref{eq:29.2.15} shows that
   \end{aligned}
   \tag{29.2.28}\label{eq:29.2.28}
 \end{equation}
+\endgroup
 Thus Eqs.~\eqref{eq:29.2.25} and \eqref{eq:29.2.26} yield
 \begin{equation}
   \ii\langle\delta\psi_L\rangle_{\mathrm{VAC}}
@@ -671,7 +675,7 @@ Thus in the tree approximation, if we expand the left-handed fermion
 fields in renormalized fields for particles of definite mass, then the
 coefficients of the goldstino field in \(\psi_{Ln}\) and in
 \(\lambda_{AL}\) are proportional to \(\sqrt{2}\mathcal{F}_{n0}\) and
-\(iD_{A0}\), respectively, in agreement with Eq.~\eqref{eq:29.2.32}.
+\(\ii D_{A0}\), respectively, in agreement with Eq.~\eqref{eq:29.2.32}.
 
 If we normalize the spinor fields \(\psi_{Ln}\) and \(\lambda_A\) so that
 the matrix connecting these fields to the renormalized fields of particles
@@ -816,7 +820,7 @@ and the anticommutation relation \eqref{eq:25.2.36} tells us that
   \tag{29.2.47}\label{eq:29.2.47}
 \end{equation}
 These properties allow us to identify \(T^{\mu\nu}\) as the
-energy-momentum tensor. It is not in general equal to the symmetric
+energy-momentum tensor. It is not in general equal to the \emph{symmetric}
 energy-momentum tensor \(\Theta^{\mu\nu}\) discussed in Section 7.4, but
 Eq.~\eqref{eq:29.2.47} shows that the energy density \(T^{00}\) can
 differ from \(\Theta^{00}\) only by spatial derivative terms that cannot

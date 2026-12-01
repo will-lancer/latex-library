@@ -8,6 +8,8 @@
 % and restored the standard fermion-parity notation.
 % Uncertainties: none.
 
+\providecommand{\WeylQ}{\mathrm{Q}}
+
 \subsection{General Aspects of Supersymmetry Breaking}
 
 Supersymmetry is not observed in the spectrum of known particles, so it
@@ -58,22 +60,22 @@ spatial coordinate \(x^i\) by an amount \(V^{1/3}\).
 The existence of an operator \(Q_\alpha\) that induces supersymmetric
 transformations on quantum fields would allow us to derive all the
 consequences of supersymmetry, provided that there exists a supersymmetric
-vacuum state \(\ket{\Omega}\) of zero three-momentum from which
+vacuum state \(\ket{\mathrm{VAC}}\) of zero three-momentum from which
 multiparticle states may be constructed by acting with field operators.
-But if \(\ket{\Omega}\) is supersymmetric in the sense that
-\(Q_\alpha\ket{\Omega}=0\), then it follows from the anticommutation
+But if \(\ket{\mathrm{VAC}}\) is supersymmetric in the sense that
+\(Q_\alpha\ket{\mathrm{VAC}}=0\), then it follows from the anticommutation
 relation \eqref{eq:25.2.36} that this state has zero energy as well as zero
 momentum. Conversely, by taking the vacuum expectation value of the
 positive operator (returning for a moment to two-component notation)
-\(\{Q_a,Q_a^*\}\), we see that if the vacuum has zero energy then it must
-be annihilated by \(Q_a\) and \(Q_a^*\), and hence be supersymmetric, while
+\(\{\WeylQ_a,\WeylQ_a^*\}\), we see that if the vacuum has zero energy then it must
+be annihilated by \(\WeylQ_a\) and \(\WeylQ_a^*\), and hence be supersymmetric, while
 if it is not supersymmetric then its energy must be positive-definite.
 \emph{The question of whether supersymmetry is or is not spontaneously
 broken is thus entirely a question of whether the vacuum has a
 positive-definite or a zero energy.}
 
 The same reasoning led Witten to the conclusion that extended
-supersymmetry with \(N>1\) two-component spinor generators \(Q_{ar}\) and
+supersymmetry with \(N>1\) two-component spinor generators \(\WeylQ_{ar}\) and
 their adjoints cannot be spontaneously broken to extended supersymmetry
 with fewer generators or to simple supersymmetry, because if any one of
 the generators does not annihilate the vacuum then the vacuum energy
@@ -117,7 +119,7 @@ to which Witten's argument does apply.
 
 Another advantage of working in a finite volume is that all states become
 discrete and normalizable. An immediate consequence of the fact that
-\(Q_a\) commutes with \(P_\mu\) is that any state of non-zero energy is
+\(Q_\alpha\) commutes with \(P_\mu\) is that any state of non-zero energy is
 paired with another state of the same energy and momentum but opposite
 statistics. To see this, note that for any three-momentum \(\mathbf p\) we
 may find a two-component spinor \(u_a\) such that
@@ -129,22 +131,22 @@ rotation that takes the 3-direction into the direction of \(\mathbf p\).)
 Then, within the space with four-momentum \(p^\mu\), the anticommutation
 relations \eqref{eq:25.2.31} and \eqref{eq:25.2.32} give
 \begin{equation}
-  Q^2(p)=p^0\,,
+  \WeylQ^2(p)=p^0\,,
   \tag{29.1.4}\label{eq:29.1.4}
 \end{equation}
-where \(Q(p)\) is the Hermitian linear combination of supersymmetry
+where \(\WeylQ(p)\) is the Hermitian linear combination of supersymmetry
 generators:
 \begin{equation}
-  Q(p)=\sum_a u_aQ_a+\sum_a u_a^*Q_a^*\,.
+  \WeylQ(p)=\sum_a u_a\WeylQ_a+\sum_a u_a^*\WeylQ_a^*\,.
   \tag{29.1.5}\label{eq:29.1.5}
 \end{equation}
-Acting with \(Q(p)\) on any normalized state \(\ket{X}\) with
+Acting with \(\WeylQ(p)\) on any normalized state \(\ket{X}\) with
 four-momentum \(p^\mu\) and \(p^0>0\), we get another normalized state
-\(\ket{Y}=Q(p)\ket{X}/\sqrt{p^0}\) with opposite statistics and the same
+\(\ket{Y}=\WeylQ(p)\ket{X}/\sqrt{p^0}\) with opposite statistics and the same
 four-momentum. Furthermore, \(\ket{X}\) is the only state related to
 \(\ket{Y}\) in this way, because if
-\(\ket{Y}=Q(p)\ket{X}/\sqrt{p^0}\) then, according to
-Eq.~\eqref{eq:29.1.4}, \(\ket{X}=Q(p)\ket{Y}/\sqrt{p^0}\). The
+\(\ket{Y}=\WeylQ(p)\ket{X}/\sqrt{p^0}\) then, according to
+Eq.~\eqref{eq:29.1.4}, \(\ket{X}=\WeylQ(p)\ket{Y}/\sqrt{p^0}\). The
 multiplicity of supersymmetry generators and of spin states will usually
 cause these pairs of fermionic and bosonic states to be joined by other
 pairs, all with the same four-momentum, but for the moment it is enough to
@@ -250,7 +252,7 @@ directions in which the potential remains constant as the fields go to
 infinity, rather than growing as some power of the fields. These models
 provide a good illustration of the fact that although the Witten index
 must be zero for supersymmetry to be broken, a zero Witten index does not
-necessarily imply that supersymmetry is broken. For instance, if we write
+necessarily imply that supersymmetry \emph{is} broken. For instance, if we write
 the superpotential used as an illustration in Section 26.5 in terms of
 canonically normalized superfields, then it takes the form
 \[
@@ -314,7 +316,7 @@ superpotential, so that it now reads
   =
   mY_1(X-a)+gY_2X^2+\frac12\epsilon(Y_1^2+Y_2^2)\,,
 \]
-where \(\epsilon\) is a small mass parameter. Now there are two solutions
+where \(\epsilon\) is a small mass parameter. Now there are three solutions
 of the conditions for supersymmetry to be preserved:
 \[
   0=\frac{\partial f}{\partial x}
@@ -325,8 +327,8 @@ At these solutions, \(x\) is at one of the roots of the cubic
 equation \(2g^2x^3+m^2(x-a)=0\), while \(y_1\) and \(y_2\) are of order
 \(1/\epsilon\): \(y_1=-m(x-a)/\epsilon\) and
 \(y_2=-gx^2/\epsilon\). We see that the reason that the Witten index can
-change from 0 to 2 when we turn on the small parameter \(\epsilon\) is
-that two new minima of the potential come in from infinite field values.
+change from 0 to 3 when we turn on the small parameter \(\epsilon\) is
+that three new minima of the potential come in from infinite field values.
 
 In deciding whether or not supersymmetry is broken in theories with a
 vanishing Witten index, it is often useful to use conservation laws to

@@ -56,7 +56,7 @@ constant \(\kappa\) should be expressed in terms of Newton's constant \(G\)
 by \(\kappa=\sqrt{8\pi G}\). The closeness of the vierbein to the unit matrix
 is preserved by a small coordinate transformation
 \begin{equation}
-  x'^\mu\to x'^\mu+\xi^\mu(x)\,,
+  x^\mu\to x^\mu+\xi^\mu(x)\,,
   \tag{31.1.6}\label{eq:31.1.6}
 \end{equation}
 and also by small local Lorentz transformations
@@ -118,23 +118,22 @@ have low-energy interactions if it is described by a Weyl vector-spinor
 transformations
 \begin{equation}
   \psi_{\mu\alpha}(x)\to
-  \psi_{\mu\alpha}(x)+\partial_\mu\chi_\alpha(x),
+  \psi_{\mu\alpha}(x)+\partial_\mu\psi_\alpha(x),
   \qquad
   \bar\psi_{\mu\dot\alpha}(x)\to
   \bar\psi_{\mu\dot\alpha}(x)
-  +\partial_\mu\bar\chi_{\dot\alpha}(x)\,,
+  +\partial_\mu\bar\psi_{\dot\alpha}(x)\,,
   \tag{31.1.13}\label{eq:31.1.13}
 \end{equation}
-where \(\chi_\alpha(x)\) is an arbitrary Weyl spinor and
-\(\bar\chi_{\dot\alpha}=(\chi_\alpha)^*\)
-~\hyperref[ch31-ref-3a]{[3a]}. We need now to consider how fields
+where \(\psi_\alpha(x)\) is an arbitrary Weyl spinor and
+\(\bar\psi_{\dot\alpha}=(\psi_\alpha)^*\)~\hyperref[ch31-ref-3a]{[3a]}. We need now to consider how fields
 \(\phi_{\mu\nu}(x)\) and \(\psi_\mu(x)\) with these transformation properties
 can be put into a superfield.
 
 We found in Section 27.1 that a gauge field \(V_\nu(x)\) can be regarded as
 the \(V_\nu\)-component, defined in Eq.~\eqref{eq:26.2.10} as the coefficient
 of
-\(\frac12(\theta\sigma_\nu\bar\theta
+\((1/2)(\theta\sigma_\nu\bar\theta
 -\bar\theta\bar\sigma_\nu\theta)\), of a real scalar superfield
 \(V(x,\theta,\bar\theta)\). Similarly, we would like to incorporate the vierbein field
 \(\phi_{\mu\nu}(x)\) and the gravitino field \(\psi_\mu(x)\) into a
@@ -150,7 +149,7 @@ of a transformation of the whole metric superfield
   H_\mu(x,\theta,\bar\theta)+\Delta_\mu(x,\theta,\bar\theta)\,.
   \tag{31.1.14}\label{eq:31.1.14}
 \end{equation}
-Furthermore, a weak gravitational field \(h_{\mu\nu}\) interacts with an
+Furthermore, a \emph{weak} gravitational field \(h_{\mu\nu}\) interacts with an
 energy-momentum tensor \(T^{\mu\nu}\) which as we found in Section 26.7 is a
 linear combination of components of a real vector superfield \(\Theta^\mu\),
 so we expect the interaction of the whole superfield \(H_\mu\) with matter to
@@ -416,11 +415,11 @@ of \(\phi_{\mu\nu}\), \(\psi_\mu\), and \(b_\mu\), and find
   ={}&2\kappa\int \dd^4x\,[\Theta^\mu H_\mu]_D
   \\
   ={}&2\kappa\int \dd^4x\Bigl[
-    C^{H\sigma}\left(
+    C^{H\sigma}\left[
       \Box C_\sigma^\Theta
       -\partial_\sigma\partial^\rho C_\rho^\Theta
       +D_\sigma^\Theta
-    \right)
+    \right]
     +b^\sigma C_\sigma^\Theta
   \\
   &+\omega^{H\sigma}\left[
@@ -447,10 +446,10 @@ of \(\phi_{\mu\nu}\), \(\psi_\mu\), and \(b_\mu\), and find
       \phi_{\nu\mu}\partial_\kappa C_\sigma^\Theta
   \\
   &-\phi^{\lambda\sigma}
-    \left(
+    \left[
       V_{\lambda\sigma}^\Theta
       -\eta_{\lambda\sigma}V^{\Theta\rho}{}_\rho
-    \right)
+    \right]
   \Bigr].
   \end{aligned}
   \tag{31.1.31}\label{eq:31.1.31}
@@ -561,29 +560,29 @@ used in the block comparison.  For a matrix-valued component
 \(\mathcal A_{LL},\mathcal A_{LR},\mathcal A_{RL},\mathcal A_{RR}\), and
 write \(\operatorname{tr}_2\) for a two-dimensional trace.  With
 \(e_{\alpha\beta}=\epsilon_{\alpha\beta}\), the components of
-\(Y\equiv D^\alpha L_\alpha\) are
+\(\Upsilon\equiv D^\alpha L_\alpha\) are
 \[
   \begin{aligned}
-  C^Y={}&-\ii\operatorname{tr}_2
+  C^\Upsilon={}&-\ii\operatorname{tr}_2
     \left[e(\omega^\Xi_{LL}+\omega^\Xi_{RR})\right],
   \\
-  \omega^Y_\alpha={}&
+  \omega^\Upsilon_\alpha={}&
     -(\sigma^\mu\partial_\mu\bar C^\Xi)_\alpha
     +M^\Xi_\alpha-\ii N^\Xi_\alpha
     -\ii(\sigma^\mu\bar V_\mu^\Xi)_\alpha,
   \\
-  \bar\omega^{Y\dot\alpha}={}&
+  \bar\omega^{\Upsilon\dot\alpha}={}&
     (\bar\sigma^\mu\partial_\mu C^\Xi)^{\dot\alpha}
     +\bar M^{\Xi\dot\alpha}+\ii\bar N^{\Xi\dot\alpha}
     -\ii(\bar\sigma^\mu V_\mu^\Xi)^{\dot\alpha},
   \\
-  M^Y={}&-\operatorname{tr}_2
+  M^\Upsilon={}&-\operatorname{tr}_2
     [e(\lambda^\Xi_{LL}-\lambda^\Xi_{RR})],
   \qquad
-  N^Y=\ii\operatorname{tr}_2
+  N^\Upsilon=\ii\operatorname{tr}_2
     [e(\lambda^\Xi_{LL}+\lambda^\Xi_{RR})],
   \\
-  V_\nu^Y={}&
+  V_\nu^\Upsilon={}&
     \ii\operatorname{tr}_2(e\sigma_\nu\lambda^\Xi_{RL})
     -\ii\operatorname{tr}_2(e\bar\sigma_\nu\lambda^\Xi_{LR})\\
   &+2\operatorname{tr}_2
@@ -591,13 +590,13 @@ write \(\operatorname{tr}_2\) for a two-dimensional trace.  With
     -2\operatorname{tr}_2
     (e\bar\sigma_{\nu}{}^\rho\partial_\rho\lambda^\Xi_{RR}),
   \\
-  \lambda^Y_\alpha={}&
+  \lambda^\Upsilon_\alpha={}&
     \ii(\sigma^\mu\partial_\mu\bar M^\Xi)_\alpha
     -(\sigma^\mu\partial_\mu\bar N^\Xi)_\alpha
     -\ii(D^\Xi+\Box C^\Xi)_\alpha
     -\partial_\nu V^{\Xi\nu}_\alpha,
   \\
-  D^Y={}&
+  D^\Upsilon={}&
     \operatorname{tr}_2(e\sigma^\mu\partial_\mu\lambda^\Xi_{RL})
     +\operatorname{tr}_2(e\bar\sigma^\mu
       \partial_\mu\lambda^\Xi_{LR})
@@ -608,14 +607,14 @@ write \(\operatorname{tr}_2\) for a two-dimensional trace.  With
 The condition \eqref{eq:31.1.18} yields
 \[
   \begin{aligned}
-  M^Y=N^Y=D^Y+\Box C^Y&=0,\\
-  \partial^\lambda V_\lambda^Y&=0,\\
-  \lambda^Y_\alpha-\ii\sigma^\mu_{\alpha\dot\alpha}
-    \partial_\mu\bar\omega^{Y\dot\alpha}&=0,
+  M^\Upsilon=N^\Upsilon=D^\Upsilon+\Box C^\Upsilon&=0,\\
+  \partial^\lambda V_\lambda^\Upsilon&=0,\\
+  \lambda^\Upsilon_\alpha-\ii\sigma^\mu_{\alpha\dot\alpha}
+    \partial_\mu\bar\omega^{\Upsilon\dot\alpha}&=0,
   \qquad\text{and its dotted companion}.
   \end{aligned}
 \]
-The vanishing of \(M^Y\) and \(N^Y\) tells us that the blocks of
+The vanishing of \(M^\Upsilon\) and \(N^\Upsilon\) tells us that the blocks of
 \(\lambda^\Xi\) have the form
 \begin{equation}
   \lambda^\Xi\epsilon
@@ -628,8 +627,8 @@ The vanishing of \(M^Y\) and \(N^Y\) tells us that the blocks of
   \end{pmatrix}.
   \tag{31.1.35}\label{eq:31.1.35}
 \end{equation}
-The vanishing of \(\partial^\lambda V_\lambda^Y\) and
-\(D^Y+\Box C^Y\) then implies that
+The vanishing of \(\partial^\lambda V_\lambda^\Upsilon\) and
+\(D^\Upsilon+\Box C^\Upsilon\) then implies that
 \begin{equation}
   \partial_\mu f^\mu=\partial_\mu g^\mu=0\,.
   \tag{31.1.36}\label{eq:31.1.36}

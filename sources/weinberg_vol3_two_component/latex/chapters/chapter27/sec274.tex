@@ -149,7 +149,7 @@ the potential
     \left(\xi_A+\sum_{nm}\phi_n^*(t_A)_{nm}\phi_m\right)^2\,.
   \tag{27.4.9}\label{eq:27.4.9}
 \end{equation}
-This potential is positive, so if there is a set of field values at which
+This potential is positive, so \textit{if} there is a set of field values at which
 \(V(\phi)\) vanishes, then this is automatically also a minimum of the
 potential. For \(V(\phi)\) to vanish at some field value
 \(\phi_n=\phi_{n0}\), it is necessary and sufficient that
@@ -217,7 +217,7 @@ More generally, it is easy to see that, even if the gauge group has \(U(1)\)
 factors and even if the superpotential involves gauge-invariant superfields,
 if there exists a set of scalar field values \(\phi_{n0}\) that satisfy
 Eq.~\eqref{eq:27.4.10}, then there is another that satisfies both
-Eq.~\eqref{eq:27.4.10} and Eq.~\eqref{eq:27.4.11}, provided only that the
+Eq.~\eqref{eq:27.4.10} \textit{and} Eq.~\eqref{eq:27.4.11}, provided only that the
 Fayet--Iliopoulos constants \(\xi_A\) all vanish. To show this, we note that
 since the superpotential \(f(\phi)\) does not involve \(\phi^*\), it is
 invariant not only under ordinary gauge transformations
@@ -562,7 +562,7 @@ boson of mass \(\mu\); and for each zero eigenvalue of this matrix there is
 one Majorana fermion and one self-charge-conjugate spin 1 boson of zero mass.
 It is not surprising that the particle multiplets for each zero or non-zero
 mass are just the same as we found by direct use of the supersymmetry algebra
-in Sections 25.4 and 25.5. What is a bit surprising is that the masses of the
+in Sections 25.4 and 25.5. What \textit{is} a bit surprising is that the masses of the
 gauge and chiral particles are unaffected by each other. The masses \(m\)
 that are given by eigenvalues of \((\mathcal{M}^*\mathcal{M})_{nm}\) and the
 particles with these masses are just what they would be in a theory of chiral
@@ -632,7 +632,7 @@ arises from the \(\lambda\)-component of
     (D_\nu\phi)_n^*
       (\sigma^\mu\bar\sigma^\nu\psi_n)_\alpha
     -\ii\mathcal{F}_n(\sigma^\mu\bar\psi_n)_\alpha
-    -2\ii\left(\frac{\partial f(\phi)}{\partial\phi_n}\right)
+    -2\ii\left(\frac{\partial f(\phi)}{\partial\phi_n}\right)^*
       (\sigma^\mu\bar\psi_n)_\alpha
   \right].
   \end{aligned}
@@ -651,7 +651,7 @@ supersymmetry current:
     (\sigma^\mu\bar\lambda_A)_\alpha\phi_n^*\phi_m
   \\
   &+\frac1{\sqrt{2}}\sum_n\left[
-    -(D_\nu\phi)_n^*
+    -2(D_\nu\phi)_n^*
       (\sigma^\nu\bar\sigma^\mu\psi_n)_\alpha
     -2\ii\left(\frac{\partial f(\phi)}{\partial\phi_n}\right)^*
       (\sigma^\mu\bar\psi_n)_\alpha
@@ -702,7 +702,7 @@ The chiral gauge and scalar superfields are given by the expansions
   W_{A\alpha}(x,\theta,\bar\theta)={}&
   \lambda_{A\alpha}(x_+)
   -(\sigma^{\mu\nu}\theta)_\alpha f_{A\mu\nu}(x_+)
-  -\ii\theta^2(\sigma^\mu\partial_\mu\bar\lambda_A)_\alpha(x_+)
+  -\ii\theta^2(\sigma^\mu D_\mu\bar\lambda_A)_\alpha(x_+)
   -\ii\theta_\alpha D_A(x_+),
   \\
   \Phi_n(x,\theta,\bar\theta)={}&
@@ -737,7 +737,7 @@ second order in \(\theta\) (and independent of \(\bar\theta\)) in
   &+\theta^2
   \sum_{AB}h_{AB}(\phi)
   \left[
-    2\ii\lambda_A\sigma^\mu\partial_\mu\bar\lambda_B
+    2\ii\lambda_A\sigma^\mu(D_\mu\bar\lambda)_B
     -\frac12f_{A\mu\nu}f_B^{\mu\nu}
   \right.
   \\
@@ -763,7 +763,7 @@ with all fields now understood to be evaluated at \(x^\mu\) rather than
 \(x_+^\mu\). (The first and second terms on the right-hand side are taken
 from Eqs.~\eqref{eq:26.4.4} and \eqref{eq:27.3.16}, respectively.) Also, by
 writing \(\theta_\alpha\theta_\beta\) as
-\(\tfrac12\epsilon_{\alpha\beta}
+\((1/2)\epsilon_{\alpha\beta}
  \theta^2\), the third term on the right-hand
 side can also be expressed as proportional to
 \(\theta^2\):
@@ -806,7 +806,7 @@ The \(\mathcal{F}\)-term is the coefficient of \(\theta^2\), so
   \\
   &+\sum_{AB}h_{AB}(\phi)
   \left[
-    2\ii\lambda_A\sigma^\mu\partial_\mu\bar\lambda_B
+    2\ii\lambda_A\sigma^\mu(D_\mu\bar\lambda)_B
     -\frac12f_{A\mu\nu}f_B^{\mu\nu}
   \right.
   \\

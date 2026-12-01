@@ -25,17 +25,17 @@ group furnished by any set of operators can be specified by giving their
 commutation relations with generators \(\mathbf A\) and \(\mathbf B\),
 defined by
 \begin{equation}
-\mathbf A\equiv\frac12(\mathbf J+\ii\mathbf K),
+\mathbf A\equiv\frac12\bigl(\mathbf J+\ii\mathbf K\bigr),
 \qquad
-\mathbf B\equiv\frac12(\mathbf J-\ii\mathbf K),
+\mathbf B\equiv\frac12\bigl(\mathbf J-\ii\mathbf K\bigr),
 \tag{25.2.1}\label{eq:25.2.1}
 \end{equation}
 where \(\mathbf J\) and \(\mathbf K\) are the Hermitian generators of
 rotations and boosts, respectively. These satisfy the commutation relations
 \begin{equation}
-[A_i,A_j]=\sum_k\epsilon_{ijk}A_k,
+[A_i,A_j]=\ii\sum_k\epsilon_{ijk}A_k,
 \qquad
-[B_i,B_j]=\sum_k\epsilon_{ijk}B_k,
+[B_i,B_j]=\ii\sum_k\epsilon_{ijk}B_k,
 \qquad
 [A_i,B_j]=0,
 \tag{25.2.2}\label{eq:25.2.2}
@@ -61,7 +61,7 @@ satisfies the commutation relations
 where \(\mathbf J^{(j)}\) is the spin three-vector matrix for angular
 momentum \(j\):
 \begin{equation}
-\left(J_1^{(j)}\mathbin{\pm}iJ_2^{(j)}\right)_{\sigma'\sigma}
+\left(J_1^{(j)}\mathbin{\pm}\ii J_2^{(j)}\right)_{\sigma'\sigma}
 =\delta_{\sigma',\sigma\pm1}
 \sqrt{(j\mp\sigma)(j\pm\sigma+1)},
 \qquad
@@ -102,7 +102,7 @@ part that the fermion symmetry generators can only belong to the
 adjoint of a \((0,1/2)\) or \((1/2,0)\) operator is a linear combination
 respectively of \((1/2,0)\) or \((0,1/2)\) operators, so the complete set
 of fermionic symmetry operators may be divided into \((0,1/2)\) generators
-\(\WeylQ_{ar}\) (with the superscript \(0\,\frac12\) omitted) and their
+\(\WeylQ_{ar}\) (with the superscript \(0\,1/2\) omitted) and their
 \((1/2,0)\) Hermitian adjoints \(\WeylQ_{ar}^\dagger\), where \(a\) is a
 spinor
 index running over the values \(\pm1/2\), and \(r\) is used to distinguish
@@ -184,7 +184,7 @@ operators must take the form
 \sum_{c=-C}^{C}
 \sum_{d=-D}^{D}
 \\
-&{}\cdot C_{AB}(Cc;a,-b')C_{AB}(Dd;-a',b)X_{cd}^{CD},
+&{}\times C_{AB}(Cc;a,-b')C_{AB}(Dd;-a',b)X_{cd}^{CD},
 \end{aligned}
 \tag{25.2.12}\label{eq:25.2.12}
 \end{equation}
@@ -204,7 +204,7 @@ X_{cd}^{CD}
 \sum_{b'=-B}^{B}
 (-1)^{A-a'}(-1)^{B-b'}
 \\
-&{}\cdot C_{AB}(Cc;a,-b')C_{AB}(Dd;-a',b)
+&{}\times C_{AB}(Cc;a,-b')C_{AB}(Dd;-a',b)
 \{Q_{ab}^{AB},Q_{a'b'}^{AB\dagger}\}.
 \end{aligned}
 \tag{25.2.13}\label{eq:25.2.13}
@@ -311,7 +311,7 @@ which shows that an operator satisfying Eq.~\eqref{eq:25.2.16} belongs to
 the \((0,1/2)\) representation. Now, the \(\sigma_\mu\) form a complete
 set of \(2\times2\) matrices, so we can put the anticommutator
 \(\{\WeylQ_{ar},\WeylQ_{bs}^\dagger\}\) in the form
-\(N^\mu_{rs}(\sigma_\mu)_{ab}\), where \(N^\mu_{rs}\) is some matrix of
+\(N^\mu_{rs}(\sigma_\mu)_{ab}\), where \(N^\mu\) is some matrix of
 operators. Eqs.~\eqref{eq:25.2.16} and \eqref{eq:25.2.17} show that these
 operators are four-vectors, in the sense that
 \(U^{-1}(\Lambda)N^\mu U(\Lambda)=\Lambda^\mu{}_\nu N^\nu\), and so by
@@ -326,15 +326,15 @@ positive-definite. That it is Hermitian follows immediately by taking the
 Hermitian adjoint of Eq.~\eqref{eq:25.2.15}. To see that it is
 positive-definite, recall that the \(\WeylQ_{ar}\) are taken linearly
 independent, so for any non-zero linear combination
-\(Q\equiv\sum_r d_a c_r\WeylQ_{ar}\) there must be some state
-\(\ket{\Psi}\) that \(Q\) does not annihilate. Taking the expectation
+\(\WeylQ\equiv\sum_r d_a c_r\WeylQ_{ar}\) there must be some state
+\(\ket{\Psi}\) that \(\WeylQ\) does not annihilate. Taking the expectation
 value of Eq.~\eqref{eq:25.2.15} in this state implies that
 \[
 2\bra{\Psi}
 \sum_{ab}\sigma^\mu_{ab}P_\mu d_a d_b^*
 \ket{\Psi}
 \sum_{rs}c_rc_s^*N_{rs}
-=\bra{\Psi}\{Q,Q^\dagger\}\ket{\Psi}>0.
+=\bra{\Psi}\{\WeylQ,\WeylQ^\dagger\}\ket{\Psi}>0.
 \]
 This shows immediately that \(\sum_{rs}c_rc_s^*N_{rs}\) cannot vanish for
 any \(c_r\) that are not all zero, so \(N_{rs}\) is either
@@ -384,13 +384,13 @@ spins \(1/2\) to give zero spin.) It is straightforward then to calculate
 that
 \begin{equation}
 \left[
-\mathcal M_{-\frac12,-\frac12},
+\mathcal M_{-1/2,-1/2},
 \left[
-\mathcal M_{-\frac12,-\frac12},
-\{\WeylQ_{\frac12 r},\WeylQ_{\frac12 s}^\dagger\}
+\mathcal M_{-1/2,-1/2},
+\{\WeylQ_{1/2\,r},\WeylQ_{1/2\,s}^\dagger\}
 \right]
 \right]
-=-4(\mathcal M)_{-\frac12,-\frac12}(KK^\dagger)_{rs}.
+=-4(\mathcal M)_{-1/2,-1/2}(KK^\dagger)_{rs}.
 \tag{25.2.20}\label{eq:25.2.20}
 \end{equation}
 Using Eq.~\eqref{eq:25.2.7}, the left-hand side is a linear combination
@@ -542,7 +542,7 @@ of internal symmetries
 \tag{25.2.30}\label{eq:25.2.30}
 \end{equation}
 with \(V_{rs}\) an \(N\times N\) unitary (not necessarily unimodular)
-matrix. This is known as \(R\)-symmetry. This symmetry may or may not be
+matrix. This is known as \emph{\(R\)-symmetry}. This symmetry may or may not be
 a good symmetry of the action, and if it is then it may be violated by
 anomalies, or it may be spontaneously broken, or it may be a good symmetry
 of nature.
@@ -573,9 +573,9 @@ standard dotted and undotted notation.  We write the \((0,1/2)\) generators
 as \(\bar Q_{\dot\alpha r}\); according to Eq.~\eqref{eq:25.2.6}, their
 \((1/2,0)\) Hermitian adjoints may be written \(Q_{\alpha r}\):
 \begin{equation}
-\bar Q_{\dot 1 r}\equiv\WeylQ_{-\frac12 r},
+\bar Q_{\dot 1 r}\equiv\WeylQ_{-1/2\,r},
 \qquad
-\bar Q_{\dot 2 r}\equiv-\WeylQ_{\frac12 r},
+\bar Q_{\dot 2 r}\equiv-\WeylQ_{1/2\,r},
 \qquad
 Q_{\alpha r}\equiv(\bar Q_{\dot\alpha r})^\dagger.
 \tag{25.2.34}\label{eq:25.2.34}
@@ -583,13 +583,13 @@ Q_{\alpha r}\equiv(\bar Q_{\dot\alpha r})^\dagger.
 Equivalently, after raising the dotted index, the components occur in the
 same order as in Weinberg's original column:
 \[
-Q_{1r}=\WeylQ_{-\frac12 r}^{\dagger},
+Q_{1r}=\WeylQ_{-1/2\,r}^{\dagger},
 \qquad
-Q_{2r}=-\WeylQ_{\frac12 r}^{\dagger},
+Q_{2r}=-\WeylQ_{1/2\,r}^{\dagger},
 \qquad
-\bar Q^{\dot 1}_r=\WeylQ_{\frac12 r},
+\bar Q^{\dot 1}_r=\WeylQ_{1/2\,r},
 \qquad
-\bar Q^{\dot 2}_r=\WeylQ_{-\frac12 r}.
+\bar Q^{\dot 2}_r=\WeylQ_{-1/2\,r}.
 \]
 The reality condition on that column is now simply the conjugation rule
 \[
@@ -609,11 +609,11 @@ below.
 \begin{equation}
 \mathcal J_i^{(1/2,0)}=\frac12\sigma_i,
 \qquad
-\mathcal K_i^{(1/2,0)}=-\frac i2\sigma_i,
+\mathcal K_i^{(1/2,0)}=-\frac{\ii}{2}\sigma_i,
 \qquad
 \mathcal J_i^{(0,1/2)}=\frac12\sigma_i,
 \qquad
-\mathcal K_i^{(0,1/2)}=+\frac i2\sigma_i.
+\mathcal K_i^{(0,1/2)}=+\frac{\ii}{2}\sigma_i.
 \tag{25.2.35}\label{eq:25.2.35}
 \end{equation}
 With Eqs.~\eqref{eq:25.2.1} and \eqref{eq:25.2.34}, this also shows
@@ -676,7 +676,7 @@ the \((0,1/2)\) representation. It is convenient to classify all generators
 also according to their commutators with the dilation generator \(D\); an
 operator \(X\) is said to have dimensionality \(a\) if
 \begin{equation}
-[X,D]=iaX.
+[X,D]=\ii aX.
 \tag{25.2.39}\label{eq:25.2.39}
 \end{equation}
 Inspection of Eq.~\eqref{eq:24.B.34} shows that the bosonic symmetry
@@ -798,7 +798,7 @@ Finally, taking the commutator of Eq.~\eqref{eq:25.2.46} with
 generators of the \(R\)-symmetry group \(U(N)\), with \(Q_{\alpha r}\)
 and \(\bar Q_{\dot\alpha r}\) transforming according to the
 representations \(\mathbf N\) and \(\overline{\mathbf N}\),
-respectively, while the \(P_\mu\), \(K_\mu\) and \(D\) are
+respectively, while the \(P_\mu\), \(K_\mu\), and \(D\) are
 \(U(N)\)-invariant. The \(U(N)\) commutation relations of these generators
 with each other and with other generators together with
 Eqs.~\eqref{eq:24.B.34}, \eqref{eq:24.B.35},

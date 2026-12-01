@@ -60,7 +60,7 @@ supermultiplet with maximum helicity $\lambda_{\max}$, and let
 $\ket{\lambda_{\max}}$ be any one-particle state with this helicity and
 four-momentum $p^\mu$. Then
 \begin{equation}
-  \WeylQ^\dagger_{\frac12}\ket{\lambda_{\max}}=0\,,
+  \WeylQ^\dagger_{1/2}\ket{\lambda_{\max}}=0\,,
   \tag{25.4.3}\label{eq:25.4.3}
 \end{equation}
 while acting on this state with $\WeylQ_{1/2}$ gives a state
@@ -68,7 +68,7 @@ $\ket{\lambda_{\max}-1/2}$ with helicity $\lambda_{\max}-1/2$. We will
 define this state as
 \begin{equation}
   \ket{\lambda_{\max}-1/2}
-  \equiv(4E)^{-1/2}\WeylQ_{\frac12}\ket{\lambda_{\max}}\,.
+  \equiv(4E)^{-1/2}\WeylQ_{1/2}\ket{\lambda_{\max}}\,.
   \tag{25.4.4}\label{eq:25.4.4}
 \end{equation}
 The fundamental anticommutation relation \eqref{eq:25.2.7} together with
@@ -83,8 +83,8 @@ and in particular this state cannot vanish. Eq.~\eqref{eq:25.2.32} shows that
 $\WeylQ_{1/2}^2=0$, so acting with $\WeylQ_{1/2}$ on
 $\ket{\lambda_{\max}-1/2}$ gives zero:
 \begin{equation}
-  \WeylQ_{\frac12}\ket{\lambda_{\max}-1/2}
-  =(4E)^{-1/2}\WeylQ_{\frac12}^2\ket{\lambda_{\max}}
+  \WeylQ_{1/2}\ket{\lambda_{\max}-1/2}
+  =(4E)^{-1/2}\WeylQ_{1/2}^2\ket{\lambda_{\max}}
   =0\,.
   \tag{25.4.6}\label{eq:25.4.6}
 \end{equation}
@@ -92,19 +92,19 @@ On the other hand, acting with $\WeylQ^\dagger_{1/2}$ on this state gives the
 state with which we started. That is,
 \[
   \begin{aligned}
-  \WeylQ^\dagger_{\frac12}\ket{\lambda_{\max}-1/2}
+  \WeylQ^\dagger_{1/2}\ket{\lambda_{\max}-1/2}
   &=(4E)^{-1/2}
-    \WeylQ^\dagger_{\frac12}\WeylQ_{\frac12}
+    \WeylQ^\dagger_{1/2}\WeylQ_{1/2}
     \ket{\lambda_{\max}}\\
   &=(4E)^{-1/2}
-    \{\WeylQ^\dagger_{\frac12},\WeylQ_{\frac12}\}
+    \{\WeylQ^\dagger_{1/2},\WeylQ_{1/2}\}
     \ket{\lambda_{\max}}\,,
   \end{aligned}
 \]
 so that Eq.~\eqref{eq:25.4.1} and the anticommutation relation
 \eqref{eq:25.2.31} yield
 \begin{equation}
-  \WeylQ^\dagger_{\frac12}\ket{\lambda_{\max}-1/2}
+  \WeylQ^\dagger_{1/2}\ket{\lambda_{\max}-1/2}
   =(4E)^{1/2}\ket{\lambda_{\max}}\,.
   \tag{25.4.7}\label{eq:25.4.7}
 \end{equation}
@@ -113,13 +113,13 @@ $\lambda_{\max}$ and $\lambda_{\max}-1/2$. In the basis provided by these two
 states, the operators $\WeylQ_{1/2}$ and $\WeylQ^\dagger_{1/2}$ are
 represented by the matrices
 \begin{equation}
-  q_{\frac12}=\sqrt{4E}
+  q_{1/2}=\sqrt{4E}
   \begin{pmatrix}
     0&0\\
     1&0
   \end{pmatrix},
   \qquad
-  q^\dagger_{\frac12}=\sqrt{4E}
+  q^\dagger_{1/2}=\sqrt{4E}
   \begin{pmatrix}
     0&1\\
     0&0
@@ -132,7 +132,7 @@ represented by zero.
 It is worth emphasizing that this is the \emph{only} kind of massless
 supermultiplet in theories with simple supersymmetry. There are no massless
 particles that are not accompanied with a superpartner, and none that have
-more than one superpartner. Of course, CPT invariance implies that for every
+more than one superpartner. Of course, \textsf{CPT} invariance implies that for every
 supermultiplet of massless particles of helicities $\lambda$ and
 $\lambda-1/2$ there must be an antimultiplet with helicities
 $-\lambda+1/2$ and $-\lambda$. In particular, a massless particle and
@@ -143,7 +143,7 @@ with helicities both zero.
 How might the known quarks, leptons, and gauge bosons fit into this picture?
 We will assume that the supersymmetry generator commutes with the generators
 of the $SU(3)\times SU(2)\times U(1)$ gauge group\footnote{In simple
-supersymmetry the generator $\WeylQ_\alpha$ must in any case commute with the
+supersymmetry the generator $Q_\alpha$ must in any case commute with the
 $SU(3)\times SU(2)$ generators, because semi-simple algebras like
 $SU(3)\times SU(2)$ have no non-trivial one-dimensional representations.}.
 The quarks and leptons belong to different representations of the gauge group
@@ -209,7 +209,7 @@ contains: 1 graviton with helicity $+2$; 7 gravitinos with helicity $+3/2$; 21
 gauge bosons with helicity $+1$; 35 fermions with helicity $+1/2$; 35 bosons
 with helicity zero; 21 fermions with helicity $-1/2$; 7 gauge bosons with
 helicity $-1$; and 1 gravitino with helicity $-3/2$. The other is the
-CPT-conjugate supermultiplet, with all helicities reversed. Adding the numbers
+\textsf{CPT}-conjugate supermultiplet, with all helicities reversed. Adding the numbers
 of particles in these two supermultiplets, we have 1 graviton with each
 helicity $\pm2$; $7+1=8$ gravitinos with each helicity $\pm3/2$;
 $21+7=28$ gauge bosons with each helicity $\pm1$; $35+21=56$ fermions with
@@ -228,30 +228,30 @@ $\pm1/2$; and 6 bosons of helicity zero. This is equivalent to the global
 supersymmetry theory with $N=3$, which has two supermultiplets: 1
 supermultiplet with one gauge boson of helicity $+1$, 3 fermions with helicity
 $+1/2$; 3 bosons with helicity zero; and 1 fermion with helicity $-1/2$; and
-the other the CPT conjugate supermultiplet with opposite helicities. Adding
+the other the \textsf{CPT} conjugate supermultiplet with opposite helicities. Adding
 the numbers of particles of each helicity in these two $N=3$ supermultiplets
 gives the same particle content as for $N=4$ global supersymmetry. The gauge
 field theory with $N=4$ supersymmetry has remarkable properties, which will
 be discussed in Section 27.9.
 
 For $N=2$ extended global supersymmetry there are supermultiplets of two
-different types, apart from those related by CPT. There are gauge
+different types, apart from those related by \textsf{CPT}. There are \emph{gauge}
 supermultiplets, each containing one gauge boson of helicity $+1$, two
 fermions of helicity $+1/2$ forming a doublet under the $SU(2)$ $R$-symmetry
 \eqref{eq:25.2.30}, and one boson of helicity zero, together with their
-CPT-conjugate supermultiplets, with helicities reversed. Together each gauge
+\textsf{CPT}-conjugate supermultiplets, with helicities reversed. Together each gauge
 supermultiplet and its antimultiplet contain one gauge boson with each helicity
 $\pm1$, an $SU(2)$ doublet of fermions of each helicity $\pm1/2$, and two
 $SU(2)$ singlet bosons of helicity zero. Then there are
 \emph{hypermultiplets}, which contain one fermion of each helicity $\pm1/2$
 and an $SU(2)$ doublet of bosons of helicity zero, together with its
-CPT-conjugate. (In quantum field theory a hypermultiplet cannot be its own
+\textsf{CPT}-conjugate. (In quantum field theory a hypermultiplet cannot be its own
 antimultiplet, because then the helicity zero particles would be described by
 just two \emph{real} scalar fields, which cannot form an $SU(2)$ doublet.) Of
 course, in the real world there would also have to be a graviton
 supermultiplet, containing a graviton of helicity $+2$, an $SU(2)$ doublet of
 gravitinos with helicity $+3/2$, and one gauge boson with helicity $+1$,
-together with their CPT-conjugates, with opposite helicity. Gauge theories
+together with their \textsf{CPT}-conjugates, with opposite helicity. Gauge theories
 with $N=2$ supersymmetry are constructed in Section 27.9, and explored
 non-perturbatively in Section 29.5.
 
@@ -266,13 +266,13 @@ is in conflict with the fact that the known quarks and leptons belong to a
 representation of $SU(3)\times SU(2)\times U(1)$ which is \emph{chiral}---that
 is, for which the helicity $+1/2$ fermions belong to a complex representation,
 which is then necessarily different from the representation furnished by
-their CPT-conjugates, the helicity $-1/2$ fermions. The one exception, where
+their \textsf{CPT}-conjugates, the helicity $-1/2$ fermions. The one exception, where
 helicity $+1/2$ fermions are not in a supermultiplet with gauge bosons, is the
 $N=2$ hypermultiplet discussed above. But in this case particles of both
 helicities $+1/2$ and $-1/2$ are in the same supermultiplet, and therefore must
 transform the same under any gauge transformations that leave the
 supersymmetry generators invariant. They may belong to a complex
-representation of this gauge group, but then the CPT-conjugate of this
+representation of this gauge group, but then the \textsf{CPT}-conjugate of this
 hypermultiplet belongs to the complex-conjugate representation, and the
 fermions of each helicity then belong to the sum of the two representations,
 which is real, again in conflict with the chiral nature of the known quarks
@@ -281,7 +281,7 @@ and leptons.
 In contrast, for simple supersymmetry there are supermultiplets containing
 just helicity $+1/2$ and helicity zero, which may be in a complex
 representation of the gauge group, distinct from the representation furnished
-by the CPT-conjugate supermultiplet. Here there is no conflict with chirality.
+by the \textsf{CPT}-conjugate supermultiplet. Here there is no conflict with chirality.
 For this reason, most discussions of supersymmetry as a symmetry that remains
 unbroken at accessible energies have focused on simple rather than extended
 supersymmetry.

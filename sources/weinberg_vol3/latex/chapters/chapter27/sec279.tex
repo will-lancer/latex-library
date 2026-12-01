@@ -89,11 +89,12 @@ takes the special form
   &-2\sqrt{2}\operatorname{Re}\sum_{ABC}
     C_{ABC}\left(\lambda_{AL}^{\mathsf T}\epsilon\psi_{CL}\right)\phi_B^*
   +\ii\sum_{ABC}C_{ABC}\phi_B^*\phi_CD_A
-  -\sum_A\xi_AD_A+\frac12\sum_AD_AD_A
   \\
-  &-\frac14\sum_Af_{A\mu\nu}f_A^{\mu\nu}
+  &-\sum_A\xi_AD_A+\frac12\sum_AD_AD_A
+  -\frac14\sum_Af_{A\mu\nu}f_A^{\mu\nu}
   -\frac12\sum_A\left(\bar\lambda_A(\sl{D}\lambda)_A\right)
-  +\frac{g^2\theta}{64\pi^2}\epsilon_{\mu\nu\rho\sigma}
+  \\
+  &+\frac{g^2\theta}{64\pi^2}\epsilon_{\mu\nu\rho\sigma}
     \sum_Af_A^{\mu\nu}f_A^{\rho\sigma}\,,
   \end{aligned}
   \tag{27.9.3}\label{eq:27.9.3}
@@ -234,7 +235,7 @@ subscript 1) is given by Eq.~\eqref{eq:27.4.40} as
   -e\sum_{ABC}\epsilon_{ABC}\gamma_5\gamma^\mu
     \lambda_A\phi_B^*\phi_C
   \\
-  &+\frac{1}{\sqrt{2}}\sum_A
+  &+\sqrt{2}\sum_A
     \left[
       (\sl{D}\phi)_A\gamma^\mu\psi_{AR}
       +(\sl{D}\phi^*)_A\gamma^\mu\psi_{AL}
@@ -255,7 +256,7 @@ making the replacements
   +e\sum_{ABC}\epsilon_{ABC}\gamma_5\gamma^\mu
     \psi_A\phi_B^*\phi_C
   \\
-  &+\frac{1}{\sqrt{2}}\sum_A
+  &+\sqrt{2}\sum_A
     \left[
       (\sl{D}\phi)_A\gamma^\mu\lambda_{AR}
       +(\sl{D}\phi^*)_A\gamma^\mu\lambda_{AL}
@@ -270,7 +271,7 @@ their equilibrium values
 \[
   \mathcal{F}_A=0\,,
   \qquad
-  D_A=-ie\sum_{BC}\epsilon_{ABC}\phi_B^*\phi_C\,,
+  D_A=-\ii e\sum_{BC}\epsilon_{ABC}\phi_B^*\phi_C\,,
 \]
 we find
 \[
@@ -348,27 +349,27 @@ anticommutation relation
 \end{equation}
 Since \(X^{\mu\nu}\) is a gauge-invariant quantity, its gauge-covariant
 derivative is the same as its ordinary derivative. Also, \(X^{\mu\nu}\) is
-antisymmetric, so \(D_\nu X^{0\nu}=\partial_iX^{0\ii}\). From
+antisymmetric, so \(D_\nu X^{0\nu}=\partial_iX^{0i}\). From
 Eqs.~\eqref{eq:27.9.12} and \eqref{eq:27.9.18}, we have at last
 \begin{equation}
   \{Q_{R\alpha},Q_{R\beta}\}
   =\ii\left[\epsilon\left(\frac{1-\gamma_5}{2}\right)\right]_{\alpha\beta}
-    \int \dd S_i\,X^{0\ii}\,,
+    \int \dd S_i\,X^{0i}\,,
   \tag{27.9.19}\label{eq:27.9.19}
 \end{equation}
 with the integral taken over a large closed surface enclosing the system in
 question, with surface area differential \(\dd S\) taken normal to the surface.
 Comparing this with Eq.~\eqref{eq:25.2.38} gives the central charge
 \begin{equation}
-  Z_{12}=-\ii\int \dd S_i\,X^{0\ii}\,.
+  Z_{12}=-\ii\int \dd S_i\,X^{0i}\,.
   \tag{27.9.20}\label{eq:27.9.20}
 \end{equation}
 If we choose a gauge in which \(\phi_A\) (almost everywhere) has only the
-constant non-vanishing component \(\phi_3=v\), then
+constant non-vanishing component \(\phi_3\equiv v\), then
 \begin{equation}
-  \sum_Af_A^{0\ii}\phi_A=-vE^i\,,
+  \sum_Af_A^{0i}\phi_A=-vE^i\,,
   \qquad
-  \frac12\sum_A\epsilon^{0\ii\rho\sigma}f_{A\rho\sigma}\phi_A=vB^i\,,
+  \frac12\sum_A\epsilon^{0i\rho\sigma}f_{A\rho\sigma}\phi_A=vB^i\,,
   \tag{27.9.21}\label{eq:27.9.21}
 \end{equation}
 where \(\mathbf{E}\) and \(\mathbf{B}\) are the electric and magnetic fields
@@ -455,7 +456,7 @@ by~\hyperref[ch27-ref-16]{[16]}
   \tag{27.9.28}\label{eq:27.9.28}
 \end{equation}
 which again is the minimum value allowed by Eqs.~\eqref{eq:25.5.24} and
-\eqref{eq:27.9.20}. Indeed, all of the known particles in this theory have
+\eqref{eq:27.9.20}. Indeed, \textit{all} of the known particles in this theory have
 masses given in the semi-classical limit by
 Eq.~\eqref{eq:27.9.28}~\hyperref[ch27-ref-17]{[17]}.
 
@@ -665,12 +666,12 @@ as \(N=4\) supersymmetry.) The only massless multiplets of \(N=4\)
 supersymmetry that do not contain gravitons or gravitinos consist of a single
 particle of helicity 1, an \(SU(4)\) quartet of particles of helicity \(1/2\),
 and an \(SU(4)\) sextet of particles of helicity 0, together with their
-CPT-conjugates of opposite helicity. There is one such supermultiplet for
+\textsf{CPT}-conjugates of opposite helicity. There is one such supermultiplet for
 each generator \(t_A\) of the gauge group. These particles can be grouped
 into supermultiplets of \(N=2\) supersymmetry: for each \(t_A\) there is one
 gauge supermultiplet consisting of one particle of helicity 1, two particles
 of helicity \(\mathord{\pm}1/2\), and one particle of helicity 0, together
-with their CPT-conjugates of opposite helicity, plus two hypermultiplets,
+with their \textsf{CPT}-conjugates of opposite helicity, plus two hypermultiplets,
 each consisting of one particle of each helicity \(\mathord{\pm}1/2\) and
 two particles of helicity 0. The \(N=2\) gauge superfield consists of an
 \(N=1\) gauge superfield \(V_A\) and a left-chiral scalar superfield

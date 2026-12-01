@@ -46,7 +46,7 @@ change \(I^{\mu_1\mu_2\cdots\mu_p}\) by the amount
     \frac{\partial}{\partial\sigma^{r_n}}
     \Biggl[
       \epsilon^{r_1r_2\cdots r_p}\\
-  &\quad{}\cdot
+  &\quad{}\times
       \frac{\partial x^{\mu_1}}{\partial\sigma^{r_1}}
       \frac{\partial x^{\mu_2}}{\partial\sigma^{r_2}}
       \cdots
@@ -67,7 +67,7 @@ vanishes if the integral is over all \(\sigma\), provided
   =\int \dd\sigma^1\,\dd\sigma^2\cdots \dd\sigma^p
     \sum_{r_1=1}^p\sum_{r_2=1}^p\cdots\sum_{r_p=1}^p
     \epsilon^{r_1r_2\cdots r_p}\\
-  {}\cdot
+  {}\times
     \frac{\partial x^{\mu_1}(\sigma,t)}{\partial\sigma^{r_1}}
     \frac{\partial x^{\mu_2}(\sigma,t)}{\partial\sigma^{r_2}}
     \cdots
@@ -122,19 +122,19 @@ same notation as in Section 32.1):
 \begin{multline}
   \{Q_r^\pm,Q_s^{\mp(-1)^{d/2}\,\mathrm T}\}
   =\left(\frac{1\pm\gamma_{d+1}}{2}\right)\\
-  {}\cdot
+  {}\times
   \left[
     g_{rs}^\pm\gamma^\lambda\mathcal C P_\lambda
     +\sum_{\text{odd }p}
       z_{rs}^{\mu_1\mu_2\cdots\mu_p\,\pm}
       \gamma_{\mu_1}\gamma_{\mu_2}\cdots\gamma_{\mu_p}\mathcal C
-  \right].
+  \right],
   \tag{32.3.3}\label{eq:32.3.3}
 \end{multline}
 \begin{multline}
   \{Q_r^\pm,Q_s^{\pm(-1)^{d/2}\,\mathrm T}\}
   =\left(\frac{1\pm\gamma_{d+1}}{2}\right)\\
-  {}\cdot
+  {}\times
     \sum_{\text{even }p}
       z_{rs}^{\mu_1\mu_2\cdots\mu_p\,\pm}
       \gamma_{\mu_1}\gamma_{\mu_2}\cdots\gamma_{\mu_p}\mathcal C\,.
@@ -142,8 +142,8 @@ same notation as in Section 32.1):
 \end{multline}
 (Recall that \(\mathcal C\) appears in the anticommutation relations
 because
-\(\mathscr J_{\mu\nu}^{\mathsf T}
-=-\mathcal C^{-1}\mathscr J_{\mu\nu}\mathcal C\); the \(Q_r^\pm\) are
+\(\mathcal J_{\mu\nu}^{\mathsf T}
+=-\mathcal C^{-1}\mathcal J_{\mu\nu}\mathcal C\); the \(Q_r^\pm\) are
 supersymmetry generators in the case of even \(d\) for which
 \(\gamma_{d+1}Q_r^\pm=\pm Q_r^\pm\); and
 \(\mathcal C^{-1}\gamma_{d+1}\mathcal C
@@ -218,7 +218,7 @@ Consider for instance the important case of \(N=1\) supersymmetry in
 the single \(p\)-form central charge \(z^{\mu_1\mu_2\cdots\mu_p}\)
 vanishes unless
 \begin{equation}
-  -(-1)^{pn}(-1)^{p(p-1)/2}=+1\,,
+  -(-1)^{p}(-1)^{p(p-1)/2}=+1\,,
   \tag{32.3.9}\label{eq:32.3.9}
 \end{equation}
 which is satisfied only for \(p\) equal to 1, 2, and 5. The value \(p=1\)

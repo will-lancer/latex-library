@@ -20,7 +20,7 @@ supermultiplet are assembled into a single superfield.
 
 Just as the four-momentum operators $P_\mu$ are defined as the generators of
 translations of the ordinary spacetime coordinates $x^\mu$, the four
-supersymmetry generators $Q_a$ and $Q_a^\dagger$ may be regarded as the
+supersymmetry generators $\mathrm{Q}_a$ and $\mathrm{Q}_a^*$ may be regarded as the
 generators of translations of four fermionic c-number superspace coordinates,
 which anticommute with each other and with fermionic fields but commute with
 the $x^\mu$ and all bosonic fields. We aim at constructing Lorentz-invariant
@@ -145,7 +145,7 @@ $x^\mu$ and $\theta$ may therefore be expressed as
   \end{aligned}
   \tag{26.2.10}\label{eq:26.2.10}
 \end{equation}
-(The terms $\frac12\sl{\partial}\omega$ and $\frac12\Box C(x)$ are separated
+(The terms $(1/2)\sl{\partial}\omega$ and $(1/2)\Box C(x)$ are separated
 from $\lambda(x)$ and $D(x)$, respectively, for later convenience.) If
 $S(x,\theta)$ is a scalar then $C(x)$, $M(x)$, $N(x)$, and $D(x)$ are scalar
 (or pseudoscalar) fields; $\omega(x)$ and $\lambda(x)$ are four-component
@@ -154,7 +154,7 @@ properties of bilinear products of Majorana fields given in the appendix to
 this chapter, we see that if $S(x,\theta)$ is real, then $C(x)$, $M(x)$,
 $N(x)$, $V^\mu(x)$, and $D(x)$ are all real, while $\omega(x)$ and
 $\lambda(x)$ are Majorana spinors satisfying the phase convention
-$s^*=-\beta\gamma_5\epsilon s$.
+$s^*=-\beta\epsilon\gamma_5 s$.
 
 Now we must work out the supersymmetry transformation properties of the
 component fields in Eq.~\eqref{eq:26.2.10}. Applying Eqs.~\eqref{eq:26.2.8}
@@ -258,10 +258,10 @@ $\theta$ factors, we have
     \left(\bar\alpha
       [-\ii\sl{\partial}M-\gamma_5\sl{\partial}N
        -\ii\sl{\partial}\sl{V}
-       +\gamma_5(D+\tfrac12\Box C)]\theta\right)\\
+       +\gamma_5(D+\frac12\Box C)]\theta\right)\\
   &-\frac{\ii}{4}(\bar\theta\gamma_5\theta)^2
     \left(\bar\alpha\gamma_5
-      [\sl{\partial}\lambda+\tfrac12\Box\omega]\right),
+      [\sl{\partial}\lambda+\frac12\Box\omega]\right),
   \end{aligned}
 \]
 or, using the symmetry property \eqref{eq:26.A.7},
@@ -282,10 +282,10 @@ or, using the symmetry property \eqref{eq:26.A.7},
     \left(\bar\theta
       [\ii\sl{\partial}M-\gamma_5\sl{\partial}N
        -\ii\partial_\mu\sl{V}\gamma^\mu
-       +\gamma_5(D+\tfrac12\Box C)]\alpha\right)\\
+       +\gamma_5(D+\frac12\Box C)]\alpha\right)\\
   &-\frac{\ii}{4}(\bar\theta\gamma_5\theta)^2
     \left(\bar\alpha\gamma_5
-      [\sl{\partial}\lambda+\tfrac12\Box\omega]\right).
+      [\sl{\partial}\lambda+\frac12\Box\omega]\right).
   \end{aligned}
 \]
 If we now compare this with the terms up to second order in $\theta$ in the
@@ -339,7 +339,7 @@ simpler transformation rules for $\lambda$ and $D$:
   \tag{26.2.17}\label{eq:26.2.17}
 \end{equation}
 It is to achieve this simplification that the terms
-$\frac12\sl{\partial}\omega$ and $\frac12\Box C$ were separated from
+$(1/2)\sl{\partial}\omega$ and $(1/2)\Box C$ were separated from
 $\lambda$ and $D$ in the expansion \eqref{eq:26.2.10}.
 
 The whole point of the superfield formalism is to simplify the task of making
@@ -348,7 +348,7 @@ $S_2$ that both satisfy the transformation rule \eqref{eq:26.2.8}, their
 product $S\equiv S_1S_2$ satisfies
 \begin{equation}
   \begin{aligned}
-  \delta S&=[(\bar\alpha Q),S_1S_2]
+  \delta S&\equiv[(\bar\alpha Q),S_1S_2]
   =(\delta S_1)S_2+S_1(\delta S_2)\\
   &=\bigl((\bar\alpha\SuperQ)S_1\bigr)S_2
     +S_1\bigl((\bar\alpha\SuperQ)S_2\bigr)
@@ -514,7 +514,7 @@ Lagrangians for massless fields of spins zero and $1/2$; the final three terms
 are harmless; but the terms involving $D$ or $\lambda$ have the disastrous
 effect in path integrals of constraining $C$ and $\omega$ to vanish.
 Fortunately, as we shall see in the following section, there are constrained
-superfields from which we can construct physically sensible actions. The
+superfields from which we \emph{can} construct physically sensible actions. The
 introduction of these constrained superfields will also open up ways of
 constructing supersymmetric terms in the action that are not the
 $D$-components of functions of superfields.

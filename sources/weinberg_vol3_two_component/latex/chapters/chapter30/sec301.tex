@@ -24,7 +24,7 @@ formula
       \dd\Phi_n(x,\theta,\bar\theta)\right]
     \exp\bigl(\ii I[\Phi]\bigr)
     \Phi_{n_1}(x_1,\theta_1,\bar\theta_1)
-    \Phi_{n_2}(x_2,\theta_2,\bar\theta_2)\cdots\,.
+    \Phi_{n_2}(x_2,\theta_2,\bar\theta_2)\cdots\,,
   \tag{30.1.1}\label{eq:30.1.1}
 \end{align}
 where \(I[\Phi]\) is the action
@@ -38,7 +38,7 @@ where \(I[\Phi]\) is the action
 \end{equation}
 (The factor \(1/2\) is introduced in the first term, as in
 Eq.~\eqref{eq:26.4.3}, to give the component fields of \(\Phi\) a conventional
-normalization.) But we cannot simply read off the supergraph Feynman rules
+normalization.) But we \emph{cannot} simply read off the supergraph Feynman rules
 from Eq.~\eqref{eq:30.1.1}, because the functional integral over the
 superfields \(\Phi_n\) must be constrained to satisfy the left-chiral
 condition \(\bar D_{\dot\alpha}\Phi_n=0\).
@@ -82,9 +82,9 @@ where
   \equiv\bar D_{\dot\alpha}\bar D^{\dot\alpha}\,,
   \tag{30.1.4}\label{eq:30.1.4}
 \end{equation}
-so that \(\Phi_n\) obeys \(\bar D_{\dot\alpha}\Phi_n=0\), as required
-for left chirality. We may therefore replace Eq.~\eqref{eq:30.1.1} by
-the path-integral formula
+so that \(\Phi_n\) automatically satisfies the left-chiral constraint,
+\(\bar D_{\dot\alpha}\Phi_n=0\). In place of Eq.~\eqref{eq:30.1.1}, we then
+have the path-integral formula
 \begin{align}
   &\left\langle
     T\left\{\Phi_{n_1}(x_1,\theta_1,\bar\theta_1),
@@ -120,7 +120,7 @@ any term in \(f(\bar D^2S)\) may be taken to act on the whole term, since
   \tag{30.1.7}\label{eq:30.1.7}
 \end{equation}
 where \(\widetilde f(S)\) is obtained from \(f(\bar D^2S)\) by omitting
-any one operator \(\bar D^2\) in each term. For instance, for a single
+any \emph{one} operator \(\bar D^2\) in each term. For instance, for a single
 type of superfield, if \(f(\Phi)=\sum_r c_r\Phi^r\), then
 \[
   \widetilde f(S)=\sum_r c_rS(\bar D^2S)^{r-1}.

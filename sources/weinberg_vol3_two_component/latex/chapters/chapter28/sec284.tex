@@ -184,7 +184,7 @@ In analyzing the phenomenological implications of the minimal
 supersymmetric standard model, we must deal not only with the search for
 new particles, but also with two classes of severe empirical constraint on
 processes involving known particles: the experimental upper bounds on
-various flavor non-conserving processes, and on various modes of CP
+various flavor non-conserving processes, and on various modes of \textsf{CP}
 non-conservation.
 
 \subsubsection*{Flavor Changing Processes}
@@ -225,14 +225,14 @@ by operators in the effective low-energy Lagrangian density like
 \(-(\bar s\bar\sigma^\mu d)(\bar s\bar\sigma_\mu d)\), which can be
 produced by diagrams like Figure~\ref{fig:28.1}. The superpartners of the
 quarks \(d_L\) and \(s_L\) are in general linear combinations
-\(\sum_iV_{\dd i}\mathcal{D}_i\) and \(\sum_iV_{si}\mathcal{D}_i\) of
+\(\sum_iV_{di}\mathcal{D}_i\) and \(\sum_iV_{si}\mathcal{D}_i\) of
 squarks \(\mathcal{D}_i\) of definite mass, where \(V_{ji}\) is a
 \(3\times3\) unitary matrix, so the two squark propagators in
 this diagram contribute a factor
 \[
-  \sum_i\frac{V_{\dd i}V_{si}^*}{k^2+M_i^2-\ii\epsilon}
-  \mathbin{\cdot}
-  \sum_j\frac{V_{\dd j}V_{sj}^*}{k^2+M_j^2-\ii\epsilon}\,,
+  \sum_i\frac{V_{di}V_{si}^*}{k^2+M_i^2-\ii\epsilon}
+  \times
+  \sum_j\frac{V_{dj}V_{sj}^*}{k^2+M_j^2-\ii\epsilon}\,,
 \]
 where \(k\) is the four-momentum circulating in the loop. Because
 \(V_{ji}\) is unitary, this vanishes if the three squark masses \(M_i\)
@@ -244,18 +244,18 @@ then this becomes
     \frac{1}{k^2+M_{\mathrm{squark}}^2-\ii\epsilon}
   \right)^{\!4}
   \left(
-    \sum_iV_{\dd i}V_{si}^*\Delta M_i^2
+    \sum_iV_{di}V_{si}^*\Delta M_i^2
   \right)^{\!2}.
 \]
 The amplitude for
-\(d_L\bar{s}_L\longrightarrow s_L\bar{\dd}_L\) has dimensionality
+\(d_L\bar{s}_L\longrightarrow s_L\bar{d}_L\) has dimensionality
 mass\(^{-2}\), so after multiplying by the gluino propagators and four
 factors of the strong coupling \(g_s\), and integrating over \(k\), we
 must get an amplitude proportional to
 \begin{equation}
   \frac{g_s^4}{\widetilde{M}^{\,6}}
   \left(
-    \sum_iV_{\dd i}V_{si}^*\Delta M_i^2
+    \sum_iV_{di}V_{si}^*\Delta M_i^2
   \right)^{\!2},
   \tag{28.4.3}\label{eq:28.4.3}
 \end{equation}
@@ -264,8 +264,8 @@ where \(\widetilde{M}\) is the larger of \(M_{\mathrm{squark}}\) and
 amplitude in the non-supersymmetric standard model, which is produced by
 \(W\) exchange, as shown in Figure~\ref{fig:28.2}. Ignoring the third
 generation of quarks, which has only small transition amplitudes to the
-first two generations, the amplitudes for \(\dd\longrightarrow u\),
-\(\dd\longrightarrow c\), \(s\longrightarrow u\) and
+first two generations, the amplitudes for \(d\longrightarrow u\),
+\(d\longrightarrow c\), \(s\longrightarrow u\) and
 \(s\longrightarrow c\) by \(W^-\) emission are, respectively,
 \(\cos\theta_c\), \(-\sin\theta_c\), \(\sin\theta_c\), and
 \(\cos\theta_c\), where \(\theta_c\) is the Cabibbo angle defined in
@@ -294,7 +294,7 @@ quark propagators, written in undotted--dotted block form,
 and in place of the strong coupling \(g_s\) here we have the \(SU(2)\)
 coupling \(g\). Thus in the non-supersymmetric standard model the
 amplitude for
-\(d_L\bar{s}_L\longrightarrow s_L\bar{\dd}_L\) is proportional to
+\(d_L\bar{s}_L\longrightarrow s_L\bar{d}_L\) is proportional to
 \begin{equation}
   \frac{g^4\sin^2\theta_c\cos^2\theta_c}{m_W^4}
   (m_c-m_u)^2\,,
@@ -303,7 +303,7 @@ amplitude for
 with a proportionality coefficient of the same order as that in
 Eq.~\eqref{eq:28.4.3}. With a plausible guess on how to calculate the
 \(K^0\)-\(\bar K^0\) transition amplitude from the amplitude for
-\(d_L\bar{s}_L\longrightarrow s_L\bar{\dd}_L\), the amplitude
+\(d_L\bar{s}_L\longrightarrow s_L\bar{d}_L\), the amplitude
 corresponding to Figure~\ref{fig:28.2} is known to give a result in good
 agreement with experiment. (Indeed, Gaillard and
 Lee~\hyperref[ch28-ref-13]{[13]} used this calculation to predict that
@@ -313,7 +313,7 @@ It therefore seems reasonable to require that the squark exchange result
 \eqref{eq:28.4.4}. This yields the condition
 \begin{equation}
   \left|
-    \sum_iV_{\dd i}V_{si}^*\frac{\Delta M_i^2}{\widetilde{M}^{\,2}}
+    \sum_iV_{di}V_{si}^*\frac{\Delta M_i^2}{\widetilde{M}^{\,2}}
   \right|
   <
   \frac{g^2}{g_s^2}\sin\theta_c\cos\theta_c
@@ -325,10 +325,10 @@ Taking \(g^2/4\pi=0.036\), \(g_s^2/4\pi=0.118\),
 \(m_c=1.5\ \mathrm{GeV}\), and \(m_u\ll m_c\), we find
 \begin{equation}
   \left|
-    \sum_iV_{\dd i}V_{si}^*\frac{\Delta M_i^2}{\widetilde{M}^{\,2}}
+    \sum_iV_{di}V_{si}^*\frac{\Delta M_i^2}{\widetilde{M}^{\,2}}
   \right|
-  <1.5\mathbin{\cdot}10^{-3}
-  \mathbin{\cdot}
+  <1.5\times10^{-3}
+  \times
   \bigl(\widetilde{M}/100\ \mathrm{GeV}\bigr).
   \tag{28.4.6}\label{eq:28.4.6}
 \end{equation}
@@ -343,7 +343,7 @@ heavy squarks. In itself, this result only constrains the superpartners
 similar limits on the masses and mixing angles of the
 \(\overline{\mathcal{D}}_i\) squarks can be obtained by considering the
 amplitude for
-\(d_R\bar{s}_R\longrightarrow s_R\bar{\dd}_R\). We can also obtain
+\(d_R\bar{s}_R\longrightarrow s_R\bar{d}_R\). We can also obtain
 somewhat weaker
 
 \IfFileExists{chapters/chapter28/figures/fig28-02.tex}{%
@@ -365,7 +365,7 @@ Just as for the squarks, the sleptons of definite mass are expected to be
 non-diagonal linear combinations of the superpartners of the leptons. This
 leads to the decay process \(\mu\longrightarrow e+\gamma\) through
 diagrams like Figure~\ref{fig:28.3}. The experimental upper bound
-\(4.9\mathbin{\cdot}10^{-11}\) on the branching ratio of this process
+\(4.9\times10^{-11}\) on the branching ratio of this process
 then sets a limit of about \(10^{-3}\) on the fractional mass splitting of
 sleptons of the same charge but different generations for generic mixing
 angles, or on the mixing angles for non-degenerate
@@ -380,7 +380,7 @@ appears without needing to impose such symmetries.
 \subsubsection*{CP violation}
 
 The second important class of constraint provided by experimental
-information about known particles has to do with CP-violating effects,
+information about known particles has to do with \textsf{CP}-violating effects,
 such as the electric dipole moments of the neutron and
 electron~\hyperref[ch28-ref-15]{[15]}. In Section 21.3 we saw that these
 effects are rather weak in the non-supersymmetric standard model with only
@@ -394,7 +394,7 @@ one scalar doublet, apart from a potential problem with the parameter
 }
 
 \noindent
-Section 23.6. This is because all CP-violating phases in the mass matrix
+Section 23.6. This is because all \textsf{CP}-violating phases in the mass matrix
 of quarks and leptons and their interaction with gauge bosons could be
 absorbed into the definition of the quark and lepton fields if there were
 only two generations of quarks and leptons, and although there is a third
@@ -406,17 +406,16 @@ factories.') The electric dipole moment of the neutron in this simple
 non-supersymmetric version of the standard model is consequently
 expected~\hyperref[ch28-ref-16]{[16]} to be less than about
 \(10^{-30}\,e\ \mathrm{cm}\), well below the experimental upper bound,
-\(6.3\mathbin{\cdot}10^{-26}\,e\ \mathrm{cm}\)
-~\hyperref[ch28-ref-16a]{[16a]}.
+\(6.3\times10^{-26}\,e\ \mathrm{cm}\)~\hyperref[ch28-ref-16a]{[16a]}.
 
 In contrast, the over 100 parameters of the minimal supersymmetric
-standard model in its most general form involve dozens of CP-violating
+standard model in its most general form involve dozens of \textsf{CP}-violating
 relative phases. After integrating out the heavy superpartners of the
-known particles, these phases produce a number of CP-violating effective
+known particles, these phases produce a number of \textsf{CP}-violating effective
 interactions to be added to the Lagrangian of the standard model. Those of
 minimum dimensionality, which on dimensional grounds are likely to be the
 most important, include electric dipole moments of the quarks and
-leptons~\hyperref[ch28-ref-17]{[17]}, similar CP-violating
+leptons~\hyperref[ch28-ref-17]{[17]}, similar \textsf{CP}-violating
 `chromoelectric' dipole moments
 
 \IfFileExists{chapters/chapter28/figures/fig28-04.tex}{%
@@ -427,13 +426,13 @@ leptons~\hyperref[ch28-ref-17]{[17]}, similar CP-violating
 
 \noindent
 contributing to the interactions of gluons with
-quarks~\hyperref[ch28-ref-18]{[18]}, a CP-violating purely gluonic
-interaction~\hyperref[ch28-ref-19]{[19]}, and a CP-violating interaction
+quarks~\hyperref[ch28-ref-18]{[18]}, a \textsf{CP}-violating purely gluonic
+interaction~\hyperref[ch28-ref-19]{[19]}, and a \textsf{CP}-violating interaction
 of the lightest Higgs scalar with leptons~\hyperref[ch28-ref-20]{[20]}.
 
 To take one example, consider the quark chromoelectric dipole moments,
 which in some models make the largest contribution to the electric dipole
-moment of the neutron. The CP-violating chromoelectric dipole moment
+moment of the neutron. The \textsf{CP}-violating chromoelectric dipole moment
 operator is
 \(-4\left[
     q^c\sigma_{\mu\nu}\lambda_aq
@@ -442,7 +441,7 @@ operator is
 (where \(q_\alpha\) and \(q^c_\alpha\) are the left-handed quark and
 charge-conjugate quark Weyl fields,
 \(f_a^{\mu\nu}\) is the \(SU(3)\) field-strength tensor, and
-\(\lambda_a\) are the \(3\mathbin{\times}3\) generators of \(SU(3)\)).
+\(\lambda_a\) are the \(3\times3\) generators of \(SU(3)\)).
 Since each undotted tensor bilinear here pairs \(q\) with \(q^c\), and the
 dotted term is its conjugate, in
 order for one-loop graphs to contribute to the chromoelectric dipole
@@ -614,7 +613,7 @@ If the operator \(\mathcal{O}\) has dimensionality \(d\) and the
 interactions \(\mathcal{O}_i\) of type \(i\) have dimensionality \(d_i\),
 then the coefficient of \(\mathcal{O}\) will have dimensionality
 \(4-d-\sum_i(4-d_i)\), so this coefficient will also have a factor
-\(M^{4-\dd}\prod_iM^{d_i-4}\), where \(M\) is some scale that is typical
+\(M^{4-d}\prod_iM^{d_i-4}\), where \(M\) is some scale that is typical
 of hadronic physics, such as the nucleon mass or the energy
 \(2\pi F_\pi\simeq1200\ \mathrm{MeV}\), where the low-energy expansions
 discussed in Section 19.5 begin to break down. Finally, the contribution
@@ -666,26 +665,26 @@ we have then
 \begin{equation}
   \lvert d_n^e\rvert
   \approx
-  0.5\mathbin{\cdot}10^{-23}\,e\ \mathrm{cm}\,
+  0.5\times10^{-23}\,e\ \mathrm{cm}\,
   \frac{\lvert A'_d\rvert\lvert\sin\varphi\rvert
-        \mathbin{\cdot}(100\ \mathrm{GeV})^2}
+        \times(100\ \mathrm{GeV})^2}
        {m_{\mathrm{gluino}}^3},
   \tag{28.4.18}\label{eq:28.4.18}
 \end{equation}
 where \(\varphi\) is the phase of \(A'_d\), with the convention that the
 gluino, quark, and squark masses are taken real. The contribution of the
 electric dipole moment of the quark is somewhat larger, while the
-contribution of the purely gluonic CP-odd operator is considerably
+contribution of the purely gluonic \textsf{CP}-odd operator is considerably
 smaller~\hyperref[ch28-ref-23]{[23]}.
 
 To avoid conflict with the experimental upper bound of
-\(0.97\mathbin{\cdot}10^{-25}\,e\ \mathrm{cm}\), either the phases
-associated with CP violation in the supersymmetric standard model must be
+\(0.97\times10^{-25}\,e\ \mathrm{cm}\), either the phases
+associated with \textsf{CP} violation in the supersymmetric standard model must be
 less than about \(10^{-2}\), or some of the new particles of this model
 must be heavier than about \(1\ \mathrm{TeV}\). Similar conclusions have
 been reached from calculations of the electric dipole moments of atoms
 and molecules~\hyperref[ch28-ref-23]{[23]}. Even more stringent conditions
-on CP-violating phases have been
+on \textsf{CP}-violating phases have been
 derived~\hyperref[ch28-ref-24]{[24]} by considering the contribution of
-Figure~\ref{fig:28.1} to the one precisely measured CP-violating effect,
+Figure~\ref{fig:28.1} to the one precisely measured \textsf{CP}-violating effect,
 the imaginary part of the amplitude for \(K^0\)-\(\bar K^0\) oscillation.

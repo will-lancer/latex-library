@@ -252,7 +252,7 @@ in the form \eqref{eq:26.3.11}
 in which \(W^A(x)\) and \(\mathcal{W}^A(x)\) are arbitrary complex
 functions of \(x^\mu\), and we introduced Majorana spinors \(w^A(x)\)
 defined so that the left-handed spinor components of the superfields are
-\(\tfrac12(1+\gamma_5)w^A(x)\). Using the complex conjugation properties
+\((1/2)(1+\gamma_5)w^A(x)\). Using the complex conjugation properties
 \eqref{eq:26.A.21} of Majorana bilinears, the complex conjugate of
 Eq.~\eqref{eq:27.1.14} gives
 \begin{equation}
@@ -268,7 +268,7 @@ Eq.~\eqref{eq:27.1.14} gives
   \\
   &-\frac12(\bar\theta\gamma_5\gamma_\mu\theta)
     \partial^\mu W^{A*}(x)
-  -\frac1{\sqrt{2}}(\bar\theta\gamma_5\theta)
+  +\frac1{\sqrt{2}}(\bar\theta\gamma_5\theta)
     \left(
       \bar\theta\sl{\partial}\frac{1-\gamma_5}{2}w^A(x)
     \right)
@@ -329,8 +329,7 @@ where again `\(\cdots\)' denotes terms that arise from the structure
 constants in Eq.~\eqref{eq:27.1.9} and that are therefore proportional
 to one or more factors of gauge coupling constants. We can use such an
 extended gauge transformation to put the gauge superfields into a
-convenient form, known as \textit{Wess--Zumino gauge}
-~\hyperref[ch27-ref-1]{[1]}, in which
+convenient form, known as \textit{Wess--Zumino gauge}~\hyperref[ch27-ref-1]{[1]}, in which
 \begin{equation}
   C^A(x)=\omega^A(x)=M^A(x)=N^A(x)=0\,,
   \tag{27.1.18}\label{eq:27.1.18}
@@ -474,18 +473,18 @@ the component fields in Eq.~\eqref{eq:27.1.19},
 Eq.~\eqref{eq:27.1.23} reads
 \begin{equation}
   V^A_\mu(x)\longrightarrow
-  \sum_{BC}C^A{}_{BC}V^B_\mu(x)\Lambda^C(x)
+  V^A_\mu(x)+\sum_{BC}C^A{}_{BC}V^B_\mu(x)\Lambda^C(x)
   +\partial_\mu\Lambda^A(x),
   \tag{27.1.24}\label{eq:27.1.24}
 \end{equation}
 \begin{equation}
   \lambda^A(x)\longrightarrow
-  \sum_{BC}C^A{}_{BC}\lambda^B(x)\Lambda^C(x),
+  \lambda^A(x)+\sum_{BC}C^A{}_{BC}\lambda^B(x)\Lambda^C(x),
   \tag{27.1.25}\label{eq:27.1.25}
 \end{equation}
 \begin{equation}
   D^A(x)\longrightarrow
-  \sum_{BC}C^A{}_{BC}D^B(x)\Lambda^C(x).
+  D^A(x)+\sum_{BC}C^A{}_{BC}D^B(x)\Lambda^C(x).
   \tag{27.1.26}\label{eq:27.1.26}
 \end{equation}
 We recognize Eq.~\eqref{eq:27.1.24} as the usual Yang--Mills gauge
@@ -646,7 +645,7 @@ dependence in the form of an over-all factor
   \end{aligned}
 \]
 The \(D\)-term is the coefficient of
-\(-\tfrac14(\bar\theta\gamma_5\theta)^2\) minus \(\tfrac12\Box\) acting
+\(-(1/4)(\bar\theta\gamma_5\theta)^2\) minus \((1/2)\Box\) acting
 on the \(\theta\)-independent term, which for
 \([\Phi^\dagger\Gamma\Phi]\) is \([\phi^\dagger\phi]\), so
 \[
@@ -671,7 +670,7 @@ on the \(\theta\)-independent term, which for
   &-2\sum_A D_A[\phi^\dagger t_A\phi].
   \end{aligned}
 \]
-To see that this is gauge-invariant, we note that it may be written as
+To see that this \textit{is} gauge-invariant, we note that it may be written as
 \begin{equation}
   \begin{aligned}
   \frac12[\Phi^\dagger\Gamma\Phi]_D={}&

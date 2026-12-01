@@ -20,7 +20,7 @@ external line of type \(n\) ending or beginning in a vertex labelled
 \(x,\theta\), we include a c-number factor \(S_n(x,\theta)\) or
 \(S_n^*(x,\theta)\), respectively (but no propagator). A vertex labelled
 \(x,\theta\) with \(N\) incoming or \(N\) outgoing lines labelled
-\(n_1,n_2,\ldots,n_N\) yields a factor equal to \(i\) times the coefficient
+\(n_1,n_2,\ldots,n_N\) yields a factor equal to \(\ii\) times the coefficient
 of the \(S_1S_2\cdots S_N\) term in the superpotential \(\widetilde f(S)\) or
 times the complex conjugate of this coefficient, respectively. An internal
 line of any type coming out of a vertex labelled \(x,\theta\) and going into a
@@ -50,7 +50,7 @@ everywhere else. (In cases where several internal lines connect the same pair
 of vertices, we need to use the property of fermionic delta functions that
 \([\delta^4(\theta-\theta')]^2=0\).) Continuing in this way, we wind up with a
 single four-dimensional \(\theta\) integral, with all \(\SuperD\)s acting on
-the external line factors \(S_n\) and \(S_n^*\). That is, though not usually
+the external line factors \(S_n\) and \(S_m^*\). That is, though not usually
 local in spatial coordinates, \(\Gamma[S,S^*]\) is \emph{local in the
 fermionic coordinates}.
 
@@ -66,7 +66,7 @@ and by no other superderivatives, is still invariant under the transformation
 \(\theta\)-integral of a functional only of the \(\Phi_n\) and/or
 \(\Phi_n^*\) alone. This is because the change in such an amplitude under this
 transformation could only come from the change in the external line factor
-\(S_n\) or \(S_n^*\) that is not acted on by an operator \(\SuperD_R^2\) or
+\(S_n\) or \(S_n^*\) that is \emph{not} acted on by an operator \(\SuperD_R^2\) or
 \(\SuperD_L^2\), and this change is eliminated if we use integration by parts
 to move one of the other \(\SuperD_R^2\) or \(\SuperD_L^2\) operators to act
 on it. As we saw in Section 30.1, such a term in \(\Gamma[S,S^*]\) is the
@@ -79,7 +79,7 @@ makes a correction to the \(D\)-term part of the effective action.
 
 Also note that a term in the quantum effective action in which all but one of
 the external line factors \(S_n\) or \(S_n^*\) is acted on by
-\(\SuperD_R^2\) or \(\SuperD_L^2\), respectively, and also by additional
+\(\SuperD_R^2\) or \(\SuperD_L^2\), respectively, \emph{and} also by additional
 \(\SuperD_R^2\) or \(\SuperD_L^2\) operators (such as in combinations like
 \(\SuperD_R^2\SuperD_L^2\SuperD_R^2S_n\) or
 \(\SuperD_L^2\SuperD_R^2\SuperD_L^2S_n^*\)) may also be written by
@@ -90,8 +90,8 @@ four-dimensional \(\theta\)-integral of a functional only of the \(\Phi_n\)
 and/or \(\Phi_n^*\), and therefore just makes another correction to the
 \(D\)-term part of the action. The only terms in \(\Gamma[S,S^*]\) that
 cannot be written in this way are those that have \(E\) incoming external
-lines and only \(E-1\) operators \(\SuperD_R^2\) operating on the \(S_n\)
-external line factors, or \(E^*\) outgoing external lines and only \(E^*-1\)
+lines and \emph{only} \(E-1\) operators \(\SuperD_R^2\) operating on the \(S_n\)
+external line factors, or \(E^*\) outgoing external lines and \emph{only} \(E^*-1\)
 operators \(\SuperD_L^2\) operating on the \(S_n^*\) external line factors.
 We can therefore tell whether a supergraph can make a contribution to the
 superpotential or its adjoint by simply counting the number of

@@ -67,16 +67,18 @@ in the Kahler potential of fourth order in \(\theta\) is
   \\
   K(\Phi,\Phi^*)\big|_{\theta^2\bar\theta^2}
   ={}&
-  \left.
+  \Biggl[
   \sum_{\substack{p,q\geq0\\1\leq p+q\leq4}}
   \frac{1}{p!\,q!}
   \sum_{\substack{n_1,\ldots,n_p\\m_1,\ldots,m_q}}
   \frac{\partial^{p+q}K}
        {\partial\phi_{n_1}\cdots\partial\phi_{n_p}
         \partial\phi_{m_1}^*\cdots\partial\phi_{m_q}^*}
+  \\
+  &\qquad\times
   \prod_{r=1}^{p}\Delta\Phi_{n_r}
   \prod_{s=1}^{q}\Delta\Phi_{m_s}^*
-  \right|_{\theta^2\bar\theta^2}.
+  \Biggr]_{\theta^2\bar\theta^2}.
   \end{aligned}
   \tag{26.8.2}\label{eq:26.8.2}
 \end{equation}
@@ -261,7 +263,7 @@ what is called a \textit{Kahler manifold}.\footnote{The significance of
 Kahler manifolds in this context was pointed out in an early paper by
 Zumino~\hyperref[ch26-ref-8]{[8]}. Note that it is not necessary for the
 metric to be expressible in the form \eqref{eq:26.8.5} over the whole
-manifold with a single Kahler potential \(K(\phi,\phi^*)\); it is only
+manifold with a \textit{single} Kahler potential \(K(\phi,\phi^*)\); it is only
 necessary that the manifold can be covered in finite overlapping patches in
 which this holds, with different Kahler potentials in each patch. The
 simplest example of a Kahler manifold is the flat complex plane, with Kahler
@@ -276,7 +278,7 @@ integers, and \(GL(N,\mathbb{C})\) the group of complex non-singular
 transformations \(A\to BAC\) and \(A\to BA\), respectively, where \(B\) and
 \(C\) are square non-singular complex matrices of dimensionality \(p\) and
 \(p+q\), respectively. The Kahler potential in this case is simply
-\(K\propto\ln\det AA^\dagger\).} But it should not be thought that in the
+\(K\propto\ln\operatorname{Det}AA^\dagger\).} But it should not be thought that in the
 common cases where \(G/H\) is \textit{not} a Kahler manifold, it is impossible
 for \(G\) to be spontaneously broken to \(H\) while keeping supersymmetry
 unbroken. What happens in these cases is the appearance of extra massless

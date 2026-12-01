@@ -113,19 +113,19 @@ current between the vacuum and a one-goldstino state
 helicity \(\lambda\), in the form\footnote{Lorentz invariance alone would
 yield this formula with independent coefficients \(F_L,F'_L\) and
 \(F_R,F'_R\) for the undotted and dotted current components,
-respectively. It is CPT invariance that imposes the
+respectively. It is \textsf{CPT} invariance that imposes the
 relations \(F_R=F_L^*\) and \(F'_R=F_L'{}^*\). To see this, we must use the
-CPT-transformation properties of the supersymmetry current
+\textsf{CPT}-transformation properties of the supersymmetry current
 \[
-  \mathrm{CPT}\,S^\mu_\alpha(x)(\mathrm{CPT})^{-1}
+  \mathsf{CPT}\,S^\mu_\alpha(x)(\mathsf{CPT})^{-1}
   =-\bar S^\mu_{\dot\alpha}(-x),
   \qquad
-  \mathrm{CPT}\,\bar S^\mu_{\dot\alpha}(x)(\mathrm{CPT})^{-1}
+  \mathsf{CPT}\,\bar S^\mu_{\dot\alpha}(x)(\mathsf{CPT})^{-1}
   =S^\mu_\alpha(-x)
 \]
 (see Section 5.8) and of the one-particle states
 \[
-  \mathrm{CPT}\ket{\mathbf p,\lambda}
+  \mathsf{CPT}\ket{\mathbf p,\lambda}
   =\chi_\lambda\ket{\mathbf p,-\lambda}
 \]
 with \(\chi_\lambda\) a phase factor that depends on how we define the
@@ -139,20 +139,20 @@ are related to those of the one-particle states by the definition
     u_\alpha(\mathbf p,\lambda)\,,
 \]
 where \(\psi_{\mathrm{REN},\alpha}(x)\) is a renormalized Weyl field,
-with dotted conjugate and CPT-transformation properties
+with dotted conjugate and \textsf{CPT}-transformation properties
 \[
-  \mathrm{CPT}\,\psi_{\mathrm{REN},\alpha}(x)(\mathrm{CPT})^{-1}
+  \mathsf{CPT}\,\psi_{\mathrm{REN},\alpha}(x)(\mathsf{CPT})^{-1}
   =\bar\psi_{\mathrm{REN},\dot\alpha}(-x),
   \qquad
-  \mathrm{CPT}\,\bar\psi_{\mathrm{REN},\dot\alpha}(x)
-    (\mathrm{CPT})^{-1}
+  \mathsf{CPT}\,\bar\psi_{\mathrm{REN},\dot\alpha}(x)
+    (\mathsf{CPT})^{-1}
   =-\psi_{\mathrm{REN},\alpha}(-x)\,,
 \]
 which yields
-\(\mathrm{CPT}:u_\alpha(\mathbf p,\lambda)
+\(\mathsf{CPT}:u_\alpha(\mathbf p,\lambda)
 \mapsto\chi_\lambda^*\bar u_{\dot\alpha}(\mathbf p,-\lambda)\), up to
 the displayed phase convention. Putting this together with the
-CPT-transformation properties of the supersymmetry current and
+\textsf{CPT}-transformation properties of the supersymmetry current and
 one-particle states yields the relations \(F_R=F_L^*\) and
 \(F'_R=F_L'{}^*\).}
 \begin{equation}
@@ -262,20 +262,20 @@ of the process \(X\to Y\). In the limit \(p^\mu\to0\), the contribution
 of these poles in Eq.~\eqref{eq:29.2.10} would dominate the amplitudes for
 emission or absorption of soft goldstinos. But for such poles to arise,
 the goldstino would have to be emitted in a transition between a pair of
-degenerate particles of opposite statistics, which are not likely to
+\emph{degenerate} particles of opposite statistics, which are not likely to
 appear in theories in which supersymmetry is spontaneously broken. The
 interactions of soft goldstinos differ in this respect from the
 interactions of soft pions, photons, or gravitons.}
 \begin{equation}
   \begin{aligned}
   \mathcal M_\alpha(X\to Y+g)
-  &\xrightarrow[p^\mu\to0]{}
+  &\to
   -\frac{\ii}{F}\,
   p_\mu\langle X\lvert S^\mu_\alpha(0)
     \rvert Y\rangle_{\text{no pole}},
   \\
   \bar{\mathcal M}_{\dot\alpha}(X\to Y+g)
-  &\xrightarrow[p^\mu\to0]{}
+  &\to
   -\frac{\ii}{F^*}\,
   p_\mu\langle X\lvert\bar S^\mu_{\dot\alpha}(0)
     \rvert Y\rangle_{\text{no pole}}\,.
@@ -567,11 +567,11 @@ invariance tells us that the matrix element of a general fermion field
 (not just the renormalized goldstino field) in Eq.~\eqref{eq:29.2.13}
 takes the form\footnote{Again, Lorentz invariance would allow independent
 coefficients \(N_L\) and \(N_R\) for the undotted and dotted components,
-respectively. Using the CPT transformation of the
+respectively. Using the \textsf{CPT} transformation of the
 one-particle state and the reality property of the coefficient functions
-discussed in the first footnote of this section, and the CPT
+discussed in the first footnote of this section, and the \textsf{CPT}
 transformation of a general fermion field,
-\(\mathrm{CPT}\,\psi_\alpha(x)(\mathrm{CPT})^{-1}
+\(\mathsf{CPT}\,\psi_\alpha(x)(\mathsf{CPT})^{-1}
 =\bar\psi_{\dot\alpha}(-x)\), we find that \(N_L=N_R^*\).}
 \begin{equation}
   \begin{aligned}
@@ -604,10 +604,13 @@ Together with Eq.~\eqref{eq:29.2.7}, this yields
   \left[G^\mu_\alpha{}^\beta(p)\right]_1
   &=
   -\frac{NF}{(2\pi)^3}\theta(p^0)\delta(p^2)
-    (p_\nu\sigma^\nu\bar\sigma^\mu)_\alpha{}^\beta .
+    (p_\nu\sigma^\nu\bar\sigma^\mu)_\alpha{}^\beta\,,
   \end{aligned}
 \]
-The subscript 1 indicates the one-goldstino contribution. Comparison with
+\begingroup
+\emergencystretch=1em
+with the subscript 1 indicating the one-goldstino contribution. Comparing
+this with
 Eq.~\eqref{eq:29.2.15} shows that
 \begin{equation}
   \begin{aligned}
@@ -622,6 +625,7 @@ Eq.~\eqref{eq:29.2.15} shows that
   \end{aligned}
   \tag{29.2.28}\label{eq:29.2.28}
 \end{equation}
+\endgroup
 Thus Eqs.~\eqref{eq:29.2.25} and \eqref{eq:29.2.26} yield
 \begin{equation}
   \ii\langle\delta\psi_\alpha\rangle_{\mathrm{VAC}}
@@ -723,7 +727,7 @@ Thus in the tree approximation, if we expand the undotted fermion
 fields in renormalized fields for particles of definite mass, then the
 coefficients of the goldstino field in \(\psi_{n\alpha}\) and in
 \(\lambda_{A\alpha}\) are proportional to \(\sqrt{2}\mathcal{F}_{n0}\) and
-\(iD_{A0}\), respectively, in agreement with Eq.~\eqref{eq:29.2.32}.
+\(\ii D_{A0}\), respectively, in agreement with Eq.~\eqref{eq:29.2.32}.
 
 If we normalize the spinor fields \(\psi_{n\alpha}\) and
 \(\lambda_{A\alpha}\) so that
@@ -873,7 +877,7 @@ and the anticommutation relation \eqref{eq:25.2.36} tells us that
   \tag{29.2.47}\label{eq:29.2.47}
 \end{equation}
 These properties allow us to identify \(T^{\mu\nu}\) as the
-energy-momentum tensor. It is not in general equal to the symmetric
+energy-momentum tensor. It is not in general equal to the \emph{symmetric}
 energy-momentum tensor \(\Theta^{\mu\nu}\) discussed in Section 7.4, but
 Eq.~\eqref{eq:29.2.47} shows that the energy density \(T^{00}\) can
 differ from \(\Theta^{00}\) only by spatial derivative terms that cannot

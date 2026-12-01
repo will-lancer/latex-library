@@ -33,7 +33,7 @@ coordinate labels, usually taken as \(1,2,3\). Where specifically indicated,
 they run over values \(1,2,3,4\), with \(x^4=\ii t\).
 
 Greek indices \(\mu,\nu\), etc.\ from the middle of the Greek alphabet
-generally run over the four spacetime coordinate labels \(0,1,2,3\), with
+generally run over the four spacetime coordinate labels \(1,2,3,0\), with
 \(x^0\) the time coordinate. Where it is necessary to distinguish between
 spacetime coordinates in a general coordinate system and in a locally inertial
 system, indices \(\mu,\nu\), etc.\ are used for the former and \(a,b\), etc.\
@@ -56,8 +56,8 @@ an empty group is not inserted between the scripts.
 
 Repeated indices are generally summed, unless otherwise indicated.
 
-The spacetime metric \(\eta_{\mu\nu}\) is diagonal, with
-\(\eta_{\mu\nu}=\operatorname{diag}(-1,+1,+1,+1)\).
+The spacetime metric \(\eta_{\mu\nu}\) is diagonal, with elements
+\(\eta_{11}=\eta_{22}=\eta_{33}=1\), \(\eta_{00}=-1\).
 
 The d'Alembertian is defined as
 \(\Box\equiv\eta^{\mu\nu}\partial^2/\partial x^\mu\partial x^\nu
@@ -99,7 +99,7 @@ The components of \(\boldsymbol\sigma\) are the usual Pauli matrices
   \sigma_2=
   \begin{pmatrix}
     0 & -\ii\\
-    i & 0
+    \ii & 0
   \end{pmatrix},
   \qquad
   \sigma_3=
