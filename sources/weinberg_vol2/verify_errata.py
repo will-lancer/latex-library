@@ -43,6 +43,11 @@ CHECKS = (
     ("chapter22/sec227.tex", r"z^\mu$of", r"z^\mu$ of"),
     ("chapter22/sec227.tex", "haveshown", "have shown"),
     ("chapter23/introduction.tex", "such as as magnetic", "such as magnetic"),
+    ("chapter18/sec187.tex", r"n_f-\frac{325}{27}n_f^2", r"n_f+\frac{325}{27}n_f^2"),
+    ("chapter18/sec187.tex", r"\frac{8\beta_2\beta_0}{\beta_1^2}", r"\frac{\beta_2\beta_0}{8\beta_1^2}"),
+    ("chapter19/sec1910.tex", "{2F_\\pi\\sqrt{F_\\pi^2+2F_\\zeta^2}}", "{F_\\pi\\sqrt{F_\\pi^2+2F_\\zeta^2}}"),
+    ("chapter21/sec211.tex", "S_{CD,BD}", "S_{CD,AB}"),
+    ("chapter23/sec238.tex", r"\approx M^{-4}\exp(-B)", r"\approx M^4\exp(-B)"),
     ("chapter23/sec232.tex", "the the homotopy", "the homotopy"),
 )
 
