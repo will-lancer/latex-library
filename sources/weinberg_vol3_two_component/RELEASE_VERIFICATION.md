@@ -2,6 +2,25 @@
 
 Release date: 2026-08-01 PDT
 
+## 2026-12-01 rebuild
+
+Rebuilt after the second scan review and the reference-list check recorded in
+`ERRATA.md`. The hashes below replace the August artifacts listed in the next
+section.
+
+- Two-component PDF: 370 pages, SHA-256
+  `f855aa8d5fd0f91e95e5a608d3ef69b0ef153dd35bdd967862228fd398004dfe`.
+- Comparison PDF: 373 pages, SHA-256
+  `fc6446736b8c84e3889f49a7c301c13ab60aa49d0018a01e886da815558c23d7`.
+- The spinor and superspace convention checks, `audit_two_component.py
+  --strict` (0 unmarked forbidden lines), `audit_semantic_hotspots.py`, and
+  `../weinberg_vol3/verify_errata.py` pass.
+- LaTeX reports no errors or undefined references. `audit_layout.py` counts
+  0 overfull boxes, against 22 in the comparison baseline.
+- Ghostscript interprets every page, every font is embedded and subset, and
+  text extraction succeeds. The changed Chapter 27 reference page was
+  inspected visually.
+
 ## Artifacts
 
 - Corrected comparison edition:

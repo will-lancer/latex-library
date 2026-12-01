@@ -7,6 +7,25 @@ Canonical source: `../weinberg_vol2`
 Verified errata export:
 `../../weinberg-vol2-exercises.pdf`
 
+## 2026-12-01 reference-list rebuild
+
+Both editions were rebuilt after the reference-list check in
+`../weinberg_vol2/ERRATA.md`, and the canonical-source and canonical-export
+hash manifests were regenerated.
+
+- Canonical PDF: 432 pages, SHA-256
+  `999b8bbdb86f725a5cff28157a3abc16d14ac4d2dd15072554779adc3689f1b4`,
+  zero overfull boxes.
+- Exercise PDF: 679 pages, SHA-256
+  `440894fbca3a452f8969cddc820c5c499da7c2cd00384f0e307c110e74498caa`,
+  zero overfull boxes.
+- Both PDFs pass LaTeX error/reference checks, text extraction, Ghostscript
+  interpretation, and the embedded/subset-font check. The changed Chapter 23
+  reference page and the first author-index page of the canonical PDF were
+  inspected visually.
+- The 128-assertion errata regression passes. The draft audit passes. The
+  strict gate reports 187 findings, the same set as before this rebuild.
+
 ## 2026-12-01 scan proofread rebuild
 
 Every chapter of the canonical source was compared with the scanned book

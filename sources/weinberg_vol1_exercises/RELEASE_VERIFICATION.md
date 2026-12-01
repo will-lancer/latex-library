@@ -1,11 +1,30 @@
 # Release verification
 
-Status: **work in progress (2026-08-01 errata rebuild complete)**
+Status: **work in progress (2026-12-01 rebuild complete)**
 
 Canonical source: `../weinberg_vol1`
 
 Verified errata export:
 `../../weinberg-vol1-exercises.pdf`
+
+## 2026-12-01 scan proofread and reference-list rebuild
+
+Both editions were rebuilt after the scan proofread and the reference-list
+check recorded in `../weinberg_vol1/ERRATA.md`. The canonical-source and
+canonical-export hash manifests were regenerated.
+
+- Canonical PDF: 529 pages, SHA-256
+  `41f9da160bb2301ef91e61a8844ae96b4c2e5f0d626685fc522f88a969f725ac`.
+- Exercise PDF: 844 pages, SHA-256
+  `c6ac89bac411d42bfdffeb2bf60c622e842aa2728dc0992bae84f1734fb67cc7`.
+- Both builds have no LaTeX errors, no undefined references, and no overfull
+  boxes. Both PDFs pass text extraction, Ghostscript interpretation, and the
+  embedded/subset-font check. The changed Chapter 10 reference page of the
+  canonical PDF was inspected visually.
+- `audit_errata.py` passes for 20 corrections in both editions.
+- The draft audit fails only on Chapter 10 S.7, S.12 and S.13, whose
+  solutions answer different problems from the exercises. The strict gate
+  reports 263 findings, the same set as before this rebuild.
 
 ## 2026-08-01 errata rebuild
 

@@ -23,6 +23,27 @@ The final strict-release record will include:
 No strict-release hash is recorded until every strict gate passes; the verified
 errata-build hash is recorded separately below.
 
+## 2026-12-01 scan proofread and reference-list rebuild
+
+Both editions were rebuilt after the second scan review and the reference-list
+check recorded in `../weinberg_vol3/ERRATA.md`. The canonical-source and
+canonical-export hash manifests were regenerated; `INDEX_PAGINATION.md`
+re-renders unchanged.
+
+- Canonical PDF: 373 pages, SHA-256
+  `fc6446736b8c84e3889f49a7c301c13ab60aa49d0018a01e886da815558c23d7`.
+- Exercise PDF: 542 pages, SHA-256
+  `10d10a29bebe1837a75bc23379df447ee6c0f38924073c67d0aa8cd5c12757f2`.
+- Both builds have no LaTeX errors, no undefined references, and no overfull
+  boxes. Both PDFs pass text extraction, Ghostscript interpretation, and the
+  embedded/subset-font check. The changed Chapter 27 and 28 reference pages
+  and the author-index page of the canonical PDF were inspected visually.
+- `../weinberg_vol3/verify_errata.py` passes (186 assertions across the
+  three Volume III editions).
+- The draft audit passes with 39 W and 103 S exercises, each with its
+  solution. The strict gate reports 94 findings, the same set as before this
+  rebuild.
+
 ## 2026-08-01 errata rebuild
 
 The inherited four-component text was synchronized with the correction set in
