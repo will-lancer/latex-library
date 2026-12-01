@@ -86,3 +86,17 @@ Chapter 21 Ref. 33 has no paper at that page, but the text cites it for
 *Phys. Rev.* **D10**, 275 could be meant. Also unchanged: the Slavnov
 Russian-edition page, the Hinchliffe page within the 1994 *Review of Particle
 Properties*, and the Gell-Mann *Acta Phys. Austriaca Suppl.* **IX** page.
+
+## Skim (2026-12-01)
+
+Clear transcription errors found by reading the canonical source. No scan
+comparison. Citation years, volumes, and pages from the reference-list check
+above were not reopened.
+
+| Location | Correction and basis |
+|---|---|
+| 15.1 | Removed the doubled space after “etc.” in the footnote on generator labels. |
+| 20.6 | Corrected “in term of the Altarelli--Parisi functions” to “in terms of.” |
+| 21.A, 22.2 | Removed forced `\linebreak` commands that split “gauge transformation” and “factor” from the expressions that complete those sentences. |
+| Chapter 23 references | Corrected “C. M. Sommerfeld” to “C. M. Sommerfield,” the spelling used in Section 23.3 and the author index for the same paper. |
+| Author index | Spelled the entries to match the reference lists: Abbott, Augustin, Fanchiotti, Friedman J. I., Fürstenau, Iliopoulos, Klinkhamer, Moshin, Olesen, Petermann, and Rubakov. Restored the comma in “París, J.” Put Gamow before Gasser, Kawada before Kawarabayashi, Kleinknecht before Klinkhamer, and París, Parisi, and Park before Parravicini. |
