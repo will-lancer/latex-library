@@ -42,7 +42,7 @@ number $\braket{\Phi}{\Psi}$, such that
 The norm $\braket{\Psi}{\Psi}$ also satisfies a positivity condition:
 $\braket{\Psi}{\Psi}\geq 0$, and vanishes if and only if
 $\ket{\Psi}=0$. (There are also certain technical assumptions that allow
-us to take limits of vectors within Hilbert space.) A ray is a set of
+us to take limits of vectors within Hilbert space.) A \emph{ray} is a set of
 normalized vectors (i.e., $\braket{\Psi}{\Psi}=1$) with $\ket{\Psi}$ and
 $\ket{\Psi'}$ belonging to the same ray if
 $\ket{\Psi'}=\xi\ket{\Psi}$, where $\xi$ is an arbitrary complex number
@@ -221,7 +221,7 @@ antilinearity) of $U(T)$ tells us that these phases are independent of the
 state $\ket{\Psi_n}$. Here is the proof. Consider any two different vectors
 $\ket{\Psi_A},\ket{\Psi_B}$, which are not proportional to each other.
 Then, applying Eq.~\eqref{eq:2.2.10} to the state
-$\ket{\Psi_{AB}}=\ket{\Psi_A}+\ket{\Psi_B}$, we have
+$\ket{\Psi_{AB}}\equiv\ket{\Psi_A}+\ket{\Psi_B}$, we have
 \begin{align}
   e^{\ii\phi_{AB}}U(T_2T_1)
     \bigl(\ket{\Psi_A}+\ket{\Psi_B}\bigr)
@@ -269,7 +269,7 @@ $\ket{\Psi_A}+\ket{\Psi_B}$. For instance, it is widely believed to be
 impossible to prepare a system in a superposition of two states whose total
 angular momenta are integers and half-integers, respectively. In such
 cases, we say that there is a `superselection rule' between different
-classes of states~\hyperref[ref:2.3]{[3]}, and the phases $\phi(T_2,T_1)$ may
+classes of states~\hyperref[ref:2.3]{[3]}, and the phases $\phi(T_2,T_1)$ \emph{may}
 depend on which of these classes of states the operators $U(T_2)U(T_1)$
 and $U(T_2T_1)$ act upon. We will have more to say about these phases and
 projective representations in Section 2.7. As we shall see there, any
@@ -327,7 +327,7 @@ Eq.~\eqref{eq:2.2.18} reads
 \begin{align}
   &\left[\mathbf{1}+\ii\bar\theta^a t_a
     +\frac{1}{2}\bar\theta^b\bar\theta^c t_{bc}+\cdots\right]
-  \left[\mathbf{1}+\ii\theta^a t_a
+  \times\left[\mathbf{1}+\ii\theta^a t_a
     +\frac{1}{2}\theta^b\theta^c t_{bc}+\cdots\right]
   \notag\\
   &\quad=\mathbf{1}
@@ -419,8 +419,8 @@ Einstein's principle of relativity states the equivalence of certain
 `inertial' frames of reference. It is distinguished from the Galilean
 principle of relativity, obeyed by Newtonian mechanics, by the
 transformation connecting coordinate systems in different inertial frames.
-If $x^\mu$ are the coordinates in one inertial frame (with $x^0=t$ a time
-coordinate and $x^1,x^2,x^3$ Cartesian space coordinates, the speed of
+If $x^\mu$ are the coordinates in one inertial frame (with $x^1,x^2,x^3$
+Cartesian space coordinates, and $x^0=t$ a time coordinate, the speed of
 light being set equal to unity) then in any other inertial frame, the
 coordinates $x'{}^\mu$ must satisfy
 \begin{equation}
@@ -438,8 +438,8 @@ or equivalently
 \end{equation}
 Here $\eta_{\mu\nu}$ is the diagonal matrix, with elements
 \begin{equation}
-  \eta_{00}=-1,
-  \qquad \eta_{11}=\eta_{22}=\eta_{33}=+1,
+  \eta_{11}=\eta_{22}=\eta_{33}=+1,
+  \qquad \eta_{00}=-1
   \tag{2.3.3}\label{eq:2.3.3}
 \end{equation}
 and the summation convention is in force: we sum over any index like
@@ -528,11 +528,11 @@ Taking the determinant of Eq.~\eqref{eq:2.3.5} gives
   \tag{2.3.9}\label{eq:2.3.9}
 \end{equation}
 so $\Lambda^\mu{}_{\nu}$ has an inverse,
-$(\Lambda^{-1})^\nu{}_{\mu}$, which we see from Eq.~\eqref{eq:2.3.5} takes the form
+$(\Lambda^{-1})^\nu{}_{\rho}$, which we see from Eq.~\eqref{eq:2.3.5} takes the form
 \begin{equation}
-  (\Lambda^{-1})^\nu{}_{\mu}
-    =\Lambda_{\mu}{}^\nu
-    \equiv\eta_{\mu\rho}\eta^{\nu\sigma}\Lambda^\rho{}_{\sigma}.
+  (\Lambda^{-1})^\rho{}_{\nu}
+    =\Lambda_{\nu}{}^\rho
+    \equiv\eta_{\nu\mu}\eta^{\rho\sigma}\Lambda^\mu{}_{\sigma}.
   \tag{2.3.10}\label{eq:2.3.10}
 \end{equation}
 The inverse of the transformation $T(\Lambda,a)$ is seen from Eq.~\eqref{eq:2.3.8}
@@ -557,7 +557,7 @@ the Lorentz group. The appropriate enlargement is described in
 Section 2.7.)
 
 The whole group of transformations $T(\Lambda,a)$ is properly known as
-the \emph{Poincar\'e group}. It has
+the \emph{inhomogeneous Lorentz group}, or \emph{Poincar\'e group}. It has
 a number of important subgroups. First, those transformations with
 $a^\mu=0$ obviously form a subgroup, with
 \begin{equation}

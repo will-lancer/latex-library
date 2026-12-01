@@ -43,8 +43,8 @@ and $\beta$ denote sets of particles characterized by the various particles'
 momenta, spin $z$-component (or helicity), and species. To calculate a matrix
 element of a time-ordered product (perhaps empty) between such states, we
 need to multiply Eq. \eqref{eq:9.2.1} by the `wave functions'
-$\OutBra{\beta}\ket{q';t'}$ and
-$\bra{q;t}\InKet{\alpha}$ at any fixed times $t$ and $t'$, taken
+$\OutBraket{\beta}{q';t'}$ and
+$\braket{q;t}{\alpha}_{\mathrm{in}}$ at any fixed times $t$ and $t'$, taken
 for convenience here to be $-\infty$ and $+\infty$, respectively, and then
 perform an integral over the `arguments' $q_m(\mathbf{x})$ and
 $q'_m(\mathbf{x})$ of these wave functions. But instead of constraining the
@@ -74,8 +74,8 @@ functions equal to the values given by Eq. \eqref{eq:9.2.2}:
   -H[q(\tau),p(\tau)]\right\}\right]
   \notag\\
   &\qquad\cdot
-  \OutBra{\beta}\ket{q(+\infty);+\infty}
-  \bra{q(-\infty);-\infty}\InKet{\alpha}.
+  \OutBraket{\beta}{q(+\infty);+\infty}
+  \braket{q(-\infty);-\infty}{\alpha}_{\mathrm{in}}.
   \tag{9.2.3}\label{eq:9.2.3}
 \end{align}
 Incidentally, this result leads immediately\footnote{It is only necessary to
@@ -83,7 +83,7 @@ note that, for a Hamiltonian
 $H[P(t),Q(t)]+\sum_A\int \dd^3x\,\epsilon_A(\mathbf{x},t)
 \mathcal{O}_A(\mathbf{x},t)$, the $S$-matrix is given by Eq. \eqref{eq:9.2.3} as
 \begin{align*}
-  \OutBra{\beta}\InKetWith{\alpha}{\epsilon}
+  \OutBraket{\beta}{\alpha}_{\mathrm{in},\epsilon}
   ={}&\int\prod_{\tau,\mathbf{x},m}\dd q_m(\mathbf{x},\tau)
   \prod_{\tau,\mathbf{x},m}\frac{\dd p_m(\mathbf{x},\tau)}{2\pi}
   \\
@@ -93,8 +93,8 @@ $H[P(t),Q(t)]+\sum_A\int \dd^3x\,\epsilon_A(\mathbf{x},t)
   -\sum_A\int \dd^3x\,\epsilon_A(\mathbf{x},t)
   \mathcal{O}_A(\mathbf{x},t)\right\}\right]
   \\
-  &\cdot\OutBra{\beta}\ket{q(+\infty);+\infty}
-  \bra{q(-\infty);-\infty}\InKet{\alpha}.
+  &\cdot\OutBraket{\beta}{q(+\infty);+\infty}
+  \braket{q(-\infty);-\infty}{\alpha}_{\mathrm{in}}.
 \end{align*}
 The left-hand side of Eq. \eqref{eq:6.4.3} is the derivative of this expression with
 respect to $\epsilon_A$, $\epsilon_B$, etc., at $\epsilon=0$, which yields
@@ -108,7 +108,7 @@ It is necessary now to consider how to calculate the wave functions appearing
 as the final pair of factors in Eq. \eqref{eq:9.2.3}. Let's first consider the simplest
 and most important case, the vacuum. (We saw in Section 6.4 that $S$-matrix
 elements may be easily calculated from the vacuum expectation values of
-time-ordered products.) We assume as usual that for $t\to\mp\infty$, matrix
+time-ordered products.) We assume as usual that for $t\to\pm\infty$, matrix
 elements may be calculated as if there were no interactions. The `in' and
 `out' vacua may thus be defined by the conditions
 \begin{equation}
@@ -159,13 +159,13 @@ read
 \begin{equation}
   0=\int \dd^3x\,e^{-\ii\mathbf{p}\cdot\mathbf{x}}
   \left[\frac{\delta}{\delta\phi(\mathbf{x})}+E(\mathbf{p})\phi(\mathbf{x})\right]
-  \bra{\phi(\mathbf{x});\mp\infty}\InOutKet{\Omega}.
+  \braket{\phi(\mathbf{x});\mp\infty}{\Omega}_{\mathrm{in/out}}.
   \tag{9.2.8}\label{eq:9.2.8}
 \end{equation}
 The analogous ordinary differential equation has a well-known Gaussian
 solution, so let's try a Gaussian ansatz here:
 \begin{equation}
-  \bra{\phi(\mathbf{x});\mp\infty}\InOutKet{\Omega}
+  \braket{\phi(\mathbf{x});\mp\infty}{\Omega}_{\mathrm{in/out}}
   =\mathcal{N}\exp\left(-\frac12\int \dd^3x\,\dd^3y\,
   \mathcal{E}(\mathbf{x},\mathbf{y})\phi(\mathbf{x})\phi(\mathbf{y})\right),
   \tag{9.2.9}\label{eq:9.2.9}
@@ -198,7 +198,7 @@ may note in passing that for $\mathbf{x}\ne\mathbf{y}$, $\mathcal{E}$ may
 also be written in terms of a Hankel function of negative order
 \begin{equation}
   \mathcal{E}(\mathbf{x},\mathbf{y})=
-  \frac{m}{2\pi^2r}\frac{\dd}{\dd r}\left(\frac{1}{r}K_{-1}(\ii mr)\right),
+  \frac{m}{2\pi^2r}\frac{\dd}{\dd r}\left(\frac{1}{r}K_{-1}(mr)\right),
   \tag{9.2.13}\label{eq:9.2.13}
 \end{equation}
 where $r\equiv|\mathbf{x}-\mathbf{y}|$. The constant $\mathcal{N}$ in
@@ -208,8 +208,8 @@ the vacuum state, but we will not need this result.
 According to Eq. \eqref{eq:9.2.9}, in calculating vacuum expectation values in the
 theory of a scalar field, the product of the last two factors in Eq. \eqref{eq:9.2.3} is
 \begin{align}
-  &\OutBra{\Omega}\ket{\phi(+\infty);+\infty}
-  \bra{\phi(-\infty);-\infty}\InKet{\Omega}
+  &\OutBraket{\Omega}{\phi(+\infty);+\infty}
+  \braket{\phi(-\infty);-\infty}{\Omega}_{\mathrm{in}}
   \notag\\
   &\quad={}|\mathcal{N}|^2\exp\left(-\frac12\int \dd^3x\,\dd^3y\,
   \mathcal{E}(\mathbf{x},\mathbf{y})
@@ -277,11 +277,11 @@ $-\ii\epsilon$ in the denominators of all propagators.
 This is a good place to mention that field-independent factors in Eq. \eqref{eq:9.2.17},
 like the constant $|\mathcal{N}|^2$, are not important. This is because such
 factors contribute also to the matrix element
-$\OutBra{\Omega}\InKet{\Omega}$. In calculating the
+$\OutBraket{\Omega}{\Omega}_{\mathrm{in}}$. In calculating the
 \emph{connected} part of vacuum expectation values of time-ordered products
 (or the $S$-matrix) we eliminate the contribution of disconnected vacuum
 fluctuation subgraphs by dividing by
-$\OutBra{\Omega}\InKet{\Omega}$, and any constant
+$\OutBraket{\Omega}{\Omega}_{\mathrm{in}}$, and any constant
 factors in the vacuum expectation values cancel in this ratio.
 
 We could go on and calculate matrix elements between multi-particle states,

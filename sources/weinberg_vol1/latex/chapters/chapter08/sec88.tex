@@ -18,7 +18,7 @@ calculated using ordinary rather than covariant derivatives~\hyperref[ref:8.5]{[
 taking the derivative and then antisymmetrizing with respect to all indices:
 \begin{align}
 (\dd t)_{\mu_1\mu_2\cdots\mu_{p+1}}
-&=\partial_{[\mu_1}t_{\mu_2\mu_3\cdots\mu_{p+1}]}
+&\equiv\partial_{[\mu_1}t_{\mu_2\mu_3\cdots\mu_{p+1}]}
 \notag\\
 &\equiv\partial_{\mu_1}t_{\mu_2\mu_3\cdots\mu_{p+1}}
 -\partial_{\mu_2}t_{\mu_1\mu_3\cdots\mu_{p+1}}+\cdots
@@ -29,20 +29,20 @@ with square brackets indicating antisymmetrization with respect to the
 indices within the brackets. Because derivatives commute, repeated exterior
 derivatives vanish
 \begin{equation}
-d(\dd t)=0.
+\dd(\dd t)=0.
 \tag{8.8.2}\label{eq:8.8.2}
 \end{equation}
 A $p$-form whose exterior derivative vanishes is called \emph{closed}, while
 a $p$-form that is itself an exterior derivative is called \emph{exact}. From
-Eq.~\eqref{eq:8.8.2} it follows that any exact $p$-form is closed; a famous theorem of
-Poincaré~\hyperref[ref:8.6]{[6]} states that in a simply connected region, any closed $p$-form is
+Eq.~\eqref{eq:8.8.2} it follows that any exact $p$-form is closed; a famous theorem~\hyperref[ref:8.6]{[6]} of
+Poincaré states that in a simply connected region, any closed $p$-form is
 exact.\footnote{In multiply connected spaces closed forms are not necessarily
 exact; although it is possible to write a closed $p$-form as an exterior
 derivative locally, this cannot in general be done smoothly throughout the
 space. The set of closed $p$-forms, modulo exact $p$-forms, makes up what is
 called the $p$th de Rham cohomology group of the space. There is a deep
-relation between the de Rham cohomology groups of a space and its topology,
-which will be discussed further in Volume II.} For instance, the homogeneous
+relation between the de Rham cohomology groups of a space and its
+topology~\hyperref[ref:8.6]{[6]}, which will be discussed further in Volume II.} For instance, the homogeneous
 Maxwell equations~\eqref{eq:8.1.16} tell us that the electromagnetic field strength
 two-form $F_{\mu\nu}$ is closed; Poincaré's theorem then shows that it is also
 exact, so that it can be written as an exterior derivative, i.e., as
@@ -89,7 +89,7 @@ condition $\dd F=0$ infer the existence of a $p$-form $A$ with $F=\dd A$.) By
 analogy with electrodynamics, we might expect the Lagrangian density for $A$
 to take the form
 \begin{equation}
-\mathcal L=-{1\over2(p+1)}F_{\mu_1\cdots\mu_{p+1}}
+\mathcal L=-\frac{1}{2(p+1)}F_{\mu_1\cdots\mu_{p+1}}
 F^{\mu_1\cdots\mu_{p+1}}+J^{\mu_1\cdots\mu_p}A_{\mu_1\cdots\mu_p},
 \tag{8.8.6}\label{eq:8.8.6}
 \end{equation}
@@ -102,7 +102,7 @@ gauge-invariant must satisfy the conservation condition
 \end{equation}
 The Euler--Lagrange equations are then
 \begin{equation}
-\partial_{\mu_1}F^{\mu_1\cdots\mu_{p+1}}=-J^{\mu_2\cdots\mu_{p+1}}.
+\partial_\mu F^{\mu\mu_1\cdots\mu_p}=-J^{\mu_1\cdots\mu_p}.
 \tag{8.8.8}\label{eq:8.8.8}
 \end{equation}
 
@@ -156,7 +156,7 @@ $\mathcal S$ differ only by a constant. In this case the gauge field describes
 no degrees of freedom at all. We may therefore concern ourselves only with
 the cases $p\leq D-2$.
 
-For $p\leq D-2$, the homogeneous 'Maxwell' equations $\dd F=0$ read
+For $p\leq D-2$, the homogeneous `Maxwell' equations $\dd F=0$ read
 \begin{equation}
 \partial_{\mu_1}\mathcal F^{\mu_1\cdots\mu_{D-p}}=0,
 \tag{8.8.14}\label{eq:8.8.14}

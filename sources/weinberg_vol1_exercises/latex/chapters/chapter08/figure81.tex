@@ -16,41 +16,41 @@
 ]
 % Direct diagram.
 \begin{scope}[xshift=-3.25cm]
-  \draw[electron] (0,0) -- (0,2.05);
-  \draw[electron] (0,2.05) -- (0,3.35);
-  \draw[electron] (0,3.35) -- (0,5.35);
-  \draw[photon] (-1.65,0.65) -- (0,2.05);
-  \draw[photon] (0,3.35) -- (1.65,4.15);
+  \draw[electron] (0,0) -- (0,1.9);
+  \draw[electron] (0,1.9) -- (0,3.7);
+  \draw[electron] (0,3.7) -- (0,5.6);
+  \draw[photon] (-1.65,0.55) -- (0,1.9);
+  \draw[photon] (0,3.7) -- (1.65,4.75);
   \node[below] at (0,0) {$\mathbf p,\sigma$};
-  \node[above] at (0,5.35) {$\mathbf p',\sigma'$};
-  \node[below left] at (-1.45,0.75) {$\mathbf k,e$};
-  \node[above right] at (1.38,4.08) {$\mathbf k',e'$};
-  \node[right] at (0.10,2.72) {$q$};
-  \node[right] at (0.08,1.78) {$\alpha$};
-  \node[right] at (0.08,2.28) {$\beta$};
-  \node[left] at (-0.08,3.12) {$\alpha'$};
-  \node[left] at (-0.08,3.58) {$\beta'$};
-  \node[left] at (-0.20,2.05) {$\mu$};
-  \node[right] at (0.20,3.35) {$\nu$};
+  \node[above] at (0,5.6) {$\mathbf p',\sigma'$};
+  \node[below left] at (-1.6,0.6) {$\mathbf k,e$};
+  \node[above right] at (1.6,4.7) {$\mathbf k',e'$};
+  \node[right] at (0.06,2.8) {$q$};
+  \node[right] at (0.06,1.6) {$\alpha$};
+  \node[right] at (0.06,2.2) {$\beta$};
+  \node[left] at (-0.06,3.4) {$\alpha'$};
+  \node[left] at (-0.06,4.0) {$\beta'$};
+  \node at (-0.32,2.2) {$\mu$};
+  \node at (0.36,3.45) {$\nu$};
 \end{scope}
 % Crossed diagram.
 \begin{scope}[xshift=3.25cm]
-  \draw[electron] (0,0) -- (0,2.05);
-  \draw[electron] (0,2.05) -- (0,3.35);
-  \draw[electron] (0,3.35) -- (0,5.35);
-  \draw[photon] (0,2.05) -- (1.65,2.90);
-  \draw[photon] (-1.65,4.15) -- (0,3.35);
+  \draw[electron] (0,0) -- (0,1.9);
+  \draw[electron] (0,1.9) -- (0,3.7);
+  \draw[electron] (0,3.7) -- (0,5.6);
+  \draw[photon] (0,1.9) -- (1.65,2.95);
+  \draw[photon] (-1.65,2.65) -- (0,3.7);
   \node[below] at (0,0) {$\mathbf p,\sigma$};
-  \node[above] at (0,5.35) {$\mathbf p',\sigma'$};
-  \node[above left] at (-1.40,4.08) {$\mathbf k,e$};
-  \node[above right] at (1.42,2.83) {$\mathbf k',e'$};
-  \node[right] at (0.10,2.72) {$q$};
-  \node[left] at (-0.08,1.78) {$\alpha$};
-  \node[left] at (-0.08,2.28) {$\beta$};
-  \node[right] at (0.08,3.12) {$\alpha'$};
-  \node[right] at (0.08,3.58) {$\beta'$};
-  \node[left] at (-0.20,3.35) {$\mu$};
-  \node[right] at (0.20,2.05) {$\nu$};
+  \node[above] at (0,5.6) {$\mathbf p',\sigma'$};
+  \node[below left] at (-1.6,2.7) {$\mathbf k,e$};
+  \node[above right] at (1.6,2.9) {$\mathbf k',e'$};
+  \node[right] at (0.06,2.8) {$q$};
+  \node[left] at (-0.06,1.6) {$\alpha$};
+  \node[left] at (-0.06,2.2) {$\beta$};
+  \node[right] at (0.06,3.4) {$\alpha'$};
+  \node[right] at (0.06,4.0) {$\beta'$};
+  \node at (-0.32,4.0) {$\mu$};
+  \node at (0.36,1.65) {$\nu$};
 \end{scope}
 \end{tikzpicture}
 \caption{The two lowest-order Feynman diagrams for Compton scattering.

@@ -12,7 +12,7 @@ adjoints),
 M_{\ell_A\ell_B\cdots}(x_Ax_B\cdots)
 =\frac{\OutBra{\Omega}T\{\Psi_{\ell_A}(x_A),
  \Psi_{\ell_B}(x_B),\ldots\}\InKet{\Omega}}
- {\OutBra{\Omega}\InKet{\Omega}},
+ {\OutBraket{\Omega}{\Omega}_{\mathrm{in}}},
 \tag{9.4.1}\label{eq:9.4.1}
 \end{equation}
 from which $S$-matrix elements may be obtained (as shown in Section 6.4) by
@@ -93,7 +93,7 @@ since it produces a correction of higher order in $\epsilon$.) To deal with
 interactions, we will expand the exponential in powers of $I_1$,
 \begin{equation}
 \exp(\ii I[\psi])=\exp(\ii I_0[\psi])
- \sum_{N=0}^{\infty}\frac{i^N}{N!}\bigl(I_1[\psi]\bigr)^N
+ \sum_{N=0}^{\infty}\frac{\ii^N}{N!}\bigl(I_1[\psi]\bigr)^N
 \tag{9.4.12}\label{eq:9.4.12}
 \end{equation}
 and then expand $I_1$ in powers of the fields. The general integrals that we
@@ -150,7 +150,7 @@ $\mathcal D$ necessarily a function only of $x_1-x_2$, which can be written as
 a Fourier integral
 \begin{equation}
 \mathcal D_{\ell_1x_1,\ell_2x_2}
-=(2\pi)^{-4}\int \dd^4p\,e^{\ii p\cdot(x_1-x_2)}
+\equiv(2\pi)^{-4}\int \dd^4p\,e^{\ii p\cdot(x_1-x_2)}
  \mathcal D_{\ell_1\ell_2}(p).
 \tag{9.4.17}\label{eq:9.4.17}
 \end{equation}
@@ -170,15 +170,15 @@ First consider a massive scalar field, for which the kernel $\mathcal D$ takes
 the form \eqref{eq:9.4.11}. We can write this as a Fourier integral
 \[
 \mathcal D_{x,y}=(2\pi)^{-4}\int \dd^4p\,e^{\ii p\cdot(x-y)}
- \bigl(p^2+m^2-\ii\epsilon E(p)\bigr),
+ \bigl(p^2+m^2-\ii\epsilon E(\mathbf{p})\bigr),
 \]
 so the propagator is
 \[
 \Delta(x,y)=(2\pi)^{-4}\int \dd^4p\,e^{\ii p\cdot(x-y)}
- \bigl(p^2+m^2-\ii\epsilon E(p)\bigr)^{-1}.
+ \bigl(p^2+m^2-\ii\epsilon E(\mathbf{p})\bigr)^{-1}.
 \]
 We recognize this as the same scalar propagator previously obtained by
-operator methods. (The difference between $\epsilon$ and $\epsilon E(p)$ is
+operator methods. (The difference between $\epsilon$ and $\epsilon E(\mathbf{p})$ is
 immaterial, since both are just positive infinitesimals.)
 
 For a second example, consider a real massive vector field. The unperturbed
@@ -200,11 +200,11 @@ We can again write $I_0[\psi]$ in the form \eqref{eq:9.4.8}, with kernel
  +m^2\eta_{\rho\sigma}+\ii\epsilon\text{ terms}\right].
 \end{align*}
 We will not bother to show it here, but the `$+\ii\epsilon$ terms' here take the
-simple form $-\ii\epsilon E(p)\eta_{\rho\sigma}$. The vector field propagator is
+simple form $-\ii\epsilon E(\mathbf{p})\eta_{\rho\sigma}$. The vector field propagator is
 then given by simply inverting the $4\times4$ matrix in the integrand
 \[
 \Delta_{\rho\sigma}(x,y)=(2\pi)^{-4}\int
- \frac{\dd^4p\,e^{\ii p\cdot(x-y)}}{p^2+m^2-\ii\epsilon E(p)}
+ \frac{\dd^4p\,e^{\ii p\cdot(x-y)}}{p^2+m^2-\ii\epsilon E(\mathbf{p})}
  \left[\eta_{\rho\sigma}+\frac{p_\rho p_\sigma}{m^2}\right].
 \]
 (Terms proportional to $\epsilon$ are dropped in the numerator. They are
@@ -220,13 +220,13 @@ Theories with derivative coupling are equally simple. The factor arising from
 the pairing of a field derivative $\partial_\mu\psi_\ell(x)$ with any other
 field $\psi_m(y)$ (perhaps itself a field derivative) is
 \begin{align}
-\overline{\bigl(\partial_\mu\psi_\ell(x)\,\psi_m(y)\bigr)}
+\bigl\langle\partial_\mu\psi_\ell(x)\,\psi_m(y)\bigr\rangle
 &=\frac{\displaystyle\int\left[\prod_{x,\ell}\dd\psi_\ell(x)\right]
  \partial_\mu\psi_\ell(x)\psi_m(y)e^{\ii I[\psi]}}
  {\displaystyle\int\left[\prod_{x,\ell}\dd\psi_\ell(x)\right]e^{\ii I[\psi]}}
 \notag\\
 &=\frac{\partial}{\partial x^\mu}
- \overline{\bigl(\psi_\ell(x)\,\psi_m(y)\bigr)}.
+ \bigl\langle\psi_\ell(x)\,\psi_m(y)\bigr\rangle.
 \tag{9.4.19}\label{eq:9.4.19}
 \end{align}
 Such propagators have no non-covariant pieces. For instance, for a real scalar

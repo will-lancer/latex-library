@@ -49,7 +49,7 @@ photons does not interfere with the result \eqref{eq:13.3.1} because of the
 factorization discussed in Section 13.1.) The differential rate for emitting
 $N$ soft photons into a volume $\prod_r \dd^3q_r$ of momentum space is given by
 squaring this matrix element, summing over helicities, and multiplying with
-$\prod_r \dd^3q_r$. We recall from Eq. \eqref{eq:8.5.7} that for $q^2=0$, the
+$\prod_r \dd^3q_r$. We recall from Eq.~\eqref{eq:8.5.7} that for $q^2=0$, the
 helicity sums take the form
 \begin{equation}
 \sum_{h=\pm1}\epsilon^\mu(\mathbf q,h)\epsilon^{\nu*}(\mathbf q,h)
@@ -58,13 +58,13 @@ helicity sums take the form
 \end{equation}
 where $\mathbf c\equiv-\mathbf q/2|\mathbf q|^2$ and
 $c^0\equiv1/2|\mathbf q|$. The charge conservation condition
-$\sum_n\eta_ne_n=0$ allows us to drop the terms in \eqref{eq:13.3.2}
+$\sum_n\eta_ne_n=0$ allows us to drop the terms in Eq.~\eqref{eq:13.3.2}
 involving $q_\mu$ or $q_\nu$, yielding a differential rate\footnote{The result
 for $|\mathbf q|\dd\Gamma^\lambda_{\beta\alpha}(\mathbf q)/
 \Gamma^\lambda_{\beta\alpha}$ in the case $N=1$ corresponds to the
 distribution of energy emitted classically by a discontinuously changing
 current density four-vector
-$J^\mu(x)=\sum_n\eta_ne_n\delta^3(\mathbf x-\mathbf v_nt)p_n^\mu/E_n$,
+$J^\mu(x)=\sum_n^{(t)}\delta^3(\mathbf x-\mathbf v_nt)p_n^\mu e_n/E_n$,
 with the sum here running only over particles in the initial state for $t<0$
 and in the final state for $t>0$.}
 \begin{align}
@@ -77,8 +77,8 @@ and in the final state for $t>0$.}
 \end{align}
 
 To calculate the differential rate for the emission of $N$ soft photons with
-definite energies $\omega_r=|\mathbf q_r|$ we must integrate
-\eqref{eq:13.3.3} over the directions of the photon momenta $\mathbf q_r$.
+definite energies $\omega_r\equiv|\mathbf q_r|$ we must integrate
+Eq.~\eqref{eq:13.3.3} over the directions of the photon momenta $\mathbf q_r$.
 These integrals are the same as those we encountered in the integrals
 \eqref{eq:13.2.8},
 \begin{equation}
@@ -90,7 +90,7 @@ These integrals are the same as those we encountered in the integrals
 \ln\left(\frac{1+\beta_{nm}}{1-\beta_{nm}}\right).
 \tag{13.3.4}\label{eq:13.3.4}
 \end{equation}
-Integrating \eqref{eq:13.3.3} over photon directions thus gives the
+Integrating Eq.~\eqref{eq:13.3.3} over photon directions thus gives the
 differential rate for photons of energy $\omega_1,\ldots,\omega_N$:
 \begin{equation}
 \dd\Gamma^\lambda_{\beta\alpha}(\omega_1,\ldots,\omega_N)
@@ -106,7 +106,7 @@ A(\alpha\to\beta)=-\frac{1}{8\pi^2}\sum_{nm}
 \ln\left(\frac{1+\beta_{nm}}{1-\beta_{nm}}\right).
 \]
 
-We see from \eqref{eq:13.3.5} that an unrestricted integral over the energies
+We see from Eq.~\eqref{eq:13.3.5} that an unrestricted integral over the energies
 of the emitted photons would introduce another infrared divergence. However,
 unitarity demands that if we use an infrared cutoff for the momenta of the
 virtual photons (as implied by the superscript $\lambda$) then we must use the
@@ -115,7 +115,7 @@ $\Gamma^\lambda_{\beta\alpha}(E,E_T)$ for the reaction $\alpha\to\beta$ with
 not more than energy $E$ going into any one unobserved photon and not more than
 energy $E_T$ going into any number of unobserved photons (with $E$ and $E_T$
 chosen small enough to justify the approximations used in deriving
-\eqref{eq:13.3.1}), we must integrate \eqref{eq:13.3.5} over all photon
+Eq.~\eqref{eq:13.3.1}), we must integrate Eq.~\eqref{eq:13.3.5} over all photon
 energies, subject to the limits $E\geq\omega_r\geq\lambda$ and
 $\sum_r\omega_r\leq E_T$, then divide by $N!$ because this integral includes
 configurations that differ only by permutations of the $N$ soft photons, and
@@ -136,10 +136,10 @@ a factor in the integrand a step function
 \begin{equation}
 \theta\left(E_T-\sum_r\omega_r\right)
 =\frac{1}{\pi}\int_{-\infty}^{\infty}\dd u\,
-\frac{\sin E_Tu}{u}\exp\left(iu\sum_r\omega_r\right).
+\frac{\sin E_Tu}{u}\exp\left(\ii u\sum_r\omega_r\right).
 \tag{13.3.7}\label{eq:13.3.7}
 \end{equation}
-Eq. \eqref{eq:13.3.6} then becomes
+Eq.~\eqref{eq:13.3.6} then becomes
 \begin{equation}
 \Gamma^\lambda_{\beta\alpha}(E,E_T)
 =\frac{1}{\pi}\int_{-\infty}^{\infty}\dd u\,
@@ -166,27 +166,27 @@ where
 \equiv{}&\frac{1}{\pi}\int_{-\infty}^{\infty}\dd u\,
 \frac{\sin u}{u}\exp\left(A\int_0^x\frac{\dd\omega}{\omega}
 (e^{\ii\omega u}-1)\right)\notag\\
-={}&1-\frac{A^2\theta(x-\tfrac12)}{2}
+={}&1-\frac{A^2\theta(x-\frac12)}{2}
 \int_{1-x}^{x}\frac{\dd\omega}{\omega}
 \ln\left(\frac{x}{1-\omega}\right)+\cdots.
 \tag{13.3.10}\label{eq:13.3.10}
 \end{align}
 For $E$ and $E_T$ of the same order and $A\ll1$ the factor
-$\mathcal F(E/E_T;A)$ in \eqref{eq:13.3.9} is close to unity; for instance,
+$\mathcal F(E/E_T;A)$ in Eq.~\eqref{eq:13.3.9} is close to unity; for instance,
 \[
 \mathcal F(1;A)\simeq1-\frac{1}{12}\pi^2A^2+\cdots.
 \]
 
 Because $A(\alpha\to\beta)>0$, the factor
-$(E/\lambda)^{A(\alpha\to\beta)}$ in \eqref{eq:13.3.9} becomes infinite in
-the limit $\lambda\to0$. However, Eq. \eqref{eq:13.2.10} shows that the rate
+$(E/\lambda)^{A(\alpha\to\beta)}$ in Eq.~\eqref{eq:13.3.9} becomes infinite in
+the limit $\lambda\to0$. However, Eq.~\eqref{eq:13.2.10} shows that the rate
 $\Gamma^\lambda_{\beta\alpha}$ vanishes in this limit:
 \[
 \Gamma^\lambda_{\beta\alpha}
 =\left(\frac{\lambda}{\Lambda}\right)^{A(\alpha\to\beta)}
 \Gamma^\Lambda_{\beta\alpha}.
 \]
-Using this in \eqref{eq:13.3.9} shows that the infrared cutoff $\lambda$ drops
+Using this in Eq.~\eqref{eq:13.3.9} shows that the infrared cutoff $\lambda$ drops
 out in the limit $\lambda\ll E$:
 \begin{equation}
 \Gamma^\lambda_{\beta\alpha}(E,E_T)\to
@@ -198,8 +198,8 @@ out in the limit $\lambda\ll E$:
 
 We remind the reader that the energy $\Lambda$ is just a convenient dividing
 point between `soft' photons which are taken into account explicitly in
-\eqref{eq:13.3.11} and `hard' photons whose effects are buried in
-$\Gamma^\Lambda_{\beta\alpha}$. The right-hand side of \eqref{eq:13.3.11} is
+Eq.~\eqref{eq:13.3.11} and `hard' photons whose effects are buried in
+$\Gamma^\Lambda_{\beta\alpha}$. The right-hand side of Eq.~\eqref{eq:13.3.11} is
 independent of $\Lambda$ because
 $\Gamma^\Lambda_{\beta\alpha}\propto\Lambda^A$. However, in theories with a
 small coupling constant like quantum electrodynamics it is frequently a good
@@ -209,7 +209,7 @@ apply for photon energies less than $\Lambda$, but large enough so that
 $A(\alpha\to\beta)\ln(W/\Lambda)\ll1$. Then it may be a good approximation to
 calculate $\Gamma^\Lambda_{\beta\alpha}$ in lowest-order perturbation theory,
 with the dominant radiative corrections for $E\ll\Lambda$ given by the factor
-$(E/\Lambda)^A$ in \eqref{eq:13.3.11}.
+$(E/\Lambda)^A$ in Eq.~\eqref{eq:13.3.11}.
 
 \begin{center}
 $*\ *\ *$

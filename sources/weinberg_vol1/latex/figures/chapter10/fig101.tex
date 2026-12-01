@@ -24,12 +24,16 @@
   },
   source/.style={
     line width=0.48pt,
+    line cap=butt,
     double,
-    double distance=1.8pt,
+    double distance=1.8pt
+  },
+  sourcearrow/.style={
+    draw=none,
     postaction={decorate},
     decoration={markings,
       mark=at position 0.23 with
-        {\arrow{Stealth[length=5pt,width=3.9pt]}}}
+        {\arrow{Stealth[length=5.6pt,width=5.2pt]}}}
   }
 ]
 % Upper diagram: clockwise electron flow around the triangular loop.
@@ -46,6 +50,7 @@
   \draw[electron] (c) -- (b);
   \draw[electron] (b) -- (a);
   \draw[source] (2.20,-2.10) -- (2.20,2.10);
+  \path[sourcearrow] (2.20,-2.10) -- (2.20,2.10);
 \end{scope}
 
 % Lower diagram: the same topology with the electron flow reversed.
@@ -62,6 +67,7 @@
   \draw[electron] (b) -- (c);
   \draw[electron] (a) -- (b);
   \draw[source] (2.20,-2.10) -- (2.20,2.10);
+  \path[sourcearrow] (2.20,-2.10) -- (2.20,2.10);
 \end{scope}
 \end{tikzpicture}
 \caption{The lowest-order diagrams for the scattering of a photon by an

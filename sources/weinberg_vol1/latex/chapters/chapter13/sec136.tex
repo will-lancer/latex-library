@@ -23,11 +23,11 @@ subgraphs (not including the $N$ photon propagators) yields an amplitude
 &\int \dd^4x_1\,\dd^4x_2\cdots \dd^4x_N\,
 e^{-\ii q_1\cdot x_1}e^{-\ii q_2\cdot x_2}\cdots e^{-\ii q_N\cdot x_N}
 \notag\\
-&\qquad\cdot\bra{p',\sigma'}T\{J^{\mu_1}(x_1),J^{\mu_2}(x_2),
-\ldots,J^{\mu_N}(x_N)\}\ket{p,\sigma}
+&\qquad\times\bra{\mathbf p',\sigma'}T\{J^{\mu_1}(x_1),J^{\mu_2}(x_2),
+\ldots,J^{\mu_N}(x_N)\}\ket{\mathbf p,\sigma}
 \notag\\
 &\qquad\equiv\mathcal G^{\mu_1\mu_2\cdots\mu_N}_{\sigma',\sigma}
-(q_1,q_2,\ldots,q_N;p).
+(q_1,q_2,\ldots,q_N;p)
 \tag{13.6.1}\label{eq:13.6.1}
 \end{align}
 with the matrix element calculated including all interactions in which
@@ -53,10 +53,10 @@ $G^\mu$ of the previous section by a factor $2p^0$.}
 (q_1,q_2,\ldots,q_N;p)
 &\to\frac{(-\ii)^{N-1}}{2p^0(2\pi)^3}(2\pi)^4
 \notag\\
-&\quad\cdot\delta^4(p'+q_1+q_2+\cdots+q_N-p)
+&\times\delta^4(p'+q_1+q_2+\cdots+q_N-p)
 \sum_{\sigma_1,\sigma_2,\ldots,\sigma_{N-1}}
 \notag\\
-&\quad\cdot
+&\times
 \frac{\mathcal G^{\mu_1}_{\sigma',\sigma_1}(p)
 \mathcal G^{\mu_2}_{\sigma_1,\sigma_2}(p)\cdots
 \mathcal G^{\mu_N}_{\sigma_{N-1},\sigma}(p)}
@@ -64,13 +64,13 @@ $G^\mu$ of the previous section by a factor $2p^0$.}
 [2p\cdot(q_1+q_2)-\ii\epsilon]\!\cdots
 [2p\cdot(q_1+\cdots+q_{N-1})-\ii\epsilon]}
 \notag\\
-&\quad+\text{permutations}.
+&+\text{permutations},
 \tag{13.6.2}\label{eq:13.6.2}
 \end{align}
 where
 \begin{equation}
 \frac{\mathcal G^\mu_{\sigma',\sigma}(p)}{2p^0(2\pi)^3}
-\equiv\bra{p,\sigma'}J^\mu(0)\ket{p,\sigma}
+\equiv\bra{\mathbf p,\sigma'}J^\mu(0)\ket{\mathbf p,\sigma}
 \tag{13.6.3}\label{eq:13.6.3}
 \end{equation}
 and `$+\text{permutations}$' indicates that we are to sum over all permutations
@@ -103,10 +103,10 @@ so their product can be factored out of the sum over permutations:
 \frac{(-\ii)^{N-1}(Ze)^N p^{\mu_1}p^{\mu_2}\cdots p^{\mu_N}}
 {p^0(2\pi)^3}(2\pi)^4
 \notag\\
-&\quad\cdot
+&\quad\times
 \delta^4(p'+q_1+q_2+\cdots+q_N-p)\delta_{\sigma',\sigma}
 \notag\\
-&\quad\cdot\Biggl[
+&\quad\times\Biggl[
 \frac{1}{[p\cdot q_1-\ii\epsilon]
 [p\cdot(q_1+q_2)-\ii\epsilon]\cdots
 [p\cdot(q_1+\cdots+q_{N-1})-\ii\epsilon]}
@@ -119,7 +119,7 @@ To leading order in the $q$'s the delta function here may be written
 \delta^4(p'+q_1+\cdots+q_N-p)={}&p^0
 \delta^3(\mathbf p'+\mathbf q_1+\cdots+\mathbf q_N-\mathbf p)
 \notag\\
-&\cdot\delta\bigl(p\cdot(q_1+\cdots+q_N)\bigr).
+&\times\delta\bigl(p\cdot(q_1+\cdots+q_N)\bigr).
 \tag{13.6.7}\label{eq:13.6.7}
 \end{align}
 Fortunately, it turns out that the result of summing over permutations
@@ -157,10 +157,10 @@ Inserting Eq.~\eqref{eq:13.6.8} in Eq.~\eqref{eq:13.6.6} gives our final result 
 (Ze)^N(2\pi)^N\delta_{\sigma',\sigma}
 p^{\mu_1}p^{\mu_2}\cdots p^{\mu_N}
 \notag\\
-&\quad\cdot
+&\quad\times
 \delta^3(\mathbf p'+\mathbf q_1+\mathbf q_2+\cdots+\mathbf q_N-\mathbf p)
 \notag\\
-&\quad\cdot
+&\quad\times
 \delta(p\cdot q_1)\delta(p\cdot q_2)\cdots\delta(p\cdot q_N).
 \tag{13.6.9}\label{eq:13.6.9}
 \end{align}
@@ -174,10 +174,10 @@ charged particle, with $|\mathbf p|\ll p^0$, Eq.~\eqref{eq:13.6.9} further simpl
 &\to
 (Ze)^N(2\pi)^N n^{\mu_1}n^{\mu_2}\cdots n^{\mu_N}
 \notag\\
-&\quad\cdot
+&\quad\times
 \delta^3(\mathbf p'+\mathbf q_1+\mathbf q_2+\cdots+\mathbf q_N-\mathbf p)
 \notag\\
-&\quad\cdot
+&\quad\times
 \delta(q_1^0)\delta(q_2^0)\cdots\delta(q_N^0)\delta_{\sigma',\sigma},
 \tag{13.6.10}\label{eq:13.6.10}
 \end{align}
@@ -193,18 +193,18 @@ function in Eq.~\eqref{eq:13.6.9}, the matrix element of $\mathcal G$ in this st
 \begin{align}
 &\int \dd^3p\,\dd^3p'\,\chi^*_{\sigma'}(\mathbf p')\chi_\sigma(\mathbf p)
 \notag\\
-&\qquad\cdot
+&\qquad\times
 \mathcal G^{\mu_1\mu_2\cdots\mu_N}_{\sigma',\sigma}
 (q_1,q_2,\ldots,q_N;p)
 \notag\\
 &\qquad\to
 \int \dd^3X\sum_\sigma|\psi_\sigma(\mathbf X)|^2
-\prod_{r=1}^N 2\pi Ze\,n^{\mu_r}\delta(q_r^0)e^{-\ii\mathbf q_r\cdot\mathbf X}.
+\prod_{r=1}^N 2\pi Ze\,n^{\mu_r}\delta(q_r^0)e^{-\ii\mathbf q_r\cdot\mathbf X},
 \tag{13.6.11}\label{eq:13.6.11}
 \end{align}
 where $\psi_\sigma(\mathbf X)$ is the coordinate space wave function:
 \begin{equation}
-\psi_\sigma(\mathbf X)=(2\pi)^{-3/2}\int \dd^3p\,
+\psi_\sigma(\mathbf X)\equiv(2\pi)^{-3/2}\int \dd^3p\,
 \chi_\sigma(\mathbf p)e^{\ii\mathbf p\cdot\mathbf X}.
 \tag{13.6.12}\label{eq:13.6.12}
 \end{equation}
@@ -213,13 +213,13 @@ heavy charged particle in this state is then the same as that of adding
 any numbers of a new kind of vertex in the momentum space Feynman
 rules, in which light Dirac particles of charge $-e$ such as electrons interact
 with an external field, with each such vertex contributing to the overall
-amplitude a factor\footnote{The first factor here is the usual factor of $i$ accompanying the constants in the interaction
-Lagrangian of the heavy charged particle in the Feynman rules.} (now including the photon propagator and electron--
-photon vertex)
+amplitude a factor\footnote{The first factor here is the usual factor of $\ii$ accompanying the constants in the interaction
+Lagrangian of the heavy charged particle in the Feynman rules.} (now including the photon propagator and
+electron--photon vertex)
 \begin{align}
 \ii\int \dd^4q\left[\frac{-\ii}{(2\pi)^4}\frac{1}{q^2-\ii\epsilon}\right]
 \left[2\pi Ze\,n_\mu\delta(q^0)e^{-\ii\mathbf q\cdot\mathbf X}\right]
-\left[(2\pi)^4e\gamma^\mu\delta^4(k-k'-q)\right].
+\left[(2\pi)^4e\gamma^\mu\delta^4(k-k'-q)\right],
 \tag{13.6.13}\label{eq:13.6.13}
 \end{align}
 where $k$ and $k'$ are the initial and final electron four-momenta. The
@@ -231,7 +231,7 @@ Lagrangian
 \mathcal L_{\mathrm{ext}}(x)=\mathcal A_\mu(x)J_e^\mu(x),
 \tag{13.6.14}\label{eq:13.6.14}
 \end{equation}
-where $J_e^\mu\equiv-ie\bar\Psi\gamma^\mu\Psi$ is the electric current of the electrons, and $\mathcal A^\mu$ is an
+where $J_e^\mu\equiv-\ii e\bar\Psi\gamma^\mu\Psi$ is the electric current of the electrons, and $\mathcal A^\mu$ is an
 external vector potential
 \begin{equation}
 \mathcal A^\mu(x)=\frac{1}{(2\pi)^4}\int \dd^4q\,e^{\ii q\cdot x}
@@ -255,22 +255,20 @@ external field approximation. Consider the interaction of a single electron
 as a proton or deuteron. If we ignore all other interactions, then the
 Feynman diagrams for the scattering of the electron due to its interaction
 with the external field are just those with any number of insertions of
-the electron--external field vertex \eqref{eq:13.6.14} in the electron line. (See Figure
-\ref{fig:weinberg-13-4}.) But as shown by the sum over permutations in Eq.~\eqref{eq:13.6.2}, these
+the electron--external field vertex \eqref{eq:13.6.14} in the electron line. (See Figure~\ref{fig:weinberg-13-4}.) But as shown by the sum over permutations in Eq.~\eqref{eq:13.6.2}, these
 diagrams in the external field approximation come from diagrams in the
 underlying theory in which the photons attached to the electron line are
 attached to the heavy charged particle line in all possible orders. (See
-Figure \ref{fig:weinberg-13-5}.) The `uncrossed ladder' diagrams (labelled L) of Figure
-\ref{fig:weinberg-13-5} do not dominate this sum unless the electron as well as the heavy
+Figure~\ref{fig:weinberg-13-5}.) The `uncrossed ladder' diagrams (labelled L) of Figure~\ref{fig:weinberg-13-5} do \emph{not} dominate this sum unless the electron as well as the heavy
 charged particle is non-relativistic. (These diagrams include contributions
 from terms in old-fashioned perturbation theory whose intermediate states
 contain the same particles as the initial and final states, leading to small
 energy denominators when the electron and heavy charged particle are
-both non-relativistic, while all other diagrams of Figure \ref{fig:weinberg-13-5} correspond
+both non-relativistic, while all other diagrams of Figure~\ref{fig:weinberg-13-5} correspond
 to intermediate states with either extra photons, electron--positron pairs,
 or heavy particle--antiparticle pairs, which are suppressed by large energy
 denominators.) The uncrossed ladders can be summed by solving an
-integral equation, known as the Bethe--Salpeter equation~\hyperref[ref:13.10]{[10]}, but there is no
+integral equation, known as the \emph{Bethe--Salpeter equation}~\hyperref[ref:13.10]{[10]}, but there is no
 rationale for selecting out this subset of diagrams unless both particles are
 non-relativistic, in which case the Bethe--Salpeter equation just reduces
 to the ordinary non-relativistic Schr\"odinger equation, plus relativistic
@@ -284,10 +282,9 @@ leading order in the photon momentum. There are corrections of higher
 order in the photon momentum arising from the heavy particle's magnetic
 dipole moment, electric quadrupole moment, etc. Also, of course, there
 are radiative corrections arising from Feynman diagrams beyond those of
-Figure \ref{fig:weinberg-13-4}, such as diagrams in which photons are emitted and absorbed
+Figure~\ref{fig:weinberg-13-4}, such as diagrams in which photons are emitted and absorbed
 from the electron line or electron loops are inserted into photon lines. We
-shall see in the next chapter that in bound states the diagrams of Figure
-\ref{fig:weinberg-13-4} must be included to all orders, but all other corrections of higher
+shall see in the next chapter that in bound states the diagrams of Figure~\ref{fig:weinberg-13-4} must be included to all orders, but all other corrections of higher
 order in photon momenta or $e$ may be included as perturbations to these
 diagrams.
 

@@ -212,7 +212,7 @@ section, and impose on them the same canonical commutation relations
 Hamiltonian equations of motion \eqref{eq:7.1.33} and \eqref{eq:7.1.34}. This is indeed the
 case for the simple example of the real scalar field $\Phi$ with non-derivative
 coupling. Consider the Lagrangian density\footnote{We do not include a free
-constant factor in the term $-\tfrac12\partial_\mu\Phi\partial^\mu\Phi$, because
+constant factor in the term $-(1/2)\partial_\mu\Phi\partial^\mu\Phi$, because
 any such constant if positive can be absorbed into the normalization of $\Phi$.
 As we shall see, a negative constant here would lead to a Hamiltonian that is
 not bounded below. The constant $m$ is known as the bare mass. The most
@@ -241,7 +241,7 @@ variables $Q$ and $P$. The Hamiltonian is now given by Eq.~\eqref{eq:7.2.10} as\
 order for $H$ to be interpreted as an energy, it should be bounded below. The
 positivity of the first two terms shows that we guessed correctly as to the sign
 in the first term in Eq.~\eqref{eq:7.2.14}. The remaining condition is that
-$\tfrac12m^2\Phi^2+\mathcal{H}_I(\Phi)$ must be bounded below as a function of
+$(1/2)m^2\Phi^2+\mathcal{H}_I(\Phi)$ must be bounded below as a function of
 $\Phi$.}
 \begin{align}
 H&=\int \dd^3x\,(\Pi\dot\Phi-\mathcal{L})
@@ -342,7 +342,8 @@ The same transformation applied to $H_0$ leaves it constant:
 H_0&=\exp(\ii H_0t)H_0\exp(-\ii H_0t)
 \notag\\
 &=\int \dd^3x\left[\frac12\pi^2(\mathbf{x},t)
-+\frac12\bigl(\boldsymbol{\nabla}\phi(\mathbf{x},t)\bigr)^2\right].
++\frac12\bigl(\boldsymbol{\nabla}\phi(\mathbf{x},t)\bigr)^2
++\frac12m^2\phi^2(\mathbf{x},t)\right].
 \tag{7.2.25}\label{eq:7.2.25}
 \end{align}
 The relation between $\pi$ and $\dot\phi$ is dictated by Eq.~\eqref{eq:7.1.21}
@@ -400,6 +401,7 @@ we must take the $a$s to satisfy the familiar commutation relations
 [a_{\mathbf{p}},a_{\mathbf{p}'}]=0.
 \tag{7.2.35}\label{eq:7.2.35}
 \end{equation}
+\begingroup\emergencystretch=1em
 Also, we have already shown in the previous section that using these
 expansions in Eq.~\eqref{eq:7.2.25} gives the usual formula~\eqref{eq:4.2.11} for the
 free-particle Hamiltonian, up to an inconsequential additive constant. As
@@ -409,7 +411,8 @@ obtained in Chapter 5 on quite other grounds) but rather as a validation
 of the first two terms of Eq.~\eqref{eq:7.2.14} as the correct free-particle Lagrangian
 for a real scalar field. We can now proceed to use perturbation theory to
 calculate the $S$-matrix, taking \eqref{eq:7.2.24} as $H_I(t)$, with the field $\phi(x)$ given
-by Eq.~\eqref{eq:7.2.29}.
+by Eq.~\eqref{eq:7.2.29}.\par
+\endgroup
 
 The procedures illustrated here will be carried out for examples that
 are more complicated and more interesting in Section 7.5.
@@ -427,9 +430,9 @@ is also obvious that a space-derivative term $\boldsymbol{\nabla}\cdot\boldsymbo
 in the Lagrangian density does not contribute to the Lagrangian and hence
 does not affect the quantum theory defined by the Lagrangian.\footnote{This
 is under the usual assumption, that the fields vanish at infinity. These
-results do not necessary apply when we allow fields of different topology,
+results do not necessarily apply when we allow fields of different topology,
 as discussed in Volume II.} What is less obvious and worth noting here is that
-a time-derivative $\partial_0\mathcal{F}^0$ in the Lagrangian density also does
+a \textit{time}-derivative $\partial_0\mathcal{F}^0$ in the Lagrangian density also does
 not affect the quantum structure of the theory. To see this, let's first consider
 the effect of adding a term to the Lagrangian of the more general form
 \begin{equation}

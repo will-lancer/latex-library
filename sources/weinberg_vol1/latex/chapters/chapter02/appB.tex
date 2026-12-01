@@ -64,14 +64,14 @@ and thence to $f(\theta_2,\theta_1)$:
   \Theta^a_{\gamma}(s)\equiv
   \begin{cases}
     \Theta^a_{\theta_1}(2s),
-      &0\leq s\leq \tfrac12,\\
+      &0\leq s\leq \frac12,\\
     f^a\bigl(\Theta_{\theta_2}(2s-1),\theta_1\bigr),
-      &\tfrac12\leq s\leq 1.
+      &\frac12\leq s\leq 1.
   \end{cases}
   \tag{2.B.5}\label{eq:2.B.5}
 \end{equation}
 At the end of the first segment, we are at
-$U_{\gamma}(\tfrac12)=U_{\theta_1}(1)$. To evaluate
+$U_{\gamma}(1/2)=U_{\theta_1}(1)$. To evaluate
 $U_{\gamma}(s)$ along the second segment, we need the derivative of
 $f^a(\Theta_{\theta_2}(2s-1),\theta_1)$. For this purpose, we use the
 fundamental associativity condition:
@@ -84,8 +84,8 @@ Matching the coefficients of $\theta_3^c$ in the limit $\theta_3\to0$
 yields the result:
 \begin{equation}
   \frac{\partial f^a(\theta_2,\theta_1)}{\partial\theta_2^b}
-    h^b{}_{c}\bigl(f(\theta_2,\theta_1)\bigr)
-    =h^a{}_{c}(\theta_2).
+    h^c{}_{a}\bigl(f(\theta_2,\theta_1)\bigr)
+    =h^c{}_{b}(\theta_2).
   \tag{2.B.7}\label{eq:2.B.7}
 \end{equation}
 Along the second segment, the differential equation~\eqref{eq:2.B.2} for
@@ -93,8 +93,8 @@ $U_{\gamma}(s)$ is thus the same as the differential equation for
 $U_{\theta_2}(2s-1)$. They satisfy different initial conditions, but
 $U_{\gamma}(s)U^{-1}_{\theta_1}(1)$ also satisfies the same differential
 equation as $U_{\theta_2}(2s-1)$, and in addition the same initial
-condition: at $s=\tfrac12$, both are unity. We therefore conclude that for
-$\tfrac12\leq s\leq1$,
+condition: at $s=1/2$, both are unity. We therefore conclude that for
+$1/2\leq s\leq1$,
 \begin{equation*}
   U_{\gamma}(s)U^{-1}_{\theta_1}(1)=U_{\theta_2}(2s-1)
 \end{equation*}
@@ -121,7 +121,7 @@ Taking the variation of Eq.~\eqref{eq:2.B.2} gives the differential equation
   &=\ii t_a\delta U\,h^a{}_{b}(\Theta)\frac{\dd\Theta^b}{\dd s}
     +\ii t_aU h^a{}_{b,c}(\Theta)\delta\Theta^c
       \frac{\dd\Theta^b}{\dd s}\\
-  &\quad+\ii t_aU h^a{}_{b}(\Theta)\frac{d\delta\Theta^b}{\dd s},
+  &\quad+\ii t_aU h^a{}_{b}(\Theta)\frac{\dd\delta\Theta^b}{\dd s},
 \end{align*}
 where $h^a{}_{b,c}\equiv\partial h^a{}_{b}/\partial\theta^c$. Using the
 Lie commutation relations \eqref{eq:2.2.22} (without central charges) and rearranging
@@ -139,10 +139,10 @@ However, by taking the limit $\theta_3,\theta_2\to0$ in the associativity
 condition \eqref{eq:2.B.6}, we find for all $\theta$:
 \begin{equation}
   h(\theta)^a{}_{b,c}
-    =-f^a{}_{\dd e}h(\theta)^d{}_{b}h(\theta)^e{}_{c},
+    =-f^a{}_{de}h(\theta)^d{}_{b}h(\theta)^e{}_{c},
   \tag{2.B.10}\label{eq:2.B.10}
 \end{equation}
-where $f^a{}_{\dd e}$ is the coefficient defined by \eqref{eq:2.2.19}.
+where $f^a{}_{de}$ is the coefficient defined by \eqref{eq:2.2.19}.
 Antisymmetrizing in $b$ and $c$ shows that the last term in Eq.~\eqref{eq:2.B.9}
 vanishes
 \begin{equation}

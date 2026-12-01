@@ -3,15 +3,14 @@
 % split sentence ending ``condition on the'' on physical page 484.
 % Equations: (10.6.24), (10.7.1)--(10.7.23).
 % Figures: none. Footnotes: three. Uncertainties: none.
-
 Hence Eq.~\eqref{eq:10.6.22} gives the magnetic moment of a particle of charge
-$q$, mass $m$, and spin $\frac12$ as:
+$q$, mass $m$, and spin $1/2$ as:
 \begin{equation}
   \mu=\frac{qF(0)}{2m}.
   \tag{10.6.24}\label{eq:10.6.24}
 \end{equation}
 This contains as a special case the celebrated Dirac result~\hyperref[ref:10.7]{[7]}
-$\mu=q/2m$ for a spin $\frac12$ particle without radiative corrections.
+$\mu=q/2m$ for a spin $1/2$ particle without radiative corrections.
 
 We mention without proof that the form factors $F(k^2)$ and $G(k^2)$ of
 the proton may be measured for $k^2>0$ by comparison of experimental
@@ -98,12 +97,11 @@ is clearly real and positive. With this definition, we can rewrite
 Eq.~\eqref{eq:10.7.3} as
 \begin{align}
   \bra{\Omega}\Phi(x)\Phi^\dagger(y)\ket{\Omega}
-  &=(2\pi)^{-3}\int \dd^4p\,\notag\\[-2pt]
-  &\quad\cdot\exp\bigl[\ii p\cdot(x-y)\bigr]\theta(p^0)\rho(-p^2)\notag\\
-  &=(2\pi)^{-3}\int \dd^4p\int_0^\infty \dd\mu^2\,\notag\\[-2pt]
-  &\quad\cdot
-  \exp\bigl[\ii p\cdot(x-y)\bigr]\theta(p^0)
-  \rho(\mu^2)\delta(p^2+\mu^2).
+  &=(2\pi)^{-3}\int \dd^4p\,
+  \exp\bigl[\ii p\cdot(x-y)\bigr]\theta(p^0)\rho(-p^2)\notag\\
+  &=(2\pi)^{-3}\int \dd^4p\int_0^\infty \dd\mu^2\,
+  \exp\bigl[\ii p\cdot(x-y)\bigr]\theta(p^0)\notag\\
+  &\quad\cdot\rho(\mu^2)\delta(p^2+\mu^2).
   \tag{10.7.5}\label{eq:10.7.5}
 \end{align}
 Interchanging the order of integration over $p^\mu$ and $\mu^2$, this may
@@ -128,7 +126,7 @@ In just the same way, we can show that
 \end{equation}
 with a second spectral function $\bar\rho(\mu^2)$ defined by
 \begin{equation}
-  \sum_n\delta^4(p+p_n)
+  \sum_n\delta^4(p-p_n)
   \left|\bra{n}\Phi^\dagger(0)\ket{\Omega}\right|^2
   =(2\pi)^{-3}\theta(p^0)\bar\rho(-p^2).
   \tag{10.7.9}\label{eq:10.7.9}
@@ -246,12 +244,12 @@ This result is only meaningful within a suitable scheme for regulating
 ultraviolet divergences; in perturbation theory the unrenormalized fields
 have infinite matrix elements, and their propagator is ill-defined.
 
-Now consider the possibility that there is a one-particle state $\ket{k}$ of
+Now consider the possibility that there is a one-particle state $\ket{\mathbf{k}}$ of
 mass $m$ with a non-vanishing matrix element with the state
 $\bra{\Omega}\Phi(0)$. Lorentz invariance requires this matrix element to take
 the form
 \begin{equation}
-  \bra{\Omega}\Phi(0)\ket{k}
+  \bra{\Omega}\Phi(0)\ket{\mathbf{k}}
   =(2\pi)^{-3/2}\left(2\sqrt{\mathbf{k}^2+m^2}\right)^{-1/2}N,
   \tag{10.7.19}\label{eq:10.7.19}
 \end{equation}
@@ -298,10 +296,10 @@ superconductivity in Volume II.} $\Delta\mathcal L=(\Phi-F(\Psi))^2$,
 because the path integral over $\Phi$ can be done by setting it equal to the
 stationary point $\Phi=F(\Psi)$, at which $\Delta\mathcal L=0$. But suppose
 instead we write $\Delta\mathcal L=\Delta\mathcal L_0+\Delta\mathcal L_1$,
-where $\Delta\mathcal L_0=-\frac12\partial_\mu\Phi\partial^\mu\Phi
--\frac12m^2\Phi^2$ is the usual free-field Lagrangian, and treat
+where $\Delta\mathcal L_0\equiv-(1/2)\partial_\mu\Phi\partial^\mu\Phi
+-(1/2)m^2\Phi^2$ is the usual free-field Lagrangian, and treat
 $\Delta\mathcal L_1=\Delta\mathcal L-\Delta\mathcal L_0$ as an interaction.
-A term $\frac12\partial_\mu\Phi\partial^\mu\Phi$ in the interaction is nothing
+A term $(1/2)\partial_\mu\Phi\partial^\mu\Phi$ in the interaction is nothing
 new. We encountered such a term in Eq.~\eqref{eq:10.3.12}, multiplied by a
 factor $(1-Z)$; the only new thing is that here $Z=0$. Instead of adjusting
 $Z$ to satisfy the field renormalization condition $\Pi^{*\prime}(0)=0$, here

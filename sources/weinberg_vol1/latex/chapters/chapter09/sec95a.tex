@@ -69,7 +69,7 @@ zero, because in this case $\bra{\Omega}\{Q_a,P_b\}\ket{\Omega}$ would vanish,
 which with Eq. \eqref{eq:9.5.1} would imply that $\braket{\Omega}{\Omega}=0$.)
 
 As we saw in Section 7.5, in the Dirac theory $Q_a$ is not Hermitian, but
-instead has an adjoint $-\ii P_a$, in which case $\bra{\Omega}$ can be regarded as
+instead has an adjoint $-\ii P_a$, in which case $\bra{\Omega}$ \emph{can} be regarded as
 simply the adjoint of $\ket{\Omega}$. However, there are fermionic operators
 (such as the `ghost' fields to be introduced in Volume II) for which $P_a$ is
 unrelated to the adjoint of $Q_a$. In what follows we will not need to assume
@@ -95,7 +95,7 @@ Q_a\ket{b,c,\ldots}=0,
 P_a\ket{b,c,\ldots}=\ket{a,b,c,\ldots}.
 \tag{9.5.9}\label{eq:9.5.9}
 \end{equation}
-On the other hand, if $a$ is equal to one of the indices in the sequence,
+On the other hand, if $a$ \emph{is} equal to one of the indices in the sequence,
 $b,c,\ldots$, we can always rewrite the state (possibly changing its sign) so
 that $a$ is the first of these indices, in which case we have
 \begin{equation}
@@ -250,7 +250,7 @@ operators:
 \[
 \chi_N\equiv\bra{\Omega}\left(\prod_aQ_a\right)
  \left(\prod_aP_a\right)\ket{\Omega}
-=i^N(-1)^{N(N-1)/2}.
+=\ii^N(-1)^{N(N-1)/2}.
 \]
 Somewhat more simply, we also find
 \begin{equation}
@@ -363,13 +363,13 @@ with respect to left-multiplication is not so obvious. If we are integrating
 over $\nu$ variables, then since $\xi'_m$ is assumed to anticommute with all
 $\xi_n$, we have
 \[
-a((-1)^\nu\xi')\left(\prod_n\xi_n\right)
+a((-)^\nu\xi')\left(\prod_n\xi_n\right)
 =\left(\prod_n\xi_n\right)a(\xi')
 \]
 and so
 \begin{equation}
 \int\left(\widetilde{\prod_n}\dd\xi_n\right)
-[a((-1)^\nu\xi')f(\xi)]
+[a((-)^\nu\xi')f(\xi)]
 =a(\xi')\int\left(\widetilde{\prod_n}\dd\xi_n\right)f(\xi).
 \tag{9.5.33}\label{eq:9.5.33}
 \end{equation}
@@ -398,14 +398,14 @@ than the total number of $\xi$-variables.
 
 On the other hand, consider a change of variables
 \begin{equation}
-\xi_n\longrightarrow\xi'_n=\sum_m\mathcal{G}_{nm}\xi_m,
+\xi_n\longrightarrow\xi'_n=\sum_m\mathcal{S}_{nm}\xi_m,
 \tag{9.5.37}\label{eq:9.5.37}
 \end{equation}
-where $\mathcal{G}$ is an arbitrary non-singular matrix of ordinary numbers.
+where $\mathcal{S}$ is an arbitrary non-singular matrix of ordinary numbers.
 The product of the new variables is
 \[
 \prod_n\xi'_n
-=\sum_{m_1m_2\cdots}\left(\prod_n\mathcal{G}_{nm_n}\xi_{m_n}\right).
+=\sum_{m_1m_2\cdots}\left(\prod_n\mathcal{S}_{nm_n}\xi_{m_n}\right).
 \]
 But $\prod_n\xi_{m_n}$ here is just the same as the product (in the original
 order) $\prod_n\xi_n$, except for a sign $\epsilon[m]$ which is $+1$ or $-1$
@@ -414,23 +414,23 @@ of the original order:
 \[
 \prod_n\xi'_n
 =\left[\sum_{m_1m_2\cdots}
- \left(\prod_n\mathcal{G}_{nm_n}\right)\epsilon[m]\right]
+ \left(\prod_n\mathcal{S}_{nm_n}\right)\epsilon[m]\right]
  \prod_n\xi_n
-=(\operatorname{Det}\mathcal{G})\prod_n\xi_n.
+=(\operatorname{Det}\mathcal{S})\prod_n\xi_n.
 \]
 This applies whatever order we take for the $\xi_n$, as long as we take the
 $\xi'_n$ in the same order. It follows that the coefficient of
 $\prod_n\xi'_n$ in any function $f(\xi)$ is just
-$(\operatorname{Det}\mathcal{G})^{-1}$ times the coefficient of
+$(\operatorname{Det}\mathcal{S})^{-1}$ times the coefficient of
 $\prod_n\xi_n$, a statement we write as
 \begin{equation}
 \int\left(\widetilde{\prod_n}\dd\xi'_n\right)f
-=(\operatorname{Det}\mathcal{G})^{-1}
+=(\operatorname{Det}\mathcal{S})^{-1}
  \int\left(\widetilde{\prod_n}\dd\xi_n\right)f.
 \tag{9.5.38}\label{eq:9.5.38}
 \end{equation}
 This is the usual rule for changing variables of integration, except that
-$(\operatorname{Det}\mathcal{G})$ appears to the power $-1$ instead of $+1$.
+$(\operatorname{Det}\mathcal{S})$ appears to the power $-1$ instead of $+1$.
 We shall use Eq. \eqref{eq:9.5.38} and the linearity properties \eqref{eq:9.5.31}, \eqref{eq:9.5.32}, and
 \eqref{eq:9.5.35} later to evaluate the integrals encountered in deriving the Feynman
 rules for theories with fermions.

@@ -10,7 +10,7 @@ We conclude this chapter with a calculation of the electron self-energy
 function. This by itself does not have any direct experimental implications,
 but some of the results here will be useful in Chapter 14 and Volume II.
 
-As in Section 10.3, we define $\ii(2\pi)^2[\Sigma^*(p)]_{\beta,\alpha}$ as the sum
+As in Section 10.3, we define $\ii(2\pi)^4[\Sigma^*(p)]_{\beta,\alpha}$ as the sum
 of all graphs with one incoming and one outgoing electron line carrying momenta
 $p$ and Dirac indices $\alpha$ and $\beta$ respectively, with the asterisk
 indicating that we exclude diagrams that can be disconnected by cutting
@@ -27,7 +27,7 @@ external lines. The complete electron propagator is then given by the sum
 
 where
 \begin{equation}
-S(p)=\frac{-\ii\sl{p}+m_e}{p^2+m_e^2-\ii\epsilon}.
+S(p)\equiv\frac{-\ii\sl{p}+m_e}{p^2+m_e^2-\ii\epsilon}.
 \tag{11.4.2}\label{eq:11.4.2}
 \end{equation}
 The sum is trivial, and gives
@@ -49,7 +49,7 @@ Figure~\ref{fig:11.6}:
 \end{align*}
 or more simply
 \begin{equation}
-\Sigma^*_{\text{1 loop}}(p)=\frac{ie^2}{(2\pi)^4}\int \dd^4k
+\Sigma^*_{\text{1 loop}}(p)=\frac{\ii e^2}{(2\pi)^4}\int \dd^4k
 \left[\frac{1}{k^2-\ii\epsilon}\right]
 \left[\frac{\gamma^\rho(-\ii\sl{p}+\ii\sl{k}+m_e)\gamma_\rho}
 {(p-k)^2+m_e^2-\ii\epsilon}\right].
@@ -64,9 +64,10 @@ and Villars~\hyperref[ref:11.8]{[8]}. We replace the photon propagator $(k^2-\ii
 \]
 so that the electron self-energy function is
 \begin{align}
-\Sigma^*_{\text{1 loop}}(p)={}&\frac{ie^2}{(2\pi)^4}\int \dd^4k
+\Sigma^*_{\text{1 loop}}(p)={}&\frac{\ii e^2}{(2\pi)^4}\int \dd^4k
 \left[\frac{1}{k^2-\ii\epsilon}
--\frac{1}{k^2+\mu^2-\ii\epsilon}\right] \cdot \left[\frac{\gamma^\rho(-\ii\sl{p}+\ii\sl{k}+m_e)\gamma_\rho}
+-\frac{1}{k^2+\mu^2-\ii\epsilon}\right]\notag\\
+&\cdot\left[\frac{\gamma^\rho(-\ii\sl{p}+\ii\sl{k}+m_e)\gamma_\rho}
 {(p-k)^2+m_e^2-\ii\epsilon}\right].
 \tag{11.4.5}\label{eq:11.4.5}
 \end{align}
@@ -78,7 +79,7 @@ We again use the Feynman trick to combine denominators, and recall that
 $\gamma^\rho\gamma^\kappa\gamma_\rho=-2\gamma^\kappa$ and
 $\gamma^\rho\gamma_\rho=4$. This gives
 \begin{align}
-\Sigma^*_{\text{1 loop}}(p)={}&\frac{ie^2}{(2\pi)^4}\int \dd^4k
+\Sigma^*_{\text{1 loop}}(p)={}&\frac{\ii e^2}{(2\pi)^4}\int \dd^4k
 [2\ii(\sl{p}-\sl{k})+4m_e]\notag\\
 &\cdot\int_0^1\dd x\left[
 \frac{1}{\{(k-px)^2+p^2x(1-x)+m_e^2x-\ii\epsilon\}^2}
@@ -117,7 +118,7 @@ $\ii\sl{p}=-m_e$ with residue unity. (As we shall see in the next chapter,
 this makes $\Sigma^*$ finite as $\mu\to\infty$ to all orders in $e$.) In
 lowest order, this gives
 \begin{align}
-\delta m_e={}&-\left.\Sigma^*_{\text{1 loop}}\right|_{i\sl{p}=-m_e}
+\delta m_e={}&-\left.\Sigma^*_{\text{1 loop}}\right|_{\ii\sl{p}=-m_e}
 \notag\\
 ={}&\frac{2m_e\pi^2e^2}{(2\pi)^4}\int_0^1\dd x\,[1+x]
 \ln\left(\frac{m_e^2x^2+\mu^2(1-x)}{m_e^2x^2}\right),
@@ -125,7 +126,7 @@ lowest order, this gives
 \end{align}
 \begin{align}
 Z_2-1={}&-\ii\left.\frac{\partial\Sigma^*_{\text{1 loop}}}
-{\partial\sl{p}}\right|_{i\sl{p}=-m_e}\notag\\
+{\partial\sl{p}}\right|_{\ii\sl{p}=-m_e}\notag\\
 ={}&\frac{-2\pi^2e^2}{(2\pi)^4}\int_0^1\dd x
 \left\{(1-x)\ln\left(\frac{m_e^2x^2+\mu^2(1-x)}{m_e^2x^2}\right)
 -\frac{2\mu^2(1-x)^2(1+x)}{x[m_e^2x^2+\mu^2(1-x)]}\right\}.
@@ -158,7 +159,7 @@ $\ln\mu^2$ terms cancel, leaving us with
 \Sigma^*_{\text{order }e^2}(p)
 ={}&\Sigma^*_{\text{1 loop}}(p)-(Z_2-1)(\ii\sl{p}+m_e)+Z_2\delta m_e
 \notag\\
-={}&\frac{2\pi^2e^2}{(2\pi)^4}\int_0^1\dd x
+={}&\frac{-2\pi^2e^2}{(2\pi)^4}\int_0^1\dd x
 \left\{[\ii(1-x)\sl{p}+2m_e]
 \ln\left(\frac{m_e^2(1-x)}{p^2x(1-x)+m_e^2x}\right)\right.\notag\\
 &\quad-m_e[1+x]\ln\left(\frac{1-x}{x^2}\right)\notag\\

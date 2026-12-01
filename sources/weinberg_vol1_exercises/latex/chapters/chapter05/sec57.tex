@@ -28,25 +28,25 @@ $u_{ab}(0,\sigma)$ and $v_{ab}(0,\sigma)$. The fundamental conditions
 \eqref{eq:5.1.25}--\eqref{eq:5.1.26} on $u(0,\sigma)$ and $v(0,\sigma)$ read here
 \[
 \sum_{\bar\sigma}u_{\bar a\bar b}(0,\bar\sigma)
-J^{(j)}_{\bar\sigma\sigma}
-=\sum_{a,b}\mathcal J_{\bar a\bar b,ab}u_{ab}(0,\sigma),
+\mathbf J^{(j)}_{\bar\sigma\sigma}
+=\sum_{a,b}\boldsymbol{\mathcal J}_{\bar a\bar b,ab}u_{ab}(0,\sigma),
 \]
 \[
 -\sum_{\bar\sigma}v_{\bar a\bar b}(0,\bar\sigma)
-J^{(j)*}_{\bar\sigma\sigma}
-=\sum_{a,b}\mathcal J_{\bar a\bar b,ab}v_{ab}(0,\sigma),
+\mathbf J^{(j)*}_{\bar\sigma\sigma}
+=\sum_{a,b}\boldsymbol{\mathcal J}_{\bar a\bar b,ab}v_{ab}(0,\sigma),
 \]
 or using Eqs.~\eqref{eq:5.6.14}--\eqref{eq:5.6.15}
 \begin{equation}
 \sum_{\bar\sigma}u_{\bar a\bar b}(0,\bar\sigma)
-J^{(j)}_{\bar\sigma\sigma}
+\mathbf J^{(j)}_{\bar\sigma\sigma}
 =\sum_a\mathbf J^{(A)}_{\bar a a}u_{a\bar b}(0,\sigma)
 +\sum_b\mathbf J^{(B)}_{\bar b b}u_{\bar a b}(0,\sigma),
 \tag{5.7.2}\label{eq:5.7.2}
 \end{equation}
 \begin{equation}
 -\sum_{\bar\sigma}v_{\bar a\bar b}(0,\bar\sigma)
-J^{(j)*}_{\bar\sigma\sigma}
+\mathbf J^{(j)*}_{\bar\sigma\sigma}
 =\sum_a\mathbf J^{(A)}_{\bar a a}v_{a\bar b}(0,\sigma)
 +\sum_b\mathbf J^{(B)}_{\bar b b}v_{\bar a b}(0,\sigma).
 \tag{5.7.3}\label{eq:5.7.3}
@@ -84,7 +84,7 @@ rotation group at most \emph{once}. Similarly, inspection of Eqs.
 \eqref{eq:5.6.16}--\eqref{eq:5.6.17} shows that the complex conjugates of the angular momentum
 matrices are
 \begin{equation}
--J^{(j)*}_{\sigma\sigma'}=(-1)^{\sigma-\sigma'}J^{(j)}_{-\sigma,-\sigma'}.
+-\mathbf J^{(j)*}_{\sigma\sigma'}=(-1)^{\sigma-\sigma'}\mathbf J^{(j)}_{-\sigma,-\sigma'}.
 \tag{5.7.5}\label{eq:5.7.5}
 \end{equation}
 Therefore if we write Eq.~\eqref{eq:5.7.3} in terms of
@@ -188,8 +188,8 @@ g_{a_1a_2\cdots a_n;b_1b_2\cdots b_n}
 \tag{5.7.17}\label{eq:5.7.17}
 \end{equation}
 by simply taking $g_{a_1a_2\cdots a_n;b_1b_2\cdots b_n}$ as the product of a
-coefficient for coupling spins $A_1,A_2,\ldots,A_n$ to make a scalar and a
-coefficient for coupling spins $B_1,B_2,\ldots,B_n$ to make a scalar. (Even
+coefficient for coupling spins $A_1,\allowbreak A_2,\allowbreak\ldots,\allowbreak A_n$ to make a scalar and a
+coefficient for coupling spins $B_1,\allowbreak B_2,\allowbreak\ldots,\allowbreak B_n$ to make a scalar. (Even
 though we do not explicitly consider interactions involving derivatives, we
 will in this way obtain the most general interaction involving $n$ fields,
 because the derivative of a field of type $(A,B)$ can always be decomposed into
@@ -204,7 +204,7 @@ g\sum_{a_1a_2a_3}\sum_{b_1b_2b_3}
 \tag{5.7.18}\label{eq:5.7.18}
 \end{equation}
 with a single free parameter $g$. This is the most general three-field
-interaction. (The brackets in \eqref{eq:5.7.17} denote the Wigner ``three-$j$''
+interaction. (The brackets in \eqref{eq:5.7.18} denote the Wigner ``three-$j$''
 symbols~\hyperref[ref:5.10]{[10]}
 \[
 \begin{pmatrix}j_1&j_2&j_3\\m_1&m_2&m_3\end{pmatrix}
@@ -221,7 +221,7 @@ a field $\psi$ of type $(A,B)$, and the adjoint $\widetilde\psi^\dagger$ of a
 field $\widetilde\psi$ of type $(\widetilde A,\widetilde B)$. We find
 \begin{align}
 [\psi_{ab}(x),\widetilde\psi^\dagger_{\tilde a\tilde b}(y)]_\mp
-={}&(2\pi)^{-3/2}\int \dd^3p\,(2p^0)^{-1}
+={}&(2\pi)^{-3}\int \dd^3p\,(2p^0)^{-1}
 \pi_{ab,\tilde a\tilde b}(\mathbf p)
 \notag\\
 &\cdot\bigl[\kappa\widetilde\kappa^*e^{\ii p\cdot(x-y)}
@@ -379,8 +379,8 @@ particle, that is unique up to overall scale
 \psi_{ab}(x)={}&(2\pi)^{-3/2}\sum_\sigma\int \dd^3p\,
 \bigl[u_{ab}(\mathbf p,\sigma)a_{\mathbf p,\sigma}e^{\ii p\cdot x}
 \notag\\
-&\hspace{33mm}+(-1)^{2B}u_{ab}(\mathbf p,\sigma)
-a^{c\dagger}_{\mathbf p,-\sigma}e^{-\ii p\cdot x}\bigr].
+&\hspace{33mm}+(-1)^{2B}v_{ab}(\mathbf p,\sigma)
+a^{c\dagger}_{\mathbf p,\sigma}e^{-\ii p\cdot x}\bigr].
 \tag{5.7.31}\label{eq:5.7.31}
 \end{align}
 
@@ -408,22 +408,7 @@ derivatives \eqref{eq:5.7.32} of a scalar field.
 
 More generally, \emph{any} field $(A,B)$ for a given particle of spin $j$ can
 be expressed as a differential operator of rank $2B$ acting on the
-field\footnote{The only possible flaw in this argument would be if some of the
-$(A,B)$ fields obtained in this way actually vanished. But in this case, the
-$(j,0)$ field $\phi_\sigma$ would satisfy a field equation
-$\sum_{\bar\sigma}M_{\bar\sigma}(\ii\partial/\partial x)
-\phi_{\bar\sigma}(x)=0$ and hence, for each $\sigma$,
-$\sum_{\bar\sigma}M_{\bar\sigma}(\ii p)u_{\bar\sigma}(\mathbf p,\sigma)=0$.
-For the
-$(j,0)$ representation the Clebsch--Gordan coefficient
-$C_{j0}(j\sigma;\bar\sigma0)$ is just the Kronecker symbol
-$\delta_{\bar\sigma\sigma}$, so this would require
-$\sum_{\bar\sigma}M_{\bar\sigma}(\ii p)D_{\bar\sigma\sigma}(L(p))=0$,
-which is impossible unless all the $M_\sigma(\ii p)$ vanish, since $D(\Lambda)$
-has an inverse $D(\Lambda^{-1})$. The $(j,0)$ fields $\phi_\sigma(x)$ thus
-satisfy no field equation other than the Klein--Gordon equation
-$(\Box-m^2)\phi_\sigma(x)=0$, and therefore none of the $(A,B)$ fields obtained
-from \eqref{eq:5.7.33} can vanish.} $\phi_\sigma(x)$ of type $(j,0)$ (or a differential
+field~\hyperref[ref:5.13]{[13]} $\phi_\sigma(x)$ of type $(j,0)$ (or a differential
 operator of rank $2A$ acting on the field of type $(0,j)$). To see this,
 consider the field
 \begin{equation}
@@ -435,7 +420,22 @@ $(j,0)$, and hence by the usual rules of vector addition, it can be decomposed
 into fields transforming according to all the irreducible representations
 $(A,B)$ with $|j-B|\leq A\leq j+B$, or equivalently
 $|A-B|\leq j\leq A+B$. Since Eq.~\eqref{eq:5.7.31} represents the unique field of type
-$(A,B)$ for a given particle of spin $j$, it can be nothing but the $(A,B)$
+$(A,B)$ for a given particle of spin $j$, it can be nothing\footnote{The only possible flaw in this argument would be if some of the
+$(A,B)$ fields obtained in this way actually vanished. But in this case, the
+$(j,0)$ field $\phi_\sigma$ would satisfy a field equation
+$\sum_{\bar\sigma}M_{\bar\sigma}(\partial/\partial x)
+\phi_{\bar\sigma}(x)=0$ and hence, for \emph{each} $\sigma$,
+$\sum_{\bar\sigma}M_{\bar\sigma}(\ii p)u_{\bar\sigma}(\mathbf p,\sigma)=0$.
+For the
+$(j,0)$ representation the Clebsch--Gordan coefficient
+$C_{j0}(j\sigma;\bar\sigma0)$ is just the Kronecker symbol
+$\delta_{\bar\sigma\sigma}$, so this would require
+$\sum_{\bar\sigma}M_{\bar\sigma}(\ii p)D_{\bar\sigma\sigma}(L(p))=0$,
+which is impossible unless all the $M_\sigma(\ii p)$ vanish, since $D(\Lambda)$
+has an inverse $D(\Lambda^{-1})$. The $(j,0)$ fields $\phi_\sigma(x)$ thus
+satisfy no field equation other than the Klein--Gordon equation
+$(\Box-m^2)\phi_\sigma(x)=0$, and therefore none of the $(A,B)$ fields obtained
+from \eqref{eq:5.7.33} can vanish.} but the $(A,B)$
 field obtained from the derivatives \eqref{eq:5.7.33}.
 
 Now let us consider the behavior of these fields under inversions, beginning
@@ -506,7 +506,7 @@ But $A-B$ differs from the spin $j$ by only an integer, so this gives
 \tag{5.7.42}\label{eq:5.7.42}
 \end{equation}
 We saw special cases of this result in Sections 5.2, 5.3, and 5.5, where
-$j=0$, $j=1$, and $j=\tfrac12$, respectively. We now see that the result is
+$j=0$, $j=1$, and $j=1/2$, respectively. We now see that the result is
 general; \emph{the intrinsic parity $\eta^c\eta$ of a particle--antiparticle
 pair is $+1$ for bosons, and $-1$ for fermions}. Using Eq.~\eqref{eq:5.7.42} in Eq.
 \eqref{eq:5.7.40}, our final result for space inversion is
@@ -515,8 +515,8 @@ P\psi^{AB}_{ab}(x)P^{-1}=
 \eta^*(-1)^{A+B-j}\psi^{BA}_{ba}(-\mathbf x,x^0).
 \tag{5.7.43}\label{eq:5.7.43}
 \end{equation}
-Let's see how this applies to the Dirac field. For the top $(\tfrac12,0)$ and
-bottom $(0,\tfrac12)$ components of the Dirac field, the sign
+Let's see how this applies to the Dirac field. For the top $(1/2,0)$ and
+bottom $(0,1/2)$ components of the Dirac field, the sign
 $(-1)^{A+B-j}$ is just $+1$, so the parity operator simply takes $\mathbf x$
 into $-\mathbf x$; reverses the top and bottom components; and multiplies the
 field with $\eta^*$. The reversal of the top and bottom components of the
@@ -613,7 +613,7 @@ C\psi^{AB}_{ab}(x)C^{-1}=
 \tag{5.7.52}\label{eq:5.7.52}
 \end{equation}
 We have already encountered the relation \eqref{eq:5.7.51} for spins $0$, $1$, and
-$\tfrac12$ in Sections 5.2, 5.3, and 5.5, and noted some of its implications
+$1/2$ in Sections 5.2, 5.3, and 5.5, and noted some of its implications
 for electron--positron and quark--antiquark states in Section 5.5.
 
 In particular, for a particle that is its own antiparticle, Eq.~\eqref{eq:5.7.52} is
@@ -624,7 +624,7 @@ phase $\xi^*$ on the right:
 \tag{5.7.53}\label{eq:5.7.53}
 \end{equation}
 We have already seen an example of this sort of reality condition for Majorana
-spin $\tfrac12$ particles in Section 5.5.
+spin $1/2$ particles in Section 5.5.
 
 Finally we come to time-reversal. Applied to particle annihilation and
 antiparticle creation operators, this gives
@@ -676,6 +676,7 @@ T\psi^{AB}_{ab}(x)T^{-1}=
 $*\ *\ *$
 \end{center}
 
+\begin{sloppypar}
 It should be mentioned that from time to time various difficulties have been
 reported~\hyperref[ref:5.15]{[15]} in the field theory of particles with spin $j\geq 3/2$.
 Generally, these are encountered in the study of the propagation of a higher
@@ -685,6 +686,7 @@ inconsistency, unphysical mass states, and violation of unitarity. I will not
 go into details about these problems here, because it seems to me that they are
 not relevant to the calculational scheme described in this chapter, for the
 following reasons:
+\end{sloppypar}
 
 (1) The fields $\psi_{ab}(x)$ have been constructed here directly from the
 creation and annihilation operators for physical particles, so no question of

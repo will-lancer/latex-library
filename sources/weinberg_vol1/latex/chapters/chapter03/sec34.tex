@@ -1,9 +1,10 @@
 % Chunk: §3.4 Rates and Cross-Sections
 % Source: Weinberg QFT Vol I, printed pp. 134-140 (PDF pp. 157-163)
 % Status: transcribed and source-reviewed
-Similarly, the observation in 1964 of small violations of CP conservation in the weak
-interactions together with the assumed invariance of all interactions under CPT allowed the
-immediate inference that the weak interactions also do not exactly conserve T. This has since
+
+Similarly, the observation in 1964 of small violations of $CP$ conservation in the weak
+interactions together with the assumed invariance of all interactions under $CPT$ allowed the
+immediate inference that the weak interactions also do not exactly conserve $T$. This has since
 been verified~\hyperref[ref:3.18]{[18]} by more detailed studies of the $K^0$--$\bar K^0$ system, but it has so far
 been impossible to find other direct evidence of the failure of invariance under time-reversal.
 
@@ -81,7 +82,7 @@ interaction is turned on, is found in a state $\beta$ after the interaction is t
  \tag{3.4.7}\label{eq:3.4.7}
 \end{equation}
 This is the probability for a transition into one specific box state $\beta$. The number of
-one-particle box states in a momentum-space volume $\dd^3p$ is $Vd^3p/(2\pi)^3$, because this
+one-particle box states in a momentum-space volume $\dd^3p$ is $V\dd^3p/(2\pi)^3$, because this
 is the number of triplets of integers $n_1,n_2,n_3$ for which the momentum \eqref{eq:3.4.1} lies in the
 momentum-space volume $\dd^3p$ around $\mathbf{p}$. We shall define the final-state interval
 $\dd\beta$ as a product of $\dd^3p$ for each final particle, so the total number of states in this
@@ -105,7 +106,7 @@ in the state $\alpha$. (In the language to be introduced in the next chapter, th
 we are considering only the connected part of the $S$-matrix.) For such states, we may define
 a delta function-free matrix element $M_{\beta\alpha}$:
 \begin{equation}
- S_{\beta\alpha}=-2\pi \ii\,\delta_V^3(\mathbf{p}_\beta-\mathbf{p}_\alpha)
+ S_{\beta\alpha}\equiv-2\pi \ii\,\delta_V^3(\mathbf{p}_\beta-\mathbf{p}_\alpha)
  \delta_T(E_\beta-E_\alpha)M_{\beta\alpha}.
  \tag{3.4.10}\label{eq:3.4.10}
 \end{equation}
@@ -138,7 +139,7 @@ acting, with a coefficient that may be interpreted as a differential transition 
 \end{align}
 where now
 \begin{equation}
- S_{\beta\alpha}=-2\pi \ii\delta^4(p_\beta-p_\alpha)M_{\beta\alpha}.
+ S_{\beta\alpha}\equiv-2\pi \ii\delta^4(p_\beta-p_\alpha)M_{\beta\alpha}.
  \tag{3.4.12}\label{eq:3.4.12}
 \end{equation}
 This is the master formula which is used to interpret calculations of $S$-matrix elements in
@@ -235,7 +236,10 @@ $\dd\beta/\prod_\beta E$ are already Lorentz-invariant, so this means that we mu
 relative velocity $u_\alpha$ in arbitrary inertial frames so that $u_\alpha E_1E_2$ is a scalar.
 We also mentioned earlier that in the Lorentz frame in which one particle (say, particle 1) is
 at rest, $u_\alpha$ is the velocity of the other particle. This uniquely determines $u_\alpha$
-to have the value in general Lorentz frames
+to have the value in general Lorentz frames\footnote{Eq. \eqref{eq:3.4.17} makes it obvious that $E_1E_2u_\alpha$ is a scalar. Also, when particle 1
+is at rest, we have $\mathbf{p}_1=0$, $E_1=m_1$, so $p_1\cdot p_2=-m_1E_2$, and so Eq. \eqref{eq:3.4.17}
+gives $u_\alpha=\sqrt{E_2^2-m_2^2}/E_2=|\mathbf{p}_2|/E_2$, which is just the velocity of
+particle 2.}
 \begin{equation}
  u_\alpha=\sqrt{(p_1\cdot p_2)^2-m_1^2m_2^2}\big/E_1E_2,
  \tag{3.4.17}\label{eq:3.4.17}
@@ -257,10 +261,6 @@ and here Eq. \eqref{eq:3.4.17} gives
 as might have been expected for a relative velocity. However, in this frame $u_\alpha$ is not
 really a physical velocity; in particular, Eq. \eqref{eq:3.4.18} shows that for extremely relativistic
 particles, it can take values as large as 2.
-\footnote{Eq. \eqref{eq:3.4.17} makes it obvious that $E_1E_2u_\alpha$ is a scalar. Also, when particle 1
-is at rest, we have $\mathbf{p}_1=0$, $E_1=m_1$, so $p_1\cdot p_2=-m_1E_2$, and so Eq. \eqref{eq:3.4.17}
-gives $u_\alpha=\sqrt{E_2^2-m_2^2}/E_2=|\mathbf{p}_2|/E_2$, which is just the velocity of
-particle 2.}
 
 We now turn to the interpretation of the so-called phase-space factor
 $\delta^4(p_\beta-p_\alpha)\dd\beta$, which appears in the general formula \eqref{eq:3.4.11} for transition
@@ -305,7 +305,7 @@ In more detail, this is
  \delta^4(p_\beta-p_\alpha)\dd\beta\longrightarrow
  \delta\left(\sqrt{|\mathbf{p}'_1|^2+m_1'^2}
  +\sqrt{|\mathbf{p}'_1|^2+m_2'^2}-E\right)
- |\mathbf{p}'_1|^2d|\mathbf{p}'_1|\dd\Omega,
+ |\mathbf{p}'_1|^2\dd|\mathbf{p}'_1|\dd\Omega,
  \tag{3.4.23}\label{eq:3.4.23}
 \end{equation}
 where $\mathbf{p}'_2=-\mathbf{p}'_1$ and $\dd\Omega\equiv\sin\theta\,\dd\theta\,\dd\phi$ is the
@@ -330,13 +330,13 @@ $|\mathbf{p}'_1|=k'$, where
 \end{equation}
 with derivative
 \begin{align}
- \left[\frac{\dd}{d|\mathbf{p}'_1|}
+ \left[\frac{\dd}{\dd|\mathbf{p}'_1|}
  \left(\sqrt{|\mathbf{p}'_1|^2+m_1'^2}
  +\sqrt{|\mathbf{p}'_1|^2+m_2'^2}-E\right)\right]_{|\mathbf{p}'_1|=k'}
  &=\frac{k'}{E'_1}+\frac{k'}{E'_2}=\frac{k'E}{E'_1E'_2}.
  \tag{3.4.27}\label{eq:3.4.27}
 \end{align}
-We can thus drop the delta function and the differential $d|\mathbf{p}'_1|$ in Eq. \eqref{eq:3.4.23},
+We can thus drop the delta function and the differential $\dd|\mathbf{p}'_1|$ in Eq. \eqref{eq:3.4.23},
 by dividing by \eqref{eq:3.4.27},
 \begin{equation}
  \delta^4(p_\beta-p_\alpha)\dd\beta\longrightarrow
@@ -370,6 +370,6 @@ that is also worth recording. For $N_\beta=3$, Eq. \eqref{eq:3.4.21} gives
 \]
 We write the momentum-space volume as
 \[
- \dd^3p'_2\dd^3p'_3=|\mathbf{p}'_2|^2d|\mathbf{p}'_2|
- |\mathbf{p}'_3|^2d|\mathbf{p}'_3|\dd\Omega_3\dd\phi_{23}\dd\cos\theta_{23},
-\]
+ \dd^3p'_2\dd^3p'_3=|\mathbf{p}'_2|^2\dd|\mathbf{p}'_2|
+ |\mathbf{p}'_3|^2\dd|\mathbf{p}'_3|\dd\Omega_3\dd\phi_{23}\dd\cos\theta_{23},
+\]%

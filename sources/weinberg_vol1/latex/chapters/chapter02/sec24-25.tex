@@ -16,9 +16,7 @@ a^\mu=\epsilon^\mu\,,
 \tag{2.4.1}\label{eq:2.4.1}
 \end{equation}
 both $\omega^\mu{}_{\nu}$ and $\epsilon^\mu$ being taken infinitesimal. The
-Lorentz condition \eqref{eq:2.3.5}
-
-reads here
+Lorentz condition \eqref{eq:2.3.5} reads here
 \[
 \begin{aligned}
 \eta_{\rho\sigma}
@@ -33,9 +31,9 @@ We are here using the convention, to be used throughout this book, that
 indices may be lowered or raised by contraction with $\eta_{\mu\nu}$ or
 $\eta^{\mu\nu}$
 \[
-\omega_{\sigma\rho}=\eta_{\mu\sigma}\omega^\mu{}_{\rho},
+\omega_{\sigma\rho}\equiv\eta_{\mu\sigma}\omega^\mu{}_{\rho},
 \qquad
-\omega^\mu{}_{\rho}=\eta^{\mu\sigma}\omega_{\sigma\rho}\,.
+\omega^\mu{}_{\rho}\equiv\eta^{\mu\sigma}\omega_{\sigma\rho}\,.
 \]
 Keeping only the terms of first order in $\omega$ in the Lorentz condition
 \eqref{eq:2.3.5}, we see that this condition now reduces to the antisymmetry of
@@ -44,7 +42,7 @@ $\omega_{\mu\nu}$
 \omega_{\mu\nu}=-\omega_{\nu\mu}\,.
 \tag{2.4.2}\label{eq:2.4.2}
 \end{equation}
-An antisymmetric second-rank tensor in four dimensions has $(4\cdot3)/2=6$
+An antisymmetric second-rank tensor in four dimensions has $(4\times3)/2=6$
 independent components, so including the four components of $\epsilon^\mu$,
 an inhomogeneous Lorentz transformation is described by $6+4=10$
 parameters.
@@ -84,7 +82,7 @@ J^{\rho\sigma}=-J^{\sigma\rho}\,.
 As we shall see, $P^1$, $P^2$, and $P^3$ are the components of the momentum
 operators, $J^{23}$, $J^{31}$, and $J^{12}$ are the components of the angular
 momentum vector, and $P^0$ is the energy operator, or
-Hamiltonian.\footnote{We will see that this identification of the
+\emph{Hamiltonian}.\footnote{We will see that this identification of the
 angular-momentum generators is forced on us by the commutation relations of
 the $J^{\mu\nu}$. On the other hand, the commutation relations do not allow us
 to distinguish between $P^\mu$ and $-P^\mu$, so the sign for the
@@ -155,15 +153,15 @@ $\epsilon'^\mu$, Eqs.~\eqref{eq:2.4.8} and \eqref{eq:2.4.9} now become
 \begin{equation}
 \ii\left[\frac12\omega'_{\mu\nu}J^{\mu\nu}-\epsilon'_\mu P^\mu,
 J^{\rho\sigma}\right]
-=\omega'^\rho{}_{\mu}J^{\mu\sigma}
-+\omega'^\sigma{}_{\nu}J^{\rho\nu}
+=\omega'_{\mu}{}^{\rho}J^{\mu\sigma}
++\omega'_{\nu}{}^{\sigma}J^{\rho\nu}
 -\epsilon'^\rho P^\sigma+\epsilon'^\sigma P^\rho\,,
 \tag{2.4.10}\label{eq:2.4.10}
 \end{equation}
 \begin{equation}
 \ii\left[\frac12\omega'_{\mu\nu}J^{\mu\nu}-\epsilon'_\mu P^\mu,
 P^\rho\right]
-=\omega'^\rho{}_{\mu}P^\mu\,.
+=\omega'_{\mu}{}^{\rho}P^\mu\,.
 \tag{2.4.11}\label{eq:2.4.11}
 \end{equation}
 Equating coefficients of $\omega'_{\mu\nu}$ and $\epsilon'_\mu$ on both sides
@@ -171,7 +169,7 @@ of these equations, we find the commutation rules
 \begin{equation}
 \ii[J^{\mu\nu},J^{\rho\sigma}]
 =\eta^{\nu\rho}J^{\mu\sigma}-\eta^{\mu\rho}J^{\nu\sigma}
--\eta^{\nu\sigma}J^{\mu\rho}+\eta^{\mu\sigma}J^{\nu\rho}\,,
+-\eta^{\sigma\mu}J^{\rho\nu}+\eta^{\sigma\nu}J^{\rho\mu}\,,
 \tag{2.4.12}\label{eq:2.4.12}
 \end{equation}
 \begin{equation}
@@ -250,7 +248,7 @@ to obtain the Galilean algebra as a low-velocity limit of the Poincar\'e algebra
 by what is known as an \emph{In\"on\"u--Wigner contraction}~[\hyperref[ref:2.4]{4},\hyperref[ref:2.5]{5}].
 For a system of particles of typical mass $m$ and typical velocity $v$, the
 momentum and the angular-momentum operators are expected to be of order
-$J\sim1$, $P\sim mv$. On the other hand, the energy operator is $H=M+W$ with a
+$\mathbf{J}\sim1$, $\mathbf{P}\sim mv$. On the other hand, the energy operator is $H=M+W$ with a
 total mass $M$ and non-mass energy $W$ (kinetic plus potential) of order
 $M\sim m$, $W\sim mv^2$. Inspection of Eqs.~\eqref{eq:2.4.18}--\eqref{eq:2.4.24} shows that these
 commutation relations have a limit for $v\ll1$ of the form
@@ -265,7 +263,7 @@ commutation relations have a limit for $v\ll1$ of the form
 [J_i,M]=[P_i,M]=[K_i,M]=[W,M]=0\,,
 \end{gathered}
 \]
-with $K$ of order $1/v$. Note that the product of a translation
+with $\mathbf{K}$ of order $1/v$. Note that the product of a translation
 $\mathbf{x}\to\mathbf{x}+\mathbf{a}$ and a `boost'
 $\mathbf{x}\to\mathbf{x}+\mathbf{v}t$ should be the transformation
 $\mathbf{x}\to\mathbf{x}+\mathbf{v}t+\mathbf{a}$, but this is not true for the
@@ -302,7 +300,7 @@ P^\mu\ket{p,\sigma}=p^\mu\ket{p,\sigma}\,.
 \end{equation}
 For general states, consisting for instance of several unbound particles, the
 label $\sigma$ would have to be allowed to include continuous as well as
-discrete labels. We take as part of the definition of a \emph{one-particle}
+discrete labels. We take as part of the definition of a \emph{one}-particle
 state, that the label $\sigma$ is purely discrete, and will limit ourselves
 here to that case. (However, a specific bound state of two or more particles,
 such as the lowest state of the hydrogen atom, is to be considered as a
@@ -324,7 +322,7 @@ to produce an eigenvector of the four-momentum with eigenvalue $\Lambda p$
 \begin{aligned}
 P^\mu U(\Lambda)\ket{p,\sigma}
 &=U(\Lambda)\left[U^{-1}(\Lambda)P^\mu U(\Lambda)\right]\ket{p,\sigma}\\
-&=U(\Lambda)(\Lambda^{-1\mu}{}_{\rho}P^\rho)\ket{p,\sigma}\\
+&=U(\Lambda)\bigl((\Lambda^{-1})_{\rho}{}^{\mu}P^\rho\bigr)\ket{p,\sigma}\\
 &=\Lambda^\mu{}_{\rho}p^\rho U(\Lambda)\ket{p,\sigma}\,.
 \end{aligned}
 \tag{2.5.2}\label{eq:2.5.2}
@@ -413,8 +411,8 @@ for any elements $\bar W,W$ we have
 \sum_{\sigma'}D_{\sigma'\sigma}(\bar W W)\ket{k,\sigma'}
 &=U(\bar W W)\ket{k,\sigma}=U(\bar W)U(W)\ket{k,\sigma}\\
 &=U(\bar W)\sum_{\sigma''}D_{\sigma''\sigma}(W)\ket{k,\sigma''}\\
-&=\sum_{\sigma'\sigma''}D_{\sigma'\sigma''}(\bar W)
-D_{\sigma''\sigma}(W)\ket{k,\sigma'}
+&=\sum_{\sigma'\sigma''}D_{\sigma''\sigma}(W)
+D_{\sigma'\sigma''}(\bar W)\ket{k,\sigma'}
 \end{aligned}
 \]
 and so
@@ -610,7 +608,7 @@ and particles of zero mass.
 The little group here is the three-dimensional rotation group. Its unitary
 representations can be broken up into a direct sum of irreducible unitary
 representations~\hyperref[ref:2.7]{[7]} $D^{(j)}_{\sigma'\sigma}(R)$ of dimensionality
-$2j+1$, with $j=0,\tfrac12,1,\ldots$. These can be built up from the standard
+$2j+1$, with $j=0,1/2,1,\ldots$. These can be built up from the standard
 matrices for infinitesimal rotations $R_{ik}=\delta_{ik}+\Theta_{ik}$, with
 $\Theta_{ik}=-\Theta_{ki}$ infinitesimal:
 \begin{equation}

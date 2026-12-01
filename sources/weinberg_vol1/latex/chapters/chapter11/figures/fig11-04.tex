@@ -20,21 +20,21 @@
   every node/.style={font=\small}
 ]
   % (a): photon self-energy attached to the outgoing lepton leg.
-  \begin{scope}[xshift=-4.65cm]
+  \begin{scope}[xshift=-4.8cm]
     \draw[leptonlow] (0,0) -- (0,4.2);
     \draw[photon] (-1.65,2.05) -- (0,2.05);
-    \draw[photon] (0,2.72) .. controls (-1.35,2.72) and (-1.35,3.78) .. (0,3.78);
+    \draw[photon] (0,2.72) .. controls (1.35,2.72) and (1.35,3.78) .. (0,3.78);
     \node at (0,-0.62) {(a)};
   \end{scope}
   % (b): photon self-energy attached to the incoming lepton leg.
-  \begin{scope}[xshift=-1.55cm]
+  \begin{scope}[xshift=-1.6cm]
     \draw[leptonhigh] (0,0) -- (0,4.2);
     \draw[photon] (-1.65,2.72) -- (0,2.72);
     \draw[photon] (0,0.55) .. controls (1.35,0.55) and (1.35,1.65) .. (0,1.65);
     \node at (0,-0.62) {(b)};
   \end{scope}
   % (c): vacuum-polarization insertion in the external photon line.
-  \begin{scope}[xshift=1.55cm]
+  \begin{scope}[xshift=1.6cm]
     \draw[leptonlow] (0.72,0) -- (0.72,4.2);
     \draw[photon] (-2.15,2.55) -- (-1.12,2.55);
     \draw[loop] (-1.12,2.55) arc[start angle=180,end angle=0,x radius=0.60cm,y radius=0.72cm];
@@ -43,14 +43,14 @@
     \node at (0.72,-0.62) {(c)};
   \end{scope}
   % (d): proper one-loop vertex correction.
-  \begin{scope}[xshift=4.65cm]
+  \begin{scope}[xshift=5.5cm]
     \draw[leptonlow] (0,0) -- (0,4.2);
     \draw[photon] (-1.65,2.05) -- (0,2.05);
     \draw[photon] (0,0.55) .. controls (1.42,0.55) and (1.42,3.55) .. (0,3.55);
     \node at (0,-0.62) {(d)};
   \end{scope}
 \end{tikzpicture}
-\caption{One-loop diagrams for the photon-lepton vertex function $\Gamma^{\mu *}$. Here wavy lines represent photons; other lines represent electrons or muons. Diagrams (a) and (b) are cancelled by lepton field renormalization terms; diagram (c) arises from the vacuum polarization calculated in Section 11.2; and (d) is the term calculated in Section 11.3.}
+\caption{One-loop diagrams for the photon--lepton vertex function $\Gamma^\mu$. Here wavy lines represent photons; other lines represent electrons or muons. Diagrams (a) and (b) are cancelled by lepton field renormalization terms; diagram (c) arises from the vacuum polarization calculated in Section 11.2; and (d) is the term calculated in Section 11.3.}
 \label{fig:11.4}
 \end{figure}
 \endgroup

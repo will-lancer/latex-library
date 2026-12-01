@@ -161,12 +161,12 @@ that interchanges electron and positron operators
 \end{align*}
 with $\xi$ a phase factor. For the free electron field $\psi(x)$, this gives
 \[
-  C\psi(x)C^{-1}=\xi^*\beta C\psi(x)^*,
+  C\psi(x)C^{-1}=\xi^*\beta\mathcal{C}\psi(x)^*,
 \]
-where $\beta C$ is a $4\times4$ matrix, which (for the Dirac matrix representation
+where $\beta\mathcal{C}$ is a $4\times4$ matrix, which (for the Dirac matrix representation
 we have been using, with $\gamma_5$ diagonal) takes the form
 \[
-  \beta C=
+  \beta\mathcal{C}=
   \begin{bmatrix}
     0&0&0&1\\
     0&0&-1&0\\
@@ -178,7 +178,7 @@ Applied to the free-particle electric current in spinor electrodynamics, this
 gives
 \[
   C(\bar\psi\gamma^\mu\psi)C^{-1}
-  =-\bar\psi C\gamma^{\mu\mathrm T}C^{-1}\psi
+  =-\bar\psi\mathcal{C}\gamma^{\mu\mathsf T}\mathcal{C}\psi
   =-\bar\psi\gamma^\mu\psi.
 \]
 If $C$ is to be conserved in electrodynamics, it must then also be defined to
@@ -205,7 +205,7 @@ vanishes. Therefore the sum of all Feynman graphs with an odd number
 of external photon lines (off or on the photon mass shell) and no other
 external lines vanishes.
 
-This result is known as Furry's theorem~\hyperref[ref:10.1]{[1]}. It can be proved perturbatively
+This result is known as \emph{Furry's theorem}~\hyperref[ref:10.1]{[1]}. It can be proved perturbatively
 by noting that a graph consisting of electron loops $\ell$, to each of which
 are attached $n_\ell$ photon lines, must have numbers $I$ and $E$ of internal and
 external photon lines related by an analog of Eq.~\eqref{eq:6.3.11}:

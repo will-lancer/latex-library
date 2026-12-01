@@ -33,7 +33,7 @@ $x=L$:
 \begin{align}
   u(x,t)&=\sum_{k=1}^{\infty}q_k(t)\sin\left(\frac{\omega_kx}{c}\right),
   \tag{1.2.2}\label{eq:1.2.2}\\
-  \omega_k&=k\pi c/L,
+  \omega_k&\equiv k\pi c/L,
   \tag{1.2.3}\label{eq:1.2.3}
 \end{align}
 so that
@@ -93,11 +93,11 @@ satisfying the commutation relations
 The rows and columns of these matrices are labelled with a set of positive
 integers $n_1,n_2,\ldots$, one for each normal mode. The matrix elements are
 \begin{align}
-  (a_k)_{n'_1,n'_2,\ldots;,n_1,n_2,\ldots}
+  (a_k)_{n'_1,n'_2,\ldots,n_1,n_2,\ldots}
     &=\sqrt{n_k}\,\delta_{n'_k,n_k-1}
       \prod_{j\ne k}\delta_{n'_j,n_j},
   \tag{1.2.12}\label{eq:1.2.12}\\
-  (a_k^{\dagger})_{n'_1,n'_2,\ldots;,n_1,n_2,\ldots}
+  (a_k^{\dagger})_{n'_1,n'_2,\ldots,n_1,n_2,\ldots}
     &=\sqrt{n_k+1}\,\delta_{n'_k,n_k+1}
       \prod_{j\ne k}\delta_{n'_j,n_j}.
   \tag{1.2.13}\label{eq:1.2.13}
@@ -140,14 +140,14 @@ Using \eqref{eq:1.2.9} and \eqref{eq:1.2.10} in \eqref{eq:1.2.4} gives
 \end{equation}
 The Hamiltonian is then diagonal in the $n$-representation
 \begin{equation}
-  (H)_{n'_1,n'_2,\ldots;,n_1,n_2,\ldots}
+  (H)_{n'_1,n'_2,\ldots,n_1,n_2,\ldots}
   =\sum_k\hbar\omega_k\left(n_k+\frac12\right)
   \prod_j\delta_{n'_j,n_j}.
   \tag{1.2.15}\label{eq:1.2.15}
 \end{equation}
 We see that the energy of the state is just the sum of energies $\hbar\omega_k$
 for each quantum present in the state, plus an infinite zero-point energy
-$E_0=\frac12\sum_k\hbar\omega_k$. Applied to the radiation field, this
+$E_0=(1/2)\sum_k\hbar\omega_k$. Applied to the radiation field, this
 formalism justified the Bose method of counting radiation states according
 to the numbers $n_k$ of quanta in each normal mode.
 
@@ -175,7 +175,7 @@ where
 and $\mathbf r_{\beta\alpha}$ is the $\beta,\alpha$ element of the matrix
 associated with the electron position. The energy $E$ of such an oscillator is
 \begin{equation}
-  E=\frac12m\left\{\dot{\mathbf r}^{,2}+(2\pi\nu)^2\mathbf r^2\right\}
+  E=\frac12m\left(\dot{\mathbf r}^2+(2\pi\nu)^2\mathbf r^2\right)
    =8\pi^2m\nu^2|\mathbf r_{\beta\alpha}|^2.
   \tag{1.2.18}\label{eq:1.2.18}
 \end{equation}
@@ -191,9 +191,10 @@ However, it was not at all clear why the formulas for emission of radiation
 by a classical dipole should be taken over in this manner in dealing with
 spontaneous emission.
 
+\begingroup\emergencystretch=1em
 A little later a more convincing though even less direct derivation was
 given by Dirac~\hyperref[ref:1.34]{[34]}. By considering the behavior of quantized atomic states
-in an oscillating classical electromagnetic field with energy density per
+in an oscillating \emph{classical} electromagnetic field with energy density per
 frequency interval $u$ at frequency \eqref{eq:1.2.17}, he was able to derive formulas
 for the rates $uB(\alpha\to\beta)$ and $uB(\beta\to\alpha)$ for absorption or
 induced emission:
@@ -201,7 +202,7 @@ induced emission:
   B(\alpha\to\beta)=B(\beta\to\alpha)
   \simeq\frac{2\pi^2e^2}{3h^2}|\mathbf r_{\beta\alpha}|^2.
   \tag{1.2.20}\label{eq:1.2.20}
-\end{equation}
+\end{equation}\endgroup%
 (Note that the expression on the right is symmetric between states $\alpha$
 and $\beta$, because $\mathbf r_{\alpha\beta}$ is just
 $\mathbf r_{\beta\alpha}^{*}$.) Einstein~\hyperref[ref:1.34a]{[34a]} had already shown in 1917
@@ -291,13 +292,13 @@ The relations can be satisfied by matrices labelled by a set of integers
 $n_1,n_2,\ldots$, one for each normal mode, each integer taking just the values
 zero and one:
 \begin{align}
-  (a_k)_{n'_1,n'_2,\ldots;,n_1,n_2,\ldots}
+  (a_k)_{n'_1,n'_2,\ldots,n_1,n_2,\ldots}
   &=\begin{cases}
     1&n'_k=0,\ n_k=1,\ n'_j=n_j\text{ for }j\ne k,\\
     0&\text{otherwise},
   \end{cases}
   \tag{1.2.24}\label{eq:1.2.24}\\
-  (a_k^{\dagger})_{n'_1,n'_2,\ldots;,n_1,n_2,\ldots}
+  (a_k^{\dagger})_{n'_1,n'_2,\ldots,n_1,n_2,\ldots}
   &=\begin{cases}
     1&n'_k=1,\ n_k=0,\ n'_j=n_j\text{ for }j\ne k,\\
     0&\text{otherwise}.
@@ -322,7 +323,7 @@ each $n_k$ takes only the values 0 and 1, there can be at most one quantum in
 each normal mode, as required by the Pauli exclusion principle. Again, $a_k$
 destroys a quantum in normal mode $k$ if there is one there already, and
 otherwise gives zero; also, $a_k^{\dagger}$ creates a quantum in normal mode
-$k$ unless there is one there already, in which case it gives zero. Much later
+$k$ \emph{unless} there is one there already, in which case it gives zero. Much later
 it was shown by Fierz and Pauli~\hyperref[ref:1.40a]{[40a]} that the choice between commutation and
 anticommutation relations is dictated solely by the particle's spin:
 commutators must be used for particles with integer spin like the photon, and
@@ -459,7 +460,7 @@ production of an electron--positron pair is described as the excitation of a
 negative-energy electron to a positive-energy state, and the annihilation of
 an electron and positron is described as the corresponding deexcitation. This
 many-time formalism had the advantage of manifest Lorentz invariance, but it
-had a number of disadvantages; In particular, there was a profound difference
+had a number of disadvantages: In particular, there was a profound difference
 between the treatment of the photon, described in terms of a quantized
 electromagnetic field, and that of the electron and positron. Not all
 physicists felt this to be a disadvantage; the electron field unlike the
@@ -540,7 +541,7 @@ anticommutation relations for the $b$s, we can rewrite the energy operator
     +\sum_k^{(-)}\hbar|\omega_k|b_k^{\dagger}b_k+E_0,
   \tag{1.2.44}\label{eq:1.2.44}
 \end{equation}
-where $E_0$ is the infinite c-number
+where $E_0$ is the infinite $c$-number
 \begin{equation}
   E_0=-\sum_k^{(-)}\hbar|\omega_k|.
   \tag{1.2.45}\label{eq:1.2.45}
@@ -556,7 +557,7 @@ containing no positive-energy electrons or positrons:
 \end{align}
 Hence \eqref{eq:1.2.44} gives the energy of the vacuum as just $E_0$. If we measure
 all energies relative to the vacuum energy $E_0$, then the physical energy
-operator is $H-E_0$; and Eq.~\eqref{eq:1.2.44} shows that this is a positive operator.
+operator is $H-E_0$; and Eq.~\eqref{eq:1.2.44} shows that this is a \emph{positive} operator.
 
 The problem of negative-energy states for a charged spin zero particle was
 also resolved in 1934, by Pauli and Weisskopf~\hyperref[ref:1.45]{[45]}, in a paper written in part
@@ -568,7 +569,7 @@ to the Heisenberg--Pauli canonical formalism~\hyperref[ref:1.41]{[41]} to decide
 of the various normal modes are creation or annihilation operators.
 
 Pauli and Weisskopf expanded the free charged scalar field in plane waves in
-a cube of spatial volume $V=L^3$:
+a cube of spatial volume $V\equiv L^3$:
 \begin{equation}
   \phi(\mathbf x,t)=\frac{1}{\sqrt V}\sum_{\mathbf k}
     q(\mathbf k,t)e^{\ii\mathbf k\cdot\mathbf x}
@@ -628,7 +629,7 @@ $q$s:
 \end{equation}
 where
 \begin{equation}
-  \omega_k^2=c^2\mathbf k^2+\left(\frac{mc^2}{\hbar}\right)^2.
+  \omega_k^2\equiv c^2\mathbf k^2+\left(\frac{mc^2}{\hbar}\right)^2.
   \tag{1.2.56}\label{eq:1.2.56}
 \end{equation}
 The time-derivatives of the $p$s are then given by the Hamiltonian equation
@@ -699,14 +700,14 @@ or, using \eqref{eq:1.2.60}--\eqref{eq:1.2.62}
        +a^{\dagger}_{\mathbf k}a_{\mathbf k}\right]+E_0,
   \tag{1.2.64}\label{eq:1.2.64}
 \end{equation}
-where $E_0$ is the infinite c-number
+where $E_0$ is the infinite $c$-number
 \begin{equation}
   E_0=\sum_{\mathbf k}\hbar\omega_k.
   \tag{1.2.65}\label{eq:1.2.65}
 \end{equation}
 The existence of two different kinds of operators $a$ and $b$, which appear
 in precisely the same way in the Hamiltonian, shows that this is a theory
-with two kinds of particles with the same mass. As emphasized by Pauli and
+with \emph{two} kinds of particles with the same mass. As emphasized by Pauli and
 Weisskopf, these two varieties can be identified as particles and the
 corresponding antiparticles, and if charged have opposite charges. Thus, as
 we stressed above, bosons of spin zero as well as fermions of spin $1/2$ can
@@ -752,9 +753,9 @@ quantity
 \end{equation}
 and therefore is not necessarily a positive quantity. Similarly, in the
 `second-quantized' theory, where $\phi$ is given by Eq.~\eqref{eq:1.2.63}, $\rho$ is not
-a positive operator. Since $\phi^{\dagger}(x)$ does not commute with $\phi(x)$
+a positive operator. Since $\phi^{\dagger}(x)$ does not commute with $\dot\phi(x)$
 here, we can write \eqref{eq:1.2.68} in various forms, which differ by infinite
-c-numbers; it proves convenient to write it as
+$c$-numbers; it proves convenient to write it as
 \begin{equation}
   \rho=\frac{\ii}{\hbar}\left[
     \frac{\partial\phi}{\partial t}\phi^{\dagger}
@@ -859,10 +860,10 @@ believed that heavier nuclei are composed of protons and electrons, but it was
 hard to see how a light particle like the electron could be confined in the
 nucleus. Another severe difficulty with this picture was pointed out in 1931
 by Ehrenfest and Oppenheimer~\hyperref[ref:1.51]{[51]}: the nucleus of ordinary nitrogen,
-$N^{14}$, in order to have atomic number 7 and atomic weight 14, would
+$\mathrm{N}^{14}$, in order to have atomic number 7 and atomic weight 14, would
 have to be composed of 14 protons and 7 electrons, and would therefore have
 to be a fermion, in conflict with the result of molecular spectroscopy~\hyperref[ref:1.52]{[52]}
-that $N^{14}$ is a boson. This problem (and others) were solved in
+that $\mathrm{N}^{14}$ is a boson. This problem (and others) were solved in
 1932 with the discovery of the neutron~\hyperref[ref:1.53]{[53]}, and by Heisenberg's subsequent
 suggestion~\hyperref[ref:1.54]{[54]} that nuclei are composed of protons and neutrons, not protons
 and electrons. It was clear that a strong non-electromagnetic force of short

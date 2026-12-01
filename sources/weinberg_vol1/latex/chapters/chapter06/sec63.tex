@@ -7,14 +7,14 @@ the right, and $\psi^{(-)}$ and $\psi^{(+)\dagger}$ would annihilate the vacuum
 state on the left, so $\psi^{(+)}$ and $\psi^{(-)}$ may be replaced everywhere
 in Eq. \eqref{eq:6.2.29} with the complete field $\psi=\psi^{(+)}+\psi^{(-)}$:
 \begin{equation}
--\ii\Delta_{\ell m}(x,y)=\theta(x-y)(\psi_\ell(x)\psi_m^\dagger(y))_0
-\mathbin{\pm}\theta(y-x)(\psi_m^\dagger(y)\psi_\ell(x))_0.
+-\ii\Delta_{\ell m}(x,y)=\theta(x-y)\langle\psi_\ell(x)\psi_m^\dagger(y)\rangle_0
+\mathbin{\pm}\theta(y-x)\langle\psi_m^\dagger(y)\psi_\ell(x)\rangle_0.
 \tag{6.2.30}
 \label{eq:6.2.30}
 \end{equation}
 This is often written
 \begin{equation}
--\ii\Delta_{\ell m}(x,y)=(T\{\psi_\ell(x)\psi_m^\dagger(y)\})_0,
+-\ii\Delta_{\ell m}(x,y)=\langle T\{\psi_\ell(x)\psi_m^\dagger(y)\}\rangle_0,
 \tag{6.2.31}
 \label{eq:6.2.31}
 \end{equation}
@@ -77,9 +77,9 @@ coordinate, each internal line is now labelled with an off-mass-shell
 four-momentum, considered conventionally to flow in the direction of the arrow
 (or in either direction for neutral particle lines without arrows.)
 
-\item[(ii)] For each vertex of type $j$, include a factor
+\item[(ii)] For each vertex of type $i$, include a factor
 \begin{equation}
--\ii(2\pi)^4g_j\delta^4\left(\sum p+\sum q-\sum p'-\sum q'\right)
+-\ii(2\pi)^4g_i\delta^4\left(\sum p+\sum q-\sum p'-\sum q'\right)
 \tag{6.3.2}
 \label{eq:6.3.2}
 \end{equation}
@@ -130,7 +130,7 @@ of these are eliminated by the delta functions associated with vertices. Since
 energy and momentum are separately conserved for each connected part of a
 Feynman diagram, there will be $C$ delta functions left over in a graph with
 $C$ connected parts. Hence in a diagram with $I$ internal lines and $V$
-vertices, the number of independent four-momenta that are not fixed by the
+vertices, the number of independent four-momenta that are \emph{not} fixed by the
 delta functions is $I-[V-C]$. This is clearly also the number $L$ of
 independent loops:
 \begin{equation}
@@ -187,12 +187,12 @@ scattering in the same theory is
 &S_{\mathbf p'_1\sigma'_1n'_1\,\mathbf p'_2\sigma'_2n'_2,\,
 \mathbf p_1\sigma_1n_1\,\mathbf p_2\sigma_2n_2}\notag\\
 &=\ii(2\pi)^{-2}\delta^4(p_1+p_2-p'_1-p'_2)
-\sum_{k'\ell'm'k\ell m}g_{\ell m'k'}g_{\ell'mk}
+\sum_{k'\ell'm'k\ell m}g_{m'mk'}g_{\ell'\ell k}
 \frac{P_{k'k}(p'_1-p_1)}{(p'_1-p_1)^2+m_k^2-\ii\epsilon}
 \notag\\
-&\quad\cdot u_\ell^*(\mathbf p'_2\sigma'_2n'_2)
+&\quad\cdot u_{m'}^*(\mathbf p'_2\sigma'_2n'_2)
 u_{\ell'}^*(\mathbf p'_1\sigma'_1n'_1)
-u_{m'}(\mathbf p_2\sigma_2n_2)u_m(\mathbf p_1\sigma_1n_1)
+u_m(\mathbf p_2\sigma_2n_2)u_\ell(\mathbf p_1\sigma_1n_1)
 -[1'\rightleftarrows2'].
 \tag{6.3.6}
 \label{eq:6.3.6}
@@ -271,7 +271,7 @@ momentum-space integral in Chapter 11.
 
 To make this more specific, consider a theory with a Dirac spinor field
 $\psi(x)$ of mass $M$ and a pseudoscalar field $\phi(x)$ of mass $m$,
-interacting through the interaction $-ig\bar\psi\gamma_5\psi\phi$. (The factor
+interacting through the interaction $-\ii g\bar\psi\gamma_5\psi\phi$. (The factor
 $-\ii$ is inserted to make this interaction Hermitian for real coupling
 constants $g$.) Recall that the polynomial $P(q)$ for the scalar is just unity,
 while for the spinor it is $[-\ii\gamma_\mu q^\mu+M]\beta$. Also, the $u$ for a
@@ -286,10 +286,10 @@ S_{\mathbf p'_1\sigma'_1\,\mathbf p'_2,\,\mathbf p_1\sigma_1\,\mathbf p_2}
 \delta^4(p_1+p_2-p'_1-p'_2)\\
 &\cdot\Biggl[
 \bar u(\mathbf p'_1\sigma'_1)\gamma_5
-\frac{-\ii\gamma_\mu(p'_1-p_1)^\mu+M}{(p'_1-p_1)^2+m^2-\ii\epsilon}
+\frac{-\ii\gamma_\mu(p'_1-p_1)^\mu+M}{(p'_1-p_1)^2+M^2-\ii\epsilon}
 \gamma_5u(\mathbf p_1\sigma_1)\\
 &\qquad{}+\bar u(\mathbf p'_1\sigma'_1)\gamma_5
-\frac{-\ii\gamma_\mu(p'_2-p_1)^\mu+M}{(p'_2-p_1)^2+m^2-\ii\epsilon}
+\frac{-\ii\gamma_\mu(p'_2-p_1)^\mu+M}{(p'_2-p_1)^2+M^2-\ii\epsilon}
 \gamma_5u(\mathbf p_1\sigma_1)\Biggr],
 \\[4pt]
 S_{\mathbf p'_1\sigma'_1\,\mathbf p'_2\sigma'_2,\,

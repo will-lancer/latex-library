@@ -18,7 +18,6 @@ Volume II, the calculation of the vacuum polarization provides a key
 element in the calculation of the high energy behavior of electrodynamics
 and other gauge theories.
 
-\clearpage
 \input{chapters/chapter11/figures/fig11-01.tex}
 
 As in Section 10.5, we define $\ii(2\pi)^4\Pi^{*\mu\nu}(q)$ as the sum of all
@@ -118,7 +117,6 @@ then we would have been setting $p^0=-\ii p^4$, with $p^4$ again integrated
 over real values from $-\infty$ to $+\infty$. The effect would be a change
 of sign of $\Pi_{\text{1 loop}}^{*\rho\sigma}(q)$.)
 
-\clearpage
 \input{chapters/chapter11/figures/fig11-02.tex}
 
 Equation~\eqref{eq:11.2.5} now becomes
@@ -142,7 +140,7 @@ and all scalar products are evaluated using the Euclidean norm
 with the understanding that $q^4\equiv-\ii q^0$. Also, $\eta^{\rho\sigma}$ can
 be taken as either the Kronecker delta, with the indices running over
 $1,2,3,4$, or as the usual Minkowski tensor, with the indices running over
-$0,1,2,3$.
+$1,2,3,0$.
 
 The integral \eqref{eq:11.2.7} is badly divergent. Eventually all infinities will
 cancel, but to see this it is necessary at intermediate stages of the
@@ -195,7 +193,7 @@ For the integral \eqref{eq:11.2.7}, dimensional regularization gives
   \Pi_{\text{1 loop}}^{*\rho\sigma}(q)
   ={}&\frac{4e^2\Omega_d}{(2\pi)^4}\int_0^1\dd x\int_0^\infty
   \kappa^{d-1}\dd\kappa\,[\kappa^2+m^2+q^2x(1-x)]^{-2}\\
-  &\cdot\left[-\frac{2\kappa^2}{\dd}\eta^{\rho\sigma}
+  &\cdot\left[-\frac{2\kappa^2}{d}\eta^{\rho\sigma}
   +2q^\rho q^\sigma x(1-x)
   +(\kappa^2-q^2x(1-x))\eta^{\rho\sigma}
   +m^2\eta^{\rho\sigma}\right].
@@ -215,7 +213,7 @@ and find
 \begin{align*}
   \Pi_{\text{1 loop}}^{*\rho\sigma}(q)
   ={}&\frac{2e^2\Omega_d}{(2\pi)^4}\int_0^1\dd x
-  \Bigl[\left(1-\frac2\dd\right)\eta^{\rho\sigma}
+  \Bigl[\left(1-\frac2d\right)\eta^{\rho\sigma}
   (m^2+q^2x(1-x))^{d/2-1}
   \Gamma(1+d/2)\Gamma(1-d/2)\\
   &+\bigl(2q^\rho q^\sigma x(1-x)-q^2\eta^{\rho\sigma}x(1-x)
@@ -250,9 +248,9 @@ dimensional regularization gives this result is that the conservation of
 current does not depend on the dimensionality of spacetime.
 
 The gamma function $\Gamma(2-d/2)$ in Eq.~\eqref{eq:11.2.13} blows up for
-$\dd\to4$. Fortunately, as we saw in Section 11.1, there is another term that
+$d\to4$. Fortunately, as we saw in Section 11.1, there is another term that
 must be added to $\Pi^{*\rho\sigma}(q)$, arising from the term
-$-\tfrac14(Z_3-1)F_{\mu\nu}F^{\mu\nu}$ in the interaction Lagrangian.
+$-(1/4)(Z_3-1)F_{\mu\nu}F^{\mu\nu}$ in the interaction Lagrangian.
 This term has a structure like Eq.~\eqref{eq:11.2.13}
 \begin{equation}
   \Pi_{\mathcal L_2}^{*\rho\sigma}(q)
@@ -318,20 +316,20 @@ $Z_3-1$. There are other finite contributions to $Z_3-1$, that arise from
 the product of the pole in $\Gamma(2-d/2)$ with the linear terms in the
 expansion of $\Omega_d\Gamma(d/2)$ around $d=4$, but these also cancel in
 the total $\pi(q^2)$. Indeed, in carrying out our dimensional regularization,
-we might have replaced $(2\pi)^{-4}$ with $(2\pi)^{-\dd}$, and the factor
+we might have replaced $(2\pi)^{-4}$ with $(2\pi)^{-d}$, and the factor
 $\operatorname{Tr}\mathbf{1}=4$ might have been replaced with the dimensionality
 $2^{d/2}$ of gamma matrices in arbitrary even spacetime dimensionalities
 $d$, and these too would have contributed to the finite part of $Z_3-1$,
 but not of $\pi(q^2)$. Moreover, $e^2$ cannot be supposed to be
 $d$-independent, because as shown by inspection of Eq.~\eqref{eq:11.2.13}, it has
-the $d$-dependent dimensionality $[\text{mass}]^{4-\dd}$. If we take
-$e^2\propto\mu^{4-\dd}$, where $\mu$ is some quantity with the units of mass,
+the $d$-dependent dimensionality $[\text{mass}]^{4-d}$. If we take
+$e^2\propto\mu^{4-d}$, where $\mu$ is some quantity with the units of mass,
 then there are additional finite terms in $Z_3-1$, arising from the product
 of the pole in $\Gamma(2-d/2)$ with the term $(4-d)\ln\mu$ in the
-expansion of $\mu^{4-\dd}$ in powers of $4-d$, but again, these cancel between
+expansion of $\mu^{4-d}$ in powers of $4-d$, but again, these cancel between
 $Z_3-1$ and the one-loop contributions to $\pi(q^2)$.
 
-The only terms that do contribute to $\pi(q^2)$ in the limit $\dd\to4$ are
+The only terms that do contribute to $\pi(q^2)$ in the limit $d\to4$ are
 those arising from the product of the pole in $\Gamma(2-d/2)$ with the
 linear terms in the expansion of $(m^2+q^2x(1-x))^{d/2-2}$ and
 $(m^2)^{d/2-2}$ in powers of $d-4$:
@@ -350,7 +348,7 @@ This gives at last
 
 The physical significance of the vacuum polarization can be explored by
 considering its effect on the scattering of two charged particles of spin
-$\tfrac12$. The Feynman diagrams of Figure~\ref{fig:11.3} make contributions to the
+$1/2$. The Feynman diagrams of Figure~\ref{fig:11.3} make contributions to the
 scattering $S$-matrix element of the form
 \begin{align*}
   S_a(1,2\to1',2')={}&(2\pi)^{-12/2}\delta^4(p_{1'}+p_{2'}-p_1-p_2)
@@ -366,7 +364,7 @@ scattering $S$-matrix element of the form
 where $e_1$ and $e_2$ are the charges of the two particles being scattered;
 $\pi(q^2)$ is calculated using for $e$ in Eq.~\eqref{eq:11.2.22} the magnitude of
 the charge of the particle circulating in the loop in Figure~\ref{fig:11.3}; and
-$q^\mu$ is the momentum transfer $q=p_1-p_{1'}=p_{2'}-p_2$. Using the
+$q^\mu$ is the momentum transfer $q\equiv p_1-p_{1'}=p_{2'}-p_2$. Using the
 conservation property $q_\mu\bar u_{1'}\gamma^\mu u_1=0$ the two diagrams
 together yield an $S$-matrix element:
 \begin{align}
@@ -426,7 +424,7 @@ or, inverting the Fourier transform,
 Equation~\eqref{eq:11.2.28} is to first order in the radiative correction the same
 potential energy that would be produced by the electrostatic interaction of
 two extended charge distributions $e_1\eta(\mathbf x)$ and
-$e_2\eta(\mathbf y)$ at a distance $\mathbf r$:
+$e_2\eta(\mathbf y)$ at a distance $r$:
 \begin{equation}
   V(|\mathbf r|)=e_1e_2\int \dd^3x\int \dd^3y\,
   \frac{\eta(\mathbf x)\eta(\mathbf y)}{4\pi|\mathbf x-\mathbf y+\mathbf r|},
@@ -493,9 +491,9 @@ the divergent part of $L$ is related to the divergent part of $Z_3-1$ by
 \end{equation}
 because to order $e^2$ the renormalized charge (10.4.18) is given by
 \begin{equation}
-  e_r=Z_3^{1/2}e_{\mathrm B r}\simeq
-  \left(1+\frac12(Z_3-1)\right)e_{\mathrm B r}\simeq
-  (1+L)^{-1}e_{\mathrm B r}.
+  e_\ell=Z_3^{1/2}e_{\mathrm B\ell}\simeq
+  \left(1+\frac12(Z_3-1)\right)e_{\mathrm B\ell}\simeq
+  (1+L)^{-1}e_{\mathrm B\ell}.
   \tag{11.2.36}\label{eq:11.2.36}
 \end{equation}
 Equation~\eqref{eq:11.2.35} is confirmed below.
@@ -549,7 +547,7 @@ so the energy shift \eqref{eq:11.2.39} is
   \tag{11.2.42}\label{eq:11.2.42}
 \end{equation}
 For instance, in the $2s$ state of hydrogen this energy shift is
-$-1.122\cdot10^{-7}$ eV, corresponding to a frequency shift
+$-1.122\times10^{-7}$ eV, corresponding to a frequency shift
 $\Delta E/2\pi\hbar$ of $-37.13$ MHz. This is sometimes called the
 Uehling effect~\hyperref[ref:11.4]{[4]}. As discussed in Chapter 1, such tiny energy shifts became
 measurable because in the absence of various radiative corrections the pure
@@ -587,7 +585,7 @@ where $\mu$ is an infrared effective cutoff of the order of the mass of the
 charged particle circulating in the loop of Figure~\ref{fig:11.1}. (The easiest way to
 find the constant factor here is to require that the limit of this expression
 for $d<3$ and $\Lambda\to\infty$ matches Eq.~\eqref{eq:11.2.20}.) With such an
-ultraviolet cutoff in place, we can pass to the limit $\dd\to4$, and obtain
+ultraviolet cutoff in place, we can pass to the limit $d\to4$, and obtain
 \begin{equation}
   (Z_3-1)_\infty=-\frac{e^2}{6\pi^2}\ln(\Lambda/\mu).
   \tag{11.2.43}\label{eq:11.2.43}

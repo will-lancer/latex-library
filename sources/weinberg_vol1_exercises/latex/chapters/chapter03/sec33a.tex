@@ -1,7 +1,7 @@
 % Chunk: §3.3 Symmetries of the S-Matrix (part a: Lorentz + internal symmetries)
 % Source: Weinberg QFT Vol I, printed pp. 116-124 (PDF pp. 139-147)
 % Status: transcribed and source-checked
-
+%
 equation:
 \begin{align}
 T_{\alpha\beta}^{\mathrm{in/out}\,*}-T_{\beta\alpha}^{\mathrm{in/out}}
@@ -14,17 +14,17 @@ T_{\alpha\beta}^{\mathrm{in/out}\,*}-T_{\beta\alpha}^{\mathrm{in/out}}
 To prove the orthonormality of the `in' and `out' states, divide Eq.~\eqref{eq:3.2.9}
 by $E_\alpha-E_\beta\pm2\ii\epsilon$. This gives
 \begin{align*}
-\left(\frac{T_{\alpha\beta}^{\mathrm{in/out}}}{E_\beta-E_\alpha\mp2\ii\epsilon}\right)^*
+\left(\frac{T_{\alpha\beta}^{\mathrm{in/out}}}{E_\beta-E_\alpha\pm2\ii\epsilon}\right)^*
 +\frac{T_{\beta\alpha}^{\mathrm{in/out}}}{E_\alpha-E_\beta\pm2\ii\epsilon}
 ={}&-\int \dd\gamma\,
-\left(\frac{T_{\gamma\beta}^{\mathrm{in/out}}}{E_\beta-E_\alpha\mp \ii\epsilon}\right)^*
-\frac{T_{\gamma\alpha}^{\mathrm{in/out}}}{E_\alpha-E_\beta\pm \ii\epsilon}.
+\left(\frac{T_{\gamma\beta}^{\mathrm{in/out}}}{E_\beta-E_\gamma\pm \ii\epsilon}\right)^*
+\frac{T_{\gamma\alpha}^{\mathrm{in/out}}}{E_\alpha-E_\gamma\pm \ii\epsilon}.
 \end{align*}
 The $2\epsilon$s in the denominators on the left-hand side can be replaced with
 $\epsilon$s, since the only important thing is that these are positive infinitesimals.
-We see then that $\delta(\beta-\alpha)+T_{\beta\alpha}^{\mathrm{in/out}}/(E_\beta-E_\alpha
+We see then that $\delta(\beta-\alpha)+T_{\beta\alpha}^{\mathrm{in/out}}/(E_\alpha-E_\beta
 \pm \ii\epsilon)$ is unitary. With \eqref{eq:3.1.17}, this is just the statement that the
-in and out states form two orthonormal sets of state-vectors. The unitarity of the
+`in' and `out' states form two orthonormal sets of state-vectors. The unitarity of the
 $S$-matrix can be proved in a similar fashion by multiplying \eqref{eq:3.2.9} with
 $\delta(E_\beta-E_\alpha)$ instead of $(E_\alpha-E_\beta\pm2\ii\epsilon)^{-1}$.
 
@@ -53,7 +53,7 @@ $\Lambda^\mu{}_{\nu}$ and translations $a^\mu$,
 &S_{p'_1\sigma'_1n'_1;p'_2\sigma'_2n'_2;\ldots,\,
 p_1\sigma_1n_1;p_2\sigma_2n_2;\ldots}
 \nonumber\\
-&=\exp\!\left(ia_\mu(p_1^\mu+p_2^\mu+\cdots-p_1^{\prime\mu}-p_2^{\prime\mu}-\cdots)\right)
+&=\exp\!\left(\ii a_\mu(p_1^\mu+p_2^\mu+\cdots-p_1^{\prime\mu}-p_2^{\prime\mu}-\cdots)\right)
 \nonumber\\
 &\quad\cdot\sqrt{\frac{(\Lambda p_1)^0(\Lambda p_2)^0\cdots
 (\Lambda p'_1)^0(\Lambda p'_2)^0\cdots}
@@ -102,7 +102,7 @@ these states:
 \begin{align*}
 &U_0(\Lambda,a)\ket{p_1,\sigma_1,n_1;p_2,\sigma_2,n_2;\ldots}_0
 \nonumber\\
-&=\exp\!\left(-ia_\mu(p_1^\mu+p_2^\mu+\cdots)\right)
+&=\exp\!\left(-\ii a_\mu(p_1^\mu+p_2^\mu+\cdots)\right)
 \sqrt{\frac{(\Lambda p_1)^0(\Lambda p_2)^0\cdots}{p_1^0p_2^0\cdots}}
 \nonumber\\
 &\quad\cdot\sum_{\bar\sigma_1\bar\sigma_2\ldots}
@@ -400,10 +400,10 @@ Volume II, these conservation laws are believed to be only very good approximati
 There are other conservation laws of this type that are definitely only approximate,
 such as the conservation of the quantity known as strangeness, which was introduced
 to explain the relatively long life of a class of particles discovered by Rochester
-and Butler~\hyperref[ref:3.5]{[5]} in cosmic rays in 1947. For instance, the mesons now called $K^+$ and
-$K^0$\footnote{Superscripts denote electric charges in units of the absolute value
+and Butler~\hyperref[ref:3.5]{[5]} in cosmic rays in 1947. For instance, the mesons now called\footnote{Superscripts denote electric charges in units of the absolute value
 of the electronic charge. A `hyperon' is any particle carrying non-zero strangeness
-and unit baryon number.} are assigned strangeness $+1$ and the hyperons
+and unit baryon number.} $K^+$ and
+$K^0$ are assigned strangeness $+1$ and the hyperons
 $\Lambda^0$, $\Sigma^+$, $\Sigma^0$, $\Sigma^-$ are assigned strangeness $-1$,
 while the more familiar protons, neutrons, and $\pi$ mesons (or pions) are taken to
 have strangeness zero. The conservation of strangeness in strong interactions
@@ -427,7 +427,7 @@ To the extent that isotopic spin symmetry is respected, it requires particles to
 form degenerate multiplets labelled with an integer or half-integer $T$ and with
 $2T+1$ components distinguished by their $t_3$ values, just like the degenerate
 spin multiplets required by rotational invariance. These include the nucleons $p$
-and $n$ with $T=\tfrac12$ and $t_3=\tfrac12,-\tfrac12$; the pions $\pi^+$,
+and $n$ with $T=1/2$ and $t_3=1/2,-1/2$; the pions $\pi^+$,
 $\pi^0$, and $\pi^-$ with $T=1$ and $t_3=+1,0,-1$; and the $\Lambda^0$ hyperon
 with $T=0$ and $t_3=0$. These examples illustrate the relation between electric
 charge $Q$, the third component of isotopic spin $t_3$, the baryon number $B$, and

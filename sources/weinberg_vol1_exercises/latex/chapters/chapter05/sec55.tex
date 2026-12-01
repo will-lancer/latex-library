@@ -36,14 +36,14 @@ labelling the rows and columns of the submatrices in Eqs.~\eqref{eq:5.4.19} and
 and columns of the supermatrix in Eqs.~\eqref{eq:5.4.19} and \eqref{eq:5.4.20}.}
 \[
 \sum_{\bar\sigma}u_{m,\pm}(\mathbf0,\bar\sigma)
-J^{(j)}_{\bar\sigma\sigma}
+\mathbf J^{(j)}_{\bar\sigma\sigma}
 =\sum_{\bar m}\frac12\boldsymbol{\sigma}_{m\bar m}
 u_{\bar m,\pm}(\mathbf0,\sigma)
 \]
 and
 \[
 -\sum_{\bar\sigma}v_{m,\pm}(\mathbf0,\bar\sigma)
-J^{(j)*}_{\bar\sigma\sigma}
+\mathbf J^{(j)*}_{\bar\sigma\sigma}
 =\sum_{\bar m}\frac12\boldsymbol{\sigma}_{m\bar m}
 v_{\bar m,\pm}(\mathbf0,\sigma).
 \]
@@ -62,18 +62,18 @@ and
 
 Now, the $(2j+1)$-dimensional matrices $\mathbf J^{(j)}$ and
 $-\mathbf J^{(j)*}$ and the $2\times2$ matrices
-$\frac12\boldsymbol{\sigma}$ all provide irreducible representations of the
+$\boldsymbol{\sigma}/2$ all provide irreducible representations of the
 Lie algebra of the rotation group. A general theorem of group theory known as
 Schur's lemma~\hyperref[ref:5.6]{[6]} tells us that when a matrix like $U_\pm$ or $V_\pm$ connects
 two such representations as in Eqs.~\eqref{eq:5.5.3} and \eqref{eq:5.5.4}, the matrix must
 either vanish (a possibility of no interest here) or else be square and
 non-singular. Hence the Dirac field can only describe particles of spin
-$j=\frac12$ (so that $2j+1=2$) and the matrices $\mathbf J^{(1/2)}$ and
+$j=1/2$ (so that $2j+1=2$) and the matrices $\mathbf J^{(1/2)}$ and
 $-\mathbf J^{(1/2)*}$ must be the same as
-$\frac12\boldsymbol{\sigma}$ up to a similarity transformation. In fact, in
+$\boldsymbol{\sigma}/2$ up to a similarity transformation. In fact, in
 the standard representation \eqref{eq:2.5.21}, \eqref{eq:2.5.22} of the rotation generators, we
-have $\mathbf J^{(1/2)}=\frac12\boldsymbol{\sigma}$ and
-$-\mathbf J^{(1/2)*}=\frac12\sigma_2\boldsymbol{\sigma}\sigma_2$. It follows
+have $\mathbf J^{(1/2)}=\boldsymbol{\sigma}/2$ and
+$-\mathbf J^{(1/2)*}=\sigma_2\boldsymbol{\sigma}\sigma_2/2$. It follows
 then that $U_\pm$ and $V_\pm\sigma_2$ must commute with
 $\boldsymbol{\sigma}$, and hence must be proportional to the unit matrix:
 \begin{equation}
@@ -84,14 +84,14 @@ v_{m,\pm}(\mathbf0,\sigma)=\ii d_\pm(\sigma_2)_{m\sigma}.
 \end{equation}
 In other words
 \[
-u(\mathbf0,\tfrac12)=\begin{bmatrix}c_+\\0\\c_-\\0\end{bmatrix},
+u(\mathbf0,\frac12)=\begin{bmatrix}c_+\\0\\c_-\\0\end{bmatrix},
 \quad
-u(\mathbf0,-\tfrac12)=\begin{bmatrix}0\\c_+\\0\\c_-\end{bmatrix},
+u(\mathbf0,-\frac12)=\begin{bmatrix}0\\c_+\\0\\c_-\end{bmatrix},
 \]
 \[
-v(\mathbf0,\tfrac12)=\begin{bmatrix}0\\d_+\\0\\d_-\end{bmatrix},
+v(\mathbf0,\frac12)=\begin{bmatrix}0\\d_+\\0\\d_-\end{bmatrix},
 \quad
-v(\mathbf0,-\tfrac12)=-\begin{bmatrix}d_+\\0\\d_-\\0\end{bmatrix},
+v(\mathbf0,-\frac12)=-\begin{bmatrix}d_+\\0\\d_-\\0\end{bmatrix},
 \]
 and the spinors at finite momentum are
 \begin{equation}
@@ -105,7 +105,7 @@ v(\mathbf p,\sigma)=\sqrt{m/p^0}\,D(L(\mathbf p))v(\mathbf0,\sigma).
 It now only remains to say something about the constants $c_\pm$ and $d_\pm$.
 In general, these are quite arbitrary---we could even choose $c_-$ and $d_-$
 or $c_+$ and $d_+$ to be zero if we liked, so that the Dirac field would have
-only two non-vanishing components. The only physical principle that could tell
+only \emph{two} non-vanishing components. The only physical principle that could tell
 us anything about the relative values of the $c_\pm$ or the $d_\pm$ is the
 conservation of parity. We recall that under a space inversion, the particle
 annihilation and antiparticle creation operators undergo the transformations:
@@ -165,15 +165,15 @@ P\psi^{(-c)}(x)P^{-1}=\eta^c b_v\beta\psi^{(-c)}(\mathcal P x).
 By adjusting the overall scales of the fields, we can choose the coefficient
 functions at zero momentum to have the form:
 \begin{equation}
-u(\mathbf0,\tfrac12)=\frac1{\sqrt2}\begin{bmatrix}1\\0\\b_u\\0\end{bmatrix},
+u(\mathbf0,\frac12)=\frac1{\sqrt2}\begin{bmatrix}1\\0\\b_u\\0\end{bmatrix},
 \qquad
-u(\mathbf0,-\tfrac12)=\frac1{\sqrt2}\begin{bmatrix}0\\1\\0\\b_u\end{bmatrix},
+u(\mathbf0,-\frac12)=\frac1{\sqrt2}\begin{bmatrix}0\\1\\0\\b_u\end{bmatrix},
 \tag{5.5.17}\label{eq:5.5.17}
 \end{equation}
 \begin{equation}
-v(\mathbf0,\tfrac12)=\frac1{\sqrt2}\begin{bmatrix}0\\1\\0\\b_v\end{bmatrix},
+v(\mathbf0,\frac12)=\frac1{\sqrt2}\begin{bmatrix}0\\1\\0\\b_v\end{bmatrix},
 \qquad
-v(\mathbf0,-\tfrac12)=-\frac1{\sqrt2}\begin{bmatrix}1\\0\\b_v\\0\end{bmatrix}.
+v(\mathbf0,-\frac12)=-\frac1{\sqrt2}\begin{bmatrix}1\\0\\b_v\\0\end{bmatrix}.
 \tag{5.5.18}\label{eq:5.5.18}
 \end{equation}
 
@@ -230,11 +230,11 @@ and
 D(L(\mathbf p))D^\dagger(L(\mathbf p))
 =D(L(\mathbf p))\beta D^{-1}(L(\mathbf p))\beta.
 \]
-We also recall that $\beta=-\ii\gamma^0$, so by using the Lorentz transformation
+We also recall that $\beta=\ii\gamma^0$, so by using the Lorentz transformation
 rule \eqref{eq:5.4.8} we have
 \begin{equation}
 D(L(\mathbf p))\beta D^{-1}(L(\mathbf p))
-=-\ii L_\mu{}^0(\mathbf p)\gamma^\mu=-\ii p^\mu\gamma_\mu/m.
+=\ii L_\mu{}^0(\mathbf p)\gamma^\mu=-\ii p_\mu\gamma^\mu/m.
 \tag{5.5.26}\label{eq:5.5.26}
 \end{equation}
 Putting this together, we find\footnote{Sometimes an extra factor
@@ -302,15 +302,15 @@ For future use, we record here that the Dirac field is now
 \end{align}
 while the coefficient functions at zero momentum are
 \begin{equation}
-u(\mathbf0,\tfrac12)=\frac1{\sqrt2}\begin{bmatrix}1\\0\\1\\0\end{bmatrix},
+u(\mathbf0,\frac12)=\frac1{\sqrt2}\begin{bmatrix}1\\0\\1\\0\end{bmatrix},
 \qquad
-u(\mathbf0,-\tfrac12)=\frac1{\sqrt2}\begin{bmatrix}0\\1\\0\\1\end{bmatrix},
+u(\mathbf0,-\frac12)=\frac1{\sqrt2}\begin{bmatrix}0\\1\\0\\1\end{bmatrix},
 \tag{5.5.35}\label{eq:5.5.35}
 \end{equation}
 \begin{equation}
-v(\mathbf0,\tfrac12)=\frac1{\sqrt2}\begin{bmatrix}0\\1\\0\\-1\end{bmatrix},
+v(\mathbf0,\frac12)=\frac1{\sqrt2}\begin{bmatrix}0\\1\\0\\-1\end{bmatrix},
 \qquad
-v(\mathbf0,-\tfrac12)=\frac1{\sqrt2}\begin{bmatrix}-1\\0\\1\\0\end{bmatrix}.
+v(\mathbf0,-\frac12)=\frac1{\sqrt2}\begin{bmatrix}-1\\0\\1\\0\end{bmatrix}.
 \tag{5.5.36}\label{eq:5.5.36}
 \end{equation}
 The spin sums are
@@ -339,7 +339,7 @@ be related by
 \tag{5.5.40}\label{eq:5.5.40}
 \end{equation}
 That is, \emph{the intrinsic parity $\eta\eta^c$ of a state consisting of a
-spin $\frac12$ particle and its antiparticle is odd}. It is for this reason
+spin $1/2$ particle and its antiparticle is odd}. It is for this reason
 that negative parity mesons like the $\rho^0$ and $J/\psi$ can be interpreted
 as s-wave bound states of quark--antiquark pairs. Eqs.~\eqref{eq:5.5.15} and \eqref{eq:5.5.16}
 now give the transformation of the causal Dirac field under space inversion as
@@ -348,6 +348,7 @@ P\psi(x)P^{-1}=\eta^*\beta\psi(\mathcal P x).
 \tag{5.5.41}\label{eq:5.5.41}
 \end{equation}
 
+\begingroup\sloppy
 Before going on to the other inversions, this is a good place to mention that
 Eqs.~\eqref{eq:5.5.14}, \eqref{eq:5.5.33}, and \eqref{eq:5.5.26} show that $u(\mathbf p,\sigma)$ and
 $v(\mathbf p,\sigma)$ are eigenvectors of $-\ii p^\mu\gamma_\mu/m$ with
@@ -358,12 +359,13 @@ eigenvalues $+1$ and $-1$, respectively:
 (-\ii p^\mu\gamma_\mu+m)v(\mathbf p,\sigma)=0.
 \tag{5.5.42}\label{eq:5.5.42}
 \end{equation}
-It follows then that the field \eqref{eq:5.5.33} satisfies the differential equation
+\endgroup
+It follows then that the field \eqref{eq:5.5.34} satisfies the differential equation
 \begin{equation}
 (\gamma^\mu\partial_\mu+m)\psi(x)=0.
 \tag{5.5.43}\label{eq:5.5.43}
 \end{equation}
-This is the celebrated Dirac equation for a free particle of spin $\frac12$.
+This is the celebrated Dirac equation for a free particle of spin $1/2$.
 From the point of view adopted here, the free-particle Dirac equation is
 nothing but a Lorentz-invariant record of the convention that we have used in
 putting together the two irreducible representations of the proper
@@ -377,8 +379,8 @@ but to obtain the coefficient functions at finite momentum we have to multiply
 with the complex matrix $D(L(\mathbf p))$. From Eq.~\eqref{eq:5.4.41} we see that for
 general real $\omega_{\mu\nu}$:
 \[
-[\exp(\tfrac12\ii\mathcal{J}^{\mu\nu}\omega_{\mu\nu})]^*
-=\beta\mathcal{C}\exp(\tfrac12\ii\mathcal{J}^{\mu\nu}\omega_{\mu\nu})
+\bigl[\exp\bigl(\frac12\ii\mathcal{J}^{\mu\nu}\omega_{\mu\nu}\bigr)\bigr]^*
+=\beta\mathcal{C}\exp\bigl(\frac12\ii\mathcal{J}^{\mu\nu}\omega_{\mu\nu}\bigr)
 \mathcal{C}^{-1}\beta
 \]
 and so in particular
@@ -414,7 +416,7 @@ vector, not a row.)
 
 Although we have been distinguishing particles from their antiparticles, we
 have not ruled out the possibility that the two are actually identical. Such
-spin $\frac12$ particles are called \emph{Majorana fermions}. Following the
+spin $1/2$ particles are called \emph{Majorana fermions}. Following the
 same reasoning that led to Eq.~\eqref{eq:5.5.47}, the Dirac field of such a particle
 must satisfy the reality condition
 \begin{equation}
@@ -422,14 +424,14 @@ must satisfy the reality condition
 \tag{5.5.48}\label{eq:5.5.48}
 \end{equation}
 For Majorana fermions the intrinsic space-inversion parity must be imaginary,
-$\eta=\mathbin{\pm}i$, while the charge-conjugation parity must be real,
+$\eta=\pm\ii$, while the charge-conjugation parity must be real,
 $\xi=\mathbin{\pm}1$.
 
 There is an important difference between fermions and bosons in the intrinsic
 charge-conjugation phase of states consisting of a particle and its
 antiparticle. Such a state may be written
 \[
-\ket{\Phi}=\sum_{\sigma,\sigma'}\int \dd^3p\int \dd^3p'\,
+\ket{\Phi}\equiv\sum_{\sigma,\sigma'}\int \dd^3p\int \dd^3p'\,
 \chi(\mathbf p,\sigma;\mathbf p',\sigma')a^\dagger_{\mathbf p,\sigma}
 a^{c\dagger}_{\mathbf p',\sigma'}\ket{\Omega},
 \]
@@ -530,7 +532,7 @@ time-reversal phases be related by
 \end{equation}
 and in this case
 \begin{equation}
-T\psi(x)T^{-1}=-\zeta^*\gamma_5\mathcal{C}\psi(-\mathcal T x).
+T\psi(x)T^{-1}=-\zeta^*\gamma_5\mathcal{C}\psi(-\mathcal P x).
 \tag{5.5.54}\label{eq:5.5.54}
 \end{equation}
 

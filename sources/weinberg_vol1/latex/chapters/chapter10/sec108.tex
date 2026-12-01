@@ -3,7 +3,6 @@
 % physical-page split ending with ``hadron-'' on page 491.
 % Equations: (10.8.1)--(10.8.28).
 % Figures: none. Footnotes: two. Uncertainties: none.
-
 coupling constants of the composite particle. Unfortunately, it has not
 been possible to implement this procedure in quantum field theories,
 because as we have seen $Z=0$ means that the particle couples as strongly
@@ -76,13 +75,13 @@ theorem~\hyperref[ref:10.3]{[3]}, the $S$-matrix element here is
 Here $k$ and $k'$ are the initial and final boson four-momenta, with
 $\omega=k^0$, $\omega'=k'^0$; $A(x)$ is any Heisenberg-picture operator
 with a non-vanishing matrix element
-$\bra{\Omega}A(x)\ket{k}=(2\pi)^{-3/2}(2\omega)^{-1/2}Ne^{ik\cdot x}$
+$\bra{\Omega}A(x)\ket{k}=(2\pi)^{-3/2}(2\omega)^{-1/2}Ne^{\ii k\cdot x}$
 between the one-boson state $\ket{k}$ and the vacuum; and $N$ is the
 constant in this matrix element. In photon scattering $A(x)$ would be one
 of the transverse components of the electromagnetic field, while for massless
 pion scattering it would be a pseudoscalar function of hadron fields. The
 differential operators $-\ii\Box_x$ and $-\ii\Box_y$ are inserted to supply
-factors of $ik'^2$ and $ik^2$ that are needed to cancel the external line
+factors of $\ii k'^2$ and $\ii k^2$ that are needed to cancel the external line
 boson propagators. Letting these operators act on $A^\dagger(y)$ and $A(x)$,
 we have
 \begin{align}
@@ -102,12 +101,14 @@ polynomial function of the boson four-momenta. We are concerned here with
 the analytic properties of the $S$-matrix element, so the details of this
 polynomial will be irrelevant.
 
+\begingroup\emergencystretch=3em
 Using translation invariance, Eq.~\eqref{eq:10.8.2} gives the $S$-matrix
 element as $S=-2\pi \ii\delta^4(k'-k)M(\omega)$, where
 \begin{equation}
   M(\omega)=\frac{-\ii}{2\omega|N|^2}F(\omega),
   \tag{10.8.3}\label{eq:10.8.3}
 \end{equation}
+\endgroup
 \begin{equation}
   F(\omega)\equiv\int \dd^4x\,e^{\ii\omega\ell\cdot x}
   \bra{\alpha}T\{J^\dagger(0),J(x)\}\ket{\alpha}+\mathrm{ETC},
@@ -213,7 +214,7 @@ Eq.~\eqref{eq:10.8.13} becomes
 \end{equation}
 where $Q(\omega)$ is the $(n-1)$th-order polynomial
 \begin{equation*}
-  Q(\omega)=-P(\omega)\sum_\nu
+  Q(\omega)\equiv-P(\omega)\sum_\nu
   \frac{\mathcal F(\omega_\nu)}
   {(\omega_\nu-\omega)P'(\omega_\nu)}.
 \end{equation*}
@@ -373,7 +374,7 @@ arbitrary polynomial $P(\omega)$ to be as small as possible.
 We might try taking $P(\omega)=1$, but this doesn't work. The analysis of
 Section 3.7 suggests that the forward scattering amplitude should grow like
 $\omega$ or perhaps as fast as $\omega\ln^2\omega$. In this case for
-$f(\omega)/P(\omega)$ to vanish as $\omega\to0$, it is sufficient to take
+$f(\omega)/P(\omega)$ to vanish as $\omega\to\infty$, it is sufficient to take
 $P(\omega)$ as a second order polynomial, so that $R(\omega)$ is linear in
 $\omega$. Choosing $P(E)=E^2$ for convenience, Eq.~\eqref{eq:10.8.24}
 then becomes

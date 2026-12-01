@@ -8,7 +8,7 @@
 
 We are now in a position to state the Feynman rules for calculating the
 $S$-matrix in quantum electrodynamics. For definiteness, we will consider the
-electrodynamics of a single species of spin $\frac12$ particles of charge
+electrodynamics of a single species of spin $1/2$ particles of charge
 $q=-e$ and mass $m$. We will call these fermions electrons, but the same
 formalism applies to muons and other such particles. The simplest gauge- and
 Lorentz-invariant Lagrangian for this theory is%
@@ -16,18 +16,18 @@ Lorentz-invariant Lagrangian for this theory is%
 excluded from the Lagrangian density.}
 \begin{equation}
 \mathcal L=-\frac14F_{\mu\nu}F^{\mu\nu}
--\overline\Psi\bigl(\gamma^\mu[\partial_\mu+ieA_\mu]+m\bigr)\Psi.
+-\overline\Psi\bigl(\gamma^\mu[\partial_\mu+\ii eA_\mu]+m\bigr)\Psi.
 \tag{8.6.1}\label{eq:8.6.1}
 \end{equation}
 The electric current four-vector is then simply
 \begin{equation}
-J^\mu\equiv\frac{\partial\mathcal L}{\partial A_\mu}
-=-ie\overline\Psi\gamma^\mu\Psi.
+J^\mu=\frac{\partial\mathcal L}{\partial A_\mu}
+=-\ii e\overline\Psi\gamma^\mu\Psi.
 \tag{8.6.2}\label{eq:8.6.2}
 \end{equation}
 The interaction \eqref{eq:8.4.23} in the interaction picture is here
 \begin{equation}
-H_I(t)=+ie\int \dd^3x\,
+H_I(t)=+\ii e\int \dd^3x\,
 \bigl(\overline\psi(\mathbf x,t)\gamma^\mu\psi(\mathbf x,t)\bigr)
 a_\mu(\mathbf x,t)+V_{\mathrm{Coul}}(t).
 \tag{8.6.3}\label{eq:8.6.3}
@@ -187,7 +187,7 @@ The number $E$ of external lines is fixed for a given process, so we see that
 the expansion parameter that governs the suppression of Feynman graphs for
 each additional loop is
 \[
-\frac{e^2}{16\pi^2}=\frac{\alpha}{4\pi}=5.81\cdot10^{-4}.
+\frac{e^2}{16\pi^2}=\frac{\alpha}{4\pi}=5.81\times10^{-4}.
 \]
 Fortunately this is small enough that good accuracy can usually be obtained
 from Feynman diagrams with at most a few loops.
@@ -312,7 +312,7 @@ probabilities $\lambda_s$.
 In particular, if we know nothing whatever about the initial photon
 polarization, then the two probabilities $\lambda_s$ for the polarization
 vectors $e_\nu(\mathbf p;s)$ are equal, so that
-$\lambda_1=\lambda_2=\frac12$, and the density matrix (and hence the
+$\lambda_1=\lambda_2=1/2$, and the density matrix (and hence the
 absorption rate) is an average over initial polarizations
 \begin{equation}
 \rho_{ij}=\frac12\sum_{s=1,2}
@@ -331,10 +331,10 @@ The same remarks apply to electrons and positrons; if (as is usually the case)
 we make no attempt to prepare an electron or positron so that some spin states
 are more likely than others, then the rate is to be calculated by
 \emph{averaging} over any two orthonormal initial spin states, such as those
-with spin $z$-component $\sigma=\mathord\pm\frac12$; if we make no attempt to
+with spin $z$-component $\sigma=\mathord\pm1/2$; if we make no attempt to
 measure a final electron's or positron's spin state, then we must \emph{sum}
-the rate over any two orthonormal initial spin states, such as those with spin
-$z$-component $\sigma=\mathord\pm\frac12$. Such sums may be performed using
+the rate over any two orthonormal final spin states, such as those with spin
+$z$-component $\sigma=\mathord\pm1/2$. Such sums may be performed using
 the relations \eqref{eq:5.5.37} and \eqref{eq:5.5.38}:
 \begin{equation}
 \sum_\sigma u_\alpha(\mathbf p,\sigma)\overline u_\beta(\mathbf p,\sigma)

@@ -7,7 +7,7 @@
 \centering
 \begin{tikzpicture}[
   electron/.style={line width=0.7pt},
-  target/.style={double,double distance=2.2pt,line width=0.52pt},
+  target/.style={double,double distance=2.6pt,line width=0.52pt},
   photon/.style={line width=0.62pt,decorate,
     decoration={snake,amplitude=0.82pt,segment length=4.1pt}},
   every node/.style={font=\small}
@@ -19,20 +19,20 @@
   }
 
   % One-photon exchange (uncrossed ladder).
-  \begin{scope}[xshift=-5.25cm,yshift=3.25cm]
+  \begin{scope}[xshift=-5.25cm,yshift=3.6cm]
     \rails
     \draw[photon] (0,0) -- (2.15,0);
-    \node at (1.08,-1.68) {L};
+    \node at (1.08,-1.5) {L};
   \end{scope}
   % Two-photon uncrossed ladder.
-  \begin{scope}[xshift=-1.08cm,yshift=3.25cm]
+  \begin{scope}[xshift=-1.08cm,yshift=3.6cm]
     \rails
     \draw[photon] (0,0.55) -- (2.15,0.55);
     \draw[photon] (0,-0.55) -- (2.15,-0.55);
-    \node at (1.08,-1.68) {L};
+    \node at (1.08,-1.5) {L};
   \end{scope}
   % Two-photon crossed ladder.
-  \begin{scope}[xshift=3.08cm,yshift=3.25cm]
+  \begin{scope}[xshift=3.08cm,yshift=3.6cm]
     \rails
     \draw[photon] (0,0.55) -- (2.15,-0.55);
     \draw[photon] (0,-0.55) -- (2.15,0.55);
@@ -44,7 +44,7 @@
     \draw[photon] (0,0.72) -- (2.15,0.72);
     \draw[photon] (0,0) -- (2.15,0);
     \draw[photon] (0,-0.72) -- (2.15,-0.72);
-    \node at (1.08,-1.68) {L};
+    \node at (1.08,-1.5) {L};
   \end{scope}
   % One upper rung, with the two lower rungs crossed.
   \begin{scope}[xshift=-1.08cm,yshift=0cm]
@@ -62,19 +62,19 @@
   \end{scope}
 
   % The three remaining orderings.
-  \begin{scope}[xshift=-5.25cm,yshift=-3.25cm]
+  \begin{scope}[xshift=-5.25cm,yshift=-3.6cm]
     \rails
     \draw[photon] (0,0.72) -- (2.15,-0.72);
     \draw[photon] (0,0) -- (2.15,0.72);
     \draw[photon] (0,-0.72) -- (2.15,0);
   \end{scope}
-  \begin{scope}[xshift=-1.08cm,yshift=-3.25cm]
+  \begin{scope}[xshift=-1.08cm,yshift=-3.6cm]
     \rails
     \draw[photon] (0,0.72) -- (2.15,0);
     \draw[photon] (0,0) -- (2.15,-0.72);
     \draw[photon] (0,-0.72) -- (2.15,0.72);
   \end{scope}
-  \begin{scope}[xshift=3.08cm,yshift=-3.25cm]
+  \begin{scope}[xshift=3.08cm,yshift=-3.6cm]
     \rails
     \draw[photon] (0,0.72) -- (2.15,-0.72);
     \draw[photon] (0,0) -- (2.15,0);

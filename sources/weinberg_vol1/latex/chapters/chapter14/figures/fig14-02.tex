@@ -9,7 +9,8 @@
   x=1cm,y=1cm,
   electron/.style={line width=0.72pt},
   photon/.style={line width=0.65pt,decorate,
-    decoration={snake,amplitude=1.05pt,segment length=5.0pt}},
+    decoration={snake,amplitude=1.05pt,segment length=5.0pt,
+    pre length=1pt,post length=1pt}},
   flow/.style={-{Stealth[length=5pt,width=3.8pt]},line width=0.72pt},
   cut/.style={densely dashed,line width=0.65pt}
 ]
@@ -20,7 +21,7 @@
       (1.02,3.35) .. (0,3.70);
     \draw[flow] (0,-0.05) -- (0,0.45);
     \draw[flow] (0,1.25) -- (0,1.92);
-    \draw[flow] (0,3.60) -- (0,4.27);
+    \draw[flow] (0,3.72) -- (0,4.12);
     \draw[cut] (-1.72,2.20) -- (1.72,2.20);
   \end{scope}
 
@@ -31,11 +32,11 @@
     \draw[electron] (-1.25,-0.15) -- (-1.25,4.35);
     \draw[electron] (1.30,-1.35) -- (1.30,3.45);
     \draw[electron] (L) -- (R);
-    \draw[photon] (L) .. controls (0.10,0.25) and
-      (1.03,2.10) .. (R);
+    \draw[photon] (L) .. controls (0.45,-0.30) and
+      (1.10,0.95) .. (R);
     \draw[flow] (-1.25,0.50) -- (-1.25,1.18);
     \draw[flow] (1.30,-0.28) -- (1.30,0.40);
-    \draw[flow] (0.52,2.30) -- (-0.02,1.55);
+    \draw[flow] (0.535,2.37) -- (0.025,1.65);
     \draw[cut] (-2.15,2.20) -- (2.10,2.20);
   \end{scope}
 \end{tikzpicture}

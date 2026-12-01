@@ -3,8 +3,8 @@
 % Coverage: equations (14.1.1)--(14.1.47); one body footnote; citations [1]--[3].
 % Boundary: begins at the Section 14.1 heading on physical p. 588 and ends at
 % Eq. (14.1.47) on physical p. 595, immediately before the Section 14.2 heading.
-% Source anomaly retained: both Fourier-transform displays on pp. 571--572
-% visibly print d^3p although their integrands are functions of x.
+% Source correction: both Fourier-transform displays on pp. 571--572
+% print d^3p although their integrands are functions of x; corrected to d^3x.
 % Uncertainty: none.
 
 \subsection{The Dirac Equation}
@@ -20,10 +20,10 @@ external field $\mathcal A^\mu(x)$.} representing the effects of a c-number
 external vector potential $\mathcal A^\mu(x)$:
 \begin{equation}
 \begin{aligned}
-\mathcal L_{\mathcal A}={}&-ie\bar\Psi\gamma^\mu\Psi\mathcal A_\mu
+\mathcal L_{\mathcal A}={}&-\ii e\bar\Psi\gamma^\mu\Psi\mathcal A_\mu
 -\frac14(Z_3-1)(\partial^\mu\mathcal A^\nu-\partial^\nu\mathcal A^\mu)
   (\partial_\mu A_\nu-\partial_\nu A_\mu)\\
-&-ie(Z_2-1)\mathcal A_\mu\bar\Psi\gamma^\mu\Psi,
+&-\ii e(Z_2-1)\mathcal A_\mu\bar\Psi\gamma^\mu\Psi,
 \end{aligned}
 \tag{14.1.1}\label{eq:14.1.1}
 \end{equation}
@@ -55,12 +55,12 @@ external field interaction \eqref{eq:14.1.1}, but no other interactions. The
 electron field $\psi(x)$ in this picture satisfies the field equation
 \begin{equation}
   \left[\gamma^\lambda\frac{\partial}{\partial x^\lambda}
-  +m+ie\gamma^\lambda\mathcal A_\lambda(x)\right]\psi(x)=0.
+  +m+\ii e\gamma^\lambda\mathcal A_\lambda(x)\right]\psi(x)=0.
   \tag{14.1.3}\label{eq:14.1.3}
 \end{equation}
 This is not the Dirac equation in the original sense of
 Dirac~\hyperlink{ref:14.1}{[1]}, because $\psi(x)$ here is not a c-number wave
-function but a quantum operator. The c-number Dirac wave functions are defined
+function but a quantum operator. The c-number Dirac \emph{wave functions} are defined
 by
 \begin{equation}
   u_N(x)\equiv\bra{\Omega}\psi(x)\ket{N},
@@ -76,9 +76,9 @@ that these functions satisfy the homogeneous Dirac equation
 \begin{equation}
 \begin{aligned}
 \left[\gamma^\lambda\frac{\partial}{\partial x^\lambda}
- +m+ie\gamma^\lambda\mathcal A_\lambda(x)\right]u_N(x)
+ +m+\ii e\gamma^\lambda\mathcal A_\lambda(x)\right]u_N(x)
 &=\left[\gamma^\lambda\frac{\partial}{\partial x^\lambda}
- +m+ie\gamma^\lambda\mathcal A_\lambda(x)\right]v_N(x)\\
+ +m+\ii e\gamma^\lambda\mathcal A_\lambda(x)\right]v_N(x)\\
 &=0.
 \end{aligned}
 \tag{14.1.6}\label{eq:14.1.6}
@@ -116,13 +116,13 @@ $u_N(x)$ and $v_N(x)$ have the time-dependence:
 The homogeneous Dirac equations \eqref{eq:14.1.6} then become
 \begin{equation}
   \ii\gamma^0\left[\boldsymbol\gamma\cdot\boldsymbol\nabla+m
-  +ie\gamma^\lambda\mathcal A_\lambda(\mathbf x)\right]u_N(\mathbf x)
+  +\ii e\gamma^\lambda\mathcal A_\lambda(\mathbf x)\right]u_N(\mathbf x)
   =E_Nu_N(\mathbf x),
   \tag{14.1.10}\label{eq:14.1.10}
 \end{equation}
 \begin{equation}
   \ii\gamma^0\left[\boldsymbol\gamma\cdot\boldsymbol\nabla+m
-  +ie\gamma^\lambda\mathcal A_\lambda(\mathbf x)\right]v_N(\mathbf x)
+  +\ii e\gamma^\lambda\mathcal A_\lambda(\mathbf x)\right]v_N(\mathbf x)
   =-E_Nv_N(\mathbf x).
   \tag{14.1.11}\label{eq:14.1.11}
 \end{equation}
@@ -130,7 +130,7 @@ The minus sign on the right-hand side of Eq.~\eqref{eq:14.1.11} shows that the
 $v_N$ are the famous `negative-energy' solutions of Dirac. As shown by
 Eq.~\eqref{eq:14.1.8}, these negative-energy solutions are needed to make up a
 complete set of wave functions. Of course, for moderate external fields there
-are no negative-energy states in the theory, so all $E_N$ are positive, but
+are no negative-energy \emph{states} in the theory, so all $E_N$ are positive, but
 there is still an important difference between the states with non-vanishing
 $u_N$ or $v_N$: the definitions \eqref{eq:14.1.4} and \eqref{eq:14.1.5} show
 that a state can have $u_N\ne0$ or $v_N\ne0$ only if it has charge $-e$ or
@@ -167,7 +167,7 @@ Taking $N=M$, Eqs.~\eqref{eq:14.1.12} and \eqref{eq:14.1.13} tell us that the
 energies are all real. Dropping the complex conjugation of $E_M$ in
 Eqs.~\eqref{eq:14.1.12}--\eqref{eq:14.1.14}, we see that $u$s of different
 energy are orthogonal, $v$s of different energy are orthogonal, and (as long
-as the potential is not strong enough to produce negative energy states) all
+as the potential is not strong enough to produce negative energy \emph{states}) all
 $u$s are orthogonal to all $v$s. By a suitable choice of the discrete quantum
 numbers that characterize the states along with the energy, we can then always
 arrange that
@@ -210,7 +210,7 @@ where $\boldsymbol\sigma$ is the usual three-vector of $2\times2$ Pauli
 matrices, and `$\mathbf{1}$' and `$0$' here are the $2\times2$ unit and zero
 matrices. We introduce two-component wave functions $f_N$ and $g_N$ by setting
 \begin{equation}
-  u_N=\frac1{\sqrt2}\begin{pmatrix}f_N+ig_N\\f_N-ig_N\end{pmatrix}.
+  u_N=\frac1{\sqrt2}\begin{pmatrix}f_N+\ii g_N\\f_N-\ii g_N\end{pmatrix}.
   \tag{14.1.19}\label{eq:14.1.19}
 \end{equation}
 The energy eigenvalue condition \eqref{eq:14.1.10} then takes the form:
@@ -262,19 +262,19 @@ Where the potential $\mathcal A^0$ is rotationally invariant, the solutions of
 the wave equations here may be classified according to their total angular
 momentum $j$ and parity $\eta$. For a given $j$, the components $f$ and $g$ may
 be expanded in spherical harmonics with orbital angular momentum
-$\ell=j+\frac12$ and $\ell=j-\frac12$, but for a definite parity
-$\eta=(-1)^{j\mp\frac12}$, Eqs.~\eqref{eq:14.1.24} show that we can only have
-$\ell=j\mp\frac12$ in $f$ and $\ell=j\pm\frac12$ in $g$. The usual rules of
+$\ell=j+1/2$ and $\ell=j-1/2$, but for a definite parity
+$\eta=(-1)^{j\mp1/2}$, Eqs.~\eqref{eq:14.1.24} show that we can only have
+$\ell=j\mp1/2$ in $f$ and $\ell=j\pm1/2$ in $g$. The usual rules of
 angular-momentum addition then show that for a state of total angular momentum
 $j$, total angular-momentum $z$-component $\mu$, and parity
-$(-1)^{j\mp\frac12}$, the `large' two-component wave function $f$ has the form
+$(-1)^{j\mp1/2}$, the `large' two-component wave function $f$ has the form
 \begin{equation}
  f(\mathbf x)=
  \begin{pmatrix}
- C_{j\mp\frac12,\frac12}(j\,\mu;\mu-\frac12,\frac12)
- Y_{j\mp\frac12}^{\mu-\frac12}(\hat{\mathbf x})\\
- C_{j\mp\frac12,\frac12}(j\,\mu;\mu+\frac12,-\frac12)
- Y_{j\mp\frac12}^{\mu+\frac12}(\hat{\mathbf x})
+ C_{j\mp1/2,1/2}(j\,\mu;\mu-\frac12,\frac12)
+ Y_{j\mp1/2}^{\mu-1/2}(\hat{\mathbf x})\\
+ C_{j\mp1/2,1/2}(j\,\mu;\mu+\frac12,-\frac12)
+ Y_{j\mp1/2}^{\mu+1/2}(\hat{\mathbf x})
  \end{pmatrix}F(|\mathbf x|),
  \tag{14.1.25}\label{eq:14.1.25}
 \end{equation}
@@ -287,10 +287,10 @@ in the form
 \begin{equation}
  g(\mathbf x)=(\boldsymbol\sigma\cdot\hat{\mathbf x})
  \begin{pmatrix}
- C_{j\pm\frac12,\frac12}(j\,\mu;\mu-\frac12,\frac12)
- Y_{j\pm\frac12}^{\mu-\frac12}(\hat{\mathbf x})\\
- C_{j\pm\frac12,\frac12}(j\,\mu;\mu+\frac12,-\frac12)
- Y_{j\pm\frac12}^{\mu+\frac12}(\hat{\mathbf x})
+ C_{j\mp1/2,1/2}(j\,\mu;\mu-\frac12,\frac12)
+ Y_{j\mp1/2}^{\mu-1/2}(\hat{\mathbf x})\\
+ C_{j\mp1/2,1/2}(j\,\mu;\mu+\frac12,-\frac12)
+ Y_{j\mp1/2}^{\mu+1/2}(\hat{\mathbf x})
  \end{pmatrix}G(|\mathbf x|).
  \tag{14.1.26}\label{eq:14.1.26}
 \end{equation}
@@ -313,9 +313,9 @@ equations
   \frac{\dd F}{\dd r}-\frac{k-1}{r}F-(E+e\mathcal A^0+m)G=0,
   \tag{14.1.29}\label{eq:14.1.29}
 \end{equation}
-where for parity $\eta=(-1)^{j\mp\frac12}$,
+where for parity $\eta=(-1)^{j\mp1/2}$,
 \begin{equation}
-  k=\pm\left(j+\frac12\right).
+  k\equiv\pm\left(j+\frac12\right).
   \tag{14.1.30}\label{eq:14.1.30}
 \end{equation}
 
@@ -342,8 +342,8 @@ where $n$ is a `principal quantum number' with
 It is noteworthy that these energies do not depend on the parity or $\ell$,
 but only on $n$ and $j$. For each $n$ and $j$ there are two solutions,
 corresponding to the two signs of $k$ or the two possible parities, except that
-for $n=j+\frac12$ we only have $k>0$ and parity $(-1)^{j-\frac12}$, so that
-$\ell=j-\frac12$. With Eq.~\eqref{eq:14.1.32}, this is the same as the familiar
+for $n=j+1/2$ we only have $k>0$ and parity $(-1)^{j-1/2}$, so that
+$\ell=j-1/2$. With Eq.~\eqref{eq:14.1.32}, this is the same as the familiar
 non-relativistic restriction that $\ell\leq n-1$.
 
 For light atoms with $Z\alpha\ll1$, Eq.~\eqref{eq:14.1.31} yields the power
@@ -357,18 +357,18 @@ The first two terms, of course, just represent the rest energy and the binding
 energy as given by the non-relativistic Schr\"odinger equation. The leading
 term that depends on $j$ as well as $n$ is the third term, the first
 relativistic correction. For $n=1$ there is only one value of the total
-angular momentum, $j=\frac12$, and since here $n=j+\frac12$ there is also only
-one parity, $(-1)^{j-\frac12}=+1$, corresponding to $\ell=0$. It is therefore
+angular momentum, $j=1/2$, and since here $n=j+1/2$ there is also only
+one parity, $(-1)^{j-1/2}=+1$, corresponding to $\ell=0$. It is therefore
 difficult to see the effects of the relativistic corrections in
 Eq.~\eqref{eq:14.1.33} in the $n=1$ states of hydrogenic atoms, though as we
 shall see in Section 14.3, this has recently become possible. On the other
-hand, for $n=2$ we have a $j=\frac12$ state with both parities (i.e.,
-$2s_{1/2}$ and $2p_{1/2}$) as well as a $2p_{3/2}$ state with $j=\frac32$ and
+hand, for $n=2$ we have a $j=1/2$ state with both parities (i.e.,
+$2s_{1/2}$ and $2p_{1/2}$) as well as a $2p_{3/2}$ state with $j=3/2$ and
 negative parity. Eq.~\eqref{eq:14.1.33} gives the splitting between the $p$
 states in hydrogen as
 \begin{equation}
   E(2p_{3/2})-E(2p_{1/2})=\frac{\alpha^4m_e}{32}
-  =4.5283\cdot10^{-5}\ \mathrm{eV}.
+  =4.5283\times10^{-5}\ \mathrm{eV}.
   \tag{14.1.34}\label{eq:14.1.34}
 \end{equation}
 Such relativistic line splitting is known as the \emph{fine structure} of the
@@ -417,19 +417,19 @@ takes the form
 \end{equation}
 and Eq.~\eqref{eq:14.1.18} gives the normalization condition
 \begin{equation}
-  \int \dd^3x\,(f_N^\dagger f_M)\simeq\delta_{NM}-\frac14(v^2)_{NM},
+  \int \dd^3x\,(f_N^\dagger f_M)\simeq\delta_{NM}-\frac14(\mathbf v^2)_{NM},
   \tag{14.1.38}\label{eq:14.1.38}
 \end{equation}
 where
 \[
-  (v^2)_{NM}\equiv-\frac1{m_e^2}\int \dd^3x\,
+  (\mathbf v^2)_{NM}\equiv-\frac1{m_e^2}\int \dd^3x\,
   f_N^\dagger(\mathbf x)\boldsymbol\nabla^2f_M(\mathbf x).
 \]
 In relating matrix elements in an external field to free-particle matrix
 elements, it is useful to note that the momentum space wave function in an
 energy eigenstate $N$ may be written
 \begin{equation}
-  u_N(\mathbf p)\equiv(2\pi)^{-3/2}\int \dd^3p\,
+  u_N(\mathbf p)\equiv(2\pi)^{-3/2}\int \dd^3x\,
   e^{-\ii\mathbf p\cdot\mathbf x}u_N(\mathbf x)
   \simeq\sum_\sigma u(\mathbf p,\sigma)[f_N(\mathbf p)]_\sigma,
   \tag{14.1.39}\label{eq:14.1.39}
@@ -440,15 +440,18 @@ where $u(\mathbf p,\sigma)$ is the free-particle Dirac spinor
  \begin{bmatrix}(1-\mathbf p\cdot\boldsymbol\sigma/2m_e)\chi_\sigma\\
  (1+\mathbf p\cdot\boldsymbol\sigma/2m_e)\chi_\sigma\end{bmatrix},
  \qquad
- \chi_{+\frac12}\equiv\begin{pmatrix}1\\0\end{pmatrix},\quad
- \chi_{-\frac12}\equiv\begin{pmatrix}0\\1\end{pmatrix},
+ \chi_{+1/2}\equiv\begin{pmatrix}1\\0\end{pmatrix},\quad
+ \chi_{-1/2}\equiv\begin{pmatrix}0\\1\end{pmatrix},
 \]
 and $f_N(\mathbf p)$ is the Fourier transform of the two-component
 Schr\"odinger wave function
 \[
-  f_N(\mathbf p)\equiv(2\pi)^{-3/2}\int \dd^3p\,
-  e^{-\ii\mathbf p\cdot\mathbf x}f_N(\mathbf x).
+  f_N(\mathbf p)\equiv(2\pi)^{-3/2}\int \dd^3x\,
+  e^{-\ii\mathbf p\cdot\mathbf x}f_N(\mathbf x),
 \]
+\begin{center}
+$*\quad*\quad*$
+\end{center}
 
 In closing, as an aid in calculating the effects of various perturbations, we
 note that the leading terms in the electron matrix elements of the sixteen
@@ -466,15 +469,15 @@ independent $4\times4$ matrices are
  \tag{14.1.41}\label{eq:14.1.41}
 \end{equation}
 \begin{equation}
- (\bar u_M\gamma^iu_N)\simeq\frac1{2m_e}
- \left[(\boldsymbol\nabla f_M^\dagger\cdot\boldsymbol\sigma\,\sigma_i f_N)
- -(f_M^\dagger\sigma_i\boldsymbol\sigma\cdot\boldsymbol\nabla f_N)\right],
+ (\bar u_M\boldsymbol\gamma u_N)\simeq\frac1{2m}
+ \left[(\boldsymbol\nabla f_M^\dagger\cdot\boldsymbol\sigma\,\boldsymbol\sigma f_N)
+ -(f_M^\dagger\boldsymbol\sigma\,\boldsymbol\sigma\cdot\boldsymbol\nabla f_N)\right],
  \tag{14.1.42}\label{eq:14.1.42}
 \end{equation}
 \begin{equation}
- (\bar u_M[\gamma^0,\gamma^i]u_N)\simeq\frac{\ii}{m_e}
- \left[(\boldsymbol\nabla f_M^\dagger\cdot\boldsymbol\sigma\,\sigma_i f_N)
- +(f_M^\dagger\sigma_i\boldsymbol\sigma\cdot\boldsymbol\nabla f_N)\right],
+ (\bar u_M[\gamma^0,\boldsymbol\gamma]u_N)\simeq\frac{\ii}{m}
+ \left[(\boldsymbol\nabla f_M^\dagger\cdot\boldsymbol\sigma\,\boldsymbol\sigma f_N)
+ +(f_M^\dagger\boldsymbol\sigma\,\boldsymbol\sigma\cdot\boldsymbol\nabla f_N)\right],
  \tag{14.1.43}\label{eq:14.1.43}
 \end{equation}
 \begin{equation}
@@ -483,17 +486,17 @@ independent $4\times4$ matrices are
  \tag{14.1.44}\label{eq:14.1.44}
 \end{equation}
 \begin{equation}
- (\bar u_M\gamma_5\gamma^iu_N)\simeq-\ii(f_M^\dagger\sigma_if_N),
+ (\bar u_M\gamma_5\boldsymbol\gamma u_N)\simeq-\ii(f_M^\dagger\boldsymbol\sigma f_N),
  \tag{14.1.45}\label{eq:14.1.45}
 \end{equation}
 \begin{equation}
- (\bar u_M\gamma_5\gamma^0u_N)\simeq\frac1{2m_e}
+ (\bar u_M\gamma_5\gamma^0u_N)\simeq\frac1{2m}
  \left[(\boldsymbol\nabla f_M^\dagger\cdot\boldsymbol\sigma f_N)
  -(f_M^\dagger\boldsymbol\sigma\cdot\boldsymbol\nabla f_N)\right],
  \tag{14.1.46}\label{eq:14.1.46}
 \end{equation}
 \begin{equation}
- (\bar u_M\gamma_5u_N)\simeq\frac{\ii}{2m_e}
+ (\bar u_M\gamma_5u_N)\simeq\frac{\ii}{2m}
  \left[(\boldsymbol\nabla f_M^\dagger\cdot\boldsymbol\sigma f_N)
  +(f_M^\dagger\boldsymbol\sigma\cdot\boldsymbol\nabla f_N)\right].
  \tag{14.1.47}\label{eq:14.1.47}

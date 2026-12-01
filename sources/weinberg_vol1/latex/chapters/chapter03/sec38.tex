@@ -1,7 +1,7 @@
 % Physical pages: 182--187 (printed pages 159--164).
 % Figures: none.
 % Uncertainties: none.
-
+%
 % Continuation of Section 3.7 from physical page 181.
 The smallness of the real part of the forward scattering amplitude at high
 energy is confirmed by experiment.
@@ -45,7 +45,7 @@ electron--positron pairs, muon--antimuon pairs, etc., but with a total decay
 rate that is much less than the $Z^0$ mass. In 1989 the $Z^0$ particle was
 seen as a resonance\footnote{Incidentally, this example shows that a resonant
 state only needs to decay \emph{relatively} slowly; the $Z^0$ lifetime is
-$2.6\cdot10^{-25}$ seconds, which is not long enough for a $Z^0$ travelling
+$2.6\times10^{-25}$ seconds, which is not long enough for a $Z^0$ travelling
 near the speed of light to cross an atomic nucleus. What is important is that
 the decay rate is 36 times smaller than the rate $M_Z/\hbar$ of oscillation of
 the $Z^0$ wave function in its rest frame.} in electron--positron collisions
@@ -89,10 +89,10 @@ states has a time-dependence given by \eqref{eq:3.1.19}
   \int \dd\alpha\,g(\alpha)\InKet{\alpha}e^{-\ii E_\alpha t}
   =\int \dd\alpha\,g(\alpha)\ket{\alpha}_0e^{-\ii E_\alpha t}
   +\int \dd\beta\,\ket{\beta}_0\int \dd\alpha\,
-   \frac{e^{-\ii E_\alpha t}g(\alpha)T^+_{\beta\alpha}}
+   \frac{e^{-\ii E_\alpha t}g(\alpha)T^{\mathrm{in}}_{\beta\alpha}}
         {E_\alpha-E_\beta+\ii\epsilon}.
 \]
-As mentioned in Section 3.1, a pole in the function $T^+_{\beta\alpha}$ in
+As mentioned in Section 3.1, a pole in the function $T^{\mathrm{in}}_{\beta\alpha}$ in
 the lower-half complex $E_\alpha$ plane would make a contribution to the
 second term that decays exponentially as $t\to\infty$. Specifically, a pole
 at $E_\alpha=E_R-\ii\Gamma/2$ yields a term in the \emph{amplitude} that behaves
@@ -101,7 +101,7 @@ like $\exp(-\ii E_Rt-\Gamma t/2)$, so it corresponds to a state whose
 long-lived state of energy $E_R$ with a slow decay rate $\Gamma$ produces a
 term in the scattering amplitude that varies as
 \begin{equation}
-  T^+_{\beta\alpha}\sim(E_\alpha-E_R+\ii\Gamma/2)^{-1}+\text{constant}.
+  T^{\mathrm{in}}_{\beta\alpha}\sim(E_\alpha-E_R+\ii\Gamma/2)^{-1}+\text{constant}.
   \tag{3.8.1}\label{eq:3.8.1}
 \end{equation}
 
@@ -270,7 +270,7 @@ even at a resonance peak is vastly less then a square wavelength~\hyperref[ref:3
 Incidentally, it often happens that a resonance is detected, but energy
 measurements are insufficiently precise to resolve its width. In this case,
 what is measured experimentally is the integral of the cross-section over the
-resonant peak. For the total cross-section \eqref{eq:3.8.14}, this is
+resonant peak. For the total cross-section \eqref{eq:3.8.16}, this is
 \begin{equation}
   \int\sigma_{\rm total}(n;E)\,\dd E
   =\frac{2\pi^2(2j_R+1)\Gamma_n}

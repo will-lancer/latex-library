@@ -9,13 +9,12 @@
 
 One of the most important uses of the non-perturbative methods described
 in this chapter is to clarify the pole structure of Feynman amplitudes as
-
-\input{figures/chapter10/fig101.tex}
-
 functions of the momenta carried by external lines. Often the $S$-matrix
 for a physical process can be well approximated by the contribution of a
 single pole. Also, an understanding of this pole structure will help us later
 in dealing with radiative corrections to particle propagators.
+
+\input{figures/chapter10/fig101.tex}
 
 Consider the momentum-space amplitude
 \begin{align}
@@ -51,11 +50,11 @@ pole is given by
 \begin{align}
   G\longrightarrow{}&
   \frac{-2\ii\sqrt{\mathbf q^2+m^2}}{q^2+m^2-\ii\epsilon}
-  (2\pi)^4\delta^4(q_1+\cdots+q_n)
+  (2\pi)^7\delta^4(q_1+\cdots+q_n)
   \notag\\
   &\quad\cdot\sum_\sigma
-  M_{0;\mathbf q,\sigma}(q_2\cdots q_r)
-  M_{\mathbf q,\sigma;0}(q_{r+2}\cdots q_n),
+  M_{0|\mathbf q,\sigma}(q_2\cdots q_r)
+  M_{\mathbf q,\sigma|0}(q_{r+2}\cdots q_n),
   \tag{10.2.3}\label{eq:10.2.3}
 \end{align}
 where the $M$s are defined by\footnote{Recall that in the absence of time-varying
@@ -69,7 +68,7 @@ states, so that $\InKet{\mathbf p,\sigma}
   \bra{\Omega}T\{A_1(x_1)\cdots A_r(x_r)\}\ket{\mathbf p,\sigma}
   \notag\\
   &\qquad=(2\pi)^4\delta^4(q_1+\cdots+q_r-p)
-  M_{0;\mathbf p,\sigma}(q_2\cdots q_r),
+  M_{0|\mathbf p,\sigma}(q_2\cdots q_r),
   \tag{10.2.4}\label{eq:10.2.4}
 \end{align}
 \begin{align}
@@ -78,36 +77,37 @@ states, so that $\InKet{\mathbf p,\sigma}
   \bra{\mathbf p,\sigma}T\{A_{r+1}(x_{r+1})\cdots A_n(x_n)\}\ket{\Omega}
   \notag\\
   &\qquad=(2\pi)^4\delta^4(q_{r+1}+\cdots+q_n+p)
-  M_{\mathbf p,\sigma;0}(q_{r+2}\cdots q_n)
+  M_{\mathbf p,\sigma|0}(q_{r+2}\cdots q_n)
   \tag{10.2.5}\label{eq:10.2.5}
 \end{align}
-(with $p^0=\sqrt{\mathbf p^2+m^2}$), and the sum is over all spin (or other) states of the
+(with $p^0\equiv\sqrt{\mathbf p^2+m^2}$), and the sum is over all spin (or other) states of the
 particle of mass $m$.
 
 Before proceeding to the proof, it will help to clarify the significance of
 \eqref{eq:10.2.3} if we write it in the somewhat long-winded form
 \begin{align}
-  G(q_1\cdots q_n)\longrightarrow{}&\int \dd^4k
-  \Bigl[(2\pi)^4\delta^4(q_1+\cdots+q_r-k)(2\pi)^{3/2}
-  \bigl(2\sqrt{\mathbf k^2+m^2}\bigr)^{1/2}
-  M_{0;\mathbf k,\sigma}(q_2\cdots q_r)\Bigr]
+  &G(q_1\cdots q_n)\longrightarrow\int \dd^4k
   \notag\\
-  &\cdot\left[\frac{-\ii}{(2\pi)^4}\frac{1}{k^2+m^2-\ii\epsilon}\right]
-  \notag\\
-  &\cdot\Bigl[(2\pi)^4\delta^4(k+q_{r+1}+\cdots+q_n)(2\pi)^{3/2}
+  &\quad\cdot\Bigl[(2\pi)^4\delta^4(q_1+\cdots+q_r-k)(2\pi)^{3/2}
   \bigl(2\sqrt{\mathbf k^2+m^2}\bigr)^{1/2}
-  M_{\mathbf k,\sigma;0}(q_{r+2}\cdots q_n)\Bigr].
+  M_{0|\mathbf k,\sigma}(q_2\cdots q_r)\Bigr]
+  \notag\\
+  &\quad\cdot\left[\frac{-\ii}{(2\pi)^4}\frac{1}{k^2+m^2-\ii\epsilon}\right]
+  \notag\\
+  &\quad\cdot\Bigl[(2\pi)^4\delta^4(k+q_{r+1}+\cdots+q_n)(2\pi)^{3/2}
+  \bigl(2\sqrt{\mathbf k^2+m^2}\bigr)^{1/2}
+  M_{\mathbf k,\sigma|0}(q_{r+2}\cdots q_n)\Bigr].
   \tag{10.2.6}\label{eq:10.2.6}
 \end{align}
 This is just what we should expect from a Feynman diagram with a single
 internal line for a particle of mass $m$ connecting the first $r$ and the last
 $n-r$ external lines.\footnote{See Figure~\ref{fig:10.2}. The factors
 $(2\pi)^{3/2}[2(\mathbf k^2+m^2)]^{1/2}$ just serve to remove kinematic factors
-associated with the mass $m$ external line in $M_{0;\mathbf k,\sigma}$ and
-$M_{\mathbf k,\sigma;0}$. Also, the sum over $\sigma$ of the product of
+associated with the mass $m$ external line in $M_{0|\mathbf k,\sigma}$ and
+$M_{\mathbf k,\sigma|0}$. Also, the sum over $\sigma$ of the product of
 coefficient-function factors from these two matrix elements yields the numerator of
 the propagator associated with the internal line in Figure~\ref{fig:10.2}.} However, it is
-not necessary that the particle of mass $m$ correspond to a field that appears
+\emph{not} necessary that the particle of mass $m$ correspond to a field that appears
 in the Lagrangian of the theory. Eqs.~\eqref{eq:10.2.3} and \eqref{eq:10.2.6} apply even if this
 particle is a bound state of the so-called elementary particles whose fields
 do appear in the Lagrangian. In this case, the pole arises not from single
@@ -116,9 +116,12 @@ such as the one shown in Figure~\ref{fig:10.3}. This is the first place where th
 of this chapter take us beyond results that could be derived as properties of
 each order of perturbation theory.
 
+\input{figures/chapter10/fig102.tex}
+\input{figures/chapter10/fig103.tex}
+
 Now to the proof. Among the $n!$ possible orderings of the times $x_1^0\cdots x_n^0$
 in Eq.~\eqref{eq:10.2.1}, there are $n!/r!(n-r)!$ for which the first $r$ of the $x_i^0$ are
-all larger than the last $n-r$. Isolating the contribution of this part of the
+\emph{all} larger than the last $n-r$. Isolating the contribution of this part of the
 volume of integration in Eq.~\eqref{eq:10.2.1}, we have
 \begin{align}
   G(q_1\cdots q_n)={}&\int \dd^4x_1\cdots \dd^4x_n\,
@@ -136,10 +139,6 @@ volume of integration in Eq.~\eqref{eq:10.2.1}, we have
 where `OT' denotes the other terms arising from different time-orderings.
 We can evaluate the matrix element here by inserting a complete set of
 intermediate states between time-ordered products. Among these may
-
-\input{figures/chapter10/fig102.tex}
-\input{figures/chapter10/fig103.tex}
-
 be the single-particle state $\ket{\mathbf p,\sigma}$ of a definite species of mass $m$. Further
 isolating the contribution of these one-particle intermediate states, we
 have
@@ -163,7 +162,7 @@ to shift variables of integration, so that
 \[
   \begin{aligned}
     x_i&=x_1+y_i, &&i=2,3,\ldots,r,\\
-    x_i&=x_{r+1}+y_i, &&\ii=r+2,\ldots,n,
+    x_i&=x_{r+1}+y_i, &&i=r+2,\ldots,n,
   \end{aligned}
 \]
 and use the results of the previous section to write
@@ -231,35 +230,30 @@ now trivial, and yield the pole
   \left[q^0-\sqrt{\mathbf q^2+m^2}+\ii\epsilon\right]^{-1}
   \notag\\
   &\cdot\sum_\sigma
-  M_{0;-\mathbf q,\sigma}(q_2\cdots q_n)
-  M_{\mathbf q,\sigma;0}(q_{r+2}\cdots q_n)+\cdots
+  M_{0|\mathbf q,\sigma}(q_2\cdots q_r)
+  M_{\mathbf q,\sigma|0}(q_{r+2}\cdots q_n)+\cdots
   \tag{10.2.12}\label{eq:10.2.12}
 \end{align}
-% Source note: Eq. (10.2.12) visibly prints q_n in the first M argument;
-% this is preserved although the nearby definitions suggest q_r.
 where now
 \[
   q\equiv q_1+\cdots+q_r=-q_{r+1}-\cdots-q_n,
 \]
 \begin{align}
-  M_{0;\mathbf q,\sigma}(q_2\cdots q_r)
+  M_{0|\mathbf q,\sigma}(q_2\cdots q_r)
   \equiv{}&\int \dd^4y_2\cdots \dd^4y_r\,
   e^{-\ii q_2\cdot y_2}\cdots e^{-\ii q_r\cdot y_r}
   \notag\\
-  &\cdot\bra{\Omega}T\{A_1(0)A_2(y_2)\cdots A_n(y_r)\}\ket{\mathbf q,\sigma},
+  &\cdot\bra{\Omega}T\{A_1(0)A_2(y_2)\cdots A_r(y_r)\}\ket{\mathbf q,\sigma},
   \tag{10.2.13}\label{eq:10.2.13}
 \end{align}
-% Source note: Eq. (10.2.13) visibly prints A_n(y_r), preserved as printed.
 \begin{align}
-  M_{\mathbf q,\sigma;0}(q_{r+2}\cdots q_n)
+  M_{\mathbf q,\sigma|0}(q_{r+2}\cdots q_n)
   \equiv{}&\int \dd^4y_{r+2}\cdots \dd^4y_n\,
-  e^{\ii q_{r+2}\cdot y_{r+2}}\cdots e^{-\ii q_n\cdot y_n}
+  e^{-\ii q_{r+2}\cdot y_{r+2}}\cdots e^{-\ii q_n\cdot y_n}
   \notag\\
-  &\cdot\bra{\mathbf p,\sigma}T\{A_{r+1}(0)A_{r+2}(y_{r+2})\cdots A_n(y_n)\}\ket{\Omega},
+  &\cdot\bra{\mathbf q,\sigma}T\{A_{r+1}(0)A_{r+2}(y_{r+2})\cdots A_n(y_n)\}\ket{\Omega},
   \tag{10.2.14}\label{eq:10.2.14}
 \end{align}
-% Source note: Eq. (10.2.14) visibly prints a positive first Fourier exponent
-% and labels the M with q while retaining p in the state; both are preserved.
 and the final `$\cdots$' in Eq.~\eqref{eq:10.2.12} denotes terms that do not exhibit this
 particular pole. (The `other terms' arising from other single-particle states
 produce poles in $q$ at different positions, while those arising from multi-particle
@@ -305,7 +299,7 @@ the tensor and pseudovector matrices in $\Gamma$ give contributions proportional
 \begin{equation}
   \bra{N',\sigma',\mathbf p'}\Phi_a(0)\ket{N,\sigma,\mathbf p}
   \longrightarrow \ii(2\pi)^{-3}G_\pi\,
-  \frac{\bar u'\gamma_5\tau_a u}{(p-p')^2+m_\pi^2},
+  \frac{(\bar u'\gamma_5\tau_a u)}{(p-p')^2+m_\pi^2},
   \tag{10.2.16}\label{eq:10.2.16}
 \end{equation}
 where $u$ and $u'$ are the initial and final nucleon spinor coefficient functions,
@@ -324,14 +318,14 @@ product of field operators with non-vanishing matrix elements between
 one-nucleon states and the vacuum. The theorem proved above in this
 section shows then that exchange of a pion in the scattering of two
 nucleons with initial four-momenta $p_1,p_2$, and final four-momenta $p'_1,p'_2$
-yields a pole at $(p_1-p'_1)^2=(p_2-p'_2)^2\to-m_\pi^2$.
+yields a pole at $(p_1-p'_1)^2=(p_2-p'_2)^2\to-m_\pi^2$:
 \begin{align}
   S_{N'_1N'_2,N_1N_2}\longrightarrow{}&
-  -\ii(2\pi)^4\delta^4(p'_1+p'_2-p_1-p_2)
+  {-}\ii(2\pi)^4\delta^4(p'_1+p'_2-p_1-p_2)
   \frac{G_\pi^2}{(p_1-p'_1)^2+m_\pi^2}
   \notag\\
-  &\cdot(2\pi)^{-3}[\bar u_{1'}\gamma_5\tau_a u_1]
-  \cdot(2\pi)^{-3}[\bar u_{2'}\gamma_5\tau_a u_2].
+  &\cdot(2\pi)^{-3}(\bar u_{1'}\gamma_5\tau_a u_1)
+  \cdot(2\pi)^{-3}(\bar u_{2'}\gamma_5\tau_a u_2).
   \tag{10.2.17}\label{eq:10.2.17}
 \end{align}
 (The easiest way to get the phases and numerical factors right in such

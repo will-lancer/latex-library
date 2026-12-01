@@ -117,9 +117,9 @@ rotation $R(\theta)$ by an angle $\theta$ around the $z$-axis, given by Eq.
 \[
 R^\mu{}_\nu(\theta)=
 \begin{bmatrix}
-\cos\theta&-\sin\theta&0&0\\
-\sin\theta&\cos\theta&0&0\\
-0&0&1&0\\
+1&0&0&0\\
+0&\cos\theta&-\sin\theta&0\\
+0&\sin\theta&\cos\theta&0\\
 0&0&0&1
 \end{bmatrix},
 \]
@@ -137,10 +137,10 @@ by \eqref{eq:2.5.26},
 \[
 S^\mu{}_\nu(\alpha,\beta)=
 \begin{bmatrix}
-1&0&-\alpha&\alpha\\
-0&1&-\beta&\beta\\
-\alpha&\beta&1-\gamma&\gamma\\
-\alpha&\beta&-\gamma&1+\gamma
+1+\gamma&\alpha&\beta&-\gamma\\
+\alpha&1&0&-\alpha\\
+\beta&0&1&-\beta\\
+\gamma&\alpha&\beta&1-\gamma
 \end{bmatrix},
 \qquad \gamma\equiv(\alpha^2+\beta^2)/2,
 \]
@@ -170,7 +170,7 @@ representations for which it is possible to construct fields for particles of
 a given helicity in the case $m\neq0$.
 
 To see what goes wrong here, let's try to construct the four-vector
-$[(\tfrac12,\tfrac12)]$ field for a massless particle of helicity $\pm1$. In
+$[(1/2,1/2)]$ field for a massless particle of helicity $\pm1$. In
 the four-vector representation, we have simply
 \[
 D^\mu{}_\nu(\Lambda)=\Lambda^\mu{}_\nu.
@@ -198,7 +198,7 @@ e^\nu(\mathbf k,\sigma).
 Eq.~\eqref{eq:5.9.19} requires that (up to a constant which can be absorbed into the
 coefficients $\kappa$ and $\lambda$),
 \begin{equation}
-e^\mu(\mathbf k,\pm1)=(1,\pm \ii,0,0)/\sqrt2.
+e^\mu(\mathbf k,\pm1)=(0,1,\pm \ii,0)/\sqrt2.
 \tag{5.9.21}\label{eq:5.9.21}
 \end{equation}
 But then Eq.~\eqref{eq:5.9.20} would require also that $\alpha+\ii\beta=0$, which is
@@ -217,16 +217,20 @@ We have thus come to the conclusion that no four-vector field can be
 constructed from the annihilation and creation operators for a particle of
 mass zero and helicity $\pm1$.
 
+\begingroup\emergencystretch=1em
 Let's temporarily close our eyes to this difficulty, and go ahead anyway,
 using Eqs.~\eqref{eq:5.9.18} and \eqref{eq:5.9.21} to define a polarization vector for arbitrary
 momentum, and take the field as
 \begin{align}
-a_\mu(x)={}&\int \frac{\dd^3 p}{\sqrt{(2\pi)^3 2p^0}} \,
-\cdot\sum_{\sigma=\pm1}\bigl[e_\mu(\mathbf p,\sigma)e^{\ii p\cdot x}
-a_{\mathbf p,\sigma}+e_\mu(\mathbf p,\sigma)^*e^{-\ii p\cdot x}
+a_\mu(x)={}&\int \frac{\dd^3 p}{\sqrt{(2\pi)^3 2p^0}}
+\sum_{\sigma=\pm1}\bigl[e_\mu(\mathbf p,\sigma)e^{\ii p\cdot x}
+a_{\mathbf p,\sigma}
+\notag\\
+&\qquad{}+e_\mu(\mathbf p,\sigma)^*e^{-\ii p\cdot x}
 a^{c\dagger}_{\mathbf p,-\sigma}\bigr].
 \tag{5.9.23}\label{eq:5.9.23}
 \end{align}
+\endgroup
 We will come back later to consider how such a field can be used as an
 ingredient in a physical theory.
 
@@ -482,12 +486,12 @@ creation operators for the antiparticle of helicity $-\sigma$, where
 \tag{5.9.41}\label{eq:5.9.41}
 \end{equation}
 
-For instance, the $(\tfrac12,0)$ and $(0,\tfrac12)$ parts of the Dirac field
-for a massless particle can only destroy particles of helicity $-\tfrac12$ and
-$+\tfrac12$ respectively, and create antiparticles of helicity $+\tfrac12$ and
-$-\tfrac12$, respectively. In the `two-component' theory of the neutrino,
-there is only a $(\tfrac12,0)$ field and its adjoint, so neutrinos have helicity
-$-\tfrac12$ and antineutrinos helicity $+\tfrac12$ in this theory.
+For instance, the $(1/2,0)$ and $(0,1/2)$ parts of the Dirac field
+for a massless particle can only destroy particles of helicity $-1/2$ and
+$+1/2$ respectively, and create antiparticles of helicity $+1/2$ and
+$-1/2$, respectively. In the `two-component' theory of the neutrino,
+there is only a $(1/2,0)$ field and its adjoint, so neutrinos have helicity
+$-1/2$ and antineutrinos helicity $+1/2$ in this theory.
 
 By the same methods as in Section 5.7, it can be shown that the $(j,0)$ and
 $(0,j)$ fields for massless particles of spin $j$ (i.e., helicity $\mp j$)
@@ -502,7 +506,7 @@ separately here.
 
 We can now see why it was impossible to construct a vector field for massless
 particles of helicity $\pm1$. A vector field transforms according to the
-$(\tfrac12,\tfrac12)$ representation, and hence according to Eq.~\eqref{eq:5.9.19} can
+$(1/2,1/2)$ representation, and hence according to Eq.~\eqref{eq:5.9.19} can
 only describe helicity zero. (It is, of course, possible to construct a vector
 field for helicity zero---just take the derivative $\partial_\mu\phi$ of a
 massless scalar field $\phi$.) The simplest covariant massless field for

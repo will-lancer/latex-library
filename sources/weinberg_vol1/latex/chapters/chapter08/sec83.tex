@@ -7,6 +7,7 @@
 
 \subsection{Quantization in Coulomb Gauge}
 
+\begingroup\emergencystretch=1em
 There is still an impediment to the canonical quantization of
 electrodynamics in the Coulomb gauge. Even after we use Eq.~\eqref{eq:8.2.9} to
 eliminate $A^0$ (and $\Pi_0$) from the list of canonical variables, we cannot
@@ -29,6 +30,7 @@ $[A^i(\mathbf x),\Pi_j(\mathbf y)]=\ii\delta^i_j\delta^3(\mathbf x-\mathbf y)$,
 because operating on the right-hand side with either $\partial/\partial x^i$
 or $\partial/\partial y^j$ does not give zero.
 
+\endgroup
 These constraints are of a type known as \textit{second class}, for which
 there is a universal prescription for the commutation relations, discussed
 in Section 7.6. Note that the constraint functions have the Poisson brackets
@@ -53,7 +55,7 @@ where here, for any functionals $U$ and $V$,
   -\frac{\delta V}{\delta A^i(\mathbf x)}
   \frac{\delta U}{\delta\Pi_i(\mathbf x)}\right].
 \]
-The `matrix' $C_{N\mathbf x,M\mathbf y}$ is non-singular, which identifies
+The `matrix' $C_{NM}$ is non-singular, which identifies
 these as second class constraints. Also, the field variables $A^i$ may be
 expressed in terms of independent canonical variables, which may, for
 instance, be taken as $Q_{1\mathbf x}=A^1(\mathbf x)$,
@@ -64,15 +66,15 @@ Eq.~\eqref{eq:8.3.1}:
   [\partial_1A^1(x^1,x^2,s)+\partial_2A^2(x^1,x^2,s)].
 \]
 Using Eq.~\eqref{eq:8.3.2}, the canonical conjugates $\Pi_i$ to $A^i$ may likewise be
-expressed in terms of the canonical conjugates $P_{\mathbf x1}$ and
-$P_{\mathbf x2}$, to $Q_{1\mathbf x}$ and $Q_{2\mathbf x}$. In such cases,
+expressed in terms of the canonical conjugates $P_{1\mathbf x}$ and
+$P_{2\mathbf x}$ to $Q_{1\mathbf x}$ and $Q_{2\mathbf x}$. In such cases,
 Part B of the Appendix to the previous chapter tells us that if the
 independent variables $Q_{1\mathbf x}$, $Q_{2\mathbf x}$,
 $P_{1\mathbf x}$, and $P_{2\mathbf x}$ satisfy the usual canonical
 commutation relations, then the commutators of the constrained variables
-and their canonical conjugates are given (aside from a factor $i$) by the
+and their canonical conjugates are given (aside from a factor $\ii$) by the
 corresponding Dirac brackets \eqref{eq:7.6.20}. This prescription has the great
-advantage that we do not have to do use explicit expressions for the dependent
+advantage that we do not have to use explicit expressions for the dependent
 variables in terms of the independent ones.
 
 To calculate the Dirac brackets, we note that the matrix $C$ has the inverse
@@ -114,10 +116,10 @@ and \eqref{eq:8.3.2}, as is guaranteed by the general properties of the Dirac br
 
 Now, what is $\boldsymbol\Pi$ in electrodynamics? For the class of theories
 discussed in the previous section where only the kinematic term
-$-\tfrac14\int \dd^3x\,F_{\mu\nu}F^{\mu\nu}$ in the Lagrangian depends on
+$-(1/4)\int \dd^3x\,F_{\mu\nu}F^{\mu\nu}$ in the Lagrangian depends on
 $\dot{\mathbf A}$, varying the Lagrangian with respect to $\dot{\mathbf A}$
 without worrying about the constraint
-$\boldsymbol\nabla\cdot\dot{\mathbf A}=0$ gives
+$\boldsymbol\nabla\cdot\mathbf A=0$ gives
 \begin{equation}
   \Pi_i=\frac{\delta L}{\delta\dot A^i(\mathbf x)}
   =\dot A^i(\mathbf x)+\frac{\partial}{\partial x^i}A^0(\mathbf x).
@@ -191,7 +193,7 @@ this gives
 where, as mentioned earlier, $Q^n$ and $P_n$ are to be understood as the
 matter canonical fields and their canonical conjugates. (We can use
 $\boldsymbol\Pi_\perp$ in place of $\boldsymbol\Pi$ in Eq.~\eqref{eq:8.3.9} because
-$\boldsymbol\nabla\cdot\dot{\mathbf A}=0$.)
+$\boldsymbol\nabla\cdot\mathbf A=0$.)
 
 To be specific, consider a theory with a Lagrangian density of the form
 \begin{equation}
@@ -203,7 +205,7 @@ where $J_\mu$ is a current that does not involve $A^\mu$, and
 $\mathcal L_{\mathrm{matter}}$ is the Lagrangian for whatever other fields do
 appear in $J^\mu$, aside from their electromagnetic interactions, which are
 given explicitly by the term $J_\mu A^\mu$ in Eq.~\eqref{eq:8.3.10}. (The
-electrodynamics of spin $\tfrac12$ particles has a Lagrangian of this form,
+electrodynamics of spin $1/2$ particles has a Lagrangian of this form,
 but the electrodynamics of spinless particles is more complicated.) Replacing
 $\dot{\mathbf A}$ everywhere with $\boldsymbol\Pi_\perp$, this gives a
 Hamiltonian \eqref{eq:8.3.9} of the form

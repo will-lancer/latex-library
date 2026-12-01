@@ -46,7 +46,7 @@ field of type $f$ in the form
   \tag{12.1.2}\label{eq:12.1.2}
 \end{equation}
 Looking back at Chapter 6, we see that $s_f=0$ for scalar fields,
-$s_f=\tfrac12$ for Dirac fields, and $s_f=1$ for massive vector fields. More
+$s_f=1/2$ for Dirac fields, and $s_f=1$ for massive vector fields. More
 generally, it can be shown that for massive fields of Lorentz transformation
 type $(A,B)$, we have $s_f=A+B$. Speaking loosely, we may call $s_f$ the
 ``spin.'' However, dropping terms that because of gauge invariance have no
@@ -145,6 +145,8 @@ region of integration where all momenta go to infinity together, the degree of
 divergence of the momentum space integral is its dimensionality, thus
 justifying Eq.~\eqref{eq:12.1.8}.
 
+\input{chapters/chapter12/tables/table12-01.tex}
+
 If all interactions have $\Delta_i\geq0$, then Eq.~\eqref{eq:12.1.8} provides
 an upper bound on $D$ that depends only on the numbers of external lines of
 each type, i.e., on the physical process whose amplitude is being calculated:
@@ -157,9 +159,6 @@ previous chapter, the Lagrangian included terms of the types shown in
 Table~\ref{tab:12.1}. All interactions here have $\Delta_i\geq0$, and hence a
 Feynman diagram with $E_\gamma$ external photon lines and $E_e$ external Dirac
 lines will
-
-\input{chapters/chapter12/tables/table12-01.tex}
-
 have superficial degree of divergence bounded by Eq.~\eqref{eq:12.1.10}:
 \begin{equation}
   D\leq4-\frac32E_e-E_\gamma.
@@ -170,7 +169,7 @@ divergent integrals; these will be enumerated in Section 12.2. We are going to
 show that the limited number of divergences that appear in theories with
 $\Delta_i\geq0$ for all interactions are automatically removed by a
 redefinition of a finite number of physical constants and a renormalization of
-fields. For this reason, such theories are called renormalizable. In Section
+fields. For this reason, such theories are called \emph{renormalizable}. In Section
 12.3 we will catalog all the renormalizable theories, and discuss the
 significance of renormalizability as a criterion for physical theories.
 
@@ -178,7 +177,7 @@ The term ``renormalizable'' is also applied to individual interactions.
 Renormalizable interactions are those with $\Delta_i\geq0$, whose coupling
 constants have positive or zero dimensionality. Sometimes one distinguishes
 between interactions with $\Delta_i=0$, called simply renormalizable, and
-those with $\Delta_i>0$, called superrenormalizable. Since adding additional
+those with $\Delta_i>0$, called \emph{superrenormalizable}. Since adding additional
 fields or derivatives always lowers $\Delta_i$, there can only be a finite
 number of renormalizable interactions involving fields of any given types. We
 have seen that all the interactions in the simplest version of quantum
@@ -191,10 +190,10 @@ we include. No matter how large we take the various $E_f$, eventually with
 enough vertices of type $i$ for which $\Delta_i<0$, Eq.~\eqref{eq:12.1.8} will
 become positive (or zero), and the integral will diverge. Such interactions,
 whose couplings have negative-definite dimensionality, are called
-non-renormalizable;\footnote{In perturbative statistical mechanics,
-non-renormalizable interactions are called irrelevant, because they become
+\emph{non-renormalizable};\footnote{In perturbative statistical mechanics,
+non-renormalizable interactions are called \emph{irrelevant}, because they become
 less important in the limit of low energies. Renormalizable and
-super-renormalizable interactions are called marginal and relevant,
+super-renormalizable interactions are called \emph{marginal} and \emph{relevant},
 respectively.} theories with any non-renormalizable interactions are also
 known as non-renormalizable. But this does not mean that such theories are
 hopeless; we shall see that these divergences may also be absorbed into a
@@ -218,7 +217,7 @@ eight components of the two independent internal four-momenta of these graphs
 go to infinity on a particular four-dimensional subspace, namely, that
 subspace in which the only four-momentum actually going to infinity is the one
 circulating in the loops that are inserted in the internal lines or at an
-electron-photon vertex.
+electron--photon vertex.
 
 It has been shown~\hyperref[ref:12.2]{[2]} that the requirement for the actual
-convergence of
+convergence of%

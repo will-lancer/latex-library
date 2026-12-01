@@ -3,7 +3,6 @@
 % Eq. (10.6.23), with its final continuation on physical page 480 excluded.
 % Equations: (10.5.19)--(10.5.21), (10.6.1)--(10.6.23).
 % Figures: none. Footnotes: one. Uncertainties: none.
-
 still at $q^2=0$, indicating that \emph{radiative corrections do not give the
 photon a mass}.
 
@@ -22,7 +21,7 @@ form
   \mathcal L=-\frac14 Z_3(\partial_\mu A_\nu-\partial_\nu A_\mu)
   (\partial^\mu A^\nu-\partial^\nu A^\mu)
   +\mathcal L_M\bigl(\Psi_\ell,
-  [\partial_\mu-\ii Z_3q_\ell A_\mu]\Psi_\ell\bigr).
+  [\partial_\mu-\ii q_\ell A_\mu]\Psi_\ell\bigr).
 \end{equation*}
 The function $\pi(q^2)$ in the one-photon-irreducible amplitude is then
 \begin{equation}
@@ -39,7 +38,7 @@ In practice, we just calculate the loop contributions and subtract a constant
 in order to make $\pi(0)$ vanish.
 
 Incidentally, Eq.~\eqref{eq:10.5.18} shows that for $q^2\neq0$ the gauge term
-in the photon propagator is altered by radiative corrections. The one
+in the photon propagator \emph{is} altered by radiative corrections. The one
 exception is the case of Landau gauge, for which $\bar\xi=\xi=1$ for all
 $q^2$.
 
@@ -59,26 +58,26 @@ of this matrix element.
 According to spacetime translation invariance, the one-particle matrix element
 of the electromagnetic current takes the form
 \begin{equation}
-  \bra{p',\sigma'}J^\mu(x)\ket{p,\sigma}
+  \bra{\mathbf p',\sigma'}J^\mu(x)\ket{\mathbf p,\sigma}
   =\exp\bigl(\ii(p-p')\cdot x\bigr)
-  \bra{p',\sigma'}J^\mu(0)\ket{p,\sigma}.
+  \bra{\mathbf p',\sigma'}J^\mu(0)\ket{\mathbf p,\sigma}.
   \tag{10.6.1}\label{eq:10.6.1}
 \end{equation}
 The current conservation condition $\partial_\mu J^\mu=0$ then requires
 \begin{equation}
-  (p'-p)_\mu\bra{p',\sigma'}J^\mu(0)\ket{p,\sigma}=0.
+  (p'-p)_\mu\bra{\mathbf p',\sigma'}J^\mu(0)\ket{\mathbf p,\sigma}=0.
   \tag{10.6.2}\label{eq:10.6.2}
 \end{equation}
 
 Also, setting $\mu=0$ and integrating over all $\mathbf{x}$ gives
 \begin{equation*}
-  \bra{p',\sigma'}Q\ket{p,\sigma}
+  \bra{\mathbf p',\sigma'}Q\ket{\mathbf p,\sigma}
   =(2\pi)^3\delta^3(\mathbf{p}-\mathbf{p}')
-  \bra{p',\sigma'}J^0(0)\ket{p,\sigma}.
+  \bra{\mathbf p',\sigma'}J^0(0)\ket{\mathbf p,\sigma}.
 \end{equation*}
 Using Eq.~\eqref{eq:10.4.8}, this gives
 \begin{equation}
-  \bra{p',\sigma'}J^0(0)\ket{p,\sigma}
+  \bra{\mathbf p,\sigma'}J^0(0)\ket{\mathbf p,\sigma}
   =(2\pi)^{-3}q\,\delta_{\sigma'\sigma},
   \tag{10.6.3}\label{eq:10.6.3}
 \end{equation}
@@ -86,7 +85,7 @@ where $q$ is the particle charge.
 
 We also have at our disposal the constraints on the current matrix elements
 imposed by Lorentz invariance. To explore these, we will limit ourselves to
-the simplest cases: spin zero and spin $\frac12$. The analysis presented here
+the simplest cases: spin zero and spin $1/2$. The analysis presented here
 provides an example of techniques that are useful for other currents, such as
 those of the semi-leptonic weak interactions.
 
@@ -97,7 +96,7 @@ those of the semi-leptonic weak interactions.
 For spin zero, Lorentz invariance requires the one-particle matrix element of
 the current to take the general form
 \begin{equation}
-  \bra{p'}J^\mu(0)\ket{p}
+  \bra{\mathbf p'}J^\mu(0)\ket{\mathbf p}
   =q(2\pi)^{-3}(2p'^0)^{-1/2}(2p^0)^{-1/2}\mathcal J^\mu(p',p),
   \tag{10.6.4}\label{eq:10.6.4}
 \end{equation}
@@ -141,18 +140,18 @@ The function $F(k^2)$ is called the \emph{electromagnetic form factor} of the
 particle.
 
 \begin{center}
-  \emph{Spin $\frac12$}
+  \emph{Spin $1/2$}
 \end{center}
 
-For spin $\frac12$, Lorentz invariance requires the one-particle matrix element
+For spin $1/2$, Lorentz invariance requires the one-particle matrix element
 of the current to take the general form
 \begin{equation}
-  \bra{p',\sigma'}J^\mu(0)\ket{p,\sigma}
-  =\ii q(2\pi)^{-3}\bar u(p',\sigma')\Gamma^\mu(p',p)u(p,\sigma)
+  \bra{\mathbf p',\sigma'}J^\mu(0)\ket{\mathbf p,\sigma}
+  =\ii q(2\pi)^{-3}\bar u(\mathbf p',\sigma')\Gamma^\mu(p',p)u(\mathbf p,\sigma)
   \tag{10.6.9}\label{eq:10.6.9}
 \end{equation}
-where $\Gamma^\mu$ is a four-vector $4\times4$ matrix function of $p'^\nu$,
-$p^\nu$, and $\gamma^\nu$, and $u$ is the usual Dirac coefficient function.
+where $\Gamma^\mu$ is a four-vector $4\times4$ matrix function of $p^\nu$,
+$p'^\nu$, and $\gamma^\nu$, and $u$ is the usual Dirac coefficient function.
 We have extracted a factor $\ii q$ to make the normalization of $\Gamma^\mu$ the
 same as in the previous section.
 
@@ -181,14 +180,14 @@ with the coefficient of each term a function of the only scalar variable in
 the problem, the quantity~\eqref{eq:10.6.5}. This can be greatly simplified by
 using the Dirac equations satisfied by $u$ and $\bar u$:
 \begin{equation*}
-  \bar u(p',\sigma')(\ii\sl{p}'+m)=0,
+  \bar u(\mathbf p',\sigma')(\ii\sl{p}'+m)=0,
   \qquad
-  (\ii\sl{p}+m)u(p,\sigma)=0.
+  (\ii\sl{p}+m)u(\mathbf p,\sigma)=0.
 \end{equation*}
 In consequence, we can drop\footnote{This is obvious for the terms
 $p^\mu\sl{p}$, $p'^\mu\sl{p}$, $p^\mu\sl{p}'$, and
-$p'^\mu\sl{p}'$, which may be replaced respectively with $imp^\mu$,
-$imp'^\mu$, $imp^\mu$, and $imp'^\mu$, which are the same as terms already
+$p'^\mu\sl{p}'$, which may be replaced respectively with $\ii mp^\mu$,
+$\ii mp'^\mu$, $\ii mp^\mu$, and $\ii mp'^\mu$, which are the same as terms already
 on our list. Also, we can write
 \[
   [\gamma^\mu,\sl{p}]
@@ -223,10 +222,10 @@ entries: $p^\mu$, $p'^\mu$, and $\gamma^\mu$. We conclude that, on the fermion
 mass shell, $\Gamma^\mu$ may be expressed as a linear combination of
 $\gamma^\mu$, $p^\mu$, and $p'^\mu$, which we choose to write as
 \begin{align}
-  \bar u(p',\sigma')\Gamma^\mu(p',p)u(p,\sigma)
-  =\bar u(p',\sigma')\biggl[
+  \bar u(\mathbf p',\sigma')\Gamma^\mu(p',p)u(\mathbf p,\sigma)
+  =\bar u(\mathbf p',\sigma')\biggl[
   &\gamma^\mu F(k^2)-\frac{\ii}{2m}(p+p')^\mu G(k^2) \notag\\
-  &+\frac{(p-p')^\mu}{2m}H(k^2)\biggr]u(p,\sigma).
+  &+\frac{(p-p')^\mu}{2m}H(k^2)\biggr]u(\mathbf p,\sigma).
   \tag{10.6.10}\label{eq:10.6.10}
 \end{align}
 
@@ -257,23 +256,23 @@ conservation requires the third term to vanish
 Also, letting $\mathbf{p}'\to\mathbf{p}$ in Eqs.~\eqref{eq:10.6.9} and
 \eqref{eq:10.6.10}, we find
 \begin{equation*}
-  \bra{p,\sigma'}J^\mu(0)\ket{p,\sigma}
-  =\ii q(2\pi)^{-3}\bar u(p,\sigma')
-  \left[\gamma^\mu F(0)-\frac{\ii}{m}p^\mu G(0)\right]u(p,\sigma).
+  \bra{\mathbf p,\sigma'}J^\mu(0)\ket{\mathbf p,\sigma}
+  =\ii q(2\pi)^{-3}\bar u(\mathbf p,\sigma')
+  \left[\gamma^\mu F(0)-\frac{\ii}{m}p^\mu G(0)\right]u(\mathbf p,\sigma).
 \end{equation*}
 Using the identity $\{\gamma^\mu,\ii\sl{p}+m\}=2m\gamma^\mu+2\ii p^\mu$,
 we also have
 \begin{equation*}
-  \bar u(p,\sigma')\gamma^\mu u(p,\sigma)
-  =-\frac{\ii p^\mu}{m}\bar u(p,\sigma')u(p,\sigma).
+  \bar u(\mathbf p,\sigma')\gamma^\mu u(\mathbf p,\sigma)
+  =-\frac{\ii p^\mu}{m}\bar u(\mathbf p,\sigma')u(\mathbf p,\sigma).
 \end{equation*}
 Recall also that
 \begin{equation*}
-  \bar u(p,\sigma')u(p,\sigma)=\delta_{\sigma'\sigma}m/p^0
+  \bar u(\mathbf p,\sigma')u(\mathbf p,\sigma)=\delta_{\sigma'\sigma}m/p^0
 \end{equation*}
 and therefore
 \begin{equation}
-  \bra{p,\sigma'}J^\mu(0)\ket{p,\sigma}
+  \bra{\mathbf p,\sigma'}J^\mu(0)\ket{\mathbf p,\sigma}
   =q(2\pi)^{-3}(p^\mu/p^0)\delta_{\sigma'\sigma}[F(0)+G(0)].
   \tag{10.6.13}\label{eq:10.6.13}
 \end{equation}
@@ -286,23 +285,23 @@ Comparing this with Eq.~\eqref{eq:10.6.3} yields the normalization condition
 It may be useful to note that the electromagnetic vertex matrix $\Gamma^\mu$
 is commonly written in terms of two other matrices, as
 \begin{align}
-  \bar u(p',\sigma')\Gamma^\mu(p',p)u(p,\sigma)
-  =\bar u(p',\sigma')\biggl[&\gamma^\mu F_1(k^2) \notag\\
+  \bar u(\mathbf p',\sigma')\Gamma^\mu(p',p)u(\mathbf p,\sigma)
+  =\bar u(\mathbf p',\sigma')\biggl[&\gamma^\mu F_1(k^2) \notag\\
   &+\frac{\ii}{2}[\gamma^\mu,\gamma^\nu](p'-p)_\nu F_2(k^2)
-  \biggr]u(p,\sigma).
+  \biggr]u(\mathbf p,\sigma).
   \tag{10.6.15}\label{eq:10.6.15}
 \end{align}
 As already mentioned, we may rewrite the matrix appearing in the second term
 in terms of those used in defining $F(k^2)$ and $G(k^2)$:
 \begin{align}
-  &\bar u(p',\sigma')\frac{\ii}{2}[\gamma^\mu,\gamma^\nu]
-  (p'-p)_\nu u(p,\sigma) \notag\\
-  &\quad=\bar u(p',\sigma')\bigl[
-  -\ii\sl{p}'\gamma^\mu+\tfrac{\ii}{2}\{\gamma^\mu,\sl{p}'\}
-  -\ii\gamma^\mu\sl{p}+\tfrac{\ii}{2}\{\gamma^\mu,\sl{p}\}
-  \bigr]u(p,\sigma) \notag\\
-  &\quad=\bar u(p',\sigma')
-  [\ii(p^\mu+p'^\mu)+2m\gamma^\mu]u(p,\sigma).
+  &\bar u(\mathbf p',\sigma')\frac{\ii}{2}[\gamma^\mu,\gamma^\nu]
+  (p'-p)_\nu u(\mathbf p,\sigma) \notag\\
+  &\quad=\bar u(\mathbf p',\sigma')\biggl[
+  -\ii\sl{p}'\gamma^\mu+\frac{\ii}{2}\{\gamma^\mu,\sl{p}'\}
+  -\ii\gamma^\mu\sl{p}+\frac{\ii}{2}\{\gamma^\mu,\sl{p}\}
+  \biggr]u(\mathbf p,\sigma) \notag\\
+  &\quad=\bar u(\mathbf p',\sigma')
+  [\ii(p'^\mu+p^\mu)+2m\gamma^\mu]u(\mathbf p,\sigma).
   \tag{10.6.16}\label{eq:10.6.16}
 \end{align}
 
@@ -326,11 +325,11 @@ of small momenta, $|\mathbf{p}|,|\mathbf{p}'|\ll m$. For this purpose, it is
 useful to use Eq.~\eqref{eq:10.6.16} to rewrite Eq.~\eqref{eq:10.6.10} (with
 $H=0$) in a third form:
 \begin{align}
-  \bar u(p',\sigma')\Gamma^\mu(p',p)u(p,\sigma)
-  =-\frac{\ii}{2m}\bar u(p',\sigma')\biggl[&
+  \bar u(\mathbf p',\sigma')\Gamma^\mu(p',p)u(\mathbf p,\sigma)
+  =-\frac{\ii}{2m}\bar u(\mathbf p',\sigma')\biggl[&
   (p+p')^\mu\{F(k^2)+G(k^2)\} \notag\\
   &-\frac12[\gamma^\mu,\gamma^\nu](p'-p)_\nu F(k^2)
-  \biggr]u(p,\sigma).
+  \biggr]u(\mathbf p,\sigma).
   \tag{10.6.19}\label{eq:10.6.19}
 \end{align}
 For zero momenta the matrix elements of the commutators of Dirac matrices are
@@ -341,12 +340,12 @@ given by Eqs.~\eqref{eq:5.4.19} and~\eqref{eq:5.4.20} as
   \qquad
   \bar u(0,\sigma')[\gamma^i,\gamma^0]u(0,\sigma)=0,
 \end{equation*}
-where $\mathbf{J}^{(1/2)}=\frac12\boldsymbol{\sigma}$ is the angular momentum
-matrix for spin $\frac12$. Hence to first order in the small momenta,
+where $\mathbf{J}^{(1/2)}=(1/2)\boldsymbol{\sigma}$ is the angular momentum
+matrix for spin $1/2$. Hence to first order in the small momenta,
 \begin{equation}
-  \bar u(p',\sigma')\Gamma^i(p',p)u(p,\sigma)
+  \bar u(\mathbf p',\sigma')\boldsymbol{\Gamma}(p',p)u(\mathbf p,\sigma)
   \longrightarrow\frac1m
-  [ (\mathbf{p}-\mathbf{p}')\cdot\mathbf{J}^{(1/2)}]_{i\sigma'\sigma}F(0).
+  [(\mathbf{p}-\mathbf{p}')\times\mathbf{J}^{(1/2)}]_{\sigma'\sigma}F(0).
   \tag{10.6.20}\label{eq:10.6.20}
 \end{equation}
 In a very weak time-independent external vector potential $\mathbf{A}(\mathbf{x})$
@@ -354,13 +353,13 @@ the matrix element of the interaction Hamiltonian
 $H'=-\int \dd^3x\,\mathbf{J}(\mathbf{x})\cdot\mathbf{A}(\mathbf{x})$ between
 one-particle states of small momentum is therefore
 \begin{align}
-  \bra{p',\sigma'}H'\ket{p,\sigma}
-  ={}&-\frac{\ii qF(0)}{m(2\pi)^3}\int \dd^3x\,
+  \bra{\mathbf p',\sigma'}H'\ket{\mathbf p,\sigma}
+  ={}&{-}\frac{\ii qF(0)}{m(2\pi)^3}\int \dd^3x\,
   e^{\ii(\mathbf{p}-\mathbf{p}')\cdot\mathbf{x}}
   \mathbf{A}(\mathbf{x})\cdot
-  [ (\mathbf{p}-\mathbf{p}')\cdot\mathbf{J}^{(1/2)}]_{\sigma'\sigma}
+  [(\mathbf{p}-\mathbf{p}')\times\mathbf{J}^{(1/2)}]_{\sigma'\sigma}
   \notag\\
-  ={}&-\frac{qF(0)}{m(2\pi)^3}\int \dd^3x\,
+  ={}&{-}\frac{qF(0)}{m(2\pi)^3}\int \dd^3x\,
   e^{\ii(\mathbf{p}-\mathbf{p}')\cdot\mathbf{x}}
   (\mathbf{J}^{(1/2)})_{\sigma'\sigma}\cdot\mathbf{B}(\mathbf{x}),
   \tag{10.6.21}\label{eq:10.6.21}
@@ -369,7 +368,7 @@ where $\mathbf{B}=\boldsymbol{\nabla}\times\mathbf{A}$ is the magnetic field.
 Hence in the limit of a slowly varying weak magnetic field, the matrix element
 of the interaction Hamiltonian is
 \begin{equation}
-  \bra{p',\sigma'}H'\ket{p,\sigma}
+  \bra{\mathbf p',\sigma'}H'\ket{\mathbf p,\sigma}
   =-\frac{qF(0)}m(\mathbf{J}^{(1/2)})_{\sigma'\sigma}\cdot\mathbf{B}\,
   \delta^3(\mathbf{p}-\mathbf{p}').
   \tag{10.6.22}\label{eq:10.6.22}
@@ -378,7 +377,7 @@ The magnetic moment $\mu$ for an arbitrary particle of general spin $j$ is
 defined by the statement that the matrix element of the interaction of the
 particle with a weak static slowly varying magnetic field is
 \begin{equation}
-  \bra{p',\sigma'}H'\ket{p,\sigma}
+  \bra{\mathbf p',\sigma'}H'\ket{\mathbf p,\sigma}
   =-\frac{\mu}{j}(\mathbf{J}^{(j)})_{\sigma'\sigma}\cdot\mathbf{B}\,
   \delta^3(\mathbf{p}-\mathbf{p}').
   \tag{10.6.23}\label{eq:10.6.23}

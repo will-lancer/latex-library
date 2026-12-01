@@ -70,12 +70,12 @@ vanish because $u(p)$ satisfies the Dirac equation. The term in
 $\Sigma_{\mathcal A}(p',p)$ that is of first order in $\mathcal A^\mu$ may be
 put in the form
 \begin{equation}
-\Sigma_{\mathcal A1}(p',p)=-ie\mathcal A_\mu(p'-p)\Gamma_1^\mu(p',p)
+\Sigma_{\mathcal A1}(p',p)=-\ii e\mathcal A_\mu(p'-p)\Gamma_1^\mu(p',p)
 \tag{14.3.3}\label{eq:14.3.3}
 \end{equation}
 with
 \begin{align}
-\Gamma_1^\mu(p',p)={}&\frac{ie^2}{(2\pi)^4}\int
+\Gamma_1^\mu(p',p)={}&\frac{\ii e^2}{(2\pi)^4}\int
 \frac{\dd^4k}{k^2+\mu^2-\ii\epsilon}
 \left[\frac{-\ii(\sl{p}'-\sl{k})+m_e}
 {(p'-k)^2+m_e^2-\ii\epsilon}\right]\gamma^\mu
@@ -83,14 +83,13 @@ with
 {(p-k)^2+m_e^2-\ii\epsilon}\right]
 \notag\\
 &\quad+(Z_2-1)\gamma^\mu \notag\\
-&-\frac{ie^2\gamma_\nu}{(2\pi)^4[(p-p')^2-\ii\epsilon]}
+&-\frac{\ii e^2\gamma_\nu}{(2\pi)^4[(p-p')^2-\ii\epsilon]}
 \int \dd^4l\,\operatorname{Tr}\left\{
 \left[\frac{-\ii\sl{l}+m_e}{l^2+m_e^2}\right]\gamma^\mu
 \left[\frac{-\ii\sl{l}-\ii\sl{p}'+\ii\sl{p}+m_e}
 {(l+p'-p)^2+m_e^2}\right]\gamma^\nu\right\}
 \notag\\
-&-\frac{Z_3-1}{(p'-p)^2-\ii\epsilon}\notag\\
-&\quad\cdot
+&-\frac{Z_3-1}{(p'-p)^2-\ii\epsilon}
 \left[(p-p')^2\eta_{\mu\nu}-(p'-p)_\mu(p'-p)_\nu\right]\gamma^\nu.
 \tag{14.3.4}\label{eq:14.3.4}
 \end{align}
@@ -104,7 +103,7 @@ have already calculated in Section 11.3. Using Eqs.~\eqref{eq:14.2.26} and
 \eqref{eq:14.2.28} is given by
 \begin{align}
 [\delta E_N]_{\text{high energy}}
-={}&ie\int \dd^3p'\int \dd^3p\,
+={}&\ii e\int \dd^3p'\int \dd^3p\,
 \bigl(\bar u_N(\mathbf p')\Gamma_1^\mu(\mathbf p',E_N,
 \mathbf p,E_N)u_N(\mathbf p)\bigr)
 \mathcal A_\mu(\mathbf p'-\mathbf p).
@@ -130,8 +129,8 @@ for spin $z$-component $\sigma$. Since $u_N(\mathbf p)$ approximately
 satisfies the free-particle Dirac equation, Eq.~\eqref{eq:10.6.15} gives the
 general form of the matrix element of $\Gamma_1^\mu$ as
 \begin{align}
-\bar u_N(\mathbf p')[\gamma^\mu+\Gamma_1^\mu(p',p)]u_N(\mathbf p)
-={}&\bar u_N(\mathbf p')
+\bar u_M(\mathbf p')[\gamma^\mu+\Gamma_1^\mu(p',p)]u_N(\mathbf p)
+={}&\bar u_M(\mathbf p')
 \left[\gamma^\mu F_1(q^2)+\frac{\ii}{2}[\gamma^\mu,\gamma^\nu]q_\nu
 F_2(q^2)\right]u_N(\mathbf p),
 \tag{14.3.8}\label{eq:14.3.8}
@@ -159,8 +158,8 @@ Eqs.~\eqref{eq:14.3.5}, \eqref{eq:14.3.8}, and \eqref{eq:14.3.9} give
 \left[\ln\left(\frac{\mu^2}{m_e^2}\right)+\frac25+\frac34\right]
 \int \dd^3p'\int \dd^3p\,\bar u_N(\mathbf p')
 \notag\\
-&\quad\cdot
-\bigl(-ie\mathcal A^0(\mathbf p'-\mathbf p)\bigr)
+&\quad\times
+\bigl(-\ii e\mathcal A^0(\mathbf p'-\mathbf p)\bigr)
 \gamma^0(\mathbf p'-\mathbf p)^2u_N(\mathbf p).
 \tag{14.3.11}\label{eq:14.3.11}
 \end{align}
@@ -179,18 +178,18 @@ or in position space
 [\delta E_N]_{F_1}=\frac{e^2}{24\pi^2m_e^2}
 \left[\ln\left(\frac{\mu^2}{m_e^2}\right)+\frac25+\frac34\right]
 \int \dd^3x\,f_N^\dagger(\mathbf x)
-[e\nabla^2\mathcal A^0(\mathbf x)]f_N(\mathbf x).
+[e\boldsymbol\nabla^2\mathcal A^0(\mathbf x)]f_N(\mathbf x).
 \tag{14.3.13}\label{eq:14.3.13}
 \end{equation}
 In particular, for the Coulomb potential \eqref{eq:14.1.2}, we have
-$e\nabla^2\mathcal A^0(\mathbf x)=-Ze^2\delta^3(\mathbf x)$, and the label
+$e\boldsymbol\nabla^2\mathcal A^0(\mathbf x)=-Ze^2\delta^3(\mathbf x)$, and the label
 $N$ consists of a principal quantum number $n$ and angular-momentum quantum
 numbers $j,m,\ell$, while \eqref{eq:11.2.41} gives
 $[f_{njm\ell}(0)]_\sigma=2(Z\alpha m_e/n)^{3/2}
 \delta_{\ell,0}\delta_{\sigma,m}/\sqrt{4\pi}$. The energy shift
 \eqref{eq:14.3.11} is then
 \begin{equation}
-[\delta E_{nj\ell}]_{F_1}=-\frac{2Z^4\alpha^5m_e}{3\pi n^3}
+[\delta E_{jn\ell}]_{F_1}=-\frac{2Z^4\alpha^5m_e}{3\pi n^3}
 \left[\ln\left(\frac{\mu^2}{m_e^2}\right)+\frac25+\frac34\right]
 \delta_{\ell,0}.
 \tag{14.3.14}\label{eq:14.3.14}
@@ -220,8 +219,8 @@ therefore of the form
 \end{equation}
 For the $2s$ state of hydrogen, the logarithmic term alone gives
 \[
-\delta E_{2s}=-\frac{\alpha^5m_e}{12\pi}\ln(\alpha^4)
-=5.5\cdot10^{-6}\,\mathrm{eV}=1300\,\mathrm{MHz}\cdot2\pi\hbar.
+\delta E_{2s}\simeq-\frac{\alpha^5m_e}{12\pi}\ln(\alpha^4)
+=5.5\times10^{-6}\,\mathrm{eV}=1300\,\mathrm{MHz}\times2\pi\hbar.
 \]
 As we shall see, the `$O(1)$' terms in Eq.~\eqref{eq:14.3.15} will lower the
 total energy shift by about $25\%$.
@@ -234,12 +233,13 @@ Eq.~\eqref{eq:14.3.5}, we find that this term gives an energy shift
 \begin{align}
 [\delta E_N]_{F_2}={}&-\frac{e^2}{32\pi^2m_e}\int \dd^3p'\int \dd^3p\,
 \bigl(\bar u_N(\mathbf p')[\gamma^\mu,\gamma^\nu]u_N(\mathbf p)\bigr)
-e\mathcal A_\mu(\mathbf p'-\mathbf p)(p'-p)_\nu.
+\notag\\
+&\quad\times e\mathcal A_\mu(\mathbf p'-\mathbf p)(p'-p)_\nu
 \tag{14.3.16}\label{eq:14.3.16}
 \end{align}
 or in position space
 \begin{equation}
-[\delta E_N]_{F_2}=\frac{ie^2}{64\pi^2m_e}\int \dd^3x\,
+[\delta E_N]_{F_2}=\frac{\ii e^2}{64\pi^2m_e}\int \dd^3x\,
 \bigl(\bar u_N(\mathbf x)[\gamma^\mu,\gamma^\nu]u_N(\mathbf x)\bigr)
 e\mathcal F_{\mu\nu}(\mathbf x),
 \tag{14.3.17}\label{eq:14.3.17}
@@ -247,13 +247,13 @@ e\mathcal F_{\mu\nu}(\mathbf x),
 where
 \begin{equation}
 \mathcal F_{\mu\nu}(\mathbf x)
-=\partial_\mu\mathcal A_\nu(\mathbf x)-\partial_\nu\mathcal A_\mu(\mathbf x).
+\equiv\partial_\mu\mathcal A_\nu(\mathbf x)-\partial_\nu\mathcal A_\mu(\mathbf x).
 \tag{14.3.18}\label{eq:14.3.18}
 \end{equation}
-For a pure electrostatic field with $\boldsymbol{\mathcal A}= \mathbf{0}$, this is
+For a pure electrostatic field with $\boldsymbol{\mathcal A}=0$, this is
 \begin{equation}
-[\delta E_N]_{F_2}=-\frac{ie^2}{32\pi^2m_e}\int \dd^3x\,
-\bigl(\bar u_N(\mathbf x)[\gamma^0,\boldsymbol\gamma]u_N(\mathbf x)\bigr)
+[\delta E_N]_{F_2}=-\frac{\ii e^2}{32\pi^2m_e}\int \dd^3x\,
+\bigl(\bar u_N(\mathbf x)[\boldsymbol\gamma,\gamma^0]u_N(\mathbf x)\bigr)
 \cdot\boldsymbol\nabla[e\mathcal A^0(\mathbf x)].
 \tag{14.3.19}\label{eq:14.3.19}
 \end{equation}
@@ -261,23 +261,23 @@ In the non-relativistic limit $Z\alpha\ll1$, we can use the approximate result
 \eqref{eq:14.1.43}, which here reads
 \begin{align}
 \bigl(\bar u_N[\gamma^0,\boldsymbol\gamma]u_N\bigr)
-&\simeq\frac{\ii}{m_e}\left[(\boldsymbol\nabla f_N^\dagger)
-\cdot\boldsymbol\sigma\,\boldsymbol\sigma f_N
-+f_N^\dagger\boldsymbol\sigma\,\boldsymbol\sigma
-\cdot\boldsymbol\nabla f_N\right]\notag\\
+&\simeq\frac{\ii}{m_e}\left[(\boldsymbol\nabla f_N^\dagger
+\cdot\boldsymbol\sigma\,\boldsymbol\sigma f_N)
++(f_N^\dagger\boldsymbol\sigma\,\boldsymbol\sigma
+\cdot\boldsymbol\nabla f_N)\right]\notag\\
 &=\frac{\ii}{m_e}\left[\boldsymbol\nabla(f_N^\dagger f_N)
--\ii(\boldsymbol\nabla f_N^\dagger\mathbin{\cdot}\boldsymbol\sigma)f_N
--if_N^\dagger(\boldsymbol\sigma\mathbin{\cdot}\boldsymbol\nabla f_N)\right].
+-\ii(\boldsymbol\nabla f_N^\dagger\times\boldsymbol\sigma)f_N
+-\ii f_N^\dagger(\boldsymbol\sigma\times\boldsymbol\nabla f_N)\right].
 \tag{14.3.20}\label{eq:14.3.20}
 \end{align}
 Using this in Eq.~\eqref{eq:14.3.8} and integrating by parts, this part of the
 energy shift is
 \begin{align}
 [\delta E_N]_{F_2}=-\frac{e^2}{32\pi^2m_e^2}\int \dd^3x\,
-\Bigl[&-|f_N(\mathbf x)|^2\nabla^2(e\mathcal A^0(\mathbf x))\notag\\
-&+2if_N^\dagger(\mathbf x)\boldsymbol\sigma\cdot
+\Bigl[&-|f_N(\mathbf x)|^2\boldsymbol\nabla^2(e\mathcal A^0(\mathbf x))\notag\\
+&+2\ii f_N^\dagger(\mathbf x)\boldsymbol\sigma\cdot
 \bigl(\boldsymbol\nabla(e\mathcal A^0(\mathbf x))
-\mathbin{\cdot}\boldsymbol\nabla f_N(\mathbf x)\bigr)\Bigr].
+\times\boldsymbol\nabla f_N(\mathbf x)\bigr)\Bigr].
 \tag{14.3.21}\label{eq:14.3.21}
 \end{align}
 Combining Eqs.~\eqref{eq:14.3.12} and \eqref{eq:14.3.21} gives the total
@@ -288,11 +288,11 @@ potential $\mathcal A^0$:
 \frac{e^2}{24\pi^2m_e^2}
 \left[\ln\left(\frac{\mu^2}{m_e^2}\right)+\frac25\right]
 \int \dd^3x\,f_N^\dagger(\mathbf x)
-[e\nabla^2\mathcal A^0(\mathbf x)]f_N(\mathbf x)\notag\\
-&+\frac{ie^2}{16\pi^2m_e^2}\int \dd^3x\,
+[e\boldsymbol\nabla^2\mathcal A^0(\mathbf x)]f_N(\mathbf x)\notag\\
+&+\frac{\ii e^2}{16\pi^2m_e^2}\int \dd^3x\,
 f_N^\dagger(\mathbf x)\boldsymbol\sigma\cdot
-\bigl(\boldsymbol\nabla[e\mathcal A^0(\mathbf x)]
-\mathbin{\cdot}\boldsymbol\nabla f_N(\mathbf x)\bigr).
+\bigl(\boldsymbol\nabla(e\mathcal A^0(\mathbf x))
+\times\boldsymbol\nabla f_N(\mathbf x)\bigr).
 \tag{14.3.22}\label{eq:14.3.22}
 \end{align}
 
@@ -320,15 +320,15 @@ be convenient to return to the configuration space formula
 self-energy function as
 \begin{align}
 [\Sigma_{\mathcal A}^*(x,y)]_{\text{low energy}}
-={}&ie^2\gamma^\mu S_{\mathcal A}(x,y)\gamma_\mu D(x-y;\mu)
+={}&\ii e^2\gamma^\rho S_{\mathcal A}(x,y)\gamma_\rho D(x-y;\mu)
 +\delta m_e(\mu)\delta^4(x-y)\notag\\
-&-\ii(Z_2(\mu)-1)\{\gamma^\mu[\partial_\mu+ie\mathcal A_\mu]+m_e\}
+&-(Z_2(\mu)-1)(\gamma^\mu[\partial_\mu+\ii e\mathcal A_\mu]+m_e)
 \delta^4(x-y),
 \tag{14.3.24}\label{eq:14.3.24}
 \end{align}
 where $D(x-y;\mu)$ is the modified photon propagator
 \begin{equation}
-D(x-y;\mu)=\frac{1}{(2\pi)^4}\int \dd^4k\,e^{-\ii k\cdot(x-y)}
+D(x-y;\mu)=\frac{1}{(2\pi)^4}\int \dd^4k\,e^{\ii k\cdot(x-y)}
 \left[\frac{1}{k^2-\ii\epsilon}-\frac{1}{k^2+\mu^2-\ii\epsilon}\right],
 \tag{14.3.25}\label{eq:14.3.25}
 \end{equation}
@@ -337,13 +337,13 @@ modified propagator. Converting from time to energy variables, the low-energy
 contribution to the function \eqref{eq:14.2.13} is then
 \begin{align}
 [\Sigma_{\mathcal A}^*(\mathbf x,\mathbf y;E)]_{\text{low energy}}
-={}&\frac{ie^2}{(2\pi)^4}\int \dd^4k\,\gamma^\mu
+={}&\frac{\ii e^2}{(2\pi)^4}\int \dd^4k\,\gamma^\rho
+S_{\mathcal A}(\mathbf x,\mathbf y;E-k^0)\gamma_\rho
 \notag\\
-&\quad\cdot S_{\mathcal A}(\mathbf x,\mathbf y;E-k^0)\gamma_\mu
-\left[\frac{1}{k^2-\ii\epsilon}-\frac{1}{k^2+\mu^2-\ii\epsilon}\right]
+&\quad\times\left[\frac{1}{k^2-\ii\epsilon}-\frac{1}{k^2+\mu^2-\ii\epsilon}\right]
 e^{\ii\mathbf k\cdot(\mathbf x-\mathbf y)}\notag\\
 &-(Z_2(\mu)-1)(\boldsymbol\gamma\cdot\boldsymbol\nabla
-+\ii\gamma^0E+ie\gamma^\nu\mathcal A_\nu+m_e)
++\ii\gamma^0E+\ii e\gamma^\nu\mathcal A_\nu+m_e)
 \delta^3(\mathbf x-\mathbf y)\notag\\
 &\quad+\delta m_e(\mu)\delta^3(\mathbf x-\mathbf y).
 \tag{14.3.26}\label{eq:14.3.26}
@@ -355,11 +355,11 @@ Eq.~\eqref{eq:14.2.17} as
 ={}&-\int \dd^3x\int \dd^3y\,\bar u_N(\mathbf x)
 [\Sigma_{\mathcal A}^*(\mathbf x,\mathbf y;E_N)]_{\text{low energy}}
 u_N(\mathbf y)\notag\\
-={}&-\frac{ie^2}{(2\pi)^4}\int \dd^4k\int \dd^3x\int \dd^3y\,
-\bar u_N(\mathbf x)\gamma^\mu
-S_{\mathcal A}(\mathbf x,\mathbf y;E_N-k^0)\gamma_\mu u_N(\mathbf y)
+={}&-\frac{\ii e^2}{(2\pi)^4}\int \dd^4k\int \dd^3x\int \dd^3y\,
+\bar u_N(\mathbf x)\gamma^\rho
+S_{\mathcal A}(\mathbf x,\mathbf y;E_N-k^0)\gamma_\rho u_N(\mathbf y)
 \notag\\
-&\hspace{15mm}\cdot
+&\hspace{15mm}\times
 \left[\frac{1}{k^2-\ii\epsilon}-\frac{1}{k^2+\mu^2-\ii\epsilon}\right]
 e^{\ii\mathbf k\cdot(\mathbf x-\mathbf y)}\notag\\
 &\quad-\delta m_e(\mu)\int \dd^3x\,\bar u_N(\mathbf x)u_N(\mathbf x).
@@ -519,7 +519,7 @@ have already calculated $\delta m_e(\mu)$ to order $\alpha$ in Section 11.4;
 it is
 \begin{equation}
 \delta m_e(\mu)=\frac{2m_e\pi^2e^2}{(2\pi)^4}
-\int_0^1\dd x\,(1+x)\ln\left(
+\int_0^1\dd x\,[1+x]\ln\left(
 \frac{m_e^2x^2+\mu^2(1-x)}{m_e^2x^2}\right).
 \tag{14.3.36}\label{eq:14.3.36}
 \end{equation}
@@ -573,7 +573,7 @@ x)$ for the Dirac equation satisfied by $u_N(\mathbf x)$. On the other hand,
 although the Coulomb force may be neglected in the positron wave functions
 $v_M(\mathbf x)$, the sum over $M$ in the third term receives important
 contributions from relativistic positrons, so we use the approximation
-$v_{\mathbf p,\sigma}(\mathbf x)=(2\pi)^{-3/2}v(\mathbf p,\sigma)
+$v_{\mathbf p,\sigma}(\mathbf x)\simeq(2\pi)^{-3/2}v(\mathbf p,\sigma)
 e^{\ii\mathbf p\cdot\mathbf x}$, where $v(\mathbf p,\sigma)$ is the positron
 spinor introduced in Section 5.5, normalized so that
 $\bar v(\mathbf p,\sigma')v(\mathbf p,\sigma)=\delta_{\sigma'\sigma}$.
@@ -581,7 +581,7 @@ Thus the sums over $M$ in the second and third terms of
 Eq.~\eqref{eq:14.3.35} are approximately given by
 \begin{align*}
 \frac12\left[\sum_M\widetilde\Gamma_{MN}^{i*}(\mathbf k)
-\widetilde\Gamma_{MN}^{j}(\mathbf k)+(\ii\leftrightarrow j)\right]
+\widetilde\Gamma_{MN}^{j}(\mathbf k)+(i\leftrightarrow j)\right]
 &\simeq\delta_{ij}\left(\frac{\sqrt{\mathbf k^2+m_e^2}+m_e}
 {2\sqrt{\mathbf k^2+m_e^2}}\right),\\
 \sum_M|\widetilde\Gamma_{MN}^0(\mathbf k)|^2
@@ -590,20 +590,23 @@ Eq.~\eqref{eq:14.3.35} are approximately given by
 \end{align*}
 To leading order in $\mu/m_e$, the second and third terms in
 Eq.~\eqref{eq:14.3.35} are then, respectively,
-\begin{align*}
--\frac{e^2}{4m_e(2\pi)^3}\int \dd^3k
+\[
+\frac{e^2}{4m_e(2\pi)^3}\int \dd^3k
 \left[\frac{2}{k}-\frac{3-k^2/(k^2+\mu^2)}{\sqrt{k^2+\mu^2}}\right]
 \left(\frac{\sqrt{k^2+m_e^2}+m_e}{2\sqrt{k^2+m_e^2}}\right)
-&\simeq\frac{\alpha\mu^2}{4\pi m_e},\\
--\frac{e^2}{2(2\pi)^3}\int \dd^3k
+\simeq\frac{\alpha\mu^2}{4\pi m_e}
+\]
+and
+\[
+-\frac{e^2}{(2\pi)^3}\int \dd^3k
 \left(\frac1{k^2}-\frac1{k^2+\mu^2}\right)
 \left(\frac{\sqrt{k^2+m_e^2}-m_e}{2\sqrt{k^2+m_e^2}}\right)
-&\simeq-\frac{\alpha\mu^2}{\pi m_e}.
-\end{align*}
+\simeq-\frac{\alpha\mu^2}{\pi m_e}.
+\]
 (Eq.~\eqref{eq:14.3.32} rules out the possibility that a relativistic
 correction to the latter expression might not be suppressed by the factor
 $k^2/m_e^2$ that appears in this expression for $|\mathbf k|^2\ll m_e^2$.)
-These two terms are cancelled by the term $+3\mu^2/4\pi m_e$ in
+These two terms are cancelled by the term $+3\alpha\mu^2/4\pi m_e$ in
 $-\delta m_e(\mu)\int \dd^3x\,\bar u_N(\mathbf x)u_N(\mathbf x)$. Finally, we
 note that relativistic corrections to the above estimates for the sums over
 positron states would involve additional factors of $v^2/c^2\simeq(Z\alpha)^2$,
@@ -643,7 +646,7 @@ Schrödinger equation, we then have
 so to this order
 \begin{align*}
 &-\frac{e^2}{2(2\pi)^3}\int \dd^3k\sum_M\\
-&\qquad\cdot\Biggl[
+&\qquad\times\Biggl[
 \frac{|\boldsymbol\Gamma_{MN}(\mathbf k)|^2
 -|\mathbf k\cdot\boldsymbol\Gamma_{MN}(\mathbf k)|^2/\mathbf k^2}
 {\mathbf k^2}
@@ -718,7 +721,7 @@ We need to make a connection between the sum in Eq.~\eqref{eq:14.3.45} and
 the matrix element in the high-energy term \eqref{eq:14.3.22}. For this
 purpose, let's first see what value the sum in Eq.~\eqref{eq:14.3.45} would
 have if we could ignore the logarithm. We note that
-$(E_M-E_N)v_{NM}=[v,H]_{NM}$, so
+$(E_M-E_N)\mathbf v_{NM}=[\mathbf v,H]_{NM}$, so
 \begin{align*}
 \sum_M(E_M-E_N)|\mathbf v_{MN}|^2
 &=\frac12\sum_M\left([v^i,H]_{NM}v^i_{MN}
@@ -730,7 +733,7 @@ with the momentum operator $\mathbf p$ is the potential term
 $-e\mathcal A^0(\mathbf x)$, so this gives
 \begin{equation}
 \sum_M(E_M-E_N)|\mathbf v_{MN}|^2
-=-\frac{e}{2m_e^2}\bigl(\nabla^2\mathcal A^0(\mathbf x)\bigr)_{NN}.
+=-\frac{e}{2m_e^2}\bigl(\boldsymbol\nabla^2\mathcal A^0(\mathbf x)\bigr)_{NN}.
 \tag{14.3.46}\label{eq:14.3.46}
 \end{equation}
 Inspection of Eqs.~\eqref{eq:14.3.45} and \eqref{eq:14.3.22} now shows that
@@ -744,7 +747,7 @@ term proportional to $\ln\mu$ in the low-energy term:
 \notag\\
 &-\frac{e^2}{16\pi^2m_e^2}
 \bigl(\boldsymbol\sigma\cdot
-(\boldsymbol\nabla(e\mathcal A^0(\mathbf x))\mathbin{\cdot}\mathbf p)
+\boldsymbol\nabla(e\mathcal A^0(\mathbf x))\times\mathbf p
 \bigr)_{NN}.
 \tag{14.3.47}\label{eq:14.3.47}
 \end{align}
@@ -752,7 +755,7 @@ So far, this has been for a general electrostatic field
 $\mathcal A^0(\mathbf x)$. Let us now specialize to a pure Coulomb field,
 with
 \begin{equation}
-\mathcal A^0(\mathbf x)=Ze/|\mathbf x|.
+\mathcal A^0(\mathbf x)=Ze/4\pi|\mathbf x|.
 \tag{14.3.48}\label{eq:14.3.48}
 \end{equation}
 In this case, Eq.~\eqref{eq:14.3.46} reads
@@ -766,9 +769,9 @@ This is non-vanishing only for $\ell=0$. Also, the matrix element in the last
 term in Eq.~\eqref{eq:14.3.47} has the value
 \begin{equation}
 \bigl(\boldsymbol\sigma\cdot
-(\boldsymbol\nabla(e\mathcal A^0(\mathbf x))\mathbin{\cdot}\mathbf p)
+\boldsymbol\nabla(e\mathcal A^0(\mathbf x))\times\mathbf p
 \bigr)_{NN}
-=-Ze^2\left(\frac{1}{r^3}\boldsymbol\sigma\cdot\mathbf L\right)_{NN},
+=-\frac{Ze^2}{4\pi}\left(\frac{1}{r^3}\boldsymbol\sigma\cdot\mathbf L\right)_{NN},
 \tag{14.3.50}\label{eq:14.3.50}
 \end{equation}
 which is non-vanishing only for $\ell\ne0$. It is therefore useful at this
@@ -779,7 +782,7 @@ $\ell\ne0$.
 It is convenient here to define a mean excitation energy $\Delta E_N$:
 \begin{align}
 \sum_M|\mathbf v_{MN}|^2(E_M-E_N)\ln|E_N-E_M|
-={}&\ln\Delta E_N\sum_M|\mathbf v_{MN}|^2(E_M-E_N)\notag\\
+\equiv{}&\ln\Delta E_N\sum_M|\mathbf v_{MN}|^2(E_M-E_N)\notag\\
 ={}&\frac{Ze^2}{2m_e^2}\ln\Delta E_N
 \bigl(f_N^\dagger(0)f_N(0)\bigr).
 \tag{14.3.51}\label{eq:14.3.51}
@@ -807,7 +810,7 @@ vanishes, so the definition \eqref{eq:14.3.51} is inappropriate. Instead, it
 is conventional here to define a mean excitation energy $\Delta E_N$ by
 \begin{equation}
 \sum_M(E_M-E_N)|\mathbf v_{MN}|^2\ln|E_N-E_M|
-=\frac{2(Z\alpha)^4m_e}{n^3}\ln\left(
+\equiv\frac{2(Z\alpha)^4m_e}{n^3}\ln\left(
 \frac{2\Delta E_N}{Z^2\alpha^2m_e}\right).
 \tag{14.3.54}\label{eq:14.3.54}
 \end{equation}
@@ -824,10 +827,10 @@ $1/r^3$ has the expectation value
 \end{equation}
 Putting this all together in Eq.~\eqref{eq:14.3.47}, we have for $\ell\ne0$:
 \begin{align}
-[\delta E]_{nj\ell}={}&-\frac{4\alpha(Z\alpha)^4m_e}{3\pi n^3}
-\ln\left(\frac{2\Delta E_{nj\ell}}{Z^2\alpha^2m_e}\right)\notag\\
+[\delta E]_{jn\ell}={}&-\frac{4\alpha(Z\alpha)^4m_e}{3\pi n^3}
+\ln\left(\frac{2\Delta E_{jn\ell}}{Z^2\alpha^2m_e}\right)\notag\\
 &+\frac{\alpha(Z\alpha)^4m_e}{2\pi n^3}
-\left[\frac{j(j+1)-\ell(\ell+1)-\tfrac34}
+\left[\frac{j(j+1)-\ell(\ell+1)-\frac34}
 {\ell(\ell+1)(2\ell+1)}\right].
 \tag{14.3.56}\label{eq:14.3.56}
 \end{align}
@@ -850,16 +853,16 @@ Eq.~\eqref{eq:14.3.53} then gives
 [\delta E]_{1s}
 &=\frac{4\alpha^5m_e}{3\pi}
 \left[\ln\left(\frac{m_e}{2\Delta E_{1s}}\right)+\frac{19}{30}\right]
-=3.3612\cdot10^{-5}\,\mathrm{eV}\notag\\
-&=2\pi\hbar\cdot8127.4\,\mathrm{MHz},
+=3.3612\times10^{-5}\,\mathrm{eV}\notag\\
+&=2\pi\hbar\times8127.4\,\mathrm{MHz},
 \tag{14.3.57}\label{eq:14.3.57}
 \end{align}
 \begin{align}
 [\delta E]_{2s}
 &=\frac{\alpha^5m_e}{6\pi}
 \left[\ln\left(\frac{m_e}{2\Delta E_{2s}}\right)+\frac{19}{30}\right]
-=4.2982\cdot10^{-5}\,\mathrm{eV}\notag\\
-&=2\pi\hbar\cdot1039.31\,\mathrm{MHz},
+=4.2982\times10^{-5}\,\mathrm{eV}\notag\\
+&=2\pi\hbar\times1039.31\,\mathrm{MHz},
 \tag{14.3.58}\label{eq:14.3.58}
 \end{align}
 while Eq.~\eqref{eq:14.3.56} gives
@@ -867,8 +870,8 @@ while Eq.~\eqref{eq:14.3.56} gives
 [\delta E]_{2p_{1/2}}
 &=\frac{\alpha^5m_e}{6\pi}
 \left[\ln\left(\frac{\alpha^2m_e}{2\Delta E_{2p}}\right)-\frac18\right]
-=-5.3267\cdot10^{-8}\,\mathrm{eV}\notag\\
-&=2\pi\hbar\cdot(-12.88)\,\mathrm{MHz}.
+=-5.3267\times10^{-8}\,\mathrm{eV}\notag\\
+&=2\pi\hbar\times(-12.88)\,\mathrm{MHz}.
 \tag{14.3.59}\label{eq:14.3.59}
 \end{align}
 The classic Lamb shift is the energy difference between the $2s$ and
@@ -876,8 +879,8 @@ $2p_{1/2}$ states of the hydrogen atom, states that would be degenerate in the
 absence of radiative corrections. Our calculation has given
 \[
 [\delta E]_{2s}-[\delta E]_{2p_{1/2}}
-=4.35152\cdot10^{-5}\,\mathrm{eV}
-=2\pi\hbar\cdot1052.19\,\mathrm{MHz}.
+=4.35152\times10^{-5}\,\mathrm{eV}
+=2\pi\hbar\times1052.19\,\mathrm{MHz}.
 \]
 This is numerically close (though analytically not identical) to the old
 result of Kroll and Lamb~\hyperlink{ref:14.6}{[6]} and French and
@@ -891,7 +894,7 @@ effective infrared cutoff $\Delta E_{2s}=16.64\,\mathrm{Ry}$ is considerably
 larger than we had guessed. On the other hand, as described in Section 1.3, in
 1947 Hans Bethe~\hyperlink{ref:14.8}{[8]} was able to make a rather good
 estimate of the Lamb shift, $1040\,\mathrm{MHz}$, by considering only the
-low-energy contribution to the $2s$ energy shift, with an ultraviolet cutoff
+\emph{low-energy} contribution to the $2s$ energy shift, with an \emph{ultraviolet} cutoff
 guessed to be $m_e$. (Bethe made the first estimate of the excitation energy,
 $\Delta E_{2s}\simeq17.8\,\mathrm{Ry}$.)
 
@@ -899,8 +902,8 @@ The calculation of the Lamb shift described here has been improved by the
 inclusion of higher-order radiative corrections and nuclear size and recoil
 effects. At present the greatest uncertainty is due to a doubt about the
 correct value of the rms charge radius $r_p$ of the proton. For
-$r_p=0.862\cdot10^{-13}\,\mathrm{cm}$ or
-$r_p=0.805\cdot10^{-13}\,\mathrm{cm}$, one
+$r_p=0.862\times10^{-13}\,\mathrm{cm}$ or
+$r_p=0.805\times10^{-13}\,\mathrm{cm}$, one
 calculation~\hyperlink{ref:14.9}{[9]} gives a Lamb shift of either
 $1057.87\,\mathrm{MHz}$ or $1057.85\,\mathrm{MHz}$, while
 another~\hyperlink{ref:14.10}{[10]} gives either $1057.883\,\mathrm{MHz}$ or
@@ -919,12 +922,12 @@ are much narrower than the $2p$ state, so these frequency differences can be
 measured more accurately than the classic Lamb shift. For a brief while it
 seemed that there was a discrepancy here between theory and experiment.
 Calculations~[\hyperlink{ref:14.12}{12},\hyperlink{ref:14.13}{13}] showed
-that for a proton radius $r_p=0.862(11)\cdot10^{-13}\,\mathrm{cm}$ or
-$0.805(11)\cdot10^{-13}\,\mathrm{cm}$, the inclusion of proton size and other
+that for a proton radius $r_p=0.862(11)\times10^{-13}\,\mathrm{cm}$ or
+$0.805(11)\times10^{-13}\,\mathrm{cm}$, the inclusion of proton size and other
 corrections increases the theoretical $1s$ energy shift from the above result
 of $8127.4\,\mathrm{MHz}$ to $8173.12(6)\,\mathrm{MHz}$ or
 $8172.94(9)\,\mathrm{MHz}$, respectively. This result for a proton radius
-$r_p=0.862(11)\cdot10^{-13}\,\mathrm{cm}$, which is believed to be more
+$r_p=0.862(11)\times10^{-13}\,\mathrm{cm}$, which is believed to be more
 reliable, was not quite in agreement with the measured
 value~\hyperlink{ref:14.13}{[13]} of $8172.86(5)\,\mathrm{MHz}$. But a later
 calculation~\hyperlink{ref:14.14}{[14]} that adopts this proton radius and

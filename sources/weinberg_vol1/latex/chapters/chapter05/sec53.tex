@@ -23,7 +23,7 @@ In the four-vector representation of the Lorentz group, the rows and columns
 of the representation matrices $D(\Lambda)$ are labelled with four-component
 indices $\mu,\nu$, etc., with
 \begin{equation}
-  D(\Lambda)^\mu{}_{\nu}=\Lambda^\mu{}_{\nu}.
+  D(\Lambda)^\mu{}_{\nu}\equiv\Lambda^\mu{}_{\nu}.
   \tag{5.3.1}\label{eq:5.3.1}
 \end{equation}
 The annihilation and creation parts of the vector field are written:
@@ -54,14 +54,14 @@ for zero momentum by Eqs.~\eqref{eq:5.1.21} and \eqref{eq:5.1.22}, which here re
 $\mu,\nu$, etc.) Also, the coefficient functions at zero momentum are subject
 to the conditions \eqref{eq:5.1.25} and \eqref{eq:5.1.26}:
 \begin{equation}
-  \sum_{\bar\sigma}u^\mu(0,\bar\sigma)J^{(j)}_{\bar\sigma\sigma}
-  =\mathcal{J}^\mu{}_{\nu}u^\nu(0,\sigma)
+  \sum_{\bar\sigma}u^\mu(0,\bar\sigma)\mathbf{J}^{(j)}_{\bar\sigma\sigma}
+  =\boldsymbol{\mathcal{J}}^\mu{}_{\nu}u^\nu(0,\sigma)
   \tag{5.3.6}\label{eq:5.3.6}
 \end{equation}
 and
 \begin{equation}
-  -\sum_{\bar\sigma}v^\mu(0,\bar\sigma)J^{(j)*}_{\bar\sigma\sigma}
-  =\mathcal{J}^\mu{}_{\nu}v^\nu(0,\sigma).
+  -\sum_{\bar\sigma}v^\mu(0,\bar\sigma)\mathbf{J}^{(j)*}_{\bar\sigma\sigma}
+  =\boldsymbol{\mathcal{J}}^\mu{}_{\nu}v^\nu(0,\sigma).
   \tag{5.3.7}\label{eq:5.3.7}
 \end{equation}
 The rotation generators $\boldsymbol{\mathcal{J}}^\mu{}_{\nu}$ in the
@@ -243,7 +243,7 @@ for $x-y$ space-like it does not vanish and is \textit{even} in $x-y$. We can
 therefore repeat the reasoning of the previous section in seeking to construct
 a causal field; we form a linear combination of annihilation and creation fields
 \[
-  v^\mu(x)=\kappa\phi^{(+)\mu}(x)+\lambda\phi^{(-)\mu}(x)
+  v^\mu(x)\equiv\kappa\phi^{(+)\mu}(x)+\lambda\phi^{(-)\mu}(x)
 \]
 for which, for $x-y$ spacelike,
 \[
@@ -333,7 +333,7 @@ gauge.
 However, we cannot obtain electrodynamics from just any theory of massive
 spin one particles by letting the mass go to zero. The trouble can be seen by
 considering the rate of production of a spin one particle by an interaction
-density $\mathcal{H}_I=J_\mu v^{\mu\dagger}$, where $J_\mu$ is an arbitrary
+density $\mathcal{H}_I=J_\mu v^\mu$, where $J_\mu$ is an arbitrary
 four-vector current. Squaring the matrix element and summing over the spin
 $z$-components of the spin one particle gives a rate proportional to
 \[

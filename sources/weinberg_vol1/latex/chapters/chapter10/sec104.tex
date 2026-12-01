@@ -2,7 +2,6 @@
 % Source: Weinberg QFT Vol. I, physical PDF pages 465--470 (printed pages 442--447).
 % Figures: Figure 10.5, with caption transcribed and labeled.
 % Uncertainties: none.
-
 \begin{equation}
 \mathcal L_1=-(Z_2-1)[\overline\Psi[\sl{\partial}+m]\Psi]
 +Z_2\delta m\overline\Psi\Psi
@@ -15,7 +14,7 @@ four-momentum, that cannot be disconnected by cutting through any single
 internal fermion line, and with external line propagator factors
 $-\ii(2\pi)^{-4}$ and $[\ii\sl{k}+m-\ii\epsilon]^{-1}$ omitted. (Lorentz invariance
 is being used to justify writing $\Sigma^*$ as an ordinary function of the
-Lorentz scalar matrix $\sl{k}=k_\mu\gamma^\mu$.) Then the complete fermion
+Lorentz scalar matrix $\sl{k}\equiv k_\mu\gamma^\mu$.) Then the complete fermion
 propagator is
 \begin{equation}
 \begin{split}
@@ -199,7 +198,7 @@ $A_{\mathrm B}^\mu$ and `bare charges' $q_{\mathrm B\ell}$ that appear in the
 Lagrangian when we write it in its simplest form
 \begin{equation}
 \begin{split}
-\mathcal L={}&-\frac14(\partial_\mu A_{{\mathrm B}\nu}
+\mathcal L={}&{-}\frac14(\partial_\mu A_{{\mathrm B}\nu}
 -\partial_\nu A_{{\mathrm B}\mu})
 (\partial^\mu A_{\mathrm B}^{\nu}-\partial^\nu A_{\mathrm B}^{\mu})
 \\
@@ -233,7 +232,7 @@ much weaker. It is only necessary to assume that for some reason the charges
 $q_{\mathrm B\ell}$ in the Lagrangian are equal and opposite for the electron
 and for those particles (two $u$ quarks and one $d$ quark) that make up the
 proton; the effect of higher-order corrections then appears solely in the
-common factor $Z_3^{-1/2}$.
+\emph{common} factor $Z_3^{-1/2}$.
 
 In order for charge renormalization to arise only from radiative corrections
 to the photon propagator, there must be cancellations among the great variety
@@ -246,11 +245,7 @@ For instance, consider the Greens function for an electric current $J^\mu(x)$
 together with a Heisenberg-picture Dirac field $\Psi_n(y)$ of charge $q$ and
 its covariant adjoint $\overline\Psi_m(z)$. We define the electromagnetic
 vertex function $\Gamma^\mu$
-
-\input{figures/chapter10/fig105.tex}
-
 of the charged particle by
-
 \begin{equation}
 \begin{split}
 &\int \dd^4x\,\dd^4y\,\dd^4z\,e^{-\ii p\cdot x}e^{-\ii k\cdot y}e^{+\ii\ell\cdot z}
@@ -279,12 +274,14 @@ the bare photon external line propagator stripped away. To make the
 normalization of $S'$ and $\Gamma^\mu$ perfectly clear, we mention that in the
 limit of no interactions, these functions take the values
 \[
-S'(k)\to[\ii\gamma_\nu k^\nu+m-\ii\epsilon]^{-1},
+S'(k)\to[\ii\gamma_\lambda k^\lambda+m-\ii\epsilon]^{-1},
 \qquad
 \Gamma^\mu(k,\ell)\to\gamma^\mu.
 \]
 The one-loop diagrams that provide corrections to these limiting values are
 shown in Figure~\ref{fig:10.5}.
+
+\input{figures/chapter10/fig105.tex}
 
 We can derive a relation between $\Gamma^\mu$ and $S'$ by use of the identity
 \begin{equation}
@@ -295,7 +292,7 @@ T\{\partial_\mu J^\mu(x)\Psi_n(y)\overline\Psi_m(z)\}
 \\
 &+\delta(x^0-y^0)T\{[J^0(x),\Psi_n(y)]\overline\Psi_m(z)\}
 \\
-&+\delta(x^0-z^0)T\{\Psi_n(y)[J^0(x),\overline\Psi_m(z)]\}.
+&+\delta(x^0-z^0)T\{\Psi_n(y)[J^0(x),\overline\Psi_m(z)]\},
 \end{split}
 \tag{10.4.21}\label{eq:10.4.21}
 \end{equation}
@@ -319,7 +316,7 @@ Eq.~\eqref{eq:10.4.21} then reads
 \begin{split}
 \frac{\partial}{\partial x^\mu}
 T\{J^\mu(x)\Psi_n(y)\overline\Psi_m(z)\}={}&
--q\delta^4(x-y)T\{\Psi_n(y)\overline\Psi_m(z)\}
+{-}q\delta^4(x-y)T\{\Psi_n(y)\overline\Psi_m(z)\}
 \\
 &+q\delta^4(x-z)T\{\Psi_n(y)\overline\Psi_m(z)\}.
 \end{split}
@@ -345,13 +342,13 @@ $k$. In this limit, Eq.~\eqref{eq:10.4.25} gives
 \Gamma^\mu(k,k)=-\ii\frac{\partial}{\partial k_\mu}S'^{-1}(k).
 \tag{10.4.26}\label{eq:10.4.26}
 \end{equation}
-The fermion propagator is related to the self-energy insertion $\Sigma^*(k)$
+The fermion propagator is related to the self-energy insertion $\Sigma^*(\sl{k})$
 by Eq.~\eqref{eq:10.3.28}
 \[
-S'^{-1}(k)=\ii\sl{k}+m-\Sigma^*(k),
+S'^{-1}(k)=\ii\sl{k}+m-\Sigma^*(\sl{k}),
 \]
 so Eq.~\eqref{eq:10.4.26} may be written
 \begin{equation}
-\Gamma^\mu(k,k)=\gamma^\mu+\ii\frac{\partial}{\partial k_\mu}\Sigma^*(k).
+\Gamma^\mu(k,k)=\gamma^\mu+\ii\frac{\partial}{\partial k_\mu}\Sigma^*(\sl{k}).
 \tag{10.4.27}\label{eq:10.4.27}
 \end{equation}

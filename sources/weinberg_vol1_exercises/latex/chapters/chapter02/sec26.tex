@@ -77,30 +77,30 @@ Using \eqref{eq:2.4.3}, and equating coefficients of $\omega_{\rho\sigma}$ and
 $\epsilon_\rho$ in Eqs.~\eqref{eq:2.6.1} and \eqref{eq:2.6.2}, we obtain the $P$ and $T$
 transformation properties of the Poincar\'e generators
 \begin{align}
-P iJ^{\rho\sigma}P^{-1}
+P\ii J^{\rho\sigma}P^{-1}
   &=\ii\mathcal{P}_\mu{}^\rho\mathcal{P}_\nu{}^\sigma J^{\mu\nu},
   \tag{2.6.3}\label{eq:2.6.3}\\
-P iP^\rho P^{-1}
+P\ii P^\rho P^{-1}
   &=\ii\mathcal{P}_\mu{}^\rho P^\mu,
   \tag{2.6.4}\label{eq:2.6.4}\\
-T iJ^{\rho\sigma}T^{-1}
+T\ii J^{\rho\sigma}T^{-1}
   &=\ii\mathcal{T}_\mu{}^\rho\mathcal{T}_\nu{}^\sigma J^{\mu\nu},
   \tag{2.6.5}\label{eq:2.6.5}\\
-T iP^\rho T^{-1}
+T\ii P^\rho T^{-1}
   &=\ii\mathcal{T}_\mu{}^\rho P^\mu.
   \tag{2.6.6}\label{eq:2.6.6}
 \end{align}
 This is much like Eqs.~\eqref{eq:2.4.8} and \eqref{eq:2.4.9}, except that we have not cancelled
-factors of $i$ on both sides of these equations, because at this point we have
+factors of $\ii$ on both sides of these equations, because at this point we have
 not yet decided whether $P$ and $T$ are linear and unitary or antilinear and
 antiunitary.
 
 The decision is an easy one. Setting $\rho=0$ in Eq.~\eqref{eq:2.6.4} gives
 \[
-P iH P^{-1}=\ii H,
+P\ii H P^{-1}=\ii H,
 \]
 where $H\equiv P^0$ is the energy operator. If $P$ were antiunitary and
-antilinear then it would anticommute with $i$, so $PHP^{-1}=-H$. But then for
+antilinear then it would anticommute with $\ii$, so $PHP^{-1}=-H$. But then for
 any state $\ket{\Psi}$ of energy $E>0$, there would have to be another state
 $P^{-1}\ket{\Psi}$ of energy $-E<0$. There are no states of negative energy
 (energy less than that of the vacuum), so we are forced to choose the other
@@ -109,10 +109,10 @@ anticommutes with $H$}.
 
 On the other hand, setting $\rho=0$ in Eq.~\eqref{eq:2.6.6} yields
 \[
-T iH T^{-1}=-\ii H.
+T\ii H T^{-1}=-\ii H.
 \]
 If we supposed that $T$ is linear and unitary then we could simply cancel the
-$i$s, and find $THT^{-1}=-H$, with the again disastrous conclusion that for
+$\ii$s, and find $THT^{-1}=-H$, with the again disastrous conclusion that for
 any state $\ket{\Psi}$ of energy $E$ there is another state
 $T^{-1}\ket{\Psi}$ of energy $-E$. To avoid this, we are forced here to
 conclude that $T$ \emph{is antilinear and antiunitary}.
@@ -143,14 +143,14 @@ reverses $\mathbf{J}$, because after time-reversal an observer will see all
 bodies spinning in the opposite direction. Note by the way that Eq.~\eqref{eq:2.6.10}
 is consistent with the angular-momentum commutation relations
 $\mathbf{J}\times\mathbf{J}=\ii\mathbf{J}$, because $T$ reverses not only
-$\mathbf{J}$, but also $i$. The reader can easily check that Eqs.
+$\mathbf{J}$, but also $\ii$. The reader can easily check that Eqs.
 \eqref{eq:2.6.7}--\eqref{eq:2.6.13} are consistent with all the commutation relations
 \eqref{eq:2.4.18}--\eqref{eq:2.4.24}.
 
 Let us now consider what $P$ and $T$ do to one-particle states:
 
 \medskip
-\noindent\textbf{$P:M>0$}
+\noindent\textbf{\boldmath$P:M>0$}
 
 The one-particle states $\ket{k,\sigma}$ are defined as eigenvectors of
 $\mathbf{P}$, $H$, and $J_3$ with eigenvalues $0$, $M$, and $\sigma$,
@@ -164,7 +164,7 @@ with a phase factor ($|\eta_\sigma|=1$) that may or may not depend on the spin
 $\sigma$. To see that $\eta_\sigma$ is $\sigma$-independent, we note from
 \eqref{eq:2.5.8}, \eqref{eq:2.5.20}, and \eqref{eq:2.5.21} that
 \begin{equation}
-(J_1\mathbin{\pm}iJ_2)\ket{k,\sigma}
+(J_1\mathbin{\pm}\ii J_2)\ket{k,\sigma}
 =\sqrt{(j\mp\sigma)(j\pm\sigma+1)}\ket{k,\sigma\mathbin{\pm}1},
 \tag{2.6.14}\label{eq:2.6.14}
 \end{equation}
@@ -203,7 +203,7 @@ P\ket{p,\sigma}=\eta\ket{\mathcal{P}p,\sigma}.
 \end{equation}
 
 \medskip
-\noindent\textbf{$T:M>0$}
+\noindent\textbf{\boldmath$T:M>0$}
 
 From Eqs.~\eqref{eq:2.6.10}, \eqref{eq:2.6.12}, and \eqref{eq:2.6.13}, we see that the effect of $T$ on
 the zero-momentum one-particle state $\ket{k,\sigma}$ is to yield a state with
@@ -220,9 +220,9 @@ T\ket{k,\sigma}=\zeta_\sigma\ket{k,-\sigma},
 \]
 where $\zeta_\sigma$ is a phase factor. Applying the operator $T$ to
 \eqref{eq:2.6.14}, and recalling that $T$ anticommutes with $\mathbf{J}$ \emph{and}
-$i$, we find
+$\ii$, we find
 \[
-(-J_1\mathbin{\pm}iJ_2)\zeta_\sigma\ket{k,-\sigma}
+(-J_1\mathbin{\pm}\ii J_2)\zeta_\sigma\ket{k,-\sigma}
 =\sqrt{(j\mp\sigma)(j\pm\sigma+1)}\,
  \zeta_{\sigma\pm1}\ket{k,-\sigma\mp1}.
 \]
@@ -274,7 +274,7 @@ T\ket{p,\sigma}
 \end{equation}
 
 \medskip
-\noindent\textbf{$P:M=0$}
+\noindent\textbf{\boldmath$P:M=0$}
 
 Acting on a state $\ket{k,\sigma}$ that is defined as an eigenvector of
 $P^\mu$ with eigenvalue $k^\mu=(\kappa,0,0,\kappa)$ and an eigenvector of
@@ -330,7 +330,7 @@ $0$ to $2\pi$. Then
 \begin{aligned}
 U^{-1}(R(-\hat{\mathbf{p}}))U(R(\hat{\mathbf{p}})R_2)
 &=\exp\bigl(-\ii(\pi-\theta)J_2\bigr)\\
-&\quad\cdot\exp\bigl(-\ii(\phi\pm\pi)J_3\bigr)
+&\quad\times\exp\bigl(-\ii(\phi\pm\pi)J_3\bigr)
 \exp(\ii\phi J_3)\exp(\ii\theta J_2)\exp(-\ii\pi J_2)\\
 &=\exp\bigl(-\ii(\pi-\theta)J_2\bigr)
 \exp(\mp \ii\pi J_3)
@@ -361,7 +361,7 @@ Because the rotation group is not simply connected, some discontinuity of
 this sort is unavoidable.
 
 \medskip
-\noindent\textbf{$T:M=0$}
+\noindent\textbf{\boldmath$T:M=0$}
 
 Acting on the state $\ket{k,\sigma}$, which has values
 $k^\mu=(\kappa,0,0,\kappa)$ and $\sigma$ for $P^\mu$ and $J_3$, the

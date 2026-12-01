@@ -6,7 +6,6 @@
 % 12.2--12.3, and five ordinary footnotes.
 % Uncertainty: none. The assignment's nominal p. 538 endpoint was corrected
 % against the scan: section 12.2 continues through most of physical p. 539.
-
 the amplitude corresponding to any graph is that power-counting should
 give $D<0$ not only for the complete multiple integral for the whole
 amplitude, but also for any subintegration defined by holding any one
@@ -27,7 +26,7 @@ superficial degree of divergence, $D\geq0$. The part of the momentum space
 integral where all internal momenta go to infinity together will then
 diverge, like $\int^\infty k^{D-1}\,\dd k$. If we differentiate $D+1$ times
 with respect to any external momentum, we lower the net number of momentum
-factors in the integrand by $D+1$,
+factors in the integrand by $D+1$,%
 \footnote{For instance, if an internal scalar field line carries a momentum
 $k+p$, where $p$ is a linear combination of external four-momenta and $k$ is
 a four-momentum variable of integration, then the derivative of the
@@ -46,11 +45,11 @@ plus a finite remainder.
 To see how this works without irrelevant complications, consider the
 logarithmically divergent one-dimensional integral
 \[
-  \mathcal{J}(q)=\int_0^\infty\frac{\dd k}{k+q}
+  \mathcal{J}(q)\equiv\int_0^\infty\frac{\dd k}{k+q}
 \]
 with $D=1-1=0$. Differentiating once gives
 \[
-  \mathcal{J}'(q)=-\int_0^\infty\frac{\dd k}{(k+q)^2}=-\frac1q,
+  \mathcal{J}'(q)\equiv-\int_0^\infty\frac{\dd k}{(k+q)^2}=-\frac1q,
 \]
 so
 \[
@@ -119,7 +118,7 @@ renormalizability requirement} $\Delta_i\geq0$, or in other words,
 
 In order for all infinities to cancel in a renormalizable theory, it is
 usually necessary that \emph{all} renormalizable interactions that are
-allowed by symmetries must actually appear in the Lagrangian.
+allowed by symmetries must actually appear in the Lagrangian.%
 \footnote{In addition, interactions and mass terms that are not allowed by
 global symmetries may appear in the Lagrangian, as long as they are
 superrenormalizable, that is, with $\Delta_i>0$. This is because the presence
@@ -140,38 +139,38 @@ simplest version of quantum electrodynamics. Equation~\eqref{eq:12.1.11} shows t
 the only graphs or subgraphs that could possibly yield divergent integrals
 are the following:
 
-\par\noindent\textbf{$E_e=2$, $E_\gamma=1$}\par
-This is the electron--photon vertex $\Gamma_\mu^{*(\ell)}(p',p)$. (The
+\par\medskip\noindent\textbf{\boldmath $E_e=2$, $E_\gamma=1$}\par\smallskip\noindent
+This is the electron--photon vertex $\Gamma_\mu^{(\ell)}(p',p)$. (The
 superscript $\ell$ indicates that this includes only contributions from
 graphs with loops.) It has $D=0$, so its divergent part is
 momentum-independent. Lorentz invariance then only allows this divergent
 constant to be proportional to $\gamma_\mu$, so
 \begin{equation}
-  \Gamma_\mu^{*(\ell)}=L\gamma_\mu+\Gamma_\mu^{(f)},
+  \Gamma_\mu^{(\ell)}=L\gamma_\mu+\Gamma_\mu^{(f)},
   \tag{12.2.1}\label{eq:12.2.1}
 \end{equation}
 with $L$ a logarithmically divergent constant, and $\Gamma_\mu^{(f)}$ finite.
 This does not uniquely define the constant $L$, since we can always move a
 finite term $\delta L\gamma_\mu$ from $\Gamma_\mu^{(f)}$ to $L\gamma_\mu$. To
 complete the definition, we may note that as shown in Section 9.7, the
-mass-shell matrix element of $\Gamma_\mu^*(p,p)$ and hence of
+mass-shell matrix element of $\Gamma_\mu(p,p)$ and hence of
 $\Gamma_\mu^{(f)}(p,p)$ between mass-shell Dirac spinors is proportional to
 the same matrix element of $\gamma^\mu$, so we may define $L$ by the
 prescription that
 \begin{equation}
-  \bar u(p,\sigma')\Gamma_\mu^{(f)}(p,p)u(p,\sigma)=0
+  \bar u(\mathbf p,\sigma')\Gamma_\mu^{(f)}(p,p)u(\mathbf p,\sigma)=0
   \tag{12.2.2}\label{eq:12.2.2}
 \end{equation}
 for $p^2+m_e^2=0$.
 
-\par\noindent\textbf{$E_e=2$, $E_\gamma=0$}\par
+\par\medskip\noindent\textbf{\boldmath $E_e=2$, $E_\gamma=0$}\par\smallskip\noindent
 This is the electron self-energy insertion $\Sigma^*(p)$. It has $D=1$, so
 its divergent part is linear in the momentum $p^\mu$ carried by the incoming
 and outgoing fermion. Lorentz invariance (including parity conservation)
 will only allow it to be a function of $\sl{p}$, so we may write the loop
 contribution as
 \begin{equation}
-  \Sigma^{*(\ell)}(p)=A-(\ii\sl{p}+m)B+\Sigma^{(f)}(\sl{p}),
+  \Sigma^{(\ell)}(p)=A-(\ii\sl{p}+m)B+\Sigma^{(f)}(\sl{p}),
   \tag{12.2.3}\label{eq:12.2.3}
 \end{equation}
 where $A$ and $B$ are divergent constants, and $\Sigma^{(f)}$ is finite.
@@ -195,35 +194,38 @@ and therefore
   =B\gamma_\mu+\ii\frac{\partial\Sigma^{(f)}(p)}{\partial p^\mu}.
   \tag{12.2.5}\label{eq:12.2.5}
 \end{equation}
-Taking the matrix element of this equation between $\bar u(p,\sigma')$ and
-$u(p,\sigma)$ and using Eqs.~\eqref{eq:12.2.2} and \eqref{eq:12.2.4}, we find
+\begingroup
+\emergencystretch=1em
+Taking the matrix element of this equation between $\bar u(\mathbf p,\sigma')$ and
+$u(\mathbf p,\sigma)$ and using Eqs.~\eqref{eq:12.2.2} and \eqref{eq:12.2.4}, we find
 \begin{equation}
   L=B.
   \tag{12.2.6}\label{eq:12.2.6}
 \end{equation}
+\endgroup
 
-\par\noindent\textbf{$E_\gamma=2$, $E_e=0$}\par
+\par\medskip\noindent\textbf{\boldmath $E_\gamma=2$, $E_e=0$}\par\smallskip\noindent
 This is the photon self-energy insertion $\Pi_{\mu\nu}^*(q)$. It has $D=2$,
 so its divergent part is a second-order polynomial in $q$. Lorentz invariance
 only allows $\Pi_{\mu\nu}^*$ to take the form of a linear combination of
 $\eta_{\mu\nu}$ and $q_\mu q_\nu$ with coefficients depending only on $q^2$,
 so the loop contributions take the form
 \[
-  \Pi_{\mu\nu}^{*(\ell)}(q)
+  \Pi_{\mu\nu}^{(\ell)}(q)
   =C_1\eta_{\mu\nu}+C_2\eta_{\mu\nu}q^2+C_3q_\mu q_\nu
   +\text{finite terms},
 \]
 where $C_1$, $C_2$, and $C_3$ are divergent constants. As long as we use a
 regularization technique that respects current conservation, we must have
 \[
-  q^\mu\Pi_{\mu\nu}^{*(\ell)}(q)=0.
+  q^\mu\Pi_{\mu\nu}^{(\ell)}(q)=0.
 \]
 The same must then be true for the divergent terms, so
 $C_1q_\nu+(C_2+C_3)q^2q_\nu$ must be finite for all $q$. It follows that
 $C_1$ and $C_2+C_3$ must be finite, and can therefore be lumped into the
-finite part of $\Pi_{\mu\nu}^{*(\ell)}(q)$. Thus
+finite part of $\Pi_{\mu\nu}^{(\ell)}(q)$. Thus
 \begin{equation}
-  \Pi_{\mu\nu}^{*(\ell)}(q)
+  \Pi_{\mu\nu}^{(\ell)}(q)
   =(\eta_{\mu\nu}q^2-q_\mu q_\nu)\bigl(C+\pi(q^2)\bigr),
   \tag{12.2.7}\label{eq:12.2.7}
 \end{equation}
@@ -235,7 +237,7 @@ constant $\pi(0)$ into $C$, so that
   \tag{12.2.8}\label{eq:12.2.8}
 \end{equation}
 
-\par\noindent\textbf{$E_\gamma=4$, $E_e=0$}\par
+\par\medskip\noindent\textbf{\boldmath $E_\gamma=4$, $E_e=0$}\par\smallskip\noindent
 This is the amplitude $M_{\mu\nu\rho\sigma}$ for scattering of light by
 light. It has $D=0$, so using Lorentz invariance and Bose statistics, it may
 be written (there is no non-loop contribution)
@@ -259,11 +261,11 @@ constant for an interaction $(A_\mu A^\mu)^2$, because no such interaction
 is allowed by gauge invariance, but $K$ is finite because of current
 conservation conditions that are imposed by gauge invariance.
 
-\par\noindent\textbf{$E_\gamma=1$, $E_e=0$ and $E_e=1$, $E_\gamma=0,1,2$}\par
-These have $D=3$ and $D=\tfrac52,\tfrac32$, and $\tfrac12$, respectively,
+\par\medskip\noindent\textbf{\boldmath $E_\gamma=1$, $E_e=0$ and $E_e=1$, $E_\gamma=0,1,2$}\par\smallskip\noindent
+These have $D=3$ and $D=5/2$, $3/2$, and $1/2$, respectively,
 but Lorentz invariance makes all such graphs vanish.
 
-\par\noindent\textbf{$E_\gamma=3$, $E_e=0$}\par
+\par\medskip\noindent\textbf{\boldmath $E_\gamma=3$, $E_e=0$}\par\smallskip\noindent
 This has $D=1$, but vanishes because of charge-conjugation invariance.
 
 The reader will perhaps have noticed that the independent divergent
@@ -292,14 +294,14 @@ Also, $\mathcal{L}_2$ makes a direct contribution to $\Gamma_\mu$ equal to
 $(Z_2-1)\gamma_\mu$. Using Eq.~\eqref{eq:12.2.6}, we see that the full
 vertex is
 \begin{equation}
-  \Gamma_\mu=\gamma_\mu+(Z_2-1)\gamma_\mu+\Gamma_\mu^{*(\ell)}
+  \Gamma_\mu=\gamma_\mu+(Z_2-1)\gamma_\mu+\Gamma_\mu^{(\ell)}
   =\gamma_\mu+\Gamma_\mu^{(f)}.
   \tag{12.2.12}\label{eq:12.2.12}
 \end{equation}
 This is not only finite, but satisfies the condition
 \begin{equation}
-  \bar u(p,\sigma')\Gamma_\mu(p,p)u(p,\sigma)
-  =\bar u(p,\sigma')\gamma_\mu u(p,\sigma),
+  \bar u(\mathbf p,\sigma')\Gamma_\mu(p,p)u(\mathbf p,\sigma)
+  =\bar u(\mathbf p,\sigma')\gamma_\mu u(\mathbf p,\sigma),
   \tag{12.2.13}\label{eq:12.2.13}
 \end{equation}
 as can also be seen from Eqs.~\eqref{eq:10.6.13} and
@@ -344,17 +346,17 @@ its subintegrations are superficially convergent, in the sense of counting
 powers of momentum. But wherever such a divergent subgraph appears, it
 always comes accompanied with an infinite counterterm. In electrodynamics,
 these are the terms in Eq.~\eqref{eq:11.1.9}: a term
-$-(Z_3-1)(q^2\eta_{\mu\nu}-q_\mu q_\nu)$ for each $\Pi_{\mu\nu}^*(q)$; a
+${-(Z_3-1)}(q^2\eta_{\mu\nu}-q_\mu q_\nu)$ for each $\Pi_{\mu\nu}^*(q)$; a
 term $Z_2\delta m-(Z_2-1)(\ii\sl{p}+m)$ for each $\Sigma^*(p)$; and a term
 $(Z_2-1)\gamma^\mu$ for each $\Gamma^\mu$. Just as for the graph as a whole,
-these counterterms cancel the infinities from the divergent subgraphs.
+these counterterms cancel the infinities from the divergent subgraphs~\hyperref[ref:12.1]{[1]}.
 
 Unfortunately, there is a flaw in this simple argument---the possibility of
 overlapping divergences. That is, it is possible that two divergent subgraphs
 may share an internal line, so that we cannot regard them as independent
 divergent integrals. In quantum electrodynamics this happens only when two
 electron--electron--photon vertices overlap inside a photon or an electron
-self-energy insertion,
+self-energy insertion,%
 \footnote{The sharing of a line in two self-energy insertions or in a
 self-energy insertion and a vertex part would not leave enough external
 lines to attach such a subgraph to the rest of the diagram. Historically,
@@ -377,7 +379,7 @@ coupling constants. The theorem of Ref.~\hyperref[ref:12.2]{[2]} then
 ensures that all Green's functions of renormalized fields are finite when
 expressed in terms of renormalized masses and couplings. The first proof that
 the renormalization of fields, couplings, and masses renders the whole
-integration and all its subintegrations superficially divergent was offered
+integration and all its subintegrations superficially convergent was offered
 by Salam~\hyperref[ref:12.5]{[5]}. A more specific prescription for
 eliminating ultraviolet divergences was given by Bogoliubov and
 Parasiuk~\hyperref[ref:12.6]{[6]}, and corrected by
@@ -396,7 +398,7 @@ other but do not overlap. (An example is given below.) For each forest we
 define a subtraction term by replacing the integrand for any subgraph of
 superficial divergence $D$ within a box (starting with the innermost boxes and
 working outwards) with the first $D+1$ terms of its Taylor series expansion
-in the momenta flowing into or out of that box.
+in the momenta flowing into or out of that box.%
 \footnote{As described here, this prescription applies to unrenormalizable as
 well as renormalizable theories. In renormalizable theories it implies that
 there is no subtraction unless the box contains one of the limited number of
@@ -439,7 +441,7 @@ the value
  ={}&-\frac{e^4}{(2\pi)^8}\int \dd^4p\int \dd^4p'\,
  \frac{1}{(p-p')^2-\ii\epsilon}
  \notag\\
- &\quad\cdot\operatorname{Tr}\!\left\{
+ &\quad\times\operatorname{Tr}\!\left\{
  S(p')\gamma_\nu S(p'+q)\gamma^\rho
  S(p+q)\gamma_\mu S(p)\gamma_\rho\right\}
  \notag\\
@@ -454,7 +456,7 @@ where $S(p)\equiv[-\ii\sl{p}+m]/[p^2+m^2-\ii\epsilon]$;
 $(Z_2-1)_2$ is the term in $Z_2-1$ of second order in $e$; and
 $(Z_3-1)_{\mathrm{overlap}}$ is a logarithmically divergent constant of
 fourth order in $e$ that cancels the terms in
-$[\Pi_{\mu\nu}^*(q)]_{\mathrm{overlap}}$ of second order in $q^\mu$. The
+$[\Pi_{\mu\nu}^*(q)]_{\mathrm{overlap}}$ of second order in $q^\lambda$. The
 factor 2 in the second term arises because there is a renormalization
 counterterm $Z_2-1$ for each of the two vertices in the second-order photon
 self-energy. Note, however, that the first term here can be thought of
@@ -484,7 +486,7 @@ to rewrite Eq.~\eqref{eq:12.2.16} in the form
  \Biggl[
  \frac{1}{(p-p')^2-\ii\epsilon}
  \notag\\
- &\qquad\cdot
+ &\qquad\times
  \operatorname{Tr}\!\left\{S(p')\gamma_\nu S(p'+q)\gamma^\rho
  S(p+q)\gamma_\mu S(p)\gamma_\rho\right\}
  \notag\\
@@ -531,11 +533,11 @@ as well as renormalized masses and fields. This is not always the case. For
 example, consider the theory of a single real scalar field $\phi(x)$ with
 Lagrangian density
 \begin{equation}
-  \mathcal{L}=-\frac12\partial_\mu\phi\partial^\mu\phi
+  \mathcal{L}=-\frac12\partial_\lambda\phi\partial^\lambda\phi
   -\frac12m^2\phi^2-\frac1{24}g\phi^4.
   \tag{12.2.19}\label{eq:12.2.19}
 \end{equation}
-To one-loop order, the S-matrix for scalar--scalar scattering is given by the
+To one-loop order, the $S$-matrix for scalar--scalar scattering is given by the
 Feynman rules as
 \begin{equation}
   S(q_1q_2\to q'_1q'_2)
@@ -551,10 +553,10 @@ where
  +\frac12\bigl[-\ii(2\pi)^4g\bigr]^2
  \left[\frac{-\ii}{(2\pi)^4}\right]^2
  \notag\\
- &\cdot\int \dd^4k\Biggl[
+ &\times\int \dd^4k\Biggl[
  \frac{1}{[(q_1+k)^2+m^2-\ii\epsilon][(q_2-k)^2+m^2-\ii\epsilon]}
  \notag\\
- &\hspace{4.0cm}+(q_2\to-q'_1)+(q_2\to-q'_2)\Biggr],
+ &\hspace{1.6cm}+(q_2\to-q'_1)+(q_2\to-q'_2)\Biggr],
  \tag{12.2.21}\label{eq:12.2.21}
 \end{align}
 and $q_1,q_2$ and $q'_1,q'_2$ are the incoming and outgoing four-momenta.
@@ -568,7 +570,7 @@ this is
        +[k^2+m^2-ux(1-x)]^{-2}\Bigr\},
  \tag{12.2.22}\label{eq:12.2.22}
 \end{align}
-where $s,t$, and $u$ are the Mandelstam variables
+where $s,t$, and $u$ are the \emph{Mandelstam variables}
 \begin{equation}
   s=-(p_1+p_2)^2,\qquad
   t=-(p_1-p'_1)^2,\qquad
@@ -589,7 +591,7 @@ the result (for $\Lambda\gg m$)
 We can define the renormalized coupling $g_R$ as the value of $F$ at any
 point $s,t,u$ we like, provided we stay in the region where $F$ is real. For
 instance, suppose that in order to maintain the symmetry among the scalars,
-we choose to renormalize at the off-mass-shell point
+we choose to renormalize at the off-mass-shell point%
 \footnote{Going back over the derivation of Eq.~\eqref{eq:12.2.25}, one may
 check that in this derivation we have not used the conditions
 $p_1^2=p_2^2=p_1'^2=p_2'^2=-m^2$, so Eq.~\eqref{eq:12.2.24} is valid

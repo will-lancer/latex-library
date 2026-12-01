@@ -21,7 +21,7 @@ In Chapter 8 we found that in Coulomb gauge, the Hamiltonian for the interaction
 of photons with charged particles takes the form
 \begin{equation}
 H[\mathbf A,\boldsymbol\Pi_\perp,\ldots]
-=H_M+\int \dd^3x\left[\frac12\boldsymbol\Pi_\perp^2
+=H_{\mathrm{M}}+\int \dd^3x\left[\frac12\boldsymbol\Pi_\perp^2
  +\frac12(\boldsymbol\nabla\times\mathbf A)^2-\mathbf A\cdot\mathbf J\right]
  +V_{\mathrm{Coul}}.
 \tag{9.6.1}\label{eq:9.6.1}
@@ -37,7 +37,7 @@ satisfying the same constraint
 \boldsymbol\nabla\cdot\boldsymbol\Pi_\perp=0.
 \tag{9.6.3}\label{eq:9.6.3}
 \end{equation}
-Also, $H_M$ is the matter Hamiltonian and $V_{\mathrm{Coul}}$ is the Coulomb
+Also, $H_{\mathrm{M}}$ is the matter Hamiltonian and $V_{\mathrm{Coul}}$ is the Coulomb
 energy
 \begin{equation}
 V_{\mathrm{Coul}}(t)=\frac12\int \dd^3x\,\dd^3y\,
@@ -53,7 +53,7 @@ and with $\mathbf A$ are the same as those of $\boldsymbol\Pi$, but which unlike
 $\boldsymbol\Pi$ commutes with all canonical matter variables.}
 \begin{align}
 \left\langle T\{\mathcal O_A\mathcal O_B\cdots\}\right\rangle_{\Omega}
-={}&\int\left[\prod_{x,\ii}\dd a_i(x)\prod_{x,\ii}\dd\pi_i(x)
+={}&\int\left[\prod_{x,i}\dd a_i(x)\prod_{x,i}\dd\pi_i(x)
  \prod_{x,\ell}\dd\psi_\ell(x)\right]
 \notag\\
 &\cdot\mathcal O_A\mathcal O_B\cdots
@@ -62,7 +62,7 @@ $\boldsymbol\Pi$ commutes with all canonical matter variables.}
  \boldsymbol\pi\cdot\dot{\mathbf a}-\frac12\boldsymbol\pi^2
  -\frac12(\boldsymbol\nabla\times\mathbf a)^2
 \notag\\
-&\qquad+\mathbf a\cdot\mathbf j+\mathcal L_M\Biggr]
+&\qquad+\mathbf a\cdot\mathbf j+\mathcal L_{\mathrm{M}}\Biggr]
  -\ii\int \dd t\,V_{\mathrm{Coul}}\Biggr\}
 \notag\\
 &\cdot\left[\prod_x\delta(\boldsymbol\nabla\cdot\mathbf a(x))\right]
@@ -70,7 +70,7 @@ $\boldsymbol\Pi$ commutes with all canonical matter variables.}
 \tag{9.6.5}\label{eq:9.6.5}
 \end{align}
 where $\psi_\ell(x)$ are generic matter fields. In writing Eq. \eqref{eq:9.6.5} in
-terms of a matter Lagrangian density, we are assuming that $H_M$ is local and
+terms of a matter Lagrangian density, we are assuming that $H_{\mathrm{M}}$ is local and
 either linear in the matter $\pi$s (as in spinor electrodynamics) or quadratic
 with field-independent coefficients (as in scalar electrodynamics). We have
 inserted delta functions\footnote{This is not strictly accurate. If we take
@@ -97,7 +97,7 @@ $\boldsymbol\pi$ equal to the stationary point of the argument of the
 exponential, $\boldsymbol\pi=\dot{\mathbf a}$:
 \begin{align}
 \left\langle T\{\mathcal O_A\mathcal O_B\cdots\}\right\rangle_{\Omega}
-={}&\int\left[\prod_{x,\ii}\dd a_i(x)\prod_{x,\ell}\dd\psi_\ell(x)\right]
+={}&\int\left[\prod_{x,i}\dd a_i(x)\prod_{x,\ell}\dd\psi_\ell(x)\right]
 \notag\\
 &\cdot\mathcal O_A\mathcal O_B\cdots
 \notag\\
@@ -105,7 +105,7 @@ exponential, $\boldsymbol\pi=\dot{\mathbf a}$:
  \frac12\dot{\mathbf a}^{\,2}
  -\frac12(\boldsymbol\nabla\times\mathbf a)^2
 \notag\\
-&\qquad+\mathbf a\cdot\mathbf j+\mathcal L_M\Biggr]
+&\qquad+\mathbf a\cdot\mathbf j+\mathcal L_{\mathrm{M}}\Biggr]
  -\ii\int \dd t\,V_{\mathrm{Coul}}+\ii\epsilon\text{ terms}\Biggr\}
 \notag\\
 &\cdot\left[\prod_x\delta(\boldsymbol\nabla\cdot\mathbf a(x))\right].
@@ -135,13 +135,13 @@ Using this in Eq. \eqref{eq:9.6.7} just gives the Coulomb action
 $-\int \dd t\,V_{\mathrm{Coul}}$. Hence we can rewrite the argument of the
 exponential in Eq. \eqref{eq:9.6.6} as
 \begin{align*}
-&\frac12\dot{\mathbf a}^{,2}
+&\frac12\dot{\mathbf a}^{\,2}
  -\frac12(\boldsymbol\nabla\times\mathbf a)^2
- +\mathbf a\cdot\mathbf j+\mathcal L_M-a^0j^0
+ +\mathbf a\cdot\mathbf j+\mathcal L_{\mathrm{M}}-a^0j^0
  +\frac12(\boldsymbol\nabla a^0)^2
 \\
 &\qquad=-\frac14f_{\mu\nu}f^{\mu\nu}+a_\mu j^\mu
- +\mathcal L_M+\text{total derivatives}
+ +\mathcal L_{\mathrm{M}}+\text{total derivatives}
 \end{align*}
 with $f_{\mu\nu}=\partial_\mu a_\nu-\partial_\nu a_\mu$, and integrate over
 $a^0$ as well as over $\mathbf a$ and matter fields. That is, the path
@@ -159,7 +159,7 @@ integral \eqref{eq:9.6.6} is now
 where $I$ is the original action
 \begin{equation}
 I[a,\psi]=\int \dd^4x\left[-\frac14f_{\mu\nu}f^{\mu\nu}
- +a_\mu j^\mu+\mathcal L_M\right]+\ii\epsilon\text{ terms}.
+ +a_\mu j^\mu+\mathcal L_{\mathrm{M}}\right]+\ii\epsilon\text{ terms}.
 \tag{9.6.10}\label{eq:9.6.10}
 \end{equation}
 
@@ -220,7 +220,7 @@ By shifting the integration variable $\Lambda(x)$, and noting the actual
 $\Lambda$-independence of \eqref{eq:9.6.13}, we see that the effect is simply to
 multiply Eq. \eqref{eq:9.6.13} with the field-independent constant
 \begin{equation}
-\int\left[\prod_xd\Lambda(x)\right]
+\int\left[\prod_x\dd\Lambda(x)\right]
  \exp\left(-\frac12\ii\alpha\int \dd^4x\,
  (\boldsymbol\nabla^2\Lambda)^2\right).
 \tag{9.6.15}\label{eq:9.6.15}
@@ -233,7 +233,7 @@ $\psi(x)$, in which case the factor
 $\prod_x\delta(\boldsymbol\nabla\cdot\mathbf a(x)
 +\boldsymbol\nabla^2\Lambda)$ in Eq. \eqref{eq:9.6.13} is replaced with
 \begin{align}
-&\int\left[\prod_xd\Lambda(x)\right]
+&\int\left[\prod_x\dd\Lambda(x)\right]
  \exp\left(-\frac12\ii\alpha\int \dd^4x\,
  [\partial_0a^0-\boldsymbol\nabla^2\Lambda]^2\right)
  \prod_x\delta(\boldsymbol\nabla\cdot\mathbf a(x)

@@ -29,18 +29,18 @@ argument of the exponential in Eq. \eqref{eq:9.2.17} is then quadratic in the $p
  \dot q_n(\mathbf{x},\tau)-H[q(\tau),p(\tau)]\right\}
 \notag\\
 &\quad=-\frac12\sum_{nm}\int \dd^3x\,\dd^3y\,\dd\tau\,\dd\tau'\,
- \mathcal A_{xn\tau,ym\tau'}[q]p_n(\mathbf{x},\tau)p_m(\mathbf{y},\tau')
+ \mathcal A_{\tau xn,\tau'ym}[q]p_n(\mathbf{x},\tau)p_m(\mathbf{y},\tau')
 \notag\\
 &\qquad-\sum_n\int \dd^3x\int \dd\tau\,
- \mathcal B_{xn\tau}[q]p_n(\mathbf{x},\tau)-\mathcal C[q],
+ \mathcal B_{\tau xn}[q]p_n(\mathbf{x},\tau)-\mathcal C[q],
 \tag{9.3.2}\label{eq:9.3.2}
 \end{align}
 where
 \begin{align}
-\mathcal A_{xn\tau,ym\tau'}[q]
+\mathcal A_{\tau xn,\tau'ym}[q]
 &\equiv A_{xn,ym}[q(\tau)]\delta(\tau-\tau'),
 \tag{9.3.3}\label{eq:9.3.3}\\
-\mathcal B_{xn\tau}[q]
+\mathcal B_{\tau xn}[q]
 &\equiv B_{xn}[q(\tau)]-\dot q_n(\mathbf{x},\tau),
 \tag{9.3.4}\label{eq:9.3.4}\\
 \mathcal C[q]&\equiv\int \dd\tau\,C[q(\tau)].
@@ -90,7 +90,7 @@ $p_n(\mathbf{x},t)$ dictated by the canonical formula
 \tag{9.3.8}\label{eq:9.3.8}
 \end{equation}
 With $p_n(\mathbf{x},t)$ set equal to this value, the argument of the
-exponential in Eq. \eqref{eq:9.2.17} is the ordinary Lagrangian
+exponential in Eq. \eqref{eq:9.2.17} \emph{is} the ordinary Lagrangian
 \begin{equation}
 L[q(t),\dot q(t)]\equiv\int \dd^3x\left(
  \sum_n\dot q_n(\mathbf{x},t)\bar p_n(\mathbf{x},t)
@@ -137,8 +137,8 @@ case for instance for the theory of a set of scalar fields $\Phi_n$ with
 non-derivative coupling to each other and/or derivative coupling to external
 currents $J_n$. The Lagrangian density here is
 \[
-\mathcal L=-\sum_n\left[\frac12\partial_\mu\Phi_n\partial^\mu\Phi_n
- +J_n^\mu\partial_\mu\Phi_n\right]-V(\Phi).
+\mathcal L=-\sum_n\left[\frac12\partial_\lambda\Phi_n\partial^\lambda\Phi_n
+ +J_n^\lambda\partial_\lambda\Phi_n\right]-V(\Phi).
 \]
 An obvious extension of the results of Section 7.5 from one to several
 derivatively coupled scalars shows that this Lagrangian implies the Hamiltonian
@@ -154,14 +154,14 @@ of the quadratic term is a constant, just the unit `matrix':
 \[
 \mathcal A_{xn,x'n'}=\delta^4(x-x')\delta_{nn'}.
 \]
-The factor $\bigl(\operatorname{Det}[4\ii\pi\mathcal A[q]]\bigr)^{-1/2}$ in
+The factor $\bigl(\operatorname{Det}[2\ii\pi\mathcal A[q]]\bigr)^{-1/2}$ in
 Eq. \eqref{eq:9.3.10} is here a field-independent constant, and therefore is without
 effect.
 
 However, matters are not always so simple. As a second example, let us
 consider the so-called non-linear $\sigma$-model, with Lagrangian density
 \[
-\mathcal L=-\frac12\sum_{nm}\partial_\mu\Phi_n\partial^\mu\Phi_m
+\mathcal L=-\frac12\sum_{nm}\partial_\lambda\Phi_n\partial^\lambda\Phi_m
  [\delta_{nm}+U_{nm}(\Phi)]-V(\Phi).
 \]
 A straightforward calculation gives the Hamiltonian as
@@ -225,10 +225,10 @@ let's consider the theory of a set of real vector fields, with Lagrangian
 density
 \end{sloppypar}
 \begin{align*}
-\mathcal L=-\sum_n\biggl[&\frac14(\partial_\mu A_{n\nu}-\partial_\nu A_{n\mu})
- (\partial^\mu A_n^\nu-\partial^\nu A_n^\mu)
+\mathcal L=-\sum_n\biggl[&\frac14(\partial_\mu A_{n\lambda}-\partial_\lambda A_{n\mu})
+ (\partial^\mu A_n^\lambda-\partial^\lambda A_n^\mu)
 \\
-&+\frac12m_n^2A_{n\mu}A_n^\mu+J_n^\mu A_{n\mu}\biggr],
+&+\frac12m_n^2A_{n\lambda}A_n^\lambda+J_n^\lambda A_{n\lambda}\biggr],
 \end{align*}
 where the currents $J_n^\mu$ are either externally produced c-number
 quantities or depend on other fields (in which case terms describing these

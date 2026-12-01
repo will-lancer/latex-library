@@ -71,7 +71,7 @@ practical: there are important theories in which the simplest version of the
 Feynman path-integral method, in which propagators and interaction vertices
 are taken directly from the Lagrangian, is simply wrong. One example is the
 non-linear $\sigma$-model, with Lagrangian density
-$\mathcal{L}=-\tfrac12 g_{k\ell}(\phi)\partial_\mu\phi^k\partial^\mu\phi^\ell$.
+$\mathcal{L}=-(1/2)g_{k\ell}(\phi)\partial_\mu\phi^k\partial^\mu\phi^\ell$.
 In such theories, using the naive Feynman rules derived directly from the
 Lagrangian density would yield an $S$-matrix that is not only wrong but even
 non-unitary, and that also depends on the way in which we define the scalar
@@ -89,7 +89,7 @@ class constraints are eliminated by choosing a gauge, and any remaining
 second class constraints are `solved' by writing the constrained degrees of
 freedom in terms of the unconstrained $Q_a$ and $P_a$, as in Section 7.6.
 The direct application of path-integral methods to constrained systems is
-described by Faddeev~\hyperref[ref:9.9]{[9]}.}:
+described by Faddeev~\hyperref[ref:9.8]{[8]}.}:
 \begin{equation}
   [Q_a,P_b]=\ii\delta_{ab},
   \tag{9.1.1}\label{eq:9.1.1}
@@ -159,7 +159,7 @@ $P_a$:
 As usual, it follows from Eq. \eqref{eq:9.1.1} that these two complete sets of
 eigenstates have the scalar product\footnote{The proof follows the same lines
 as in the quantum mechanics of point particles. From Eq. \eqref{eq:9.1.1}, we see
-that $P_a$ acts as $-\ii\partial/\partial q_a$ on wave functions in a $q$-basis.
+that $P_b$ acts as $-\ii\partial/\partial q_b$ on wave functions in a $q$-basis.
 The right-hand side of Eq. \eqref{eq:9.1.12} is then seen to be the wave function in
 this basis of an eigenstate of $P$. The factor $\prod_a1/\sqrt{2\pi}$ is fixed
 by the normalization requirement, Eq. \eqref{eq:9.1.10}.}
@@ -171,11 +171,11 @@ by the normalization requirement, Eq. \eqref{eq:9.1.10}.}
 In the Heisenberg picture, the $Q$ and $P$ operators are given a
 time-dependence
 \begin{equation}
-  Q_a(t)=\exp(\ii Ht)Q_a\exp(-\ii Ht),
+  Q_a(t)\equiv\exp(\ii Ht)Q_a\exp(-\ii Ht),
   \tag{9.1.13}\label{eq:9.1.13}
 \end{equation}
 \begin{equation}
-  P_a(t)=\exp(\ii Ht)P_a\exp(-\ii Ht),
+  P_a(t)\equiv\exp(\ii Ht)P_a\exp(-\ii Ht),
   \tag{9.1.14}\label{eq:9.1.14}
 \end{equation}
 where $H$ is the total Hamiltonian. These have eigenstates $\ket{q;t}$ and
@@ -306,9 +306,9 @@ where
 Our result, Eq. \eqref{eq:9.1.29}, can be put in a much more elegant form. Define
 smooth interpolating functions, $q(\tau)$ and $p(\tau)$, such that
 \begin{equation}
-  q_a(\tau_k)=q_{k,a},
+  q_a(\tau_k)\equiv q_{k,a},
   \qquad
-  p_a(\tau_k)=p_{k,a}.
+  p_a(\tau_k)\equiv p_{k,a}.
   \tag{9.1.31}\label{eq:9.1.31}
 \end{equation}
 In the limit $\dd\tau\to0$ (i.e., $N\to\infty$), the argument of the
@@ -459,7 +459,7 @@ Eq. \eqref{eq:9.1.39} or Eq. \eqref{eq:9.1.40}. We note that (for $t<t_A<t'$)
   \exp(\ii I[q,p])
   &=\ii\frac{\delta}{\delta q_a(t_A)}\exp(\ii I[q,p]),
 \end{align*}
-where $I$ is the argument of the exponential in Eq. \eqref{eq:9.1.38}:
+where $\ii I$ is the argument of the exponential in Eq. \eqref{eq:9.1.38}:
 \[
   I[q,p]\equiv\int_t^{t'}\dd\tau
   \left\{\sum_a\dot q_a(\tau)p_a(\tau)
@@ -480,14 +480,14 @@ from approaching $t_B,t_C$, etc. as well as $t$ or $t'$. When $t_A$
 approaches, say, $t_B$, the path integral will be found to involve a non-zero
 term proportional to $\delta(t_A-t_B)$ or its derivatives. These delta
 functions are the same as would be found in the operator formalism from
-time derivatives of the step functions implicit in the definition of the
+time-derivatives of the step functions implicit in the definition of the
 time-ordered product.
 
 In evaluating the path integrals \eqref{eq:9.1.34} and \eqref{eq:9.1.38}, we only need to know
 the classical Hamiltonian, the c-number function $H(q,p)$. If we were to
 define a theory by the path integrals, the question would naturally arise,
 which of many possible quantum mechanical Hamiltonians $H(Q,P)$
-(differing is the order of $Q$s and $P$s) governed the quantum theory that
+(differing in the order of $Q$s and $P$s) governed the quantum theory that
 corresponds to these path integrals. Our derivation has provided an answer:
 the quantum Hamiltonian is to be taken with all $Q$s on the left, all $P$s
 on the right. But it would be a mistake to give this prescription too much

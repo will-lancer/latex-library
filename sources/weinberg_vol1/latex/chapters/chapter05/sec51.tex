@@ -41,7 +41,7 @@ $\mathcal{H}_I(x)$ out of creation and annihilation operators, but here we face
 a problem: as shown by Eq.~\eqref{eq:4.2.12}, under Lorentz transformations each
 such operator is multiplied by a matrix that depends on the momentum
 carried by that operator. How can we couple such operators together
-to make a scalar? The solution is to build $\mathcal{H}_I(x)$ out of fields---both
+to make a scalar? The solution is to build $\mathcal{H}_I(x)$ out of \textit{fields}---both
 annihilation fields $\psi^{(+)}_\ell(x)$ and creation fields $\psi^{(-)}_\ell(x)$:
 \begin{equation}
   \psi^{(+)}_\ell(x)=\sum_{\sigma n}\int \dd^3p\,
@@ -336,14 +336,14 @@ and
 \end{equation}
 or equivalently
 \begin{equation}
-  \sum_{\bar\sigma}u_\ell(0,\bar\sigma,n)J^{(j_n)}_{\bar\sigma\sigma}
-  =\sum_{\bar\ell}\mathcal{J}_{\ell\bar\ell}u_{\bar\ell}(0,\sigma,n)
+  \sum_{\bar\sigma}u_\ell(0,\bar\sigma,n)\mathbf{J}^{(j_n)}_{\bar\sigma\sigma}
+  =\sum_{\bar\ell}\boldsymbol{\mathcal{J}}_{\ell\bar\ell}u_{\bar\ell}(0,\sigma,n)
   \tag{5.1.25}\label{eq:5.1.25}
 \end{equation}
 and
 \begin{equation}
-  \sum_{\bar\sigma}v_\ell(0,\bar\sigma,n)J^{(j_n)*}_{\bar\sigma\sigma}
-  =-\sum_{\bar\ell}\mathcal{J}_{\ell\bar\ell}v_{\bar\ell}(0,\sigma,n),
+  \sum_{\bar\sigma}v_\ell(0,\bar\sigma,n)\mathbf{J}^{(j_n)*}_{\bar\sigma\sigma}
+  =-\sum_{\bar\ell}\boldsymbol{\mathcal{J}}_{\ell\bar\ell}v_{\bar\ell}(0,\sigma,n),
   \tag{5.1.26}\label{eq:5.1.26}
 \end{equation}
 where $\mathbf{J}^{(j)}$ and $\boldsymbol{\mathcal{J}}$ are the angular-momentum
@@ -356,7 +356,7 @@ then this representation $D(R)$ must contain among its irreducible components
 the spin-$j$ representation $D^{(j)}(R)$, with the coefficients
 $u_\ell(0,\sigma,n)$ and $v_\ell(0,\sigma,n)$ simply describing how the spin-$j$
 representation of the rotation group is embedded in $D(R)$. We shall see in
-Section 5.5 that each irreducible representation of the proper orthochronous
+Section 5.5 that each \textit{irreducible} representation of the proper orthochronous
 Lorentz group contains any given irreducible representation of the rotation
 group at most once, so that if the fields $\psi^{(+)}_\ell(x)$ and
 $\psi^{(-)}_\ell(x)$ transform irreducibly, then they are unique up to overall
@@ -425,7 +425,7 @@ could turn this argument around; any operator can be written as in Eq.~\eqref{eq
 and the cluster decomposition principle requires that the coefficient
 $\mathcal{V}_{NM}$ may be written as in Eq.~\eqref{eq:5.1.28} as the product of a single
 momentum-conservation delta function times a smooth coefficient function.
-Any sufficiently smooth function (but not one containing additional delta
+Any sufficiently smooth function (but \textit{not} one containing additional delta
 functions) can be expressed as in Eq.~\eqref{eq:5.1.29}.\footnote{For general functions
 the indices $\ell$ and $\ell'$ may have to run over an infinite range. The
 reasons for restricting $\ell$ and $\ell'$ to a finite range have to do with
@@ -459,8 +459,8 @@ annihilation fields alone, for then the interaction could not be Hermitian.
 The only way out of this difficulty is to combine annihilation and creation
 fields in linear combinations:
 \begin{equation}
-  \psi_\ell(x)\equiv\kappa\psi^{(+)}_\ell(x)
-  +\lambda\psi^{(-)}_\ell(x),
+  \psi_\ell(x)\equiv\kappa_\ell\psi^{(+)}_\ell(x)
+  +\lambda_\ell\psi^{(-)}_\ell(x),
   \tag{5.1.31}\label{eq:5.1.31}
 \end{equation}
 with the constants $\kappa$ and $\lambda$ and any other arbitrary constants
@@ -502,7 +502,7 @@ value $q(n)$ for the electric charge $Q$, then
   [Q,a^\dagger_{\mathbf{p},\sigma,n}]=+q(n)a^\dagger_{\mathbf{p},\sigma,n}.
 \]
 In order that $\mathcal{H}_I(x)$ should commute with the charge operator $Q$
-(or some other symmetry operator) it is necessary that it be formed out of
+(or some other symmetry generator) it is necessary that it be formed out of
 fields that have simple commutation relations with $Q$:
 \begin{equation}
   [Q,\psi_\ell(x)]=-q_\ell\psi_\ell(x)

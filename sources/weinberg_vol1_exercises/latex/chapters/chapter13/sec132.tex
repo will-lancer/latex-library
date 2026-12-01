@@ -13,9 +13,6 @@ Figure~\ref{fig:weinberg-13-3}. By a \lq soft\rq\ photon we mean one that carrie
 than $\Lambda$, where $\Lambda$ is some convenient dividing point chosen low enough
 to justify the approximations made in the previous section. We shall find
 that these soft photons introduce infrared divergences, so as a stop-gap
-
-\input{chapters/chapter13/figures/fig13-03.tex}
-
 we will have to introduce also a lower bound $\lambda$ on the photon momenta.
 It is important to recognize the difference between these two limits on the
 soft photon momenta. The upper cutoff $\Lambda$ just serves to define what we
@@ -26,9 +23,11 @@ than $\Lambda$}. On the other hand, the lower cutoff $\lambda$ must eventually b
 by taking $\lambda\to0$; as we shall see, the infrared divergences in this limit will
 be cancelled by the effects of real soft photon emission.
 
+\input{chapters/chapter13/figures/fig13-03.tex}
+
 For each virtual soft photon we must supply a propagator factor
 \begin{equation}
-  \frac{-\ii}{(2\pi)^4}\frac{\eta_{\mu\nu}}{q^2-\ii\epsilon},
+  \frac{-\ii}{(2\pi)^4}\frac{\eta_{\mu\mu'}}{q^2-\ii\epsilon},
   \tag{13.2.1}\label{eq:13.2.1}
 \end{equation}
 then multiply the amplitude \eqref{eq:13.1.8} with the product of these
@@ -195,7 +194,7 @@ virtual photons produce infrared divergences not only directly, but also
 through their effect on the renormalization constants $Z_n$ of the charged
 particle fields. (The renormalization constant $Z_n$ is the one usually called
 $Z_2$ in theories like quantum electrodynamics with a single charged field
-of spin $\tfrac12$.) It is the counterterms proportional to $Z_n-1$ that cancel
+of spin $1/2$.) It is the counterterms proportional to $Z_n-1$ that cancel
 the effect of radiative corrections in external lines. To be specific, the
 renormalized field of a charged particle of type $n$ is a factor $Z_n^{-1/2}$
 times the unrenormalized field, so when we calculate the $S$-matrix using
@@ -216,11 +215,11 @@ fields introduces an infrared-divergent factor
 \[
   \prod_f(Z_f)^{N_{if}/2}.
 \]
-(For instance, the counterterm $-ie(Z_2-1)A_\mu\bar\psi\gamma^\mu\psi$ in Eq. (11.1.9) together
-with the ordinary electromagnetic interaction $-ie\bar\psi\gamma^\mu\psi$ yields a total
+(For instance, the counterterm $-\ii e(Z_2-1)A_\mu\bar\psi\gamma^\mu\psi$ in Eq.~\eqref{eq:11.1.9} together
+with the ordinary electromagnetic interaction $-\ii e\bar\psi\gamma^\mu\psi$ yields a total
 interaction $-\ii Z_2e\bar\psi\gamma^\mu\psi$. It was the infrared divergence in this $Z_2$ factor that
 was responsible for the infrared divergence arising from the second term
-in the brackets in Eq. (11.3.23), and the last term in Eq. (11.4.14).) There is
+in the brackets in Eq.~\eqref{eq:11.3.23}, and the last term in Eq.~\eqref{eq:11.4.14}.) There is
 also an infrared divergence in the propagators of the renormalized fields;
 the propagator of a renormalized charged field of type $f$ when expressed
 in terms of the propagator of the unrenormalized field introduces a factor

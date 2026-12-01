@@ -128,7 +128,7 @@ $\alpha=-\beta=1$, and therefore
 \end{equation}
 where
 \begin{equation}
-F_{\mu\nu}=\partial_\mu V_\nu-\partial_\nu V_\mu.
+F_{\mu\nu}\equiv\partial_\mu V_\nu-\partial_\nu V_\mu.
 \tag{7.5.12}\label{eq:7.5.12}
 \end{equation}
 The derivative of the Lagrangian with respect to the time-derivative of the
@@ -215,7 +215,7 @@ and the `field equation' is
 \begin{equation}
 \dot{\boldsymbol\pi}=-\frac{\delta H_0(\mathbf v,\boldsymbol\pi)}
 {\delta\mathbf v}
-=+\nabla^2\mathbf v-\boldsymbol\nabla(\boldsymbol\nabla\cdot\mathbf v)
+=+\boldsymbol\nabla^2\mathbf v-\boldsymbol\nabla(\boldsymbol\nabla\cdot\mathbf v)
 -m^2\mathbf v.
 \tag{7.5.21}\label{eq:7.5.21}
 \end{equation}
@@ -234,8 +234,8 @@ Eq.~\eqref{eq:7.5.20} then allows us to write $\boldsymbol\pi$ as
 Inserting this in Eqs.~\eqref{eq:7.5.22} and \eqref{eq:7.5.21} gives our field equations in the
 form
 \begin{align*}
-\nabla^2v^0+\boldsymbol\nabla\cdot\dot{\mathbf v}-m^2v^0&=0,\\
-\nabla^2\mathbf v-\boldsymbol\nabla(\boldsymbol\nabla\cdot\mathbf v)
+\boldsymbol\nabla^2v^0+\boldsymbol\nabla\cdot\dot{\mathbf v}-m^2v^0&=0,\\
+\boldsymbol\nabla^2\mathbf v-\boldsymbol\nabla(\boldsymbol\nabla\cdot\mathbf v)
 -\ddot{\mathbf v}-\boldsymbol\nabla\dot v^0-m^2\mathbf v&=0.
 \end{align*}
 These can be combined in the covariant form
@@ -341,7 +341,7 @@ so we should not regard $\bar\Psi$ as a field like $\Psi$, but rather as
 proportional to the canonical conjugate of $\Psi$. The Hamiltonian is
 \[
 H=\int \dd^3x\,[\Pi\dot\Psi-\mathcal L]
-=\int \dd^3x\left[\Pi\gamma^0(\boldsymbol\gamma\cdot\boldsymbol\nabla+m)\Psi
+=\int \dd^3x\left[\Pi\gamma^0[\boldsymbol\gamma\cdot\boldsymbol\nabla+m]\Psi
 +\mathcal H_I\right].
 \]
 We write this as
@@ -351,7 +351,7 @@ H=H_0+H_{\mathrm{int}},
 \end{equation}
 where
 \begin{equation}
-H_0=\int \dd^3x\,\Pi\gamma^0(\boldsymbol\gamma\cdot\boldsymbol\nabla+m)\Psi,
+H_0=\int \dd^3x\,\Pi\gamma^0[\boldsymbol\gamma\cdot\boldsymbol\nabla+m]\Psi,
 \tag{7.5.37}\label{eq:7.5.37}
 \end{equation}
 \begin{equation}
@@ -387,9 +387,9 @@ a Fourier transform
 +v(\mathbf p,\sigma)e^{-\ii p\cdot x}b^\dagger_{\mathbf p,\sigma}\right\},
 \tag{7.5.42}\label{eq:7.5.42}
 \end{equation}
-where $p^0=\sqrt{\mathbf p^2+m^2}$; $a_{\mathbf p,\sigma}$ and
+where $p^0\equiv\sqrt{\mathbf p^2+m^2}$; $a_{\mathbf p,\sigma}$ and
 $b^\dagger_{\mathbf p,\sigma}$ are operator coefficients; and
-$u(\mathbf p,\mathord\pm\frac12)$ are the two independent solutions of
+$u(\mathbf p,\pm 1/2)$ are the two independent solutions of
 \begin{equation}
 (\ii\gamma^\mu p_\mu+m)u(\mathbf p,\sigma)=0
 \tag{7.5.43}\label{eq:7.5.43}

@@ -47,7 +47,7 @@ the commutation relations \eqref{eq:2.4.12}:
 \tag{5.4.4}\label{eq:5.4.4}
 \end{equation}
 To find such a set of matrices, suppose we first construct matrices $\gamma^\mu$
-that satisfy the anticommutation relations
+that satisfy the \emph{anti}commutation relations
 \begin{equation}
 \{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}
 \tag{5.4.5}\label{eq:5.4.5}
@@ -104,8 +104,8 @@ antisymmetric tensors
 \tag{5.4.11}\label{eq:5.4.11}
 \end{equation}
 \begin{equation}
-\mathcal{P}^{\mu\rho\sigma\tau}\equiv
-\gamma^{[\mu}\gamma^\rho\gamma^\sigma\gamma^{\tau]}.
+\mathcal{P}^{\rho\sigma\tau\eta}=
+\gamma^{[\rho}\gamma^\sigma\gamma^\tau\gamma^{\eta]}.
 \tag{5.4.12}\label{eq:5.4.12}
 \end{equation}
 The brackets here are a standard notation, indicating that we are to sum over
@@ -173,7 +173,7 @@ $\mathcal{J}^{\rho\sigma}$, four for $\mathcal{A}^{\rho\sigma\tau}$, and one
 for $\mathcal{P}^{\mu\nu\rho\sigma}$, or 16 independent components in all.
 (The general rule is that a totally antisymmetric tensor with $n$ indices in
 $d$ dimensions has a number of independent components equal to the binomial
-coefficient $d!/n!(d-n)!$.) There are at most $v^2$ independent $v\cdot v$
+coefficient $d!/n!(d-n)!$.) There are at most $v^2$ independent $v\times v$
 matrices, so they must have at least $\sqrt{16}=4$ rows and columns. Dirac
 matrices of the minimum dimensionality are necessarily irreducible; if
 reducible, the subspace left invariant by these matrices would furnish a
@@ -316,7 +316,7 @@ represented by Hermitian matrices. In particular, in the representation
 \eqref{eq:5.4.17} we have $\mathcal{J}^{ij}$ Hermitian, but $\mathcal{J}^{i0}$ is
 anti-Hermitian. Such reality conditions can conveniently be written in a
 manifestly Lorentz-invariant fashion by introducing the matrix
-$\beta=\ii\gamma^0$ of Eq.~\eqref{eq:5.4.13}, which in the representation \eqref{eq:5.4.17} takes
+$\beta\equiv\ii\gamma^0$ of Eq.~\eqref{eq:5.4.13}, which in the representation \eqref{eq:5.4.17} takes
 the form
 \begin{equation}
 \beta=\begin{bmatrix}0&\mathbf{1}\\\mathbf{1}&0\end{bmatrix}.
@@ -356,7 +356,7 @@ for $\mu=0,2$ and antisymmetric for $\mu=1,3$, so
 \gamma_\mu^{\mathsf T}=-\mathcal{C}\gamma_\mu\mathcal{C}^{-1},
 \tag{5.4.35}\label{eq:5.4.35}
 \end{equation}
-where $\mathrm T$ denotes a transpose, and
+where $\mathsf T$ denotes a transpose, and
 \begin{equation}
 \mathcal{C}\equiv\gamma_2\beta=-\ii
 \begin{bmatrix}\sigma_2&0\\0&-\sigma_2\end{bmatrix}.

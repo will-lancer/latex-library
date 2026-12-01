@@ -13,3 +13,10 @@ Volume I tree at `../weinberg_vol1/ERRATA.md`.
 - Appendix 7.A: restored the missing verb in “constraints can be `solved'.”
 - Section 12.2: corrected “a unconventional renormalization point” to “an
   unconventional renormalization point.”
+
+## 2026-12-01 proofread against the scan
+
+The canonical tree was proofread page by page against the scanned book. Every
+correction listed in the 2026-12-01 section of `../weinberg_vol1/ERRATA.md` is
+applied to the matching chapter files here and to the Weinberg problem
+statements in `latex/exercises/chapterNN/weinberg-exercises.tex`.

@@ -23,8 +23,9 @@ propagator $-\ii S(x-y)$ with a corrected propagator
  \notag\\
  &+(-\ii)^3\int \dd^4z_1\int \dd^4z_2\,
  S(x-z_1)e\gamma^\mu\mathcal A_\mu(z_1)S(z_1-z_2)
+ e\gamma^\nu\mathcal A_\nu(z_2)S(z_2-y)
  \notag\\
- &\quad\cdot e\gamma^\nu\mathcal A_\nu(z_2)S(z_2-y)+\cdots ,
+ &+\cdots ,
  \tag{14.2.1}\label{eq:14.2.1}
 \end{align}
 where as usual
@@ -37,7 +38,7 @@ $x-y$, because the external field invalidates translation invariance.) The
 theorem proved in Section 6.4 tells us that Eq.~\eqref{eq:14.2.1} is the same as
 \begin{equation}
  -\ii S_{\mathcal A}(x,y)
- ={}_{\mathcal A}\!\bra{\Omega}T\{\psi(x),\bar\psi(y)\}\ket{\Omega}_{\mathcal A}.
+ ={}_{\mathcal A}\!\bra{\Omega}T\{\psi(x),\bar\psi(y)\}\ket{\Omega}_{\mathcal A}
  \tag{14.2.2}\label{eq:14.2.2}
 \end{equation}
 with the subscript $\mathcal A$ on the right indicating that the vacuum state
@@ -55,17 +56,17 @@ $v_N$ introduced in the previous section
 It is also possible to obtain the propagator \eqref{eq:14.2.2} as the solution of
 the \emph{inhomogeneous Dirac equation}:
 \begin{equation}
- \left[\gamma^\mu\frac{\partial}{\partial x^\mu}+m
- +ie\gamma^\mu\mathcal A_\mu(x)\right]S_{\mathcal A}(x,y)=\delta^4(x-y),
+ \left[\gamma^\lambda\frac{\partial}{\partial x^\lambda}+m
+ +\ii e\gamma^\lambda\mathcal A_\lambda(x)\right]S_{\mathcal A}(x,y)=\delta^4(x-y),
  \tag{14.2.4}\label{eq:14.2.4}
 \end{equation}
 which follows from the field equations \eqref{eq:14.1.3} and anticommutation
 relations \eqref{eq:14.1.7}, or formally from the perturbation series
 \eqref{eq:14.2.1}. Also Eq.~\eqref{eq:14.2.3} tells us that the propagator satisfies
-boundary conditions; its Fourier decomposition contains only `positive
-frequency terms' proportional to $\exp\{-\ii E(x^0-y^0)\}$ with $E>0$ for
+boundary conditions: its Fourier decomposition contains only `positive
+frequency terms' proportional to $\exp(-\ii E(x^0-y^0))$ with $E>0$ for
 $x^0-y^0\to\infty$, and only `negative frequency terms' proportional to
-$\exp\{+\ii E(x^0-y^0)\}$ with $E>0$ for $x^0-y^0\to-\infty$. The inhomogeneous
+$\exp(+\ii E(x^0-y^0))$ with $E>0$ for $x^0-y^0\to-\infty$. The inhomogeneous
 Dirac equation with these boundary conditions may be used to obtain a
 numerical solution~\hyperlink{ref:14.4}{[4]} for this propagator even in cases
 where the external field is too strong to allow the use of the perturbation
@@ -104,7 +105,7 @@ where
  \tag{14.2.7}\label{eq:14.2.7}
 \end{equation}
 \begin{equation}
- \bra{N}\bar\Psi(\mathbf x,t)\ket{\Omega}\equiv e^{+\ii E'_Nt}\bar V_N(\mathbf x).
+ \bra{N}\Psi(\mathbf x,t)\ket{\Omega}\equiv e^{+\ii E'_Nt}V_N(\mathbf x).
  \tag{14.2.8}\label{eq:14.2.8}
 \end{equation}
 (The sum includes an integral over continuum states as well as a sum over
@@ -116,7 +117,7 @@ propagator as a function of energy rather than time
  \equiv\int_{-\infty}^{\infty}\dd x^0\,e^{\ii E(x^0-y^0)}S'_{\mathcal A}(x,y).
  \tag{14.2.9}\label{eq:14.2.9}
 \end{equation}
-(Time-translation invariance dictates that $S'_{\mathcal A}(x,y)$ is a function
+(Time-translation invariance dictates that $S_{\mathcal A}(x,y)$ is a function
 of $x^0-y^0$ but not of $x^0$ and $y^0$ separately.) From
 Eq.~\eqref{eq:14.2.6} we see that
 \begin{equation}
@@ -188,7 +189,7 @@ Inserting this in Eq.~\eqref{eq:14.2.12} gives
  \delta S_{\mathcal A}(\mathbf x,\mathbf y;E)={}&
  \sum_{N,M}\frac{u_N(\mathbf x)\bar u_M(\mathbf y)}{(E_N-E)(E_M-E)}
  \notag\\[-2pt]
- &\quad\cdot\int \dd^3z\int \dd^3w\,
+ &\quad\times\int \dd^3z\int \dd^3w\,
  \bar u_N(\mathbf z)\Sigma^*_{\mathcal A}(\mathbf z,\mathbf w;E)
  u_M(\mathbf w)+\cdots .
  \tag{14.2.16}\label{eq:14.2.16}
@@ -196,7 +197,7 @@ Inserting this in Eq.~\eqref{eq:14.2.12} gives
 
 \input{chapters/chapter14/figures/fig14-01.tex}
 
-where the dots denote additional terms involving at least one negative-energy
+\noindent where the dots denote additional terms involving at least one negative-energy
 pole. Comparing the coefficients of $(E_N-E)^{-2}$ here and in
 Eq.~\eqref{eq:14.2.14}, we find
 \begin{equation}
@@ -234,7 +235,7 @@ space Feynman rules to these diagrams gives
  &+e\gamma^\mu(Z_2-1)\delta^4(x-y)\mathcal A_\mu(x)
  \notag\\
  &+\ii(Z_3-1)[e\gamma_\mu]\delta^4(x-y)\int \dd^4z\,[-\ii D(x-z)]
- \partial_\nu\bigl(\partial^\nu\mathcal A^\mu(z)-\partial^\mu\mathcal A^\nu(z)\bigr).
+ \partial_\nu\bigl(\partial^\nu\mathcal A^\mu(z)-\partial^\mu\mathcal A^\nu(z)\bigr)
  \tag{14.2.18}\label{eq:14.2.18}
 \end{align}
 with the renormalization constants $(Z_2-1)$, $(Z_3-1)$, and $\delta m$
@@ -271,25 +272,26 @@ and its Fourier transform, leaving it to the displayed arguments of the
 functions to indicate which is which.) Then Eqs.~\eqref{eq:14.2.1} and
 \eqref{eq:14.2.18} become
 \begin{align}
- S_{\mathcal A}(p',p)={}&\frac{-\ii\sl{p}'+m}{p'^2+m^2-\ii\epsilon}
- -ie\frac{-\ii\sl{p}'+m}{p'^2+m^2-\ii\epsilon}
+ S_{\mathcal A}(p',p)={}&\delta^4(p'-p)\frac{-\ii\sl{p}+m}{p^2+m^2-\ii\epsilon}
+ \notag\\
+ &-\ii e\frac{-\ii\sl{p}'+m}{p'^2+m^2-\ii\epsilon}
  \sl{\mathcal A}(p'-p)\frac{-\ii\sl{p}+m}{p^2+m^2-\ii\epsilon}
- +\cdots .
+ +\cdots ,
  \tag{14.2.23}\label{eq:14.2.23}
 \end{align}
 and
 \begin{align}
  \Sigma^*_{\mathcal A}(p',p)={}&
- \frac{ie^2}{(2\pi)^4}\int\frac{\dd^4k}{k^2-\ii\epsilon}\,
+ \frac{\ii e^2}{(2\pi)^4}\int\frac{\dd^4k}{k^2-\ii\epsilon}\,
  \gamma^\mu S_{\mathcal A}(p'-k,p-k)\gamma_\mu
  \notag\\
  &+\bigl[-(Z_2-1)(\ii\sl{p}+m)+Z_2\delta m\bigr]\delta^4(p'-p)
- -ie(Z_2-1)\sl{\mathcal A}(p'-p)
+ -\ii e(Z_2-1)\sl{\mathcal A}(p'-p)
  \notag\\
- &-\frac{ie^2\gamma^\mu}{(2\pi)^4[(p-p')^2-\ii\epsilon]}
+ &-\frac{\ii e^2\gamma^\mu}{(2\pi)^4[(p-p')^2-\ii\epsilon]}
  \int \dd^4q\,\operatorname{Tr}\{S_{\mathcal A}(q,q+p'-p)\gamma_\mu\}
  \notag\\
- &+\frac{ie(Z_3-1)}{(p-p')^2-\ii\epsilon}
+ &+\frac{\ii e(Z_3-1)}{(p-p')^2-\ii\epsilon}
  \left[(p-p')^2\sl{\mathcal A}(p'-p)
  -(\sl{p}-\sl{p}')(p-p')\cdot\mathcal A(p'-p)\right].
  \tag{14.2.24}\label{eq:14.2.24}

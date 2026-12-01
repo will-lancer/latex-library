@@ -14,9 +14,9 @@
     ]
     % Upper left: electron self-energy with the external-field propagator.
     \draw[electron] (0,1.15) -- (0,4.75);
-    \draw[bound] (0,2.05) -- (0,3.85);
-    \draw[photon] (0,3.85)
-      .. controls (1.05,3.72) and (1.05,2.18) .. (0,2.05);
+    \draw[bound] (0,1.70) -- (0,4.20);
+    \draw[photon] (0,4.20)
+      .. controls (1.25,4.05) and (1.25,1.85) .. (0,1.70);
 
     % Upper right: photon tadpole ending on a closed bound-electron loop.
     \draw[electron] (4.0,2.05) -- (4.0,3.85);
@@ -24,15 +24,15 @@
     \draw[bound] (6.65,2.95) circle[radius=0.70];
 
     % Lower left: local electron counterterm.
-    \draw[electron] (0.45,-0.85) -- (0.45,0.85);
-    \draw[counterterm] (0.33,-0.12) -- (0.57,0.12);
-    \draw[counterterm] (0.33,0.12) -- (0.57,-0.12);
+    \draw[electron] (0.45,-1.35) -- (0.45,0.35);
+    \draw[counterterm] (0.33,-0.62) -- (0.57,-0.38);
+    \draw[counterterm] (0.33,-0.38) -- (0.57,-0.62);
 
     % Lower right: photon counterterm tadpole.
-    \draw[electron] (4.75,-0.85) -- (4.75,0.85);
-    \draw[photon] (4.75,0) -- (6.65,0);
-    \draw[counterterm] (6.53,-0.12) -- (6.77,0.12);
-    \draw[counterterm] (6.53,0.12) -- (6.77,-0.12);
+    \draw[electron] (4.75,-1.35) -- (4.75,0.35);
+    \draw[photon] (4.75,-0.5) -- (6.65,-0.5);
+    \draw[counterterm] (6.53,-0.62) -- (6.77,-0.38);
+    \draw[counterterm] (6.53,-0.38) -- (6.77,-0.62);
   \end{tikzpicture}
   \caption{Lowest-order Feynman diagrams for the electron self-energy function
   $\Sigma^*_{\mathcal A}(x,y)$ in the presence of an external field. Here double

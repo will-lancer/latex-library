@@ -20,6 +20,7 @@ H_{\mathrm{int}}&=-\int \dd^3x\,\mathbf J\cdot\mathbf A
   +V_{\mathrm{Coul}}+H_{\mathrm{int,matter}},
 \tag{8.4.3}\label{eq:8.4.3}
 \end{align}
+\begingroup\emergencystretch=1em
 where $H_{\mathrm{matter},0}$ and $H_{\mathrm{int,matter}}$ are the
 free-particle and interaction terms in $H_{\mathrm{matter}}$, and
 $V_{\mathrm{Coul}}$ is the Coulomb interaction \eqref{eq:8.3.12}. The total Hamiltonian
@@ -37,15 +38,15 @@ H_I(t)
 \tag{8.4.4}\label{eq:8.4.4}
 \end{align}
 where $P$ here denotes the canonical conjugates to the matter fields $Q$, and
-any operator $O(\mathbf x,t)$ in the interaction picture is related to its
+any operator $o(\mathbf x,t)$ in the interaction picture is related to its
 value $O(\mathbf x,0)$ in the Heisenberg picture at $t=0$ by
 \begin{equation}
-O(\mathbf x,t)=\exp(\ii H_0t)O(\mathbf x,0)\exp(-\ii H_0t),
+o(\mathbf x,t)=\exp(\ii H_0t)O(\mathbf x,0)\exp(-\ii H_0t),
 \tag{8.4.5}\label{eq:8.4.5}
 \end{equation}
 so that
 \begin{equation}
-\ii\dot O(\mathbf x,t)=[O(\mathbf x,t),H_0].
+\ii\dot o(\mathbf x,t)=[o(\mathbf x,t),H_0].
 \tag{8.4.6}\label{eq:8.4.6}
 \end{equation}
 (We are dropping the subscript $\perp$ on $\boldsymbol\pi(\mathbf x)$.) Since
@@ -180,6 +181,7 @@ H_0
 which (aside from an inconsequential infinite $c$-number term) is just what we
 should expect.
 
+\endgroup
 Finally, we record that the interaction \eqref{eq:8.4.4} in the interaction picture is
 \begin{equation}
 H_I(t)=-\int \dd^3x\,j_\mu(\mathbf x,t)a^\mu(\mathbf x,t)
@@ -209,6 +211,6 @@ H_{I,\mathrm{matter}}(t)=
 \exp(\ii H_0t)H_{\mathrm{int,matter}}\exp(-\ii H_0t).
 \tag{8.4.26}\label{eq:8.4.26}
 \end{equation}
-We have written $j_\mu a^\mu$ instead of $\mathbf j\cdot\mathbf a$ in Eq.
-\eqref{eq:8.4.23}, but these are equal because $a^\mu$ has been defined to have
+We have written $j_\mu a^\mu$ instead of $\mathbf j\cdot\mathbf a$ in
+Eq.~\eqref{eq:8.4.23}, but these are equal because $a^\mu$ has been defined to have
 $a^0=0$.

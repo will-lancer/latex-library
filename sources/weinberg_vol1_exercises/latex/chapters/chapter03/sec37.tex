@@ -1,7 +1,7 @@
 % Physical pages: 174--181 (printed pages 151--158).
 % Figures: none.
 % Uncertainties: none.
-
+%
 % Continuation of Section 3.6 from physical page 173.
 satisfies the inequality\footnote{The difference between the left- and
 right-hand sides approaches the positive quantity
@@ -87,7 +87,7 @@ The $S$-operator then has matrix elements in this basis of the form
 \end{equation}
 where $S_{N'N}$ is a unitary matrix. Similarly, the $T$-operator, whose
 free-particle matrix elements $\bra{\beta}T\ket{\alpha}$ are defined to be
-the quantities $T^+_{\beta\alpha}$ defined by Eq. \eqref{eq:3.1.18}, may be expressed
+the quantities $T^{\mathrm{in}}_{\beta\alpha}$ defined by Eq. \eqref{eq:3.1.18}, may be expressed
 in our new basis (in accordance with Eq. \eqref{eq:3.4.12}) as
 \begin{equation}
   \bra{E',\mathbf p',N'}T\ket{E,\mathbf p,N}
@@ -121,7 +121,7 @@ states of definite individual momenta and spin three-components:
 \begin{align}
   &\braket{\mathbf p_1,\sigma_1;\mathbf p_2,\sigma_2;n'}
            {E,\mathbf p,j,\sigma,\ell,s,n}
-  =\left(\frac{|\mathbf p_1|E_1E_2}{E}\right)^{-1/2}
+  \equiv\left(\frac{|\mathbf p_1|E_1E_2}{E}\right)^{-1/2}
     \delta^3(\mathbf p-\mathbf p_1-\mathbf p_2) \notag\\
   &\quad\cdot
     \delta\!\left(E-\sqrt{\mathbf p_1^2+M_1^2}
@@ -175,7 +175,7 @@ takes the form
     C_{\ell s}(j,\sigma;m,\mu) \notag\\
   &\qquad\cdot C_{s'_1s'_2}(s',\mu';\sigma'_1,\sigma'_2)
     C_{\ell's'}(j,\sigma;m',\mu')
-    Y_{\ell'}^{m'*}(\widehat{\mathbf k}')Y_\ell^m(\widehat{\mathbf k})
+    Y_{\ell'}^{m'}(\widehat{\mathbf k}')Y_\ell^{m*}(\widehat{\mathbf k})
     M^j_{\ell's'n',\ell sn}(E).
   \tag{3.7.8}\label{eq:3.7.8}
 \end{align}
@@ -199,8 +199,8 @@ first
 \]
 and the same with primes; then
 \[
- \sum_{m\sigma}C_{\ell s}(j,\sigma;m,\bar\sigma)
- C_{\ell's}(\bar j,\bar\sigma;m,\bar\sigma)
+ \sum_{m\tilde\sigma}C_{\ell s}(j,\sigma;m,\tilde\sigma)
+ C_{\ell s}(\bar j,\bar\sigma;m,\tilde\sigma)
  =\delta_{j\bar j}\delta_{\sigma\bar\sigma},
 \]
 and finally
@@ -271,8 +271,8 @@ pions (provided one ignores weak and electromagnetic interactions). For a
 pair of spinless particles we have $j=\ell$, and angular momentum conservation
 keeps the $S$-matrix diagonal. It is also possible for the $S$-matrix to be
 diagonal in certain processes involving particles with spin; for instance in
-pion--nucleon scattering we can have $j=\ell+\tfrac12$ or
-$j=\ell-\tfrac12$, but for a given $j$ these two states have opposite parity,
+pion--nucleon scattering we can have $j=\ell+1/2$ or
+$j=\ell-1/2$, but for a given $j$ these two states have opposite parity,
 so they cannot be connected by non-zero $S$-matrix elements. In any case, if
 for some $n$ and $E$ the $S$-matrix elements
 $S^j_{N',\ell sn}(E,\mathbf0)$ all vanish unless $N'$ is the two-body state
@@ -332,7 +332,7 @@ from Eq. \eqref{eq:3.7.10}, and the total cross-section is given by Eq. \eqref{e
 For instance, in pion--pion scattering we have phase shifts
 $\delta_{\ell\ell0T}(E)$ with $T=0$ or $T=2$ for each even $\ell$ and $T=1$
 for each odd $\ell$, while for pion--nucleon scattering we have phase shifts
-$\delta_{j,j\pm\frac12,\frac12,T}$ with $T=\tfrac12$ or $T=\tfrac32$.
+$\delta_{j,j\pm1/2,1/2,T}$ with $T=1/2$ or $T=3/2$.
 
 We can gain some useful insight about the threshold behavior of the scattering
 amplitudes and phase shifts from considerations of analyticity that are nearly
@@ -432,7 +432,7 @@ parameter $\ell/k$, and will therefore strike a disk of radius $R$ if
 $\ell\leq kR$. This can be interpreted as a statement about $S$-matrix
 elements:
 \begin{equation}
-  S^j_{\ell's'n',\ell sn}\longrightarrow
+  S^j_{\ell sn,\ell sn}\longrightarrow
   \begin{cases}
     0,&\ell\ll kR_n,\\
     1,&\ell\gg kR_n,
@@ -465,13 +465,13 @@ cross-section $\pi R_n^2$, which is what we would expect for collisions with
 an opaque disk of radius $R_n$. (The somewhat surprising elastic scattering
 cross-section $\pi R_n^2$ may be attributed to diffraction by the disk.) On
 the other hand, if we assume along with Eq. \eqref{eq:3.7.22} that
-$S^j_{\ell's'n',\ell sn}$ is complex only for impact parameters $\ell/k$
+$S^j_{\ell sn,\ell sn}$ is complex only for impact parameters $\ell/k$
 within a small range of width $\Delta_n\ll R_n$ around $\ell/k=R_n$, then
-using the inequality $|\mathop{\rm Im}(1-S^j_{\ell's'n',\ell sn})|\leq2$, the
+using the inequality $|\mathop{\rm Im}(1-S^j_{\ell sn,\ell sn})|\leq2$, the
 same analysis gives a bound on the real part of the forward scattering
 amplitude
 \begin{equation}
   |\mathop{\rm Re}f(n;E)|\leq2kR_n\Delta_n
   \ll|\mathop{\rm Im}f(n;E)|.
   \tag{3.7.25}\label{eq:3.7.25}
-\end{equation}
+\end{equation}%

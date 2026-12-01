@@ -2,7 +2,6 @@
 % Source: Weinberg QFT Vol. I, physical PDF pages 459--464 (printed pages 436--441).
 % Figures: Figure 10.4, with caption transcribed and labeled.
 % Uncertainties: none.
-
 element
 \begin{align*}
 &\int \dd^4x_1\,\dd^4x_2\,\dd^4x'_1\,\dd^4x'_2\,
@@ -33,10 +32,10 @@ e^{\ii\mathbf x'_1\cdot\mathbf p'_1}e^{\ii\mathbf x'_2\cdot\mathbf p'_2}
 &\quad\cdot
 \frac{\exp(-m_\pi|\mathbf x_1-\mathbf x_2|)}
 {4\pi|\mathbf x_1-\mathbf x_2|}
-\delta^3(\mathbf x_1-\mathbf x'_1)\delta^3(\mathbf x_1-\mathbf x'_1)
+\delta^3(\mathbf x_1-\mathbf x'_1)\delta^3(\mathbf x_2-\mathbf x'_2)
 \\
 &\qquad=-(2\pi)^3\delta^3(\mathbf p_1+\mathbf p_2-
-\mathbf p'_1-\mathbf p'_2)\frac{1}{(\mathbf p_1-\mathbf p'_1)^2+m^2}.
+\mathbf p'_1-\mathbf p'_2)\frac{1}{(\mathbf p_1-\mathbf p'_1)^2+m_\pi^2}.
 \end{align*}
 The factor $1/[(\mathbf p_1-\mathbf p'_1)^2+m_\pi^2]$ is just the
 non-relativistic limit of the propagator
@@ -76,7 +75,7 @@ an irreducible representation of the homogeneous Lorentz group (or the Lorentz
 group including space inversion for theories that conserve parity), as labelled
 by the subscript $\ell$, and $A_2$, $A_3$, etc. are arbitrary
 Heisenberg-picture operators. Suppose there is a one-particle state
-$\ket{q_1,\sigma}$ that has non-vanishing matrix elements with the states
+$\ket{\mathbf q_1,\sigma}$ that has non-vanishing matrix elements with the states
 $\mathcal O_\ell^\dagger\ket{\Omega}$ and with $A_2A_3\cdots\ket{\Omega}$.
 Then according to the theorem proved in the previous section, $G_\ell$ has a
 pole at $q_1^2=-m^2$, with
@@ -85,16 +84,16 @@ pole at $q_1^2=-m^2$, with
 G_\ell(q_1q_2\cdots)\to{}&
 \frac{-2\ii\sqrt{\mathbf q_1^2+m^2}}{q_1^2+m^2-\ii\epsilon}
 (2\pi)^3\sum_\sigma
-\bra{\Omega}\mathcal O_\ell(0)\ket{q_1,\sigma}
+\bra{\Omega}\mathcal O_\ell(0)\ket{\mathbf q_1,\sigma}
 \\
 &\quad\cdot\int \dd^4x_2\cdots e^{-\ii q_2\cdot x_2}\cdots
-\bra{q_1,\sigma}T\{A_2(x_2)\cdots\}\ket{\Omega}.
+\bra{\mathbf q_1,\sigma}T\{A_2(x_2)\cdots\}\ket{\Omega}.
 \end{split}
 \tag{10.3.2}\label{eq:10.3.2}
 \end{equation}
 We use Lorentz invariance to write
 \begin{equation}
-\bra{\Omega}\mathcal O_\ell(0)\ket{q_1,\sigma}
+\bra{\Omega}\mathcal O_\ell(0)\ket{\mathbf q_1,\sigma}
 =(2\pi)^{-3/2}N u_\ell(\mathbf q_1,\sigma),
 \tag{10.3.3}\label{eq:10.3.3}
 \end{equation}
@@ -110,7 +109,7 @@ assume that $\mathcal O_\ell$ transforms irreducibly.) We also define a
 \begin{equation}
 \begin{split}
 &\int \dd^4x_2\cdots e^{-\ii q_2\cdot x_2}\cdots
-\bra{q_1,\sigma}T\{A_2(x_2)\cdots\}\ket{\Omega}
+\bra{\mathbf q_1,\sigma}T\{A_2(x_2)\cdots\}\ket{\Omega}
 \\
 &\qquad\equiv N^{-1}(2\pi)^{-3/2}
 \sum_{\ell'}u_{\ell'}^*(\mathbf q_1,\sigma)M_{\ell'}(q_2\cdots).
@@ -153,7 +152,7 @@ elements, then we should first redefine the normalization of the fields by a
 factor $1/N$, so that (with apologies for the multiple use of the symbol
 $\Psi$):
 \begin{equation}
-\bra{\Omega}\Psi_\ell(0)\ket{q,\sigma}
+\bra{\Omega}\Psi_\ell(0)\ket{\mathbf q,\sigma}
 =(2\pi)^{-3/2}u_\ell(\mathbf q,\sigma).
 \tag{10.3.6}\label{eq:10.3.6}
 \end{equation}
@@ -172,10 +171,10 @@ $\mathcal O_\ell$. Then Eq.~\eqref{eq:10.3.2} reads
 &\quad\xrightarrow{q_1^2\to-m^2}
 \frac{-2\ii\sqrt{\mathbf q_1^2+m^2}(2\pi)^3}
 {q_1^2+m^2-\ii\epsilon}
-\sum_\sigma\bra{\Omega}\mathcal O_\ell(0)\ket{q_1,\sigma}
+\sum_\sigma\bra{\Omega}\mathcal O_\ell(0)\ket{\mathbf q_1,\sigma}
 \\
 &\hspace{46mm}\cdot\int \dd^4x_2\,e^{-\ii q_2\cdot x_2}e^{-\ii q_1\cdot x_2}
-\bra{q_1,\sigma}\mathcal O_{\ell'}^\dagger(0)\ket{\Omega}
+\bra{\mathbf q_1,\sigma}\mathcal O_{\ell'}^\dagger(0)\ket{\Omega}
 \\
 &\quad=
 \frac{-2\ii|N|^2\sqrt{\mathbf q_1^2+m^2}}
@@ -234,6 +233,9 @@ where
 \[
 V(\Phi)\equiv V_{\mathrm B}(\sqrt Z\Phi).
 \]
+
+\input{figures/chapter10/fig104.tex}
+
 In calculating the corrections to the complete momentum space propagator of
 the renormalized scalar field, conventionally called $\Delta'(q)$, it is
 convenient to consider separately the \emph{one-particle-irreducible} graphs:
@@ -246,9 +248,6 @@ $\ii(2\pi)^4\Pi^*(q^2)$, with the asterisk to remind us that these are
 one-particle-irreducible graphs. Then the corrections to the complete
 propagator are given by a sum of chains of one, two, or more of these
 one-particle-irreducible subgraphs connected with the usual uncorrected
-
-\input{figures/chapter10/fig104.tex}
-
 propagator factors:
 \begin{equation}
 \begin{split}
@@ -307,7 +306,7 @@ a unit residue (like the uncorrected propagator) is that
 \end{equation}
 These conditions allow us to evaluate $Z$ and $\delta m^2$:
 \begin{equation}
-Z\delta m^2=-\Pi^*_{\mathrm{LOOP}}(0),
+Z\delta m^2=-\Pi^*_{\mathrm{LOOP}}(-m^2),
 \tag{10.3.19}\label{eq:10.3.19}
 \end{equation}
 \begin{equation}
@@ -335,9 +334,11 @@ An important consequence of the conditions \eqref{eq:10.3.17} and
 corrections in external lines on the mass shell. That is,
 \begin{equation}
 \left[
-\Pi^*(q^2)[q^2+m^2-\ii\epsilon]^{-1}
-+\Pi^*(q^2)[q^2+m^2-\ii\epsilon]^{-1}\Pi^*(q^2)
-[q^2+m^2-\ii\epsilon]^{-1}+\cdots
+\begin{aligned}
+ &\Pi^*(q^2)[q^2+m^2-\ii\epsilon]^{-1}\\
+ &\quad+\Pi^*(q^2)[q^2+m^2-\ii\epsilon]^{-1}\Pi^*(q^2)
+ [q^2+m^2-\ii\epsilon]^{-1}+\cdots
+\end{aligned}
 \right]_{q^2\to-m^2}=0.
 \tag{10.3.21}\label{eq:10.3.21}
 \end{equation}
@@ -345,7 +346,7 @@ Similar remarks apply to particles of arbitrary spin. For instance, for the
 `bare' Dirac field the Lagrangian is
 \begin{equation}
 \mathcal L=-\overline\Psi_{\mathrm B}[\sl{\partial}+m_{\mathrm B}]\Psi_{\mathrm B}
--V_{\mathrm B}(\overline\Psi_{\mathrm B}\Psi_{\mathrm B}).
+-V_{\mathrm B}(\Psi_{\mathrm B}).
 \tag{10.3.22}\label{eq:10.3.22}
 \end{equation}
 We introduce renormalized fields and masses
@@ -354,7 +355,7 @@ We introduce renormalized fields and masses
 \tag{10.3.23}\label{eq:10.3.23}
 \end{equation}
 \begin{equation}
-m\equiv m_{\mathrm B}+\delta m.
+m=m_{\mathrm B}+\delta m.
 \tag{10.3.24}\label{eq:10.3.24}
 \end{equation}
 (The subscript 2 on $Z_2$ is conventionally used to distinguish the

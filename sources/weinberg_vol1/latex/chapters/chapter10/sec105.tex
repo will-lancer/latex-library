@@ -4,13 +4,13 @@
 % Equations: (10.4.28), (10.5.1)--(10.5.18).
 % Figures: none. Footnotes: one. Uncertainties: none.
 
-For a renormalized Dirac field, Eqs.~\eqref{eq:10.3.31} and
+For a \emph{renormalized} Dirac field, Eqs.~\eqref{eq:10.3.31} and
 \eqref{eq:10.4.27} tell us that on the mass shell
 \begin{equation}
-  \bar u_{k'}\Gamma^\mu(k,k)u_k=\bar u_{k'}\gamma^\mu u_k,
+  \bar u'_k\Gamma^\mu(k,k)u_k=\bar u'_k\gamma^\mu u_k,
   \tag{10.4.28}\label{eq:10.4.28}
 \end{equation}
-where $[\ii\gamma_\mu k^\mu+m]u_k=[\ii\gamma_\mu k'^\mu+m]u_{k'}=0$.
+where $[\ii\gamma_\mu k^\mu+m]u_k=[\ii\gamma_\mu k^\mu+m]u'_k=0$.
 Thus the renormalization of the fermion field ensures that the radiative
 corrections to the vertex function $\Gamma_\mu$ cancel when a fermion on the
 mass shell interacts with an electromagnetic field with zero momentum
@@ -53,7 +53,7 @@ be sufficient to show the vanishing of the first of these quantities.
 For this purpose, note that by an integration by parts
 \begin{align}
   q_\mu M^{\mu\mu'\cdots}_{\beta\alpha}(q,q',\ldots)
-  ={}&-\ii\int \dd^4x\int \dd^4x'\cdots
+  ={}&{-}\ii\int \dd^4x\int \dd^4x'\cdots
   e^{-\ii q\cdot x}e^{-\ii q'\cdot x'}\cdots \notag\\
   &\quad\cdot
   \OutBra{\beta}
@@ -62,6 +62,7 @@ For this purpose, note that by an integration by parts
   \InKet{\alpha}.
   \tag{10.5.3}\label{eq:10.5.3}
 \end{align}
+\begingroup\emergencystretch=1em
 The electric current $J^\mu(x)$ is conserved, but this does not immediately
 imply that Eq.~\eqref{eq:10.5.3} vanishes, because we still have to take
 account of the $x^0$-dependence contained in the theta functions that appear
@@ -72,6 +73,7 @@ currents
   =\theta(x^0-y^0)J^\mu(x)J^\nu(y)
   +\theta(y^0-x^0)J^\nu(y)J^\mu(x)
 \end{equation*}
+\endgroup
 so, taking account of the conservation of $J^\mu(x)$:
 \begin{align}
   \frac{\partial}{\partial x^\mu}T\{J^\mu(x)J^\nu(y)\}
@@ -111,7 +113,7 @@ spacetime point $y$ like the current operator $J^\nu(y)$ can only be properly
 defined through some regularization procedure that deals with the infinities
 in such products. In many cases it turns out that there are non-vanishing
 contributions to the commutator of $J^0(\mathbf{x},t)$ with the regulated
-current $J^\nu(\mathbf{y},t)$, known as Schwinger terms~\hyperref[ref:10.6]{[6]}.
+current $J^i(\mathbf{y},t)$, known as \emph{Schwinger terms}~\hyperref[ref:10.6]{[6]}.
 Where the current includes terms arising from a charged scalar field $\Phi$,
 there are additional regulator-independent Schwinger terms involving
 $\Phi^\dagger\Phi$. However, all these Schwinger terms are cancelled in
@@ -124,7 +126,7 @@ lead to Schwinger terms, so in what follows we will ignore this issue and
 continue to use the naive commutation relation~\eqref{eq:10.5.5}.
 
 The same argument yields a result like Eq.~\eqref{eq:10.5.2} even if other
-particles besides photons are off the mass shell, provided that all charged
+particles besides photons are off the mass shell, provided that all \emph{charged}
 particles are taken on the mass shell, i.e., kept in the states
 $\OutKet{\beta}$ and $\InKet{\alpha}$. Otherwise, the
 left-hand side of Eq.~\eqref{eq:10.5.2} receives contributions from
@@ -164,7 +166,7 @@ of the $S$-matrix on photon polarization vectors and propagators
   M_{ba}^{\mu_1\mu_2\cdots\nu_1\nu_2\cdots
   \rho_1\rho_2\cdots\sigma_1\sigma_2\cdots}
   (-q_1,-q_2,\ldots,q_1,q_2,\ldots,
-  -k'_1,-k'_2,\ldots,k_1,k_2,\ldots).
+  -k'_1,-k'_2,\ldots,k_1,k_2,\ldots)
   \tag{10.5.9}\label{eq:10.5.9}
 \end{align}
 where $M^{\mu\sigma\cdots}$ is the matrix element~\eqref{eq:10.5.1}
@@ -197,13 +199,13 @@ $\Delta_{\mu\nu}$ is the bare photon propagator, written here in a general
 Lorentz-invariant gauge as
 \begin{equation}
   \Delta_{\mu\nu}(q)
-  =\frac{\eta_{\mu\nu}-\xi(q^2)q_\mu q_\nu/q^2}{q^2-\ii\epsilon}.
+  \equiv\frac{\eta_{\mu\nu}-\xi(q^2)q_\mu q_\nu/q^2}{q^2-\ii\epsilon}.
   \tag{10.5.11}\label{eq:10.5.11}
 \end{equation}
 From Eq.~\eqref{eq:10.5.2} we have here $q^\mu M_{\mu\nu}(q)=0$, so that
 \begin{equation}
   q^\mu\Delta'_{\mu\nu}(q)=q^\mu\Delta_{\mu\nu}(q)
-  =\frac{q_\nu[1-\xi(q^2)]}{q^2-\ii\epsilon}.
+  =\frac{q_\nu(1-\xi(q^2))}{q^2-\ii\epsilon}.
   \tag{10.5.12}\label{eq:10.5.12}
 \end{equation}
 On the other hand, just as we did for scalar and spinor fields in Section
@@ -213,7 +215,7 @@ one-photon-irreducible:
 \begin{align}
   \Delta'(q)={}&\Delta(q)+\Delta(q)\Pi^*(q)\Delta(q)
   +\Delta(q)\Pi^*(q)\Delta(q)\Pi^*(q)\Delta(q)+\cdots \notag\\
-  ={}&[\Delta(q)^{-1}-\Pi^*(q)]^{-1}.
+  ={}&[\Delta(q)^{-1}-\Pi^*(q)]^{-1}
   \tag{10.5.13}\label{eq:10.5.13}
 \end{align}
 or in other words

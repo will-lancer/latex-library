@@ -11,7 +11,7 @@ The \textit{creation operator} $a^\dagger_q$ (or in more detail, $a^\dagger_{\ma
 operator that simply adds a particle with quantum numbers $q$ at the front
 of the list of particles in the state
 \begin{equation}
-  a^\dagger_q\ket{q_1q_2\cdots q_N}=\ket{q q_1q_2\cdots q_N}.
+  a^\dagger_q\ket{q_1q_2\cdots q_N}\equiv\ket{q q_1q_2\cdots q_N}.
   \tag{4.2.1}
   \label{eq:4.2.1}
 \end{equation}
@@ -23,7 +23,7 @@ with $N$ creation operators
   \tag{4.2.2}
   \label{eq:4.2.2}
 \end{equation}
-It is conventional for this operator to be called $a^\dagger_q$; its adjoint, which
+It is conventional for this operator to be called $a^\dagger_q$; \emph{its} adjoint, which
 is then called $a_q$, may be calculated from Eq.~\eqref{eq:4.1.7}. As we shall
 now show, $a_q$ removes a particle from any state on which it acts, and
 is therefore known as an \textit{annihilation operator}. In particular, when the
@@ -40,7 +40,7 @@ proof. We want to calculate the scalar product of $a_q\ket{q_1q_2\cdots q_N}$ wi
 arbitrary state $\ket{q'_1\cdots q'_M}$. Using Eq.~\eqref{eq:4.2.1}, this is
 \[
   \bra{q'_1\cdots q'_M}a_q\ket{q_1\cdots q_N}
-  =\bigl(a^\dagger_q\ket{q'_1\cdots q'_M}\bigr)^\dagger
+  \equiv\bigl(a^\dagger_q\ket{q'_1\cdots q'_M}\bigr)^\dagger
     \ket{q_1\cdots q_N}
   =\braket{q q'_1\cdots q'_M}{q_1\cdots q_N}.
 \]
@@ -135,8 +135,8 @@ ourselves from any dependence on pre-existing field theories, and rather
 wish to understand why field theories are the way they are.
 
 We will now prove the fundamental theorem quoted at the beginning
-of this chapter: \textit{any operator $\mathcal O$ may be expressed as a sum of products of
-creation and annihilation operators}
+of this chapter: \textit{any} operator $\mathcal O$ may be expressed as a sum of products of
+creation and annihilation operators
 \begin{align}
   \mathcal O={}&\sum_{N=0}^{\infty}\sum_{M=0}^{\infty}
   \int \dd q'_1\cdots \dd q'_N\,\dd q_1\cdots \dd q_M
@@ -231,7 +231,7 @@ Here $\mathbf p_\Lambda$ is the three-vector part of $\Lambda p$, $D_{\bar\sigma
 representation of the three-dimensional rotation group as used in Section
 2.5, and $W(\Lambda,p)$ is the particular rotation
 \[
-  W(\Lambda,p)=L^{-1}(\Lambda p)\Lambda L(p),
+  W(\Lambda,p)\equiv L^{-1}(\Lambda p)\Lambda L(p),
 \]
 where $L(p)$ is the standard `boost' that takes a particle of mass $m$ from rest
 to four-momentum $p^\mu$. (Of course, $m$ and $j$ depend on the species label $n$.

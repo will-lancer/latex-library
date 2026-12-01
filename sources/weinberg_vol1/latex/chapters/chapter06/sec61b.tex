@@ -266,8 +266,8 @@ the corresponding $S$-matrix element is
 &S_{\mathbf p'_1\sigma'_1n'_1\,\mathbf p'_2\sigma'_2n'_2,
        \mathbf p_1\sigma_1n_1\,\mathbf p_2\sigma_2n_2}
 \notag\\
-&\quad=(2\pi)^{-6}\sum_{\ell'm'k'\ell m k}
- (-\ii)^2 g_{\ell'm'k'}g_{\ell m k}
+&\quad=(2\pi)^{-6}\sum_{k'\ell'm'k\ell m}
+ (-\ii)^2 g_{\ell'm'k'}g_{m\ell k}
  u_{\ell'}^*(\mathbf p'_1\sigma'_1n'_1)
  u_\ell(\mathbf p_1\sigma_1n_1)
 \notag\\
@@ -279,7 +279,7 @@ the corresponding $S$-matrix element is
  e^{-\ii p'_2\cdot y}u_{k'}^*(\mathbf p'_2\sigma'_2n'_2)
  e^{\ii p_2\cdot x}u_k(\mathbf p_2\sigma_2n_2)
 \notag\\
-&\hspace{77mm}+
+&\qquad\quad+
  e^{-\ii p'_2\cdot x}u_k^*(\mathbf p'_2\sigma'_2n'_2)
  e^{\ii p_2\cdot y}u_{k'}(\mathbf p_2\sigma_2n_2)
  \Bigr].
@@ -294,7 +294,7 @@ Figure~\ref{fig:6.4}. They yield the $S$-matrix element
        \mathbf p_1\sigma_1n_1\,\mathbf p_2\sigma_2n_2}
 \notag\\
 &\quad=(2\pi)^{-6}\sum_{k'\ell'm'k\ell m}
- (-\ii)^2g_{m'\ell k'}g_{\ell'mk}
+ (-\ii)^2g_{m'mk'}g_{\ell'\ell k}
  u_{m'}^*(\mathbf p'_2\sigma'_2n'_2)
  u_{\ell'}^*(\mathbf p'_1\sigma'_1n'_1)
  u_m(\mathbf p_2\sigma_2n_2)u_\ell(\mathbf p_1\sigma_1n_1)
@@ -373,14 +373,14 @@ theory with interaction \eqref{eq:6.1.29}.}
  u_{m'}(\mathbf p_2\sigma_2n_2)e^{\ii p_2\cdot y}
 \notag\\
 &\qquad\quad+
- u_\ell^*(\mathbf p'_1\sigma'_1n'_1)e^{-\ii p'_1\cdot x}
- u_{\ell'}(\mathbf p_1\sigma_1n_1)e^{\ii p_1\cdot x}
+ u_{\ell'}^*(\mathbf p'_1\sigma'_1n'_1)e^{-\ii p'_1\cdot x}
+ u_\ell(\mathbf p_1\sigma_1n_1)e^{\ii p_1\cdot x}
  u_{m'}^*(\mathbf p'_2\sigma'_2n'_2)e^{-\ii p'_2\cdot y}
  u_m(\mathbf p_2\sigma_2n_2)e^{\ii p_2\cdot y}
 \notag\\
 &\qquad\quad+
- u_\ell^*(\mathbf p'_2\sigma'_2n'_2)e^{-\ii p'_2\cdot x}
- u_{\ell'}(\mathbf p_1\sigma_1n_1)e^{\ii p_1\cdot x}
+ u_{\ell'}^*(\mathbf p'_2\sigma'_2n'_2)e^{-\ii p'_2\cdot x}
+ u_\ell(\mathbf p_1\sigma_1n_1)e^{\ii p_1\cdot x}
  u_{m'}^*(\mathbf p'_1\sigma'_1n'_1)e^{-\ii p'_1\cdot y}
  u_m(\mathbf p_2\sigma_2n_2)e^{\ii p_2\cdot y}
  \Bigr].
@@ -397,7 +397,7 @@ of a single species, then we write the interaction \eqref{eq:6.1.29} in the form
 and the $S$-matrix element \eqref{eq:6.1.30} for scalar--scalar scattering is
 \begin{align*}
 S_{\mathbf p'_1\,\mathbf p'_2,\,\mathbf p_1\,\mathbf p_2}
-={}&\frac{ig^2}{(2\pi)^6\sqrt{16E'_1E'_2E_1E_2}}
+={}&\frac{\ii g^2}{(2\pi)^6\sqrt{16E'_1E'_2E_1E_2}}
  \int \dd^4x\int \dd^4y\,\Delta_F(x-y)
 \notag\\
 &\cdot\Bigl[

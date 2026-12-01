@@ -6,7 +6,6 @@
 % references 5--7 are converted to bracketed inline citations.
 
 % Figure 11.4 visually precedes the section heading on physical p. 508.
-\clearpage
 \input{chapters/chapter11/figures/fig11-04.tex}
 
 \subsection{Anomalous Magnetic Moments and Charge Radii}
@@ -23,14 +22,14 @@ Figure~\ref{fig:11.4}) that needs to be calculated here:
 \begin{align}
 \Gamma^\mu_{\text{1 loop}}(p',p)={}&\int \dd^4k
  \left[e\gamma^\rho(2\pi)^4\right]
- \left[{ -\ii\over(2\pi)^4}
- { -\ii(\sl{p}'-\sl{k})+m\over(p'-k)^2+m^2-\ii\epsilon}\right]
+ \left[\frac{-\ii}{(2\pi)^4}
+ \frac{-\ii(\sl{p}'-\sl{k})+m}{(p'-k)^2+m^2-\ii\epsilon}\right]
  \left[\gamma^\mu\right]\notag\\
 &\quad\cdot
- \left[{ -\ii\over(2\pi)^4}
- { -\ii(\sl{p}-\sl{k})+m\over(p-k)^2+m^2-\ii\epsilon}\right]
+ \left[\frac{-\ii}{(2\pi)^4}
+ \frac{-\ii(\sl{p}-\sl{k})+m}{(p-k)^2+m^2-\ii\epsilon}\right]
  \left[e\gamma_\rho(2\pi)^4\right]
- \left[{ -\ii\over(2\pi)^4}{1\over k^2-\ii\epsilon}\right],
+ \left[\frac{-\ii}{(2\pi)^4}\frac{1}{k^2-\ii\epsilon}\right],
 \tag{11.3.1}\label{eq:11.3.1}
 \end{align}
 where $p'$ and $p$ are the final and initial lepton four-momenta,
@@ -55,21 +54,21 @@ expressed in terms of a cutoff mass $M$.
 We start by combining denominators, using a repeated version of the Feynman
 trick described in the Appendix to this chapter
 \begin{equation}
-{1\over ABC}=2\int_0^1\dd x\int_0^xdy\,
+\frac{1}{ABC}=2\int_0^1\dd x\int_0^x\dd y\,
  [Ay+B(x-y)+C(1-x)]^{-3}.
 \tag{11.3.2}\label{eq:11.3.2}
 \end{equation}
 Applied to the denominators in Eq.~\eqref{eq:11.3.1}, this gives
 \begin{align}
-&{1\over(p'-k)^2+m^2-\ii\epsilon}
- {1\over(p-k)^2+m^2-\ii\epsilon}{1\over k^2-\ii\epsilon}
+&\frac{1}{(p'-k)^2+m^2-\ii\epsilon}
+ \frac{1}{(p-k)^2+m^2-\ii\epsilon}\frac{1}{k^2-\ii\epsilon}
 \notag\\
-&=2\int_0^1\dd x\int_0^xdy\,
+&=2\int_0^1\dd x\int_0^x\dd y\,
  \Bigl[((p'-k)^2+m^2-\ii\epsilon)y
  +((p-k)^2+m^2-\ii\epsilon)(x-y)\notag\\
 &\hspace{52mm}+(k^2-\ii\epsilon)(1-x)\Bigr]^{-3}
 \notag\\
-&=2\int_0^1\dd x\int_0^xdy\,
+&=2\int_0^1\dd x\int_0^x\dd y\,
  \Bigl[(k-p'y-p(x-y))^2+m^2x^2+q^2y(x-y)-\ii\epsilon\Bigr]^{-3},
 \tag{11.3.3}\label{eq:11.3.3}
 \end{align}
@@ -80,9 +79,9 @@ k\longrightarrow k+p'y+p(x-y)
 \]
 the integral \eqref{eq:11.3.1} becomes
 \begin{align}
-\Gamma^\mu_{\text{1 loop}}(p',p)={}&{2ie^2\over(2\pi)^4}
- \int_0^1\dd x\int_0^xdy\int
- {\dd^4k\over[k^2+m^2x^2+q^2y(x-y)-\ii\epsilon]^3}\notag\\
+\Gamma^\mu_{\text{1 loop}}(p',p)={}&\frac{2\ii e^2}{(2\pi)^4}
+ \int_0^1\dd x\int_0^x\dd y\int
+ \frac{\dd^4k}{[k^2+m^2x^2+q^2y(x-y)-\ii\epsilon]^3}\notag\\
 &\quad\cdot\gamma^\rho
  \left[-\ii\bigl(\sl{p}'(1-y)-\sl{k}-\sl{p}(x-y)\bigr)+m\right]\gamma^\mu
 \notag\\
@@ -99,14 +98,14 @@ an integral over imaginary values from $-\ii\infty$ to $+\ii\infty$, or
 equivalently over real values of $k^4\equiv-\ii k^0$ from $-\infty$ to
 $+\infty$. We also exploit the rotational symmetry of the denominator in
 Eq.~\eqref{eq:11.3.4}; we drop terms in the denominator of odd order in $k$, replace
-$k^\mu k^\nu$ with $\eta^{\mu\nu}\kappa^2/4$, and replace the volume element
+$k^\lambda k^\sigma$ with $\eta^{\lambda\sigma}k^2/4$, and replace the volume element
 $\dd^4k=\ii\,\dd k^1\dd k^2\dd k^3\dd k^4$ with $2\ii\pi^2\kappa^3\dd\kappa$, where $\kappa$
 is the Euclidean length of the four-vector $k$. Putting this all together,
 Eq.~\eqref{eq:11.3.4} now becomes
 \begin{align}
-\Gamma^\mu_{\text{1 loop}}(p',p)={}&{-4\pi^2e^2\over(2\pi)^4}
- \int_0^1\dd x\int_0^xdy\int_0^\infty\kappa^3\dd\kappa
- \Biggl\{-{\kappa^2\over4}
+\Gamma^\mu_{\text{1 loop}}(p',p)={}&\frac{-4\pi^2e^2}{(2\pi)^4}
+ \int_0^1\dd x\int_0^x\dd y\int_0^\infty\kappa^3\dd\kappa
+ \Biggl\{-\frac{\kappa^2}{4}
  \gamma^\rho\gamma^\sigma\gamma^\mu\gamma_\sigma\gamma_\rho
 \notag\\
 &+\gamma^\rho
@@ -130,7 +129,7 @@ or left with $im$. After a straightforward but tedious calculation,
 Eq.~\eqref{eq:11.3.5} then becomes
 \begin{align}
 \bar u'\Gamma^\mu_{\text{one loop}}(p',p)u={}&
- {-4\pi^2e^2\over(2\pi)^4}\int_0^1\dd x\int_0^xdy
+ \frac{-4\pi^2e^2}{(2\pi)^4}\int_0^1\dd x\int_0^x\dd y
  \int_0^\infty\kappa^3\dd\kappa\,
  \bar u'\Bigl\{\gamma^\mu\bigl[-\kappa^2+2m^2(x^2-4x+2)
 \notag\\
@@ -145,12 +144,12 @@ $y\longrightarrow x-y$. Under this reflection, the functions $y-x+xy$ and
 $x^2-xy-y$ that multiply $p'{}^\mu$ and $p^\mu$ are interchanged, so both
 may be replaced with their average:
 \[
-\tfrac12(y-x+xy)+\tfrac12(x^2-xy-y)=-\tfrac12x(1-x).
+\frac12(y-x+xy)+\frac12(x^2-xy-y)=-\frac12x(1-x).
 \]
 This gives finally
 \begin{align}
 \bar u'\Gamma^\mu_{\text{one loop}}(p',p)u={}&
- {-4\pi^2e^2\over(2\pi)^4}\int_0^1\dd x\int_0^xdy
+ \frac{-4\pi^2e^2}{(2\pi)^4}\int_0^1\dd x\int_0^x\dd y
  \int_0^\infty\kappa^3\dd\kappa\notag\\
 &\cdot\bar u'\Bigl\{\gamma^\mu\bigl[-\kappa^2+2m^2(x^2-4x+2)
  +2q^2(y(x-y)+1-x)\bigr]\notag\\
@@ -173,37 +172,35 @@ Also, the effect of insertions of corrections to the external photon
 propagator is a term:
 \begin{equation}
 \Gamma^\mu_{\text{vac pol}}(p',p)=
- {1\over(p'-p)^2-\ii\epsilon}\Pi^{\mu\nu}(p'-p)\gamma_\nu.
+ \frac{1}{(p'-p)^2-\ii\epsilon}\Pi^{\mu\nu}(p'-p)\gamma_\nu.
 \tag{11.3.9}\label{eq:11.3.9}
 \end{equation}
 The form of each of these terms is in agreement with the general result
 (10.6.10) (with $H(q^2)=0$)
 \begin{equation}
 \bar u'\Gamma^\mu(p',p)u
-=\bar u'\left[\gamma^\mu F(q^2)-{\ii\over2m}(p+p')^\mu G(q^2)\right]u.
+=\bar u'\left[\gamma^\mu F(q^2)-\frac{\ii}{2m}(p+p')^\mu G(q^2)\right]u.
 \tag{11.3.10}\label{eq:11.3.10}
 \end{equation}
 To order $e^2$, the form factors are
 \begin{align}
-F(q^2)={}&Z_2+\pi(q^2)+{4\pi^2e^2\over(2\pi)^4}
- \int_0^1\dd x\int_0^xdy\int_0^\infty\kappa^3\dd\kappa\notag\\
-&\cdot{\kappa^2-2m^2(x^2-4x+2)-2q^2(y(x-y)+1-x)
- \over[\kappa^2+m^2x^2+q^2y(x-y)]^3},
+F(q^2)={}&Z_2+\pi(q^2)+\frac{4\pi^2e^2}{(2\pi)^4}
+ \int_0^1\dd x\int_0^x\dd y\int_0^\infty\kappa^3\dd\kappa\notag\\
+&\cdot\frac{\kappa^2-2m^2(x^2-4x+2)-2q^2(y(x-y)+1-x)}{[\kappa^2+m^2x^2+q^2y(x-y)]^3},
 \tag{11.3.11}\label{eq:11.3.11}
 \end{align}
 \begin{equation}
-G(q^2)={-4\pi^2e^2\over(2\pi)^4}
- \int_0^1\dd x\int_0^xdy\int_0^\infty
- {4m^2x(1-x)\kappa^3\dd\kappa
- \over[\kappa^2+m^2x^2+q^2y(x-y)]^3},
+G(q^2)=\frac{-4\pi^2e^2}{(2\pi)^4}
+ \int_0^1\dd x\int_0^x\dd y\int_0^\infty
+ \frac{4m^2x(1-x)\kappa^3\dd\kappa}{[\kappa^2+m^2x^2+q^2y(x-y)]^3},
 \tag{11.3.12}\label{eq:11.3.12}
 \end{equation}
 where $\pi(q^2)$ is the vacuum polarization function \eqref{eq:11.2.22}.
 
 The integral for the form factor $G(q^2)$ is finite as it stands:
 \begin{equation}
-G(q^2)=-{e^2m^2\over4\pi^2}\int_0^1\dd x\int_0^xdy\,
- {x(1-x)\over m^2x^2+q^2y(x-y)}.
+G(q^2)=-\frac{e^2m^2}{4\pi^2}\int_0^1\dd x\int_0^x\dd y\,
+ \frac{x(1-x)}{m^2x^2+q^2y(x-y)}.
 \tag{11.3.13}\label{eq:11.3.13}
 \end{equation}
 
@@ -221,12 +218,12 @@ F(0)+G(0)=1,
 \end{equation}
 so the magnetic moment may be expressed as
 \begin{equation}
-\mu={e\over2m}\bigl(1-G(0)\bigr).
+\mu=\frac{e}{2m}\bigl(1-G(0)\bigr).
 \tag{11.3.15}\label{eq:11.3.15}
 \end{equation}
 From Eq.~\eqref{eq:11.3.13}, we find
 \begin{equation}
--G(0)={e^2\over8\pi^2}=0.001161.
+-G(0)=\frac{e^2}{8\pi^2}=0.001161.
 \tag{11.3.16}\label{eq:11.3.16}
 \end{equation}
 This is the famous $\alpha/2\pi$ correction first calculated by Schwinger~\hyperref[ref:11.5]{[5]}.
@@ -242,17 +239,17 @@ electron loop is to change the photon propagator $1/k^2$ in Eq.~\eqref{eq:11.3.1
 $(1+\pi_e(k^2))/k^2$, where $\pi_e(k^2)$ is given by Eq.~\eqref{eq:11.2.22}, but with
 the mass $m$ taken as the electron mass:
 \[
-\pi_e(k^2)={e^2\over2\pi^2}\int_0^1x(1-x)
- \ln\left(1+{k^2x(1-x)\over m_e^2}\right)\dd x.
+\pi_e(k^2)=\frac{e^2}{2\pi^2}\int_0^1x(1-x)
+ \ln\left(1+\frac{k^2x(1-x)}{m_e^2}\right)\dd x.
 \]
 Inspection of Eq.~\eqref{eq:11.3.12} shows that in calculating the muon magnetic
 moment the effective cutoff on the virtual photon momentum $k$ is $m_\mu$.
 The ratio $m_\mu/m_e$ is so large that for $k^2$ of order $m_\mu^2$ we may
 approximate
 \begin{equation}
-\pi_e(k^2)\simeq{e^2\over2\pi^2}\int_0^1x(1-x)
+\pi_e(k^2)\simeq\frac{e^2}{2\pi^2}\int_0^1x(1-x)
  \ln(m_\mu^2/m_e^2)
- ={e^2\over12\pi^2}\ln(m_\mu^2/m_e^2),
+ =\frac{e^2}{12\pi^2}\ln(m_\mu^2/m_e^2),
 \tag{11.3.17}\label{eq:11.3.17}
 \end{equation}
 with the neglected terms having coefficients of order unity in place of
@@ -261,20 +258,20 @@ produced by adding an electron loop in the virtual photon line is simply
 given by multiplying our previous result \eqref{eq:11.3.16} for $-G(0)$ by
 Eq.~\eqref{eq:11.3.17}, so that now
 \begin{equation}
-\mu_\mu={e\over2m_\mu}\left({e^2\over8\pi^2}
- +{e^4\over96\pi^4}\left[\ln{m_\mu^2\over m_e^2}+O(1)\right]\right).
+\mu_\mu=\frac{e}{2m_\mu}\left(\frac{e^2}{8\pi^2}
+ +\frac{e^4}{96\pi^4}\left[\ln\frac{m_\mu^2}{m_e^2}+O(1)\right]\right).
 \tag{11.3.18}\label{eq:11.3.18}
 \end{equation}
 (As we shall see in Volume II, this argument is a primitive version of the
 method of the renormalization group.) The result \eqref{eq:11.3.18} may be compared
 with the full fourth-order result~\hyperref[ref:11.6]{[6]}
 \begin{align}
-\mu_\mu={e\over2m_\mu}\Biggl\{{e^2\over8\pi^2}
- +{e^4\over96\pi^4}\Biggl[&\ln{m_\mu^2\over m_e^2}-{25\over6}
- +{197\over24}+{\pi^2\over2}+{9\zeta(3)\over2}
+\mu_\mu=\frac{e}{2m_\mu}\Biggl(\frac{e^2}{8\pi^2}
+ +\frac{e^4}{96\pi^4}\Biggl[&\ln\frac{m_\mu^2}{m_e^2}-\frac{25}{6}
+ +\frac{197}{24}+\frac{\pi^2}{2}+\frac{9\zeta(3)}{2}
 \notag\\[-2pt]
-&-3\pi^2\ln2+O\!\left(\left({m_e\over m_\mu}\right)^2\right)\Biggr]
- \Biggr\}.
+&-3\pi^2\ln2+O\!\left(\frac{m_e}{m_\mu}\right)\Biggr]
+ \Biggr).
 \tag{11.3.19}\label{eq:11.3.19}
 \end{align}
 It turns out that the $O(1)$ terms multiplying $e^4/96\pi^4$ add up to
@@ -290,37 +287,35 @@ $F(q^2)$ has an ultraviolet divergence. However, in order to satisfy the
 charge-non-renormalization condition \eqref{eq:11.3.14}, it is necessary that $Z_2$
 take the value
 \begin{align}
-Z_2={}&1+{e^2\over8\pi^2}-{4\pi^2e^2\over(2\pi)^4}
- \int_0^1\dd x\int_0^xdy\int_0^\infty\kappa^3\dd\kappa
- {\kappa^2-2m^2(x^2-4x+2)\over[\kappa^2+m^2x^2]^3}.
+Z_2={}&1+\frac{e^2}{8\pi^2}-\frac{4\pi^2e^2}{(2\pi)^4}
+ \int_0^1\dd x\int_0^x\dd y\int_0^\infty\kappa^3\dd\kappa
+ \frac{\kappa^2-2m^2(x^2-4x+2)}{[\kappa^2+m^2x^2]^3}.
 \tag{11.3.20}\label{eq:11.3.20}
 \end{align}
 (Recall that $\pi(0)=0$.) This is itself ultraviolet divergent, with an
 infinite part
 \begin{equation}
-(Z_2-1)_\infty=-{e^2\over8\pi^2}\int^\infty{\dd\kappa\over\kappa}.
+(Z_2-1)_\infty=-\frac{e^2}{8\pi^2}\int^\infty\frac{\dd\kappa}{\kappa}.
 \tag{11.3.21}\label{eq:11.3.21}
 \end{equation}
 Inserting Eq.~\eqref{eq:11.3.20} back into Eq.~\eqref{eq:11.3.11} gives
 \begin{align}
-F(q^2)={}&1+{e^2\over8\pi^2}+\pi(q^2)
- +{4\pi^2e^2\over(2\pi)^4}\int_0^1\dd x\int_0^xdy
+F(q^2)={}&1+\frac{e^2}{8\pi^2}+\pi(q^2)
+ +\frac{4\pi^2e^2}{(2\pi)^4}\int_0^1\dd x\int_0^x\dd y
  \int_0^\infty\kappa^3\dd\kappa\notag\\
-&\cdot\Biggl\{{\kappa^2-2m^2(x^2-4x+2)
- -2q^2[y(x-y)+1-x]\over[\kappa^2+m^2x^2+q^2y(x-y)]^3}
+&\cdot\Biggl\{\frac{\kappa^2-2m^2(x^2-4x+2)
+ -2q^2[y(x-y)+1-x]}{[\kappa^2+m^2x^2+q^2y(x-y)]^3}
 \notag\\
-&\hspace{28mm}-{\kappa^2-2m^2(x^2-4x+2)
- \over[\kappa^2+m^2x^2]^3}\Biggr\}.
+&\hspace{28mm}-\frac{\kappa^2-2m^2(x^2-4x+2)}{[\kappa^2+m^2x^2]^3}\Biggr\}.
 \tag{11.3.22}\label{eq:11.3.22}
 \end{align}
 The integral over $\kappa$ is now convergent:
 \begin{align}
-F(q^2)={}&1+{e^2\over8\pi^2}+\pi(q^2)
- +{2\pi^2e^2\over(2\pi)^4}\int_0^1\dd x\int_0^xdy
- \Biggl\{{-m^2[x^2-4x+2]-q^2[y(x-y)+1-x]
- \over m^2x^2+q^2y(x-y)}\notag\\
-&\hspace{18mm}+{x^2-4x+2\over x^2}
- -\ln\left[{m^2x^2+q^2y(x-y)\over m^2x^2}\right]\Biggr\}.
+F(q^2)={}&1+\frac{e^2}{8\pi^2}+\pi(q^2)
+ +\frac{2\pi^2e^2}{(2\pi)^4}\int_0^1\dd x\int_0^x\dd y
+ \Biggl\{\frac{-m^2[x^2-4x+2]-q^2[y(x-y)+1-x]}{m^2x^2+q^2y(x-y)}\notag\\
+&\hspace{18mm}+\frac{x^2-4x+2}{x^2}
+ -\ln\left[\frac{m^2x^2+q^2y(x-y)}{m^2x^2}\right]\Biggr\}.
 \tag{11.3.23}\label{eq:11.3.23}
 \end{align}
 However, we see that the integral over $x$ and $y$ now diverges
@@ -346,18 +341,16 @@ the infrared divergence in $F(q^2)$, leaving it for Chapter 14 to see how to
 use this result.
 
 With a photon mass $\mu$, the denominator $k^2-\ii\epsilon$ in Eq.~\eqref{eq:11.3.1}
-would be replaced with $k^2+\mu^2-\ii\epsilon$. The effect would than be to add
+would be replaced with $k^2+\mu^2-\ii\epsilon$. The effect would then be to add
 a term $\mu^2(1-x)$ to the cubed quantity in the denominators of
 Eqs.~\eqref{eq:11.3.3}--\eqref{eq:11.3.7}, \eqref{eq:11.3.11}, \eqref{eq:11.3.20}, and \eqref{eq:11.3.22}. Eq.~\eqref{eq:11.3.23}
 then is replaced with
 \begin{align}
-F(q^2)={}&1+{e^2\over8\pi^2}+\pi(q^2)
- +{2\pi^2e^2\over(2\pi)^4}\int_0^1\dd x\int_0^xdy
- \Biggl\{{-m^2[x^2-4x+2]-q^2[y(x-y)+1-x]
- \over m^2x^2+q^2y(x-y)+\mu^2(1-x)}\notag\\
-&\hspace{14mm}+{m^2[x^2-4x+2]\over m^2x^2+\mu^2(1-x)}
- -\ln\left[{m^2x^2+q^2y(x-y)+\mu^2(1-x)
- \over m^2x^2+\mu^2(1-x)}\right]\Biggr\}.
+F(q^2)={}&1+\frac{e^2}{8\pi^2}+\pi(q^2)
+ +\frac{2\pi^2e^2}{(2\pi)^4}\int_0^1\dd x\int_0^x\dd y
+ \Biggl\{\frac{-m^2[x^2-4x+2]-q^2[y(x-y)+1-x]}{m^2x^2+q^2y(x-y)+\mu^2(1-x)}\notag\\
+&\hspace{14mm}+\frac{m^2[x^2-4x+2]}{m^2x^2+\mu^2(1-x)}
+ -\ln\left[\frac{m^2x^2+q^2y(x-y)+\mu^2(1-x)}{m^2x^2+\mu^2(1-x)}\right]\Biggr\}.
 \tag{11.3.24}\label{eq:11.3.24}
 \end{align}
 This integral is now completely convergent. It can be expressed in terms of
@@ -367,16 +360,15 @@ $F(q^2)$ for small $q^2$. We already know from the Ward identity that
 $F(0)=1-G(0)=1+e^2/8\pi^2$, so let us consider the first derivative $F'(q^2)$
 at $q^2=0$. According to Eq.~\eqref{eq:11.3.24}, this is
 \begin{align}
-F'(0)={}&\pi'(0)+{2\pi^2e^2\over(2\pi)^4}
- \int_0^1\dd x\int_0^xdy
- \Biggl\{{2y(x-y)+1-x\over m^2x^2+\mu^2(1-x)}\notag\\
-&\hspace{25mm}+{m^2[x^2-4x+2]y(x-y)
- \over[m^2x^2+\mu^2(1-x)]^2}\Biggr\}.
+F'(0)={}&\pi'(0)+\frac{2\pi^2e^2}{(2\pi)^4}
+ \int_0^1\dd x\int_0^x\dd y
+ \Biggl\{-\frac{2y(x-y)+1-x}{m^2x^2+\mu^2(1-x)}\notag\\
+&\hspace{25mm}+\frac{m^2[x^2-4x+2]y(x-y)}{[m^2x^2+\mu^2(1-x)]^2}\Biggr\}.
 \tag{11.3.25}\label{eq:11.3.25}
 \end{align}
 The vacuum polarization contribution is given by Eq.~\eqref{eq:11.2.22} as
 \begin{equation}
-\pi'(0)={e^2\over60\pi^2m^2}.
+\pi'(0)=\frac{e^2}{60\pi^2m^2}.
 \tag{11.3.26}\label{eq:11.3.26}
 \end{equation}
 Dropping all terms proportional to powers of $\mu/m$ in Eq.~\eqref{eq:11.3.25}, we
@@ -385,14 +377,14 @@ easily calculated in the limit $\mu\ll m$ by dividing the range of integration
 into two parts, one from 0 to $s$, where $\mu/m\ll s\ll1$, and the second from
 $s$ to 1.}
 \begin{equation}
-F'(0)={e^2\over24\pi^2m^2}
- \left[\ln\left({\mu^2\over m^2}\right)+{2\over5}+{1\over4}\right]
+F'(0)=\frac{e^2}{24\pi^2m^2}
+ \left[\ln\left(\frac{\mu^2}{m^2}\right)+\frac{2}{5}+\frac{1}{4}\right]
 \tag{11.3.27}\label{eq:11.3.27}
 \end{equation}
 with the term $2/5$ the contribution of vacuum polarization. On the other
 hand, Eq.~\eqref{eq:11.3.13} shows that $G(q^2)$ has a finite derivative at $q^2=0$,
 \begin{equation}
-G'(0)={e^2\over48\pi^2m^2}.
+G'(0)=\frac{e^2}{48\pi^2m^2}.
 \tag{11.3.28}\label{eq:11.3.28}
 \end{equation}
 
@@ -402,7 +394,7 @@ vertex function
 \begin{align}
 &\bar u(p',\sigma')\Gamma^\mu(p',p)u(p,\sigma)\notag\\
 &\quad=\bar u(p',\sigma')\left[\gamma^\mu F_1(q^2)
- +\tfrac12\ii[\gamma^\mu,\gamma^\nu](p'-p)_\nu F_2(q^2)\right]u(p,\sigma).
+ +\frac12\ii[\gamma^\mu,\gamma^\nu](p'-p)_\nu F_2(q^2)\right]u(p,\sigma).
 \tag{11.3.29}\label{eq:11.3.29}
 \end{align}
 According to Eqs. (10.6.17) and (10.6.18),
@@ -412,8 +404,8 @@ F_1(q^2)=F(q^2)+G(q^2).
 \end{equation}
 For $|q^2|\ll m^2$, this form factor is approximately
 \begin{equation}
-F_1(q^2)\simeq1+{e^2\over24\pi^2}{q^2\over m^2}
- \left[\ln\left({\mu^2\over m^2}\right)+{2\over5}+{3\over4}\right].
+F_1(q^2)\simeq1+\frac{e^2}{24\pi^2}\frac{q^2}{m^2}
+ \left[\ln\left(\frac{\mu^2}{m^2}\right)+\frac{2}{5}+\frac{3}{4}\right].
 \tag{11.3.31}\label{eq:11.3.31}
 \end{equation}
 This may be expressed in terms of a \emph{charge radius} $a$, defined by the
@@ -427,8 +419,8 @@ $\exp(\ii\mathbf q\cdot\mathbf x)$ over a spherical shell of radius $a$ goes as
 $1-\mathbf q^2a^2/6$ for $\mathbf q^2a^2\ll1$.) We see that the charge
 radius of the electron is given by
 \begin{equation}
-a^2=-{e^2\over4\pi^2m^2}
- \left[\ln\left({\mu^2\over m^2}\right)+{2\over5}+{3\over4}\right].
+a^2=-\frac{e^2}{4\pi^2m^2}
+ \left[\ln\left(\frac{\mu^2}{m^2}\right)+\frac{2}{5}+\frac{3}{4}\right].
 \tag{11.3.33}\label{eq:11.3.33}
 \end{equation}
 We will see in Chapter 14 that for electrons in atoms the role of the photon

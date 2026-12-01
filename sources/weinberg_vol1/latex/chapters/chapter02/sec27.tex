@@ -63,8 +63,8 @@ phase $\phi$ must clearly vanish
 \end{equation}
 When both $T$ and $\bar T$ are \emph{near} the identity the phase must be small.
 Using coordinates $\theta^a$ to parameterize group elements (as in Section
-2.2), with $T(0)=\mathbf{1}$, Eq.~\eqref{eq:2.7.4} tells us that the expansion of
-$\phi[T(\theta),T(\bar\theta)]$ around $\theta=\bar\theta=0$ must start with
+2.2), with $T(0)\equiv\mathbf{1}$, Eq.~\eqref{eq:2.7.4} tells us that the expansion of
+$\phi(T(\theta),T(\bar\theta))$ around $\theta=\bar\theta=0$ must start with
 terms of order $\theta\bar\theta$:
 \begin{equation}
   \phi\bigl(T(\theta),T(\bar\theta)\bigr)
@@ -95,12 +95,12 @@ $c,d,b$ and $d,b,c$, the sum of the three double-commutators on the left-hand
 side vanishes identically, and so
 \begin{equation}
   C^a{}_{bc}C^e{}_{ad}+C^a{}_{cd}C^e{}_{ab}
-    +C^a{}_{\dd b}C^e{}_{ac}=0
+    +C^a{}_{db}C^e{}_{ac}=0
   \tag{2.7.8}\label{eq:2.7.8}
 \end{equation}
 and also
 \begin{equation}
-  C^a{}_{bc}C_{ad}+C^a{}_{cd}C_{ab}+C^a{}_{\dd b}C_{ac}=0.
+  C^a{}_{bc}C_{ad}+C^a{}_{cd}C_{ab}+C^a{}_{db}C_{ac}=0.
   \tag{2.7.9}\label{eq:2.7.9}
 \end{equation}
 Eq.~\eqref{eq:2.7.9} always has one obvious class of non-zero solutions for $C_{ab}$:
@@ -224,8 +224,8 @@ yields no further information.) Using Eqs.~\eqref{eq:2.7.13}--\eqref{eq:2.7.16} 
 \begin{align}
   0={}&\eta^{\nu\rho}C^{\mu,\lambda\eta}
     -\eta^{\mu\rho}C^{\nu,\lambda\eta}
-    -\eta^{\mu\lambda}C^{\rho,\eta\nu}
-    +\eta^{\mu\eta}C^{\rho,\lambda\nu}
+    -\eta^{\mu\eta}C^{\rho,\lambda\nu}
+    +\eta^{\lambda\mu}C^{\rho,\eta\nu}
   \notag\\
   &+\eta^{\lambda\nu}C^{\rho,\mu\eta}
     -\eta^{\eta\nu}C^{\rho,\mu\lambda}
@@ -246,8 +246,8 @@ yields no further information.) Using Eqs.~\eqref{eq:2.7.13}--\eqref{eq:2.7.16} 
   \notag\\
   &+\eta^{\sigma\lambda}C^{\rho\eta,\mu\nu}
     -\eta^{\rho\lambda}C^{\sigma\eta,\mu\nu}
-    -\eta^{\sigma\eta}C^{\rho\lambda,\mu\nu}
-    +\eta^{\rho\eta}C^{\sigma\lambda,\mu\nu}.
+    -\eta^{\eta\rho}C^{\lambda\sigma,\mu\nu}
+    +\eta^{\eta\sigma}C^{\lambda\rho,\mu\nu}.
   \tag{2.7.25}\label{eq:2.7.25}
 \end{align}
 Contracting Eq.~\eqref{eq:2.7.23} with $\eta_{\nu\rho}$ gives
@@ -261,7 +261,7 @@ structure is simple enough so that they can be eliminated by shifting the
 definitions of $P^\mu$ and $J^{\mu\nu}$, respectively. Contracting Eq.~\eqref{eq:2.7.24}
 with $\eta_{\nu\rho}$ gives
 \begin{equation}
-  C^{\mu,\lambda\eta}=\eta^{\eta\mu}C^\lambda
+  C^{\mu,\lambda\eta}=\eta^{\mu\eta}C^\lambda
     -\eta^{\mu\lambda}C^\eta,
   \tag{2.7.27}\label{eq:2.7.27}
 \end{equation}
@@ -405,7 +405,7 @@ $\lambda$s so that
 \end{equation}
 which is consistent with Eq.~\eqref{eq:2.7.41}. The $2\times2$ complex matrices with
 unit determinant form a group, known as $SL(2,\mathbb{C})$. (The $SL$ stands for
-`special linear', with `special' denoting a unit determinant, while $C$ stands
+`special linear', with `special' denoting a unit determinant, while $\mathbb{C}$ stands
 for `complex'.) The group elements depend on $4-1=3$ complex parameters, or 6
 real parameters, the same number as the Lorentz group. However, $SL(2,\mathbb{C})$ is
 not the same as the Lorentz group; if $\lambda$ is a matrix in $SL(2,\mathbb{C})$, then
@@ -451,15 +451,15 @@ condition \eqref{eq:2.7.42} requires both
 \end{equation*}
 (The factor $u$ simply provides the rotation subgroup of the Lorentz group; if
 $u$ is unitary then $\operatorname{Tr}(uvu^\dagger)=\operatorname{Tr}v$, so
-$V^0=\tfrac12\operatorname{Tr}v$ is left invariant by $\Lambda(u)$.)
+$V^0=(1/2)\operatorname{Tr}v$ is left invariant by $\Lambda(u)$.)
 Furthermore, this decomposition is unique, so $SL(2,\mathbb{C})$ is topologically just
 the direct product (i.e., the set of pairs of points) of the space of all $u$s
 and the space of all $h$s. Any Hermitian traceless $2\times2$ matrix $h$ can be
 expressed as
 \begin{equation*}
   h=\begin{pmatrix}
-    c & a-ib\\
-    a+ib & -c
+    c & a-\ii b\\
+    a+\ii b & -c
   \end{pmatrix}
 \end{equation*}
 with $a,b,c$ real but otherwise unconstrained, so the space of all $h$s is
@@ -468,20 +468,20 @@ other hand, any unitary $2\times2$ matrix with unit determinant can be expressed
 as
 \begin{equation*}
   u=\begin{pmatrix}
-    d+ie & f+ig\\
-    -f+ig & d-ie
+    d+\ii e & f+\ii g\\
+    -f+\ii g & d-\ii e
   \end{pmatrix}
 \end{equation*}
 with $d,e,f,g$ subject to the single non-linear constraint
 \begin{equation*}
-  \dd^2+e^2+f^2+g^2=1,
+  d^2+e^2+f^2+g^2=1,
 \end{equation*}
 so the space $SU(2)$ of all $u$s is topologically the same as $S^3$, the
 three-dimensional surface of a spherical ball in flat four-dimensional space.
 Thus $SL(2,\mathbb{C})$ is topologically the same as the direct product $\mathbb{R}^3\times S^3$.
 This is simply connected: any curve connecting two points of $\mathbb{R}^3$ or $S^3$ can
 be deformed into any other, and the same is true of the direct product. (All
-spheres $S_n$ except the circle $S_1$ are simply connected.) However, we are
+spheres $S^n$ except the circle $S^1$ are simply connected.) However, we are
 interested in $SL(2,\mathbb{C})/\mathbb{Z}_2$, not $SL(2,\mathbb{C})$. Identifying $\lambda$ with
 $-\lambda$ is the same as identifying the unitary factors $u$ and $-u$ (because
 $e^h$ is always positive), so the Lorentz group has the topology of
@@ -503,7 +503,7 @@ therefore also doubly connected.
 Because the Lorentz group (homogeneous or inhomogeneous) is not simply
 connected, it does have intrinsically projective representations. However,
 because the double loop that goes twice from $\mathbf{1}$ to $\Lambda$ to
-$\Lambda\bar\Lambda$ and then back to $\mathbf{1}$ can be contracted to a
+$\Lambda\bar\Lambda$ and then back to $\mathbf{1}$ \emph{can} be contracted to a
 point, we must have
 \begin{equation*}
   \left[U(\Lambda)U(\bar\Lambda)
@@ -536,7 +536,7 @@ superselection rule: we must not mix states of integer and half-integer spin.
 For finite mass, the limitation to integer or half-integer spin was previously
 derived by purely algebraic means from the well-known representations of the
 generators of the little group, which here are just the angular-momentum
-matrices $J^{(j)}$ with $j$ integer or half-integer. On the other hand, for zero
+matrices $\mathbf{J}^{(j)}$ with $j$ integer or half-integer. On the other hand, for zero
 mass the action of the little group on physical one-particle states is just a
 rotation around the momentum, and here there is no \emph{algebraic} reason for
 a limitation to integer or half-integer helicity. There is, however, a

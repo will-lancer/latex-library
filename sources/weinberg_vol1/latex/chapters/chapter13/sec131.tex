@@ -56,22 +56,22 @@ which in the limit $q\to0$ becomes
 \end{equation}
 (We are freely redefining the scale of the positive infinitesimal $\epsilon$, being
 careful only to keep track of its sign.) This result is actually true for
-charged particles of any spin. For instance, for a particle of spin $\tfrac12$ and
-charge $+e$, we must replace the coefficient function $\bar u(p,\sigma)$ for the outgoing
+charged particles of any spin. For instance, for a particle of spin $1/2$ and
+charge $+e$, we must replace the coefficient function $\bar u(\mathbf p,\sigma)$ for the outgoing
 charged particle with
 \[
-  \bar u(p,\sigma)\bigl[-\ii(2\pi)^4e\gamma^\mu\bigr]
+  \bar u(\mathbf p,\sigma)\bigl[-(2\pi)^4e\gamma^\mu\bigr]
   \left[\frac{-\ii}{(2\pi)^4}
   \frac{-\ii(\sl{p}+\sl{q})+m}{(p+q)^2+m^2-\ii\epsilon}\right].
 \]
 In the limit $q\to0$ the numerator of the propagator is given by a sum of
 dyads:
 \[
-  -\ii\sl{p}+m=2p^0\sum_{\sigma'}u(p,\sigma')\bar u(p,\sigma'),
+  -\ii\sl{p}+m=2p^0\sum_{\sigma'}u(\mathbf p,\sigma')\bar u(\mathbf p,\sigma'),
 \]
 so we have a sum of equal-momentum matrix elements of $\gamma^\mu$, given by
 \[
-  \bar u(p,\sigma)\gamma^\mu u(p,\sigma')
+  \bar u(\mathbf p,\sigma)\gamma^\mu u(\mathbf p,\sigma')
   =-\ii\delta_{\sigma,\sigma'}p^\mu/p^0,
 \]
 and again the effect again is to multiply the matrix element for the
@@ -87,12 +87,11 @@ current between states of the same particle at equal momentum, so \eqref{eq:13.1
 gives the correct factor associated with the emission of a soft photon from
 an outgoing charged-particle line to all orders of perturbation theory.
 
+\input{chapters/chapter13/figures/fig13-01.tex}
+
 The same reasoning applies to a photon emitted from an incoming
 charged-particle line of the process $\alpha\to\beta$, except that after the incoming
 particle emits a photon of four-momentum $q$ the charged-particle line has
-
-\input{chapters/chapter13/figures/fig13-01.tex}
-
 four-momentum $p-q$, so in place of \eqref{eq:13.1.1} we find a factor
 \begin{equation}
   \frac{e p^\mu}{-p\cdot q-\ii\epsilon}.
@@ -121,9 +120,9 @@ it is worth mentioning an important feature~\hyperref[ref:13.2]{[2]} of the form
 \eqref{eq:13.1.3}. To
 calculate the amplitude for emission of a photon of definite helicity, we
 must contract this expression with the corresponding photon polarization
-vector $e_\mu(q,\pm)$. But as we saw in Section 5.9, $e^\mu(q,\pm)$ is not a four-vector;
+vector $e_\mu(\mathbf q,\pm)$. But as we saw in Section 5.9, $e^\mu(\mathbf q,\pm)$ is not a four-vector;
 under a Lorentz transformation $\Lambda^\mu{}_{\nu}$, the polarization vector is transformed
-into $\Lambda^\mu{}_{\nu}e^\nu(q,\pm)$ plus a term proportional to $q^\mu$. In order for this last term
+into $\Lambda^\mu{}_{\nu}e^\nu(\mathbf q,\pm)$ plus a term proportional to $q^\mu$. In order for this last term
 not to spoil Lorentz invariance, it is therefore necessary that $M^\mu_{\beta\alpha}(q)$ should
 vanish when contracted with $q_\mu$. But for $q\to0$, \eqref{eq:13.1.3} gives
 \begin{equation}
@@ -205,6 +204,8 @@ charged-particle line is outgoing or incoming.) These two factors add up to
 which is just a product of the same factors encountered in the emission
 of a single photon.
 
+\input{chapters/chapter13/figures/fig13-02.tex}
+
 More generally, in emitting an arbitrary number of photons from a
 single external line we encounter a sum of the form\footnote{This identity
 may be proved by mathematical induction. We have already seen that it is true for
@@ -224,9 +225,6 @@ a sum over permutations of the remaining photons:
  =\prod_{s=1}^{N}[p\cdot q_s-\ii\eta\epsilon]^{-1},
 \end{align*}
 as was to be proved.}
-
-\input{chapters/chapter13/figures/fig13-02.tex}
-
 \begin{align}
  &[p\cdot q_1-\ii\eta\epsilon]^{-1}
  [p\cdot(q_1+q_2)-\ii\eta\epsilon]^{-1}
