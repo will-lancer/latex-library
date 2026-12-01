@@ -5,6 +5,11 @@ The exercise edition incorporates all corrections recorded in
 matching inherited chapter source while preserving the added exercises and
 solutions.
 
+The 2026-12-01 reference-list corrections, the Chapter 23 Bais–Primack
+attribution with its two author-index entries, and the Green's spelling in
+Sections 19.9, 20.1 and 20.3 are applied here as well. No exercise or solution
+changed. `../weinberg_vol2/verify_errata.py` checks them in both editions.
+
 An earlier exercise-only edit to Section 17.5 had rewritten the second
 one-loop trace as a difference of two negative terms. Checked against the
 scan, the original is the single product

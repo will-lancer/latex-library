@@ -62,3 +62,27 @@ wording was left unchanged.
 Bibliographic changes were checked against journal and authority metadata. The
 mathematical corrections above follow directly from adjacent definitions,
 equations, or derivations in the volume.
+
+## Reference-list check (2026-12-01)
+
+Every journal citation in the chapter reference lists was looked up in
+Crossref, and every *Physical Review* and *Physical Review Letters* citation
+was resolved from its DOI. A citation was changed only when the DOI record's
+authors and title match the citing text.
+
+| Location | Correction and basis |
+|---|---|
+| 19.9, 20.1, 20.3 | Corrected the five remaining “Greens function(s)” to “Green's function(s),” completing the 15.7 entry above. |
+| Chapter 17 references | Barnich, Brandt, and Henneaux's *Phys. Rev.* **D51** page R143 → R1435. |
+| Chapter 19 references | Goldstone's *Nuovo Cimento* **9**, 154 → **19**, 154 (1961); Weisberger's *Phys. Rev.* **143**, 1302 is dated 1966, not 1965. |
+| Chapter 20 references | Mueller's *Nucl. Phys.* **B250**, 327 is dated 1985, not 1995; Lautrup's *Phys. Lett.* **76B**, 109 → **69B**, 109 (1977). |
+| Chapter 21 references | Goldstone's *Nuovo Cimento* volume **9** → **19**; the year of Lee and Zinn-Justin's **D7**, 1049 → 1973, as Chapter 17 already has it; Gamow–Teller *Phys. Rev.* **51**, 288 → 289; Lee–Yang *Phys. Rev.* **98**, 101 → 1501 (1955); Novikov, Okun', and Vysotsky's **B397**, 35 is dated 1993; Susskind's *Phys. Rev.* **D19**, 2619 → **D20**, 2619 (1979); Dimopoulos–Susskind **B15** → **B155**, 237 (1979); “H. Furstmann” → “H. Fürstenau.” |
+| Chapter 22 references | Finkelstein's *Phys. Rev.* **72**, 415 is dated 1947, not 1949; Coleman–Witten *Phys. Rev. Lett.* **45**, 1000 → 100 (1980). |
+| Chapter 23 references, author index | Ref. 15 credited *Phys. Rev.* **D13**, 819 (1976) to Julia and Zee. The paper is by F. A. Bais and J. R. Primack, and Volume III's Chapter 27 Ref. 15 records that this was an error in the first printings of Volume II. The author index gains Bais and Primack at p. 475. |
+
+Left as printed: Pati–Salam, *Phys. Rev. Lett.* **31**, 275 (1973), in
+Chapter 21 Ref. 33 has no paper at that page, but the text cites it for
+`SU(4)\times SU(4)` unification and either *Phys. Rev. Lett.* **31**, 661 or
+*Phys. Rev.* **D10**, 275 could be meant. Also unchanged: the Slavnov
+Russian-edition page, the Hinchliffe page within the 1994 *Review of Particle
+Properties*, and the Gell-Mann *Acta Phys. Austriaca Suppl.* **IX** page.
