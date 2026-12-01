@@ -4,14 +4,15 @@ Release date: 2026-08-01 PDT
 
 ## 2026-12-01 rebuild
 
-Rebuilt after the second scan review and the reference-list check recorded in
-`ERRATA.md`. The hashes below replace the August artifacts listed in the next
-section.
+Rebuilt after the second scan review, the reference-list check, and the
+source skim recorded in `ERRATA.md`. The hashes below replace the August
+artifacts listed in the next section. The comparison-PDF hash is the
+four-component export after the same skim.
 
 - Two-component PDF: 370 pages, SHA-256
-  `f855aa8d5fd0f91e95e5a608d3ef69b0ef153dd35bdd967862228fd398004dfe`.
+  `883e9f98bdb91337287cc029fde3e33295a2b393bd15ceb348d2e407855055ec`.
 - Comparison PDF: 373 pages, SHA-256
-  `fc6446736b8c84e3889f49a7c301c13ab60aa49d0018a01e886da815558c23d7`.
+  `9c2d107f5dc3b88f18874471c57e54648a4d5e943c4064959c71268f3dfbd844`.
 - The spinor and superspace convention checks, `audit_two_component.py
   --strict` (0 unmarked forbidden lines), `audit_semantic_hotspots.py`, and
   `../weinberg_vol3/verify_errata.py` pass.

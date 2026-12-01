@@ -196,6 +196,21 @@ Ref. 4a, since no paper starts on that page and the authors have two 1997
 papers in D55; and Lykken's D54, 3693, which omits the Rapid Communication
 prefix R but is otherwise correct.
 
+## Source skim (2026-12-01)
+
+A skim of the four-component source, not a new comparison with the scan.
+The same repairs are in the two-component edition. The exercise edition was
+left untouched.
+
+- Joined sentences that a float, `\linebreak`, `\newline`, or `\hfil\break`
+  had split. Table 28.1 now sits with the paragraph that cites it. Figures
+  28.1–28.6 and 29.1 now sit at the nearest paragraph boundary, and the
+  sentence that had been cut in half is one paragraph again. The forced
+  breaks in Sections 25.3, 26.3, 31.1, and 31.2 are removed.
+- Appendix 24.A: “a another particle” is “another particle.”
+- Section 28.4: “these flavor-changing process” is “these flavor-changing
+  processes.”
+
 ## Verification
 
 The four-component PDF rebuilds to 373 pages with no LaTeX errors, no
