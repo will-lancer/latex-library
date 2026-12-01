@@ -31,3 +31,21 @@ The citation, author-name and author-index corrections in the section of the
 same name in `../weinberg_vol3/ERRATA.md` are applied to the inherited
 reference lists and `latex/backmatter/indexes.tex`. No exercise prompt or
 solution changed. `../weinberg_vol3/verify_errata.py` checks this edition too.
+
+## Text skim (2026-12-01)
+
+Clear defects in this edition's sources, found without a new scan comparison.
+The journal-citation audit and the pre-existing strict exercise-gate findings
+were left as they stood.
+
+- Section 25.3: removed two `\linebreak` commands that split the paragraph
+  beginning "requiring that Eq. (25.3.4) be consistent...".
+- Section 26.3: removed `\linebreak` between "Eqs." and (26.2.17).
+- Section 31.2: removed `\newline` between "interaction" and (31.1.34).
+- Subject index: "couplins" to "couplings".
+- Chapter 24, reference 14: "Synchotron" to "Synchrotron".
+- Editorial exercises and solutions: unaccented "Poincare" to "Poincaré" in
+  the Poincaré lemma and the super-Poincaré algebra, matching the spelling
+  used in the rest of this edition. The two source-fidelity hashes that this
+  spelling change would otherwise have made stale were refreshed. Hashes that
+  were already stale were not rewritten.
