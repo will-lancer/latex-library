@@ -117,3 +117,13 @@ citation alone: Pauli, *Z. f. Phys.* **37**, 263 (1926) in Chapter 1 Ref. 19
 *Prog. Theor. Phys.* **3/3**, 290 (1948); and the year of the Faddeev
 translation in *Theor. Math. Phys.* **1**, 1. Bethe–Salpeter, *Phys. Rev.*
 **82**, 309 (1951), is the APS meeting abstract, which has no DOI of its own.
+
+## 2026-12-01 source skim
+
+These are ordinary-word typos in the running text. They were not compared
+with the scan.
+
+| Location | Correction |
+|---|---|
+| 2.7 | “non-trivial two-cocyles” → “two-cocycles”; the same paragraph already says “two-cocycle” and “cocycle.” |
+| 2.7 | “with tildas dropped” → “tildes,” the plural used for the same mark in Section 9.5. |
