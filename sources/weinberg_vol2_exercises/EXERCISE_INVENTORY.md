@@ -67,7 +67,7 @@ Totals: 50 Weinberg exercises, 50 Weinberg solutions, 112 supplementary exercise
 ## Audit status
 
 - Mode: draft
-- Warnings: 187
+- Warnings: 171
 - Failures: 0
 
 ### Current draft warnings
@@ -80,12 +80,10 @@ Totals: 50 Weinberg exercises, 50 Weinberg solutions, 112 supplementary exercise
 - Source-fidelity record eth-qft2-fs17-v2ch15-p04: stale or incorrect solution_sha256
 - Source-fidelity record eth-qft2-fs17-v2ch15-p05: stale or incorrect solution_sha256
 - Source-fidelity record eth-qft2-fs17-v2ch15-p06: stale or incorrect prompt_sha256
-- Source-fidelity record eth-qft2-fs17-v2ch15-p06: stale or incorrect solution_sha256
 - Source-fidelity record cambridge-part-iii-aqft-2021-p304-q4-v2ch15-p07: stale or incorrect prompt_sha256
 - Source-fidelity record cambridge-part-iii-aqft-2021-p304-q4-v2ch15-p07: stale or incorrect solution_sha256
 - Source-fidelity record skinner-aqft-sheet4-2018-v2ch15-p08: stale or incorrect solution_sha256
 - Source-fidelity record skinner-aqft-sheet4-2018-v2ch15-p09: stale or incorrect prompt_sha256
-- Source-fidelity record skinner-aqft-sheet4-2018-v2ch15-p09: stale or incorrect solution_sha256
 - Source-fidelity record stanford-physics331-w20-set2-v2ch15-p10: stale or incorrect prompt_sha256
 - Source-fidelity record stanford-physics331-w20-set2-v2ch15-p10: stale or incorrect solution_sha256
 - Source-fidelity record cambridge-part-iii-aqft-2022-p304-q4-v2ch15-p11: stale or incorrect prompt_sha256
@@ -129,8 +127,6 @@ Totals: 50 Weinberg exercises, 50 Weinberg solutions, 112 supplementary exercise
 - Source-fidelity record cambridge-part-iii-aqft-2024-p304-q4-v2ch17-p08: stale or incorrect prompt_sha256
 - Source-fidelity record cambridge-part-iii-aqft-2024-p304-q4-v2ch17-p08: stale or incorrect solution_sha256
 - Source-fidelity record harlow-qft3-2026-sec7p8-problem1-v2ch17-p09: stale or incorrect solution_sha256
-- Source-fidelity record harlow-qft3-2026-sec7p8-problem2-v2ch17-p10: stale or incorrect prompt_sha256
-- Source-fidelity record harlow-qft3-2026-sec7p8-problem2-v2ch17-p10: stale or incorrect solution_sha256
 - Source-fidelity record cambridge-part-iii-aqft-2022-p304-q3-v2ch17-p11: stale or incorrect solution_sha256
 - Source-fidelity record cambridge-part-iii-sft-2025-sheet3-q4-v2ch18-p01: stale or incorrect prompt_sha256
 - Source-fidelity record cambridge-part-iii-sft-2025-sheet3-q4-v2ch18-p01: stale or incorrect solution_sha256
@@ -139,21 +135,18 @@ Totals: 50 Weinberg exercises, 50 Weinberg solutions, 112 supplementary exercise
 - Source-fidelity record cambridge-part-iii-sft-2025-sheet3-q5-v2ch18-p03: stale or incorrect prompt_sha256
 - Source-fidelity record cambridge-part-iii-sft-2025-sheet3-q5-v2ch18-p03: stale or incorrect solution_sha256
 - Source-fidelity record cambridge-part-iii-sft-2021-p303-q3-v2ch18-p04: stale or incorrect prompt_sha256
-- Source-fidelity record cambridge-part-iii-sft-2021-p303-q3-v2ch18-p04: stale or incorrect solution_sha256
 - Source-fidelity record mcgreevy-215c-s25-hw7-problem1-v2ch18-p05: stale or incorrect prompt_sha256
 - Source-fidelity record mcgreevy-215c-s25-hw7-problem1-v2ch18-p05: stale or incorrect solution_sha256
 - Source-fidelity record cambridge-part-iii-standard-model-2024-p305-q2-v2ch18-p06: stale or incorrect solution_sha256
 - Source-fidelity record cambridge-part-iii-sft-2023-p303-q2-v2ch18-p07: stale or incorrect prompt_sha256
 - Source-fidelity record cambridge-part-iii-sft-2023-p303-q2-v2ch18-p07: stale or incorrect solution_sha256
 - Source-fidelity record cambridge-part-iii-sft-2024-p303-q2-v2ch18-p08: stale or incorrect prompt_sha256
-- Source-fidelity record cambridge-part-iii-sft-2024-p303-q2-v2ch18-p08: stale or incorrect solution_sha256
 - Source-fidelity record mcgreevy-215c-s25-hw5-problem3-v2ch18-p09: stale or incorrect prompt_sha256
 - Source-fidelity record mcgreevy-215c-s25-hw5-problem3-v2ch18-p09: stale or incorrect solution_sha256
 - Source-fidelity record mcgreevy-215c-s25-hw6-problem1-v2ch18-p10: stale or incorrect prompt_sha256
 - Source-fidelity record mcgreevy-215c-s25-a4-p1-v2ch18-p11: stale or incorrect prompt_sha256
 - Source-fidelity record mcgreevy-215c-s25-a4-p2-v2ch18-p12: stale or incorrect solution_sha256
 - Source-fidelity record cambridge-part-iii-sft-2025-p303-q3-v2ch19-p01: stale or incorrect prompt_sha256
-- Source-fidelity record cambridge-part-iii-sft-2025-p303-q3-v2ch19-p01: stale or incorrect solution_sha256
 - Source-fidelity record cambridge-part-iii-standard-model-2025-p305-q2-v2ch19-p02: stale or incorrect prompt_sha256
 - Source-fidelity record cambridge-part-iii-standard-model-2025-p305-q2-v2ch19-p02: stale or incorrect solution_sha256
 - Source-fidelity record harlow-qft3-2026-sec9p8-problem3-v2ch19-p03: stale or incorrect prompt_sha256
@@ -161,7 +154,6 @@ Totals: 50 Weinberg exercises, 50 Weinberg solutions, 112 supplementary exercise
 - Source-fidelity record scherer-chiral-perturbation-2002-v2ch19-p05: stale or incorrect solution_sha256
 - Source-fidelity record scherer-chiral-perturbation-2002-v2ch19-p06: stale or incorrect prompt_sha256
 - Source-fidelity record scherer-chiral-perturbation-2002-v2ch19-p06: stale or incorrect solution_sha256
-- Source-fidelity record cambridge-part-iii-standard-model-2023-p305-q4-v2ch19-p07: stale or incorrect prompt_sha256
 - Source-fidelity record cambridge-part-iii-standard-model-2023-p305-q4-v2ch19-p07: stale or incorrect solution_sha256
 - Source-fidelity record pich-effective-field-theory-1998-v2ch19-p08: stale or incorrect prompt_sha256
 - Source-fidelity record pich-effective-field-theory-1998-v2ch19-p08: stale or incorrect solution_sha256
@@ -169,14 +161,11 @@ Totals: 50 Weinberg exercises, 50 Weinberg solutions, 112 supplementary exercise
 - Source-fidelity record mcgreevy-215c-s25-a4-p3-v2ch19-p11: stale or incorrect prompt_sha256
 - Source-fidelity record mcgreevy-215c-s25-a4-p3-v2ch19-p11: stale or incorrect solution_sha256
 - Source-fidelity record mit-8324-f10-ps6-ope-rg-v2ch20-p01: stale or incorrect prompt_sha256
-- Source-fidelity record mcgreevy-215c-s25-hw5-q2-v2ch20-p02: stale or incorrect solution_sha256
-- Source-fidelity record mit-8324-f10-ps6-ope-rg-v2ch20-p03: stale or incorrect prompt_sha256
 - Source-fidelity record mit-8324-f10-ps6-ope-rg-v2ch20-p03: stale or incorrect solution_sha256
 - Source-fidelity record mcgreevy-215c-s25-hw9-problem2-v2ch20-p04: stale or incorrect prompt_sha256
 - Source-fidelity record mcgreevy-215c-s25-hw9-problem2-v2ch20-p04: stale or incorrect solution_sha256
 - Source-fidelity record mcgreevy-215c-s25-hw9-problem3-v2ch20-p05: stale or incorrect prompt_sha256
 - Source-fidelity record mcgreevy-215c-s25-hw9-problem3-v2ch20-p05: stale or incorrect solution_sha256
-- Source-fidelity record mit-8325-s07-dis-v2ch20-p06: stale or incorrect solution_sha256
 - Source-fidelity record mcgreevy-215c-s25-hw9-problem4-v2ch20-p07: stale or incorrect prompt_sha256
 - Source-fidelity record mcgreevy-215c-s25-hw9-problem4-v2ch20-p07: stale or incorrect solution_sha256
 - Source-fidelity record mcgreevy-215c-s25-hw9-problem5-v2ch20-p08: stale or incorrect prompt_sha256
@@ -201,14 +190,11 @@ Totals: 50 Weinberg exercises, 50 Weinberg solutions, 112 supplementary exercise
 - Source-fidelity record cambridge-part-iii-standard-model-2021-p305-q2-v2ch22-p02: stale or incorrect prompt_sha256
 - Source-fidelity record cambridge-part-iii-standard-model-2021-p305-q2-v2ch22-p02: stale or incorrect solution_sha256
 - Source-fidelity record cambridge-part-iii-standard-model-2022-p305-q4-v2ch22-p03: stale or incorrect prompt_sha256
-- Source-fidelity record cambridge-part-iii-standard-model-2022-p305-q4-v2ch22-p03: stale or incorrect solution_sha256
-- Source-fidelity record cambridge-part-iii-standard-model-2024-p305-q3-v2ch22-p04: stale or incorrect solution_sha256
 - Source-fidelity record mcgreevy-215c-s25-a3-p2-v2ch22-p05: stale or incorrect prompt_sha256
 - Source-fidelity record harvey-tasi-anomalies-2005-v2ch22-p06: stale or incorrect prompt_sha256
 - Source-fidelity record harvey-tasi-anomalies-2005-v2ch22-p06: stale or incorrect solution_sha256
 - Source-fidelity record harvey-tasi-anomalies-2005-v2ch22-p07: stale or incorrect prompt_sha256
 - Source-fidelity record harvey-tasi-anomalies-2005-v2ch22-p07: stale or incorrect solution_sha256
-- Source-fidelity record mit-8325-s07-hw6-anomalies-v2ch22-p08: stale or incorrect solution_sha256
 - Source-fidelity record mit-8325-s07-hw6-anomalies-v2ch22-p09: stale or incorrect prompt_sha256
 - Source-fidelity record cambridge-part-iii-standard-model-2025-p305-q3-v2ch22-p10: stale or incorrect prompt_sha256
 - Source-fidelity record preskill-qcd-anomalies-1984-v2ch22-p11: stale or incorrect solution_sha256
@@ -245,8 +231,6 @@ Totals: 50 Weinberg exercises, 50 Weinberg solutions, 112 supplementary exercise
 - Source-fidelity record cambridge-part-iii-solitons-2024-p313-q1-v2ch23-p18: stale or incorrect prompt_sha256
 - Source-fidelity record cambridge-part-iii-solitons-2024-p313-q1-v2ch23-p18: stale or incorrect solution_sha256
 - Source-fidelity record cambridge-part-iii-solitons-2021-p308-q2-v2ch23-p19: stale or incorrect solution_sha256
-- Source-fidelity record cambridge-part-iii-solitons-2021-p308-q3-v2ch23-p20: stale or incorrect prompt_sha256
-- Source-fidelity record cambridge-part-iii-solitons-2021-p308-q3-v2ch23-p20: stale or incorrect solution_sha256
 - 55 source-fidelity records have not passed; inspect source-fidelity-audit.json for the pending or rejected entries
 - Ledger source is currently unused: becchi-gauge-theories-1997-v2ch15-p11
 - Ledger source is currently unused: gomis-paris-samuel-1995-v2ch15-p13

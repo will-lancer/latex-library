@@ -7,6 +7,25 @@ Canonical source: `../weinberg_vol2`
 Verified errata export:
 `../../weinberg-vol2-exercises.pdf`
 
+## 2026-12-01 exercise skim rebuild
+
+The differential macro `\dd` had been used for the italic letter \(d\) in
+editorial exercise text. Those occurrences were corrected; the list is in
+`ERRATA.md`. Inherited chapter text was not edited. The draft build script
+was rerun for this edition only.
+
+- Exercise PDF: 679 pages, SHA-256
+  `a00a5f56a3683cfa96f8051db4dc89cb32dd9c6070d6bd60031a1de0e7563066`,
+  zero overfull boxes.
+- The PDF passes LaTeX error/reference checks, text extraction, Ghostscript
+  interpretation, and the embedded/subset-font check.
+- The 128-assertion errata regression passes. The draft audit passes, with
+  171 warnings. The strict gate remains blocked by the pre-existing
+  source-ledger and source-fidelity findings that this skim did not reopen.
+  Only supplementary prompt and solution hashes whose text changed were
+  refreshed. Canonical-source, canonical-export, and Weinberg-prompt
+  manifests were not changed.
+
 ## 2026-12-01 reference-list rebuild
 
 Both editions were rebuilt after the reference-list check in
