@@ -14,7 +14,7 @@ Totals: 39 Weinberg exercises, 39 Weinberg solutions, 103 supplementary exercise
 | 29 | Beyond Perturbation Theory | 3/3 | 15/15 | 10–30 | 7 | 9 | 9 | 143/404 |  |
 | 30 | Supergraphs | 3/3 | 10/10 | 10–30 | 6 | 3 | 3 | 134/363 |  |
 | 31 | Supergravity | 6/6 | 12/12 | 10–30 | 5 | 4 | 4 | 130.5/371.5 |  |
-| 32 | Supersymmetry Algebras in Higher Dimensions | 4/4 | 12/12 | 10–30 | 4 | 6 | 6 | 141/375 |  |
+| 32 | Supersymmetry Algebras in Higher Dimensions | 4/4 | 12/12 | 10–30 | 4 | 6 | 6 | 141/375.5 |  |
 
 ## Source use by chapter
 

@@ -23,6 +23,24 @@ The final strict-release record will include:
 No strict-release hash is recorded until every strict gate passes; the verified
 errata-build hash is recorded separately below.
 
+## 2026-12-01 text skim rebuild
+
+Rebuilt after the text skim recorded in `ERRATA.md`. Page count is unchanged.
+`INDEX_PAGINATION.md` re-renders unchanged. Canonical-source and canonical-export
+hashes were not regenerated, because this pass does not change the canonical
+edition.
+
+- Exercise PDF: 542 pages, SHA-256
+  `b5c839330e253f25085388e3f565746a7c21ae5061a287819fed9a390a453c83`.
+- `./build_and_verify.sh --draft` passed: no LaTeX errors, no undefined
+  references, no overfull boxes, and the PDF passes text extraction,
+  Ghostscript interpretation, and the embedded/subset-font check.
+- `../weinberg_vol3/verify_errata.py` passes (186 assertions).
+- The strict gate still reports 94 findings, the same pre-existing
+  source-ledger and source-fidelity set. Two fidelity hashes that this skim
+  would otherwise have made newly stale were refreshed; hashes that were
+  already stale were left stale.
+
 ## 2026-12-01 scan proofread and reference-list rebuild
 
 Both editions were rebuilt after the second scan review and the reference-list
