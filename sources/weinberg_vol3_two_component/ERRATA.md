@@ -191,6 +191,13 @@ of the same name in `../weinberg_vol3/ERRATA.md` are applied here as well, to
 the reference lists and `latex/backmatter/indexes.tex`.
 `../weinberg_vol3/verify_errata.py` checks this edition alongside the other two.
 
+## Source skim (2026-12-01)
+
+The sentence joins and the two prose typos in the section of the same name
+in `../weinberg_vol3/ERRATA.md` are applied here as well. This edition is a
+maintained parallel source, not regenerated from the four-component files,
+so the same edits were made in this tree.
+
 ## Regression coverage
 
 The review also added explicit tests for the barred Grassmann derivative,
