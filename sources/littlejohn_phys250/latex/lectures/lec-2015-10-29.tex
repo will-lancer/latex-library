@@ -1,0 +1,333 @@
+\lecture{Thursday}{October 29, 2015}
+% scan p. 1
+these lines:
+
+\textcircled{1} \ Show that the Cartan formula works for $r=0$ and $r=1$.
+
+\textcircled{2} \ Show that $i_Xd+di_X$ is a \emph{derivation} (obeys Leibnitz) when acting on $\wedge$ products.
+
+These steps are straightforward.  They prove the Cartan formula because an arbitrary form can be represented as a linear combination of $\wedge$ products of 1-forms and 0-forms.
+
+\topicbreak
+
+Now an introduction to the integration of differential forms.  General idea is that $r$-forms get integrated over $r$-dimensional submanifolds of $M$.  (Actually, the object that they get integrated over are more general than submanifolds, they are \emph{chains}.  More about that later.)  For now we concentrate on a special case, integrating $m$-forms on an $m$-dimensional manifold.
+
+First, integration over a manifold is not meaningful unless the manifold is orientable.  Consider 2 charts that overlap.  ($m=\dim M$).
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth]
+\draw (0,0) circle (1.55); \draw (2.4,0) circle (1.55);
+\node at (-0.2,0.95) {$U_i$}; \node at (2.4,0.95) {$U_j$};
+\node at (0,-0.95) {$x^\mu$}; \node at (2.6,-0.95) {$y^\mu$};
+\node at (6.4,0.9) {$\varphi_i\colon U_i\to\mathbb{R}^m$};
+\end{tikzpicture}
+\end{lfigure}
+In the overlap region, the Jacobian $\partial x^\mu/\partial y^\nu$ is nonsingular, so $\det(\partial x^\mu/\partial y^\nu)$ is either $>0$ or $<0$.  If it is $>0$, then we say the two charts have the same orientation.  Is it possible to cover $M$ with charts that have the same orientation?  Depends on $M$.  Those manifolds that can be covered with charts
+% scan p. 2
+that have the same orientation are said to be \emph{orientable}.  For some manifolds, however, this cannot be done.
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth,scale=1.25]
+\foreach \a/\s in {90/+,45/+,0/+,-45/+,-90/+,-135/+,180/{$-$},135/+} {
+  \draw ({1.15*cos(\a)},{0.95*sin(\a)}) circle (0.5);
+  \node[font=\scriptsize] at ({1.15*cos(\a)},{0.95*sin(\a)}) {\s};
+}
+\node at (-2.4,-0.3) {oops};
+\draw[->] (-2.0,-0.3) -- (-1.65,-0.15);
+\node[align=left] at (3.9,0.5) {Example of M\"obius strip,\\[2pt] $\mathbb{R}P^2$};
+\end{tikzpicture}
+\end{lfigure}
+There is a relation between orientability and $m$-forms on $M$.  Let $\phi\in\Omega^m(M$
+Then
+\begin{align*}
+\phi &= \frac{1}{m!}\,\phi_{\mu_1\cdots\mu_m}(x)\,dx^{\mu_1}\wedge\cdots\wedge dx^{\mu_m}\\
+&= \underbrace{\phi_{12\cdots m}(x)}_{}\,dx^1\wedge\cdots\wedge dx^m
+\end{align*}
+\noindent\hspace{3.5em}$\hookrightarrow$ Call this $\rho(x)$, it is the one indep.\ component of $\phi$ w.r.t.\ chart $x^\mu$.
+
+change charts, $x^\mu\to y^\mu$.  Then
+\[
+dx^\mu = \frac{\partial x^\mu}{\partial y^\nu}\,dy^\nu .
+\]
+\[
+dx^1\wedge\cdots\wedge dx^m = \det\!\left(\frac{\partial x}{\partial y}\right)dy^1\wedge\cdots\wedge dy^m, \qquad\text{because of antisymmetry.}
+\]
+So, under the change of coordinate $x^\mu\to y^\mu$, we find $\rho\to\rho\,\det(\partial x/\partial y)$.  We say that $\rho$ transforms as a \emph{pseudo-scalar}.  The value of $\rho$ is not preserved under a change of coordinates, but if $x^\mu$ and $y^\mu$ have the same orientation, then the \emph{sign} of $\rho$ is conserved.
+
+% scan p. 3
+Related to a \emph{thm}: \ An $m$-form $\phi$ exists on $M$ that is nonzero everywhere iff $M$ is orientable.  This is easily proved using partitions of unity, discussed in book.  Note that $\phi$ vanishes at a point $x\in M$ iff $\rho(x)=0$.
+
+If $M$ is orientable, then we can construct atlases in which all the charts have the same orientation.  Call these ``oriented atlases''.  If we have two atlases, then charts are all either oriented the same or oriented oppositely (if they overlap).  Thus the space of oriented atlases consists of two equivalence classes.  We may call one of these ``positively oriented'' and the other ``negatively oriented'', but this is just a convention, not an absolute designation.
+
+In order to specify an orientation, we choose an oriented atlas.  Actually it suffices to choose a single chart, or even just a basis $\{e_\mu\}$ in a single tangent space at a single point, since if $M$ is orientable this will fix the orientations of all other charts.
+
+Let $\omega\in\Omega^m(M)$, and suppose we have an oriented atlas chosen.
+% UNCLEAR: a boxed passage ("Then to integrate omega over a region contained in one chart x^mu we define, int_R omega = int dx^1...dx^m", with a struck first line) is crossed out by two large curves; left out as cancelled (the same definition is redone on the next page)
+Let $\phi\colon U\to V\subset\mathbb{R}^m$ be a chart containing a region $R$ ($R\subset U$) over which we wish to integrate $\omega$.
+% scan p. 4
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth,scale=0.8]
+\draw[smooth cycle] plot coordinates {(4.38,7.78) (4.00,9.11) (5.33,10.00) (7.33,10.00) (8.89,8.44) (8.67,6.22) (7.33,4.44) (5.56,3.89) (4.44,4.67)};
+\draw (6.56,7.22) circle (1.4);
+\draw (6.00,7.22) -- (7.11,7.67) -- (7.22,6.89) -- cycle;
+\node at (5.60,9.29) {$M$}; \node at (6.56,8.18) {$U$}; \node at (6.71,7.27) {\scriptsize $R$};
+\draw[smooth cycle] plot coordinates {(1.56,2.89) (2.11,3.56) (3.11,3.44) (3.56,2.67) (3.33,1.78) (2.56,1.44) (1.78,1.78)};
+\draw (2.11,3.00) -- (2.84,2.67) -- (2.33,2.18) -- cycle;
+\node at (2.33,3.33) {$V$};
+\draw (0.96,3.44) -- (1.11,1.22) -- (3.89,1.29); \draw (1.11,1.22) -- (0.00,0.22);
+\node at (0.44,4.11) {$\mathbb{R}^m$};
+\draw (5.62,6.33) -- (4.22,5.00); \draw[->] (4.22,5.00) -- (3.38,3.07);
+\node at (3.73,5.44) {$\phi$};
+\node at (9.89,9.22) {$\dim M=m$}; \node at (11.78,7.22) {$V=\phi(U)$}; \node at (9.56,3.78) {Let $\omega=\rho(x)dx^1\wedge\cdots\wedge dx^m$};
+\end{tikzpicture}
+\end{lfigure}
+Then we define
+\[
+\int_R \omega = \int_{\phi(R)} \rho(x)\, dx^1\cdots dx^m .
+\]
+The final integral is a normal Riemann integral (in particular, the answer does not depend on the ordering of the $dx$'s.)  By breaking $M$ up into regions such that each region lies in one chart, we can add the integrals up to get $\int_M\omega$.  The answer is independent of the oriented atlas we choose, apart from sign.  Note that the answer is independent of the coordinates you choose, as long as the orientation is the same.
+
+% scan p. 5
+We will take the following approach to integrating differential forms:
+
+(1) \ Integrating an $m$-form over an $m$-dimensional region of $\mathbb{R}^m$.
+
+(2) \ Integrating an $m$-form over an $m$-dimensional, orientable manifold $M$.
+
+(3) \ Integrating an $s$-form over an $s$-dimensional orientable submanifold of $M$ ($s\le m$).
+
+(4) \ Integrating an $r$-form over an $r$-chain.
+
+\topicbreak
+
+\emph{Step 1.} \ Let $\omega\in\Omega^m(\mathbb{R}^m)$, and let $R$ be a ``nice'' region of $\mathbb{R}^m$.
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth,scale=1.2]
+\draw (0.00,2.16) -- (0.00,0.00) -- (-0.93,-0.93); \draw (0.00,0.00) -- (1.11,-0.18);
+\node at (0.58,2.33) {$\mathbb{R}^m$};
+\draw[smooth cycle] plot coordinates {(1.62,1.67) (2.07,2.11) (2.96,2.00) (3.29,1.33) (2.96,0.78) (2.18,0.67) (1.62,1.00)};
+\node at (2.40,1.33) {$R.$};
+\end{tikzpicture}
+\end{lfigure}
+Then $\omega$ has only one independent component $\rho$, given by
+\[
+\omega = \rho(x^1,\ldots,x^m)\,dx^1\wedge\cdots\wedge dx^m .
+\]
+That is, we use the standard coordinates on $\mathbb{R}^m$ to define $\rho$.  Then we define
+\[
+\int_R\omega = \int_R \rho(x^1,\ldots,x^m)\,dx^1dx^2\cdots dx^m
+\]
+where the latter integral is an ordinary Riemann integral
+% scan p. 6
+(in particular, the integral does not depend on the ordering of the $dx$'s.)
+
+\emph{Step 2}. \ Let $M$ be an orientable, $m$-dimensional manifold, and let $\omega\in\Omega^m(M)$.  We choose an oriented atlas on $M$, and divide $M$ into regions $\{R_i\}$ such that each region $R_i$ lies in one chart with coordinates $x^\mu$.  Then we define
+\[
+\int_M\omega = \sum_i\int_{R_i}\omega ,
+\]
+where the integral over one region $R$ is given by
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth,scale=0.8]
+\draw[smooth cycle] plot coordinates {(4.89,7.67) (4.60,8.56) (5.89,9.11) (8.11,9.11) (9.89,7.56) (9.78,5.56) (8.56,3.78) (6.78,3.44) (5.22,4.44)};
+\draw (7.22,6.67) circle (1.4);
+\draw (6.67,6.33) -- (8.00,6.89) -- (8.07,6.11) -- cycle;
+\node at (6.33,8.40) {$M$}; \node at (7.78,7.38) {$U$}; \node at (7.62,6.27) {\scriptsize $R$};
+\draw[smooth cycle] plot coordinates {(2.33,2.89) (3.00,3.33) (4.56,3.38) (5.67,2.89) (5.56,1.89) (4.44,1.44) (2.89,1.44) (2.33,1.89)};
+\draw (3.33,2.51) -- (4.38,2.78) -- (4.11,1.89) -- cycle;
+\node at (2.89,3.04) {$V$};
+\draw (1.60,4.18) -- (1.71,1.22) -- (5.00,1.33); \draw (1.71,1.22) -- (0.00,-0.44);
+\node at (-0.07,3.67) {$\mathbb{R}^m$};
+\draw (6.49,6.73) -- (4.38,4.89); \draw[->] (4.38,4.89) -- (3.49,3.07);
+\node at (4.07,4.84) {$\phi$};
+\draw (4.44,2.38) -- (6.44,2.71); \node[right] at (6.51,2.71) {$\phi(R)$};
+\draw[->] (14.67,10.00) .. controls (15.89,8.22) and (15.11,4.22) .. (14.44,3.22);
+\node at (12.78,1.11) {$\displaystyle\int_R\omega = \int_{\phi(R)}\phi^{*-1}\omega .$};
+\end{tikzpicture}
+\end{lfigure}
+The latter formula is the integral of an $m$-form over $\mathbb{R}^m$, which was defined in Step 1.  ($\phi$ is the invertible coordinate map, $\phi\colon U\to V\subset\mathbb{R}^m$.)
+
+% scan p. 7
+\emph{Step 3}. \ Let $S$ be an orientable, $s$-dimensional submanifold of an $m$-dimensional manifold $M$.  ($s\le m$).  A submanifold of a manifold is a subset that is also a manifold.  Let $\omega\in\Omega^s(M)$.  Note that $\omega$ has $\binom{m}{s}$ indep.\ components in some chart.
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth,scale=0.75]
+\draw[smooth cycle] plot coordinates {(-4.22,5.56) (-2.44,6.22) (0.00,6.11) (1.89,5.00) (2.11,3.11) (1.56,1.33) (0.00,0.33) (-2.22,0.22) (-3.78,0.89) (-4.27,2.89) (-4.29,4.78)};
+\node at (-2.00,5.67) {$M$};
+\draw[smooth cycle] plot coordinates {(-3.00,3.11) (-2.11,3.33) (-1.11,3.56) (0.00,3.44) (0.33,2.89) (-0.22,1.89) (-0.89,1.44) (-2.00,1.60) (-2.78,2.22)};
+\node at (-0.56,3.22) {$S$};
+\draw (-2.04,2.56) .. controls (-1.56,2.93) and (-0.89,2.93) .. (-0.62,2.49);
+\draw[->] (-0.22,2.07) .. controls (1.78,2.11) and (2.89,1.33) .. (4.22,0.71); \node at (2.56,1.89) {$\psi$};
+\draw[->] (-0.84,1.89) .. controls (-1.78,0.44) and (-3.11,-0.89) .. (-3.96,-2.07); \node at (-3.67,-0.40) {$\phi$};
+\node at (5.44,1.27) {$\mathbb{R}^s$};
+\draw (5.04,0.84) -- (5.29,-0.78) -- (4.33,-1.89); \draw (5.29,-0.78) -- (6.67,-0.93);
+\node at (-5.56,-1.82) {$\mathbb{R}^m$};
+\draw (-4.89,-2.22) -- (-4.78,-3.67) -- (-2.56,-3.67); \draw (-4.78,-3.67) -- (-5.67,-4.56);
+\end{tikzpicture}
+\end{lfigure}
+% UNCLEAR: stray "u^alpha =" written just above the next line; placement and meaning uncertain
+$u^\alpha =$
+
+Since $S$ is a manifold, we impose coordinates $(u^1,\ldots,u^s)$ on it with some chart $\psi$.  We let this chart have some overlap with the chart $\phi$ on $M$, with coordinates $x^\mu=(x^1,\ldots,x^m)$.  In ordinary language, we would say that the functions,
+\[
+x^\mu = x^\mu(u^\alpha) = x^\mu(u^1,\ldots,u^s)
+\]
+are the ``equations of the surface''.  They represent the map,
+\[
+\phi\circ\psi^{-1}\colon\ (\text{region of }\mathbb{R}^s)\to\mathbb{R}^m .
+\]
+
+% scan p. 8
+Now $\omega\in\Omega^s(M)$.  But a form on a manifold can always be restricted to a submanifold.  In the present case, we denote the restricted form $\omega|_S$.  It acts on tangent vectors to $S$ at a point $x\in S$ by
+\[
+(\omega|_S)|_x(X_1,\ldots,X_s) = \left.\omega\right|_x(X_1,\ldots,X_s),
+\]
+where $X_1,\ldots,X_s\in T_xS\subset T_xM$.  The vectors $X_1,\ldots,X_s$ have a dual interpretation, as vectors tangent to $M$, and as tangent to $S$.  This can also be written,
+\[
+\omega|_S = i^*\omega ,
+\]
+where $i\colon S\to M$ is the \emph{inclusion map} (identity map on $S$ regarded as subset of $M$).
+
+Notice that it is not possible, in general, to restrict vectors, only forms.
+
+Finally, we define
+\[
+\int_S\omega = \int_S\omega|_S ,
+\]
+which reduces Step 3 to Step 2.
+
+Note: the final integral gets reduced (as in Step 2) to integrals over the $s$-dimensional coordinate space.  It is interesting to write one of these integrals out in terms of the components $\omega_{\mu_1\cdots\mu_s}$ of $\omega$ on $M$ (in chart $x^\mu$ on $M$).
+
+% scan p. 9
+The integral has the form,
+\[
+\int du^1\cdots du^s\ \underbrace{\omega_{\mu_1\cdots\mu_s}(x(u))\,\frac{\partial x^{\mu_1}}{\partial u^1}\cdots\frac{\partial x^{\mu_s}}{\partial u^s}}_{} .
+\]
+The integrand ($\downarrow$) can also be written,
+\[
+\omega\!\left(\frac{\partial}{\partial u^1},\ldots,\frac{\partial}{\partial u^s}\right)
+\]
+which is $\omega$ acting on the set of basis vectors on the submanifold $S$ induced by the coordinates $u^\alpha$.
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth,scale=0.85]
+\draw[smooth cycle] plot coordinates {(0.33,3.00) (0.00,4.44) (1.78,5.89) (4.89,6.44) (7.56,6.00) (8.84,4.44) (8.67,2.78) (7.11,1.22) (4.44,0.67) (1.56,1.22)};
+\node at (5.56,5.82) {$S$};
+\draw (3.33,4.98) .. controls (4.00,4.67) and (5.33,4.44) .. (6.62,3.87);
+\draw (3.33,4.98) .. controls (4.44,4.93) and (5.78,4.56) .. (6.62,3.87);
+\draw (1.89,4.00) .. controls (2.56,3.33) and (2.67,2.22) .. (2.22,1.51);
+\draw (2.56,4.00) .. controls (3.22,3.33) and (3.33,2.22) .. (2.89,1.51);
+\draw (3.22,4.00) .. controls (3.89,3.33) and (4.00,2.22) .. (3.56,1.51);
+\draw (1.60,3.38) .. controls (2.49,3.64) and (3.60,3.56) .. (4.49,3.49);
+\draw (1.73,2.89) .. controls (2.62,3.16) and (3.73,3.07) .. (4.62,3.00);
+\draw (1.96,2.36) .. controls (2.84,2.62) and (3.96,2.53) .. (4.84,2.47);
+\draw (2.18,1.89) .. controls (3.07,2.16) and (4.18,2.07) .. (5.07,2.00);
+\draw[->,thick] (2.73,2.44) -- (2.73,3.11); \draw[->,thick] (2.73,2.44) -- (3.51,2.51);
+\node at (0.84,3.33) {\scriptsize $\partial/\partial u^2$}; \node at (5.33,2.56) {\scriptsize $\partial/\partial u^1$};
+\end{tikzpicture}
+\end{lfigure}
+In effect, these basis vectors $\partial/\partial u^1,\ldots,\partial/\partial u^s$ span and define a small $s$-dimensional parallelopiped on the surface $S$.  $\omega$ acts on this parallelepiped, producing a small contribution to the integral.  The integral is the sum over the small parallelepipeds.
+
+In Step 2 and Step 3, we require $M$ or $S$ to be orientable, because otherwise the integral depends on the coordinates used.  If $M$ or $S$ are orientable, then the answer does not depend on the coordinates, apart from orientation.
+% scan p. 10
+that is, two atlases of the same orientation give the same answer, one of the opposite orientation reverses the sign of the answer.
+
+\emph{Step 4}. \ Even in simple examples, it is easy to see that integrating over manifolds or submanifolds is not sufficient for real problems.  Consider for example the work required to move an electron from one place to another in an electric field.  This is a line integral (one-dimensional, using 1-forms).  The path of the electron need not be a submanifold (one-dimensional).  It may have self-intersections, the path may retrace or repeat itself, or the electron may stop for a while.
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth,scale=0.9]
+\draw (-2.20,0.80) -- (-2.10,-1.30) -- (0.95,-1.42); \draw (-2.10,-1.30) -- (-3.10,-2.15);
+\node at (-1.45,0.85) {$\mathbb{R}^3$};
+\draw plot[smooth] coordinates {(0.20,0.17) (0.85,0.60) (1.40,0.45) (1.30,0.20) (1.08,0.40) (1.10,0.80) (1.60,1.20) (2.15,1.22) (2.50,0.90) (2.25,0.52) (2.05,0.80) (2.30,1.15) (3.00,1.30) (3.60,1.30) (4.10,1.15) (4.25,0.80) (3.90,0.55) (3.62,0.80) (3.80,1.15) (4.40,1.30) (5.20,1.25) (5.85,0.98)};
+\draw (5.37,0.25) .. controls (5.37,0.60) and (5.55,0.85) .. (5.85,0.98);
+\fill (0.20,0.17) circle (1.2pt);
+\node at (0.50,-0.42) {\small electron};
+\draw[->] (3.65,-0.05) -- (3.65,0.25); \node at (3.85,-0.38) {\small 5 times};
+\draw[<-] (6.10,1.00) -- (6.75,1.05);
+\node[align=left,anchor=west] at (6.90,0.90) {\small Stop + start\\[-2pt] \small again.};
+\end{tikzpicture}
+\end{lfigure}
+Obviously we want to parametrize the path by time or some other parameter, say, on the interval $I=[0,1]$.  Thus the path is a map,
+\[
+f\colon I\to M \qquad (=\mathbb{R}^3\text{ for electron}).
+\]
+and it is this \emph{map} that we want to integrate over.  The map $f$ need not be injective and $f_*$ need not have maximal rank.
+
+% scan p. 11
+We have seen that integrating $r$-forms over $r$-dimensional submanifolds is not general enough.  For example, with $r=1$, we need to integrate over paths, that is, \emph{functions}
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth,scale=1.1]
+\node[anchor=east,align=left] at (-0.5,-1.2) {$f\colon I\to M$\\[4pt] $I=[0,1]=$ standard region $\subset\mathbb{R}$};
+\draw[smooth cycle] plot coordinates {(0.71,-1.44) (0.22,-0.78) (1.56,-0.11) (3.33,0.00) (4.27,-1.22) (4.11,-2.78) (2.89,-4.22) (1.33,-4.38) (0.56,-3.44) (0.78,-2.33)};
+\node at (1.89,-0.38) {$M$};
+\fill (1.51,-1.51) circle (1pt);
+\draw[->] (1.56,-1.51) -- (2.18,-1.47);
+\draw (2.18,-1.47) .. controls (2.78,-0.78) and (3.22,-1.67) .. (2.78,-2.00) .. controls (2.44,-2.22) and (2.56,-1.33) .. (3.22,-1.44);
+\fill (3.56,-2.33) circle (1pt); \node at (3.33,-2.07) {\scriptsize $1$};
+\end{tikzpicture}
+\end{lfigure}
+If $\omega=\omega_\mu(x)\,dx^\mu$ is a 1-form on $M$ (in chart $x^\mu$ on $M$), then the integral we want is
+\[
+\int_{f\colon I\to M}\omega = \int_0^1 dt\ \omega_\mu(x(t))\frac{dx^\mu}{dt} = \int_I f^*\omega
+\]
+where the last integral is that of a 1-form over a region of $\mathbb{R}^1$, defined previously (Step 1 above).  More generally, let us call a smooth map
+\[
+\sigma\colon I^r\to M
+\]
+a \emph{singular $r$-cube}.  $I^r\subset\mathbb{R}^r$ is the \emph{$r$-cube}, a standard region in $\mathbb{R}^r$; the word ``singular'' is added to talk about the map $\sigma$, which need not be injective, nor need $\sigma_*$ have maximal rank.  For example, im$\,\sigma$ (a subset of $M$) need not have dimension $r$, it may have self-intersections, etc.  It need not be an $r$-dimensional submanifold of $M$.
+
+Some authors (e.g.\ Nakahara) prefer to use a different standard region in $\mathbb{R}^r$, such as a \emph{simplex}.  Then the map is referred to as a \emph{singular simplex}.  There is no loss of generality in using cubes.
+
+% scan p. 12
+We now define the integral of an $r$-form $\omega\in\Omega^r(M)$ over a singular $r$-cube $\sigma$.  It is
+\[
+\int_\sigma\omega = \int_{I^r}\sigma^*\omega \sidenote{Here $\sigma\colon I^r\to M$.}
+\]
+which reduces the integral to the integral of an $r$-form over an $r$-dimensional region of $\mathbb{R}^r$.  To put this in coordinates, let $x^\mu$ be coordinates on $M$ ($\mu=1,\ldots,m=\dim M$, $m\ge r$), and let $u^\alpha$, $\alpha=1,\ldots,r$ be the standard (Euclidean) coordinates on $\mathbb{R}^r$.  Then
+\[
+\int_\sigma\omega = \int_0^1 du^1\cdots\int_0^1 du^r\ \omega_{\mu_1\cdots\mu_r}(x(u))\,\frac{\partial x^{\mu_1}}{\partial u^1}\cdots\frac{\partial x^{\mu_r}}{\partial u^r} .
+\]
+The most general integral is taken over linear combinations of singular $r$-cubes.  We consider only real coefficients here.  If $\{\sigma_i^r\}$ is a set of singular $r$-cubes, then we define
+\[
+c^r = \sum_i a_i\sigma_i^r\ , \qquad a_i\in\mathbb{R}
+\]
+as an \emph{$r$-chain}.  Integrals over $r$-chains are computed by
+\[
+\int_{c^r}\omega = \sum_i a_i\int_{\sigma_i^r}\omega\ .
+\]
+The set of all $r$-chains on $M$ is the \emph{$r$-th chain group}, $C_r(M,\mathbb{R})$ (we will drop the $\mathbb{R}$, it being henceforth understood.)  The $r$-th chain group is a group in the sense that it is a vector space (an Abelian group).  This is like the simplicial chain groups
+% scan p. 13
+considered earlier, except now they include singular cubes, and now they are $\infty$-dimensional.
+
+\topicbreak
+
+We now define the boundary operator $\partial$, when acting on singular $r$-cubes.  Once that is defined, $\partial$ becomes defined on chains by linearity.  Consider e.g.\ $r=3$.
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth,scale=0.67]
+\draw (-0.05,2.50) -- (0.00,0.00) -- (2.05,0.00) -- (2.50,0.00);
+\draw (0.00,1.97) -- (2.05,1.97) -- (2.05,0.00);
+\node at (0.05,3.00) {$u^2$}; \node at (2.90,-0.03) {$u^1$};
+\draw (4.80,-0.50) rectangle (6.80,1.40);
+\draw (5.85,0.50) rectangle (7.80,2.45);
+\draw (4.80,1.40) -- (5.85,2.45);
+\draw (6.80,1.40) -- (7.80,2.45);
+\draw (6.80,-0.50) -- (7.80,0.50);
+\draw (4.80,-0.50) -- (5.85,0.50);
+\draw (5.85,0.50) -- (5.85,2.95); \node at (6.00,3.25) {$x^3$};
+\draw (5.85,0.45) -- (8.50,0.43); \node at (9.10,0.43) {$x^2$};
+\draw (5.85,0.45) -- (4.55,-1.10); \node at (4.00,-1.50) {$x^1$};
+\draw (7.00,0.80) -- (7.50,1.20); \draw (7.10,0.45) -- (7.60,0.85); \draw (7.20,0.15) -- (7.75,0.55);
+\fill (7.40,0.93) circle (1.2pt); \draw[->] (7.40,0.93) -- (8.75,0.95); \node at (8.55,1.30) {$n$};
+\draw[->] (1.40,1.55) .. controls (2.45,2.90) and (5.45,2.85) .. (7.25,1.10); \node at (3.55,3.03) {$g_i$};
+\draw[->] (8.35,2.00) .. controls (9.95,2.95) and (11.95,2.75) .. (13.30,2.10); \node at (10.70,3.10) {$f$};
+\draw[smooth cycle] plot coordinates {(12.05,2.50) (12.55,1.70) (12.45,0.35) (13.05,-0.60) (14.65,-0.97) (15.95,-0.50) (16.50,0.75) (16.35,2.15) (15.35,3.20) (13.95,3.65) (12.75,3.25)};
+\node at (13.90,3.30) {$M$};
+\end{tikzpicture}
+\end{lfigure}
+
+We have 6 faces, $i=1,\ldots,6$.  Each face will be associated with a singular 2-cube.  But a singular 2-cube is a map from the std 2-cube (square) in $\mathbb{R}^2$ to $M$, and the faces of $I^3\subset\mathbb{R}^3$ are subsets of $\mathbb{R}^3$, not $\mathbb{R}^2$.  So we introduce new maps $g_i\colon\mathbb{R}^2\to\mathbb{R}^3$ that map $I^2\subset\mathbb{R}^2$ onto a face of $I^3\subset\mathbb{R}^3$.  Let $x^\mu$ be coords in $\mathbb{R}^3$ and $u^\alpha$ be coords in $\mathbb{R}^2$ (or $(x,y,z)$ and $(u,v)$).  The map $g_i$ must assign the right orientation to the face, defined by saying that $(n,\partial/\partial u^1,\partial/\partial u^2)$ are positively oriented in $\mathbb{R}^3$, where $n$ is an outward normal to the face, and $\partial/\partial u^1$, $\partial/\partial u^2$ span the face.  For example, in the diagram above, we map $I^2$ onto the face of $I^3$ by writing,
+\[
+\left.\begin{aligned} u &= z\\ v &= x\\ 1 &= y\end{aligned}\ \right\} .
+\]

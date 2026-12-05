@@ -1,0 +1,661 @@
+\lecture{Thursday}{August 27, 2015}
+% scan p. 1
+\sect{Chapter 2.\ Mathematical preliminaries.} (Begin with terminology about functions, maps, etc.)
+
+\emph{Psychology} in physics is that a ``function'' is a real-valued function.
+Also, in physical applications we often speak of a ``many-valued function.''
+
+In mathematics, however, a \emph{function}, \emph{map}, \emph{and} \emph{mapping} are all the same thing, a mapping between sets.
+If $f$ maps set $X$ into set $Y$, we write
+\[
+f\colon \underset{\substack{\uparrow\\ \text{the \emph{domain}}}}{X}\to \underset{\substack{\nwarrow\\ \text{the \emph{range}.}}}{Y}
+\sidenote{($X$, $Y$ need not be a set of real numbers, can be any set.)}
+\]
+The function is supposed to be defined for all $x\in X$ and is single-valued, i.e.\ $y=f(x)$ is a unique element of $Y$.
+
+Here $X$, $Y$ are sets and $x\in X$, $y\in Y$ are elements of those sets.
+Instead of writing $y=f(x)$ one often writes
+\[
+f\colon x\mapsto y \qquad [\text{means same as } y=f(x)].
+\]
+Sometimes one writes
+\[
+f\colon X\to Y\colon x\mapsto y
+\qquad\begin{array}{l}\text{(gives info about domain, range,}\\ \text{and names elements }x\in X,\ y\in Y\\ \text{such that }y=f(x).\text{)}\end{array}
+\]
+Although $f$ is defined for all $\overset{\substack{\text{(the domain)}\\ \downarrow}}{x\in X}$, the $y$ values obtainable as $y=f(x)$ for $x\in X$ do not have to fill up $Y$ (the range).
+
+Define \emph{image of $f$} $=$ $\operatorname{im} f\subseteq Y$ by
+\[
+\operatorname{im} f=\{f(x)\mid x\in X\}.
+\]
+\begin{lfigure}
+\begin{tikzpicture}[scale=0.9]
+\draw plot[smooth cycle] coordinates {(-0.65,0.5) (-0.1,0.9) (0.7,0.7) (0.85,-0.1) (0.5,-0.8) (-0.3,-0.9) (-0.85,-0.3)};
+\fill (0.1,0) circle (1pt); \node at (0.07,-0.28) {$x$};
+\node at (0.13,-1.3) {$X$};
+\draw plot[smooth cycle] coordinates {(3.0,0.6) (3.7,1.0) (4.5,0.8) (4.8,0) (4.4,-0.8) (3.7,-0.95) (3.1,-0.5)};
+\draw plot[smooth cycle] coordinates {(3.5,0.1) (3.8,0.5) (4.2,0.5) (4.45,0) (4.2,-0.4) (3.8,-0.4)};
+\node at (4.05,-1.5) {$Y$};
+\draw[-{Stealth}] (0.1,0) to[bend left=25] (3.65,0.1);
+\node at (1.6,1.15) {$f$};
+\node at (4.0,-0.05) {$y$};
+\node[anchor=west] at (5.3,1.05) {$\operatorname{im} f.$};
+\draw[-{Stealth}] (5.3,0.95) -- (4.35,0.3);
+\end{tikzpicture}
+\end{lfigure}
+In general, $\operatorname{im} f$ is a (proper) subset of $Y$.
+
+% scan p. 2
+\topic{Classification of maps.}
+\emph{Injective} or \emph{one-to-one} means that distinct points of $X$ are mapped to distinct points of $Y$.
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.1]
+\draw plot[smooth cycle] coordinates {(-0.9,0.2) (-0.6,0.9) (0.2,1.0) (0.5,0.3) (0.4,-0.5) (-0.3,-0.8) (-0.9,-0.4)};
+\fill (-0.3,0.4) circle (1pt) node[left=1pt] {$x$};
+\fill (-0.3,-0.2) circle (1pt) node[left=1pt] {$x'$};
+\node at (-0.2,-1.2) {$X$};
+\draw plot[smooth cycle] coordinates {(1.9,0.2) (2.2,0.9) (3.0,1.0) (3.3,0.3) (3.2,-0.5) (2.5,-0.8) (1.9,-0.4)};
+\fill (2.7,0.45) circle (1pt) node[right=1pt] {$y$};
+\fill (2.7,-0.2) circle (1pt) node[right=1pt] {$y'$};
+\node at (2.5,-1.2) {$Y$};
+\draw[-{Stealth}] (-0.3,0.4) to[bend left=15] (2.6,0.45);
+\draw[-{Stealth}] (-0.3,-0.2) to[bend left=10] (2.6,-0.2);
+\node at (1.2,0.85) {$f$}; \node at (1.2,0.15) {$f$};
+\begin{scope}[xshift=5.2cm]
+\draw plot[smooth cycle] coordinates {(-0.9,0.2) (-0.6,0.9) (0.2,1.0) (0.5,0.3) (0.4,-0.5) (-0.3,-0.8) (-0.9,-0.4)};
+\fill (-0.3,0.4) circle (1pt) node[left=1pt] {$x$};
+\fill (-0.3,-0.2) circle (1pt) node[left=1pt] {$x'$};
+\node at (-0.2,1.3) {$X$};
+\draw plot[smooth cycle] coordinates {(2.1,0.2) (2.4,0.9) (3.2,1.0) (3.5,0.3) (3.4,-0.5) (2.7,-0.8) (2.1,-0.4)};
+\node at (2.9,1.3) {$Y$};
+\fill (3.0,0.2) circle (1pt);
+\draw[-{Stealth}] (-0.3,0.4) to[bend left=10] (2.9,0.2);
+\draw[-{Stealth}] (-0.3,-0.2) to[bend right=10] (2.9,0.15);
+\node at (1.3,0.75) {$f$}; \node at (1.3,-0.1) {$f$};
+\node[align=left,anchor=north west] at (1.0,-1.0) {can't happen\\ with injective maps.};
+\end{scope}
+\end{tikzpicture}
+\end{lfigure}
+\emph{Injective}: \quad If $x\ne x'$, then $f(x)\ne f(x')$.
+
+\emph{Surjective} or \emph{onto} means that $\operatorname{im} f=Y$ \qquad ($f$ fills up $Y$).
+
+\emph{Bijective} means one-to-one \emph{and} onto.
+
+The \emph{inverse function} $f^{-1}\colon Y\to X$ exists iff $f$ is \emph{bijective}.
+
+Sometimes we use the notation $f^{-1}$ even when the inverse function doesn't exist.
+For example, we can interpret
+\[
+f^{-1}(y)=\{x\in X\mid y=f(x)\}
+\sidenote{this is a set of points in $X$. $=$ ``inverse image of $y$''}
+\]
+or for $A\subset Y$, $f^{-1}(A)=\{x\in X\mid f(x)\in A\}$. \qquad ``Inverse image of $A$''.
+
+Other map stuff.
+
+\emph{Constant map} \quad $c\colon X\to Y\colon x\mapsto c(x)=$ indep.\ of $x$
+
+\emph{Restriction of a map} (that is, restriction to a subset of the domain).
+Let $A\subset X$,
+\[
+f|_A\colon A\to Y\colon x\mapsto f(x)\ ,\qquad x\in A.
+\]
+
+% scan p. 3
+Notice that a \emph{bijection} between two spaces places the points of those spaces in \emph{one-to-one correspondence}.
+
+\emph{Composition of maps:}
+\begin{lfigure}
+\begin{tikzpicture}
+\node (X) at (0,0) {$X$}; \node (Y) at (1.6,0) {$Y$}; \node (Z) at (3.2,0) {$Z$};
+\draw[-{Stealth}] (0.3,0) -- node[above=1pt] {$f$} (1.3,0);
+\draw[-{Stealth}] (1.9,0) -- node[above=1pt] {$g$} (2.9,0);
+\draw[-{Stealth}] (0.1,-0.3) to[out=-40,in=-140] node[below=1pt] {$g\circ f$} (3.1,-0.3);
+\node[align=left,anchor=west] at (3.9,-0.3) {(Note order\\ of factors.)};
+\node[align=left,anchor=west] at (5.9,-0.2) {(associative:\\ $(h\circ g)\circ f=$\\ $h\circ(g\circ f)$)};
+\end{tikzpicture}
+\end{lfigure}
+\[
+g\circ f\colon X\to Z\colon x\mapsto g(f(x))
+\]
+In the special case of a bijection,
+\begin{lfigure}
+\begin{tikzpicture}
+\node at (0,0) {$X$}; \node at (2,0) {$Y$};
+\draw[-{Stealth}] (0.3,0) -- node[above=1pt] {$f$} (1.7,0);
+\draw[-{Stealth}] (1.7,-0.25) to[bend left=25] node[below=1pt] {$f^{-1}$} (0.3,-0.25);
+\end{tikzpicture}
+\end{lfigure}
+\begin{align*}
+f\circ f^{-1}&=\operatorname{id}_Y\\
+f^{-1}\circ f&=\operatorname{id}_X
+\end{align*}
+$\operatorname{id}=$ identity map. \qquad
+$\begin{aligned}\operatorname{id}_X&\colon X\to X\\ \operatorname{id}_Y&\colon Y\to Y\end{aligned}$
+
+\emph{Inclusion Map}: \ If $A\subseteq X$, define
+\[
+f\colon A\to X\colon a\mapsto a\ ,\qquad a\in A.
+\]
+often written $A\hookrightarrow X$.
+
+\topicbreak
+
+We often have maps between spaces with structure (e.g., groups, vector spaces,\dots).
+If $f$ preserves this structure, then $f$ is said to be a \emph{homomorphism}.
+If $f$ is also a bijection, then it is said to be an \emph{isomorphism}.
+
+We give 2 examples of spaces with structure: groups and vector spaces.
+(Digression to define these.)
+\emph{Def.}
+A \emph{group} $G$ is a set of objects with a ``multiplication rule'' such that:
+\begin{align*}
+&\text{1)}\quad G \text{ is closed under multiplication}\\
+&\text{2)}\quad \text{Mult.\ is associative, i.e.\ } (xy)z=x(yz),\ \forall\ x,y,z\in G.\\
+&\text{3)}\quad \exists\ e\in G \text{ such that } ex=xe=x,\ \forall\ x\in G.\\
+&\text{4)}\quad \forall\ x\in G,\ \exists\ x^{-1}\text{ s.t. } xx^{-1}=x^{-1}x=e.
+\end{align*}
+
+% scan p. 4
+Here we are writing group multiplication by juxtaposing group elements, e.g.\ $xy$.
+In other contexts we might wish to indicate multiplication by some symbol, such as $x*y$ or $x+y$ etc.
+
+The group axioms do not require the multiplication law to be commutative.
+If it is, we say the group is \emph{Abelian}; otherwise, it is \emph{non-Abelian}.
+
+If $f$ is a map between two groups $G$ and $H$,
+\[
+f\colon G\to H
+\]
+and if $f(a)f(b)=f(ab)$, $\forall\ a,b\in G$, then $f$ is said to be a \emph{group homomorphism}.
+If in addition $f$ is a \emph{bijection}, then $f$ is said to be a \emph{group isomorphism}.
+In this case $f$ puts elements of $G$ and $H$ into one-to-one correspondence, preserving the multiplication law; in effect, it amounts to just relabeling the elements of $G$.
+If an isomorphism exists between groups $G$ and $H$, then the groups are said to be \emph{isomorphic}.
+
+Now we define a \emph{vector space $V$ over a field $K$}.
+First, the most common fields used in this course are $\mathbb{R}$ and $\mathbb{C}$, the real and complex numbers.
+A field is a set of objects with the usual operations of arithmetic, $+,-,*,\div$ defined, following the usual rules.
+For example, addition and multiplication are commutative and obey the usual distributive laws, you can divide by anything except $0$ (and there exists a $0$ and a $1$) etc.
+The integers $\mathbb{Z}=\{\dots,-1,0,1,2,\dots\}$ do not form
+% scan p. 5
+a field because you cannot always divide by integers.
+For example, $3/2$ exists but is not an integer.
+Therefore you can't use $\mathbb{Z}$ to make a vector space.
+The rationals $\mathbb{Q}$, however, do form a field.
+The quaternions $\overset{\substack{\text{more later}\\ \swarrow}}{\mathbb{H}}$ do not form a field because the multiplication is not commutative.
+
+The elements of the field $K$ are called \emph{scalars}.
+We call vector spaces over $\mathbb{R}$ or $\mathbb{C}$ real or complex vector spaces.
+It means the coefficients used in forming linear combinations are real or complex, it says nothing about the nature of the vectors themselves.
+For example, the space of Hermitian, $2\times 2$ matrices is a real vector space, even though the matrices themselves contain complex numbers.
+
+Elements ``vectors'' of a vector space $V$ can be added or multiplied by scalars,
+\begin{align*}
+&\text{If } x,y\in V \text{ then } x+y\in V\\
+&\text{If } x\in V,\ a\in K,\text{ then } ax\in V
+\end{align*}
+and they obey distributive laws,
+\[
+a(x+y)=ax+ay
+\]
+etc.
+
+If $f$ is a map between vector spaces,
+\[
+f\colon V\to W
+\]
+% scan p. 6
+such that
+\[
+f(ax+by)=a\,f(x)+b\,f(y),\qquad
+\begin{aligned}\forall\ x,y&\in V\\ \forall\ a,b&\in K\end{aligned}
+\]
+then $f$ is a vector space \emph{homomorphism}.
+We usually just call it a \emph{linear map}.
+The field $K$ must be the same for both vector spaces.
+If bases are chosen in $V$, $W$, then $f$ becomes represented by a matrix.
+If $f$ is a \emph{bijection}, then the linear map is invertible.
+
+\topicbreak
+
+Now we come to the important concepts of \emph{equivalence relation}, \emph{equivalence class}, and \emph{quotient space}, that will be used frequently in this course.
+
+\emph{Idea}: \quad A relation is a thing like $=$, $\ne$, $>$, $<$ etc.\ (on real numbers)
+
+\emph{Def}: \quad A relation $R$ on a set $X$ is a subset of $X\times X$, \ ($\nwarrow$ Cartesian Product.)
+and we write $x\,R\,y$ if $(x,y)\in R$.
+
+The idea is that the relation is true if $(x,y)\in R$.
+
+\emph{Example}: \quad Let $X=\underset{\substack{\uparrow\\ \text{real numbers}}}{\mathbb{R}}$, \qquad $R=\ \underset{\substack{\uparrow\\ \text{the relation}}}{<}$ \quad (don't confuse them).
+
+Then $X\times X=\mathbb{R}\times\mathbb{R}=\mathbb{R}^2=$ the plane,
+
+% scan p. 7
+\begin{lfigure}
+\begin{tikzpicture}
+\draw[-{Stealth}] (-2.4,0) -- (2.6,0) node[right] {$x$};
+\draw[-{Stealth}] (0,-1.8) -- (0,1.6) node[above] {$y$};
+\draw[dashed] (-1.8,-1.6) -- (1.6,1.5);
+\node[anchor=east] at (-1.2,1.2) {region $x<y$};
+\foreach \a/\b in {-0.9/1.3, -1.5/0.9, -2.0/0.5} {
+  \draw (\a,\b) -- ++(0.8,-0.8);
+}
+\draw (0.45,1.3) -- ++(0.35,-0.25);
+\end{tikzpicture}
+\end{lfigure}
+$x<y$ if $(x,y)$ lies above the diagonal line.
+Illustration of a standard trick in geometry: view something in a higher dimensional space.
+
+Another point.
+Nakahara defines a relation $R$ on set $X$ as a subset of $X\times X$, i.e., the set of points $(x,y)$, $x,y\in X$, such that $x\,R\,y$ is true.
+
+Another point of view is to define a relation as a map,
+\[
+R\colon X\times X\to\{\text{True},\text{False}\}.
+\]
+Then Nakahara's $\underset{\substack{\uparrow\\ \text{Nakahara's}}}{R}$ is $\underset{\substack{\uparrow\\ \text{this } R}}{R^{-1}(\text{True}).}$
+
+% scan p. 8
+Now, an \emph{equivalence relation} is a relation that has all the formal properties of $=$.
+
+\emph{Idea}: \ Objects are equivalent if they are equal insofar as some of their properties are concerned (that is, if we ignore the other properties).
+For example, suppose we consider two points in $\mathbb{R}^3$ to be equivalent if they have the same $r$ coordinate (ignore $\theta$, $\phi$).
+This is an equivalence relation.
+
+\emph{Def}. A relation $\sim$ on a set $X$ is an \emph{equivalence relation} if
+\[
+\left.\begin{aligned}
+&\text{1)}\quad a\sim a \qquad\text{(reflexive)}\\
+&\text{2)}\quad a\sim b\Rightarrow b\sim a\qquad\text{(symmetry)}\\
+&\text{3)}\quad a\sim b\text{ and }b\sim c\Rightarrow a\sim c\qquad\text{(transitive).}
+\end{aligned}\right\}\ \begin{array}{l}\text{for all}\\ a,b,c\in X.\end{array}
+\]
+Given an equivalence relation $\sim$ on $X$, and $x\in X$, we define the
+\[
+\text{\emph{equivalence class of }}x=[x]=\{y\in X\mid y\sim x\}
+\]
+(the set of all elements in $X$ equivalent to $x$).
+
+In the notation $[x]$, $x$ is called the \emph{representative element} of the equivalence class.
+Any other element equivalent to $x$ can be chosen as the representative element, i.e.\ if $x\sim y$ then $[x]=[y]$.
+
+\emph{Basic fact} about equivalence relations is that they \emph{partition} $X$ into \emph{mutually disjoint subsets} (the equivalence classes).
+That is, for all $x,y\in X$, \quad either $[x]=[y]$ or $[x]\cap[y]=\phi$ (the empty set).
+
+\emph{Proof}: \ assume $[x]\cap[y]\ne\phi$.
+Then there exists $a\in[x],[y]$ (a common element).
+This means $a\sim x$ and $a\sim y$, hence $x\sim y$, indeed, every element of $[x]\sim$ every element of $[y]$.
+Therefore $[x]=[y]$.
+But either $[x]\cap[y]=\phi$ or $[x]\cap[y]\ne\phi$.
+\quad QED
+
+% scan p. 9
+Now define \emph{quotient space} (important concept for this course).
+Let $\sim$ be an equiv.\ relation on $X$.
+Then
+\[
+\begin{array}{c}\text{the quotient}\\ \text{space}\end{array}
+=\ \frac{X}{\sim}\ =\ \{\text{equiv.\ classes}\}.
+\sidenote{$\nwarrow$ notation for quotient space.}
+\]
+In other words, each point of the quotient space corresponds to a whole equivalence class of points in $X$.
+
+\emph{Examples}.
+
+\emph{Ex.\ 1}. \ Let $X=\mathbb{R}^3$ and let 2 points be equivalent if they have the same $r$ coordinate.
+Then $x\sim y$ if $x$ and $y$ are same distance from origin, i.e.\ they lie on a sphere of a given radius.
+In fact, the equivalence classes are spheres.
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.4]
+\draw (0,0) circle (0.3); \draw (0,0) circle (0.65); \draw (0,0) circle (1.05);
+\fill (0,0) circle (1pt);
+\coordinate (x) at (0.45,1.0); \coordinate (y) at (1.0,-0.3);
+\draw (0,0) -- (x); \draw (0,0) -- (y);
+\fill (x) circle (1pt); \fill (y) circle (1pt);
+\node[above] at (x) {$x$}; \node[right] at (y) {$y$};
+\node[anchor=west] at (2.4,0.9) {$[x]=[y]=$ a sphere};
+\end{tikzpicture}
+\end{lfigure}
+Obviously the spheres (plus the point at the origin) partition $\mathbb{R}^3$ into disjoint subsets.
+Since each sphere is characterized by its radius $(r\ge0)$, the quotient space is the radial $1/2$-line,
+\begin{lfigure}
+\begin{tikzpicture}
+\fill (0,0) circle (2pt);
+\draw[-{Stealth}] (0,0) -- (3.2,0) node[right] {$r$};
+\node[below] at (0,-0.05) {$r=0$};
+\end{tikzpicture}
+\end{lfigure}
+Each point of this space corresponds to a single equiv.\ class.
+
+% scan p. 10
+Notice that the quotient space is \emph{not} a $\overset{\substack{\text{subset}\\ \downarrow}}{\text{subspace}}$ of the original space $X$, it is a new space.
+
+On the other hand, it is possible to identify the quotient space with a subset of $X$, just not in a unique way.
+In the sphere example, consider a line that comes out from the origin and goes to $\infty$.
+It need not be straight.
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.5]
+\draw (0,0) circle (0.35); \draw (0,0) circle (0.75); \draw (0,0) circle (1.2);
+\draw[-{Stealth}] (0,0) .. controls (0.1,0.15) and (0.25,-0.1) .. (0.35,0)
+  .. controls (0.5,0.1) and (0.6,-0.2) .. (0.75,-0.05)
+  .. controls (0.9,-0.1) and (1.0,0.15) .. (1.2,-0.05)
+  .. controls (1.5,-0.1) and (1.8,0.2) .. (2.2,0.35);
+\fill (0,0) circle (1pt); \fill (0.35,0) circle (1pt); \fill (0.75,-0.05) circle (1pt); \fill (1.2,-0.05) circle (1pt);
+\end{tikzpicture}
+\end{lfigure}
+This line intersects each equivalence class (sphere) in one point, which can be taken as a representative element for that equiv.\ class.
+So the points of the line are placed in one-to-one correspondence with the equivalence classes, and the line itself can be identified as the quotient space.
+
+The construction is not unique, however.
+The line can be pushed in any angular direction as long as it continues outward in the radial direction, and the new line will work just as well.
+That is, you can change the representative element in each equivalence class.
+This gives a simple picture of the
+% scan p. 11
+geometry that lies behind gauge transformations.
+
+\emph{Ex 2}. \quad Let $X=\mathbb{Z}$, let $n\sim m$ if $n-m=$ even.
+Then compute some equiv.\ classes:
+\begin{align*}
+[0]&=\{n\in\mathbb{Z}\mid n-0=\text{even}\}=\{\text{even integers}\}\\
+&=\{\dots,-2,0,2,4,\dots\}.
+\end{align*}
+\begin{align*}
+[1]&=\{n\in\mathbb{Z}\mid n-1=\text{even}\}=\{\text{odd integers}\}\\
+&=\{\dots,-1,1,3,\dots\}.
+\end{align*}
+These 2 equivalence classes fill up $\mathbb{Z}$, so
+\begin{align*}
+\frac{\mathbb{Z}}{\sim}&=\{[0],[1]\}=\mathbb{Z}_2 \qquad \leftarrow\text{ notation for quot.\ space}\\
+&=\text{``integers mod 2''}.
+\end{align*}
+Similarly we can define the ``integers mod $n$'' $=\mathbb{Z}_n$
+\[
+=\{[0],[1],\dots,[n-1]\}.
+\]
+An interesting feature of this example is that the original set $\mathbb{Z}$ has an addition law defined on it.
+Can this addition law be transferred or ``projected'' onto the quotient space to define an addition law there?
+That is, can we use our knowledge of how to add integers to define the addition of equivalence classes?
+The logical guess is that we should define \quad $[n]+[m]=[n+m]$.
+
+% scan p. 12
+But we must show that this is meaningful.
+The left hand side labels two equivalence classes by their representative elements $n$ and $m$, but any other representative elements $n'=n+2a$ and $m'=m+2b$, $a,b\in\mathbb{Z}$, would also work.
+We must show that the equivalence class on the right hand side is independent of the choices of representative elements on the left.
+In the present case,
+\[
+[n'+m']=[n+m+2a+2b]=[n+m]
+\]
+since $2a+2b$ is even.
+Thus the definition is meaningful.
+
+The addition table is
+\begin{lfigure}
+\begin{tikzpicture}
+\node at (0,0.9) {$[0]$}; \node at (1.2,0.9) {$[1]$};
+\node at (-1.2,0.3) {$[0]$}; \node at (0,0.3) {$[0]$}; \node at (1.2,0.3) {$[1]$};
+\node at (-1.2,-0.3) {$[1]$}; \node at (0,-0.3) {$[1]$}; \node at (1.2,-0.3) {$[0]$};
+\draw (-0.6,1.2) -- (-0.6,-0.6);
+\draw (-0.6,0.6) -- (1.8,0.6);
+\end{tikzpicture}
+\end{lfigure}
+It is otherwise addition modulo 2.
+
+\emph{Ex.\ 3}. \quad Like \emph{Ex 2} but we work with reals.
+Let $X=\mathbb{R}$ and let $x\sim y$ if $x-y=2\pi n$, $n\in\mathbb{Z}$.
+\begin{lfigure}
+\begin{tikzpicture}
+\draw[-{Stealth}] (-0.3,0) -- (7.6,0) node[right] {$\mathbb{R}$};
+\foreach \x/\l in {0.4/{-2\pi}, 2.4/{0}, 4.4/{2\pi}, 6.4/{4\pi}} {
+  \draw (\x,-0.08) -- (\x,0.08);
+  \node[below=3pt] at (\x,0) {$\l$};
+}
+\draw (0.4,0.9) -- (6.4,0.9);
+\foreach \x in {0.4,2.4,4.4,6.4} { \draw[-{Stealth}] (\x,0.9) -- (\x,0.35); }
+\draw[-{Stealth}] (2.6,-0.75) -- (2.6,-0.25);
+\node at (2.6,-0.95) {$x$};
+\end{tikzpicture}
+\end{lfigure}
+Then if $x$ is a number, then $[x]$ is the set $\{x+2\pi n\mid n\in\mathbb{Z}\}$.
+
+% scan p. 13
+Then as $x$ ranges over $0\le x<2\pi$, the equivalence classes cover all of $\mathbb{R}$, so the quotient space can be identified with the $1/2$-open interval $[0,2\pi)$.
+
+In this example we can define addition of quotient spaces just like we did in the previous example; it is now addition modulo $2\pi$.
+
+But in this example, the quotient space inherits something else from its parent besides an addition law: it inherits a \emph{topology}.
+Topology is a way of specifying which points are near each other.
+Consider 2 points $x=\epsilon$ and $x=2\pi-\epsilon$ of the original space $X=\mathbb{R}$ when $\epsilon$ is small.
+These points are not close together.
+But the equivalence classes $[\epsilon]$ and $[2\pi-\epsilon]$ \emph{are} close together, by any reasonable definition:
+\begin{lfigure}
+\begin{tikzpicture}
+\draw (0.6,0.6) -- (5.7,0.6);
+\draw (0.2,0) -- (6.9,0);
+\draw (0.5,-0.7) -- (6.0,-0.7);
+\foreach \x/\l in {0.8/{-2\pi}, 2.3/{0}, 3.8/{2\pi}, 5.3/{4\pi}} {
+  \draw (\x,-0.06) -- (\x,0.06);
+  \node[font=\scriptsize] at (\x+0.05,-0.27) {$\l$};
+  \draw[-{Stealth}] (\x+0.13,0.6) -- (\x+0.13,0.08);
+  \draw[-{Stealth}] (\x-0.17,-0.7) -- (\x-0.17,-0.4);
+}
+\node[anchor=west] at (5.85,0.6) {$[\epsilon]$};
+\node[anchor=west] at (6.1,-0.7) {$[2\pi-\epsilon]$};
+\end{tikzpicture}
+\end{lfigure}
+So in the quotient space $[0,2\pi)$, as we approach $2\pi$, we are actually approaching $0$.
+Thus the $1/2$-open interval should be closed to form a \emph{circle}:
+
+% scan p. 14
+\[
+\frac{\mathbb{R}}{\sim}\ =\ \bigcirc\ =\ S^1\ =\ \text{a circle.}
+\]
+[\emph{Asides}: \ $S^n$ is standard notation for the ``$n$-sphere'', the set of points in Euclidean $\mathbb{R}^{n+1}$ that are at a unit (or const$>0$) distance from the origin.
+The $n$ refers to the dimension of the surface of the sphere, not the imbedding space.
+$S^1$ is the circle, $S^2$ the usual sphere in 3D space, etc.\,]
+
+\emph{Ex.\ 4}. \quad Pure states in Quantum Mechanics are often loosely identified with ket vectors $|\psi\rangle$ in a Hilbert space $\mathcal{H}$.
+$\mathcal{H}$ is a complex vector space.
+It is common to require $|\psi\rangle$ to be normalized, but for the following discussion we will assume only that $|\psi\rangle$ is normalizable, i.e., $|\psi\rangle\ne0$.
+Thus, the space of ket vectors we will consider is $\mathcal{H}-\{0\}$.
+What is the relation between this space and the space of physical, pure states?
+
+Every measurement process on a quantum system in a pure state produces a result that can be written
+\[
+\langle A\rangle=\frac{\langle\psi|A|\psi\rangle}{\langle\psi|\psi\rangle}\ ,
+\]
+where $A$ is the operator that represents the measurement.
+
+% scan p. 15
+Thus no physical results change if $|\psi\rangle$ is replaced by $c|\psi\rangle$ where $c$ is a nonzero complex number.
+Therefore a physical state does not correspond to a definite ket vector, but rather to an equivalence class of ket vectors in $\mathcal{H}-\{0\}$, where
+\[
+|\psi\rangle\sim|\phi\rangle\qquad\text{if } |\psi\rangle=c|\phi\rangle,\ \text{some }
+\begin{array}{l}c\in\mathbb{C},\\ c\ne0.\end{array}
+\]
+The equivalence class $[\,|\psi\rangle\,]$ is called a (complex) \emph{ray} in $\mathcal{H}$.
+The usual ket vectors we use in QM $|\psi\rangle$ are actually representative elements of the ray (they are determined to within a normalization and a phase.)
+
+\emph{Ex.\ 5}. \ In the previous example, if $\mathcal{H}$ is finite dimensional, e.g.\ for a spin system, then the quotient space is called a \emph{complex projective space}.
+The general definition is the following.
+Let $X=\mathbb{C}^{n+1}-\{0\}$, and define
+\[
+x\sim y\qquad\text{if } x=cy\text{ where } c\in\mathbb{C}-\{0\}.
+\]
+Then
+\[
+\frac{\mathbb{C}^{n+1}-\{0\}}{\sim}\ =\ \mathbb{C}P^n\qquad\text{(complex projective space)}
+\]
+The $\mathbb{C}P^n$ are ``complex manifolds'' (see ch.\ 8 of Nakahara).
+
+% scan p. 16
+The $n$ refers to the number of complex dimensions (down by one from $\mathbb{C}^{n+1}$ because we have removed the ``normalization and phase''.)
+
+\emph{Ex.\ 6}. \ In classical E+M, consider plane light waves of a given frequency $\omega$ propagating in the $z$-direction.
+What is the space of such light waves?
+Since $|\bm{k}|=\omega/c$, the magnitude of $\bm{k}$ is known as well as its direction $(\hat{\bm{z}})$, so the picture is
+\begin{lfigure}
+\begin{tikzpicture}
+\draw (0,0) -- (0,2.0) node[above,pos=1.02] {$z$};
+\draw[line width=1.2pt,-{Stealth}] (0,0) -- (0,1.2);
+\node[right] at (0.05,1.0) {$\bm{k}$};
+\draw (0,0) -- (1.5,0) node[right] {$y$};
+\draw (0,0) -- (-1.0,-0.95) node[below left] {$x$};
+\end{tikzpicture}
+\end{lfigure}
+The most general plane wave solution of the vacuum Maxwell eqns with these constraints is
+\[
+\bm{E}(\bm{x},t)=\operatorname{Re}\left[\bm{a}\,e^{i(kz-\omega t)}\right]
+\]
+where $\bm{a}$ is an amplitude vector,
+\[
+\bm{a}=a_x\hat{\bm{x}}+a_y\hat{\bm{y}}.
+\]
+It must lie in the $x$-$y$ plane because $\bm{E}\perp\bm{k}$.
+The components $a_x$ and $a_y$ of the amplitude are constants
+% scan p. 17
+(indep.\ of $\bm{x},t$), and are allowed to be \emph{complex}.
+Although $\bm{E}$ is real, both the real and imaginary parts of $a_x$ are physically meaningful (they can be measured), since they specify the amplitude and phase of $E_x$ (for example, regarded as a fn.\ of $t$ at fixed $\bm{x}$).
+Same for $a_y$.
+So,
+\[
+a_x,a_y\in\mathbb{C},
+\]
+\[
+\begin{pmatrix}a_x\\ a_y\end{pmatrix}\in\mathbb{C}^2=\mathbb{R}^4
+\]
+so the space of such plane light waves is $\mathbb{C}^2$ or $\mathbb{R}^4$.
+
+Now consider the space of \emph{polarization states} of these light waves.
+First, since the trivial solution $\bm{E}(\bm{x},t)=0$ doesn't have a polarization, we exclude it and consider the space $\mathbb{C}^2-\{0\}$ or $\mathbb{R}^4-\{0\}$ of solutions.
+Next, since polarization represents the direction of $\bm{E}$, which doesn't change if $\bm{E}$ is scaled by any positive factor, we should form the quotient space (or ``divide by'' or ``mod out by'') the equivalence relation,
+\[
+\bm{a}\sim\bm{a}'\qquad\text{if }\bm{a}=k\bm{a}',\qquad
+\begin{array}{l}k\in\mathbb{R},\\ k>0.\end{array}
+\]
+The equivalence classes of this $\sim$ are one sided ``rays''
+% scan p. 18
+in $\mathbb{C}^2-\{0\}$ or $\mathbb{R}^4-\{0\}$, for example, in $\mathbb{R}^2-\{0\}$ such rays would look like this:
+\begin{lfigure}
+\begin{tikzpicture}
+\draw (-1.25,0) -- (1.8,0) node[right] {$x_1$};
+\draw (0.05,-1.14) -- (0.05,1.05) node[above,pos=1.0] {$x_2$};
+\draw (0,0) circle (0.07);
+\foreach \x/\y in {-0.6/1.05, -1.16/0.54, 0.74/1.17, 1.5/0.76, 1.44/-0.39, 0.98/-0.85, -0.35/-1.15, -0.89/-0.75} {
+  \draw (\x*0.07,\y*0.07) -- (\x,\y);
+  \draw[-{Stealth}] (\x*0.5,\y*0.5) -- (\x*0.62,\y*0.62);
+}
+\end{tikzpicture}
+\end{lfigure}
+In $\mathbb{R}^n-\{0\}$ we obviously get one point (representative element) per ray if we intersect each ray with the sphere $S^{n-1}$
+\begin{lfigure}
+\begin{tikzpicture}
+\draw (0,0) circle (0.75);
+\draw (-1.36,0) -- (1.4,0);
+\draw (-0.17,1.11) -- (0.09,-0.86);
+\foreach \x/\y/\a in {-0.66/0.88/125, -1.53/0.39/163, -1.17/-0.88/227, 0.84/-0.71/315, 1.01/0.94/45} {
+  \draw[-{Stealth}] (0,0) -- (\x,\y);
+  \fill (\a:0.75) circle (1.3pt);
+}
+\end{tikzpicture}
+\end{lfigure}
+so the quotient space can be identified with such a sphere, in our case $(n=4)$,
+\[
+\frac{\mathbb{C}^2-\{0\}}{\sim}=\frac{\mathbb{R}^4-\{0\}}{\sim}=S^3.
+\]
+obviously this is just adopting a ``normalization convention'', say,
+\[
+|\bm{a}|^2=|a_x|^2+|a_y|^2=E_0^2=\ \overset{\text{some}}{\text{const.}}
+\]
+
+% scan p. 19
+This is still not the space of polarizations, however, because polarization measurements involve an averaging over many cycles of the wave (a near necessity at optical frequencies).
+This means that the answers will not change if we shift the origin of time (we replace $t\to t+\tau$), which causes $\bm{a}\mapsto e^{-i\omega\tau}\bm{a}$.
+In other words, the polarization does not depend on the \emph{overall phase} of the complex amplitude vector $\bm{a}$.
+(It does depend on the relative phases of $a_x$ and $a_y$, however.)
+So now we should do another quotient operation.
+We let
+\[
+\bm{a}\sim\bm{a}'\qquad\text{if}\qquad\bm{a}=e^{i\phi}\bm{a}',
+\]
+where $\bm{a},\bm{a}'$ are normalized, i.e.\ they belong to $S^3$.
+
+Now the equivalence classes are circles, obtained as $\phi$ goes from $0$ to $2\pi$.
+For all normalized vectors $\bm{a}$, these are nondegenerate circle, that is, they do not become points for any choice of $\bm{a}$.
+Thus $S^3$ can be divided or ``foliated'' into a family of circles.
+It is interesting that this cannot be done with $S^2$ (the circles of const.\ latitude become points at the N and S poles).
+
+What is the quotient space?
+It turns out, topologically speaking, that it is the 2-sphere $S^2$:
+
+% scan p. 20
+\[
+\frac{S^3}{\sim\text{(phase)}}\ =\ \frac{S^3}{S^1}\ =\ S^2
+\]
+This is called the \emph{Hopf fibration}, which represents $S^3$ as a circle bundle over $S^2$.
+More on this later.
+It takes a little work (which we skip) to show that the quotient space is actually $S^2$.
+The Hopf fibration is an example of a non-trivial fiber bundle; that means that it is not possible to choose a representative element from each equivalence class in a continuous manner inside $S^3$.
+Thus the quotient space $S^2$ cannot be represented as a sub-manifold of $S^3$, as we did above with the spheres.
+
+We have modded out first by a real and positive amplitude $a>0$, and then a phase $e^{i\phi}$.
+Since every nonzero complex number can be written $ae^{i\phi}$, we could have obtained the same quotient space, in one step by modding out by nonzero, complex multiplicative factors.
+This reproduces the definition of the complex projective space, so
+\[
+\frac{\mathbb{C}^2-\{0\}}{\sim\text{(complex mult)}}\ =\ \mathbb{C}P^1.
+\]
+
+% scan p. 21
+But accepting the result above, we have
+\[
+\mathbb{C}P^1=S^2.
+\]
+In optics, the sphere (called the Poincar\'e sphere) looks like this:
+\begin{lfigure}
+\begin{tikzpicture}
+\draw (0,0) circle (1.0);
+\draw (-1.0,0) arc (180:360:1.0 and 0.28);
+\draw[dashed] (-1.0,0) arc (180:0:1.0 and 0.28);
+\fill (0,1.0) circle (1.2pt); \fill (0,-1.0) circle (1.2pt);
+\node[anchor=west] at (-0.4,1.35) {$N=$ right circular polariz};
+\node[anchor=north] at (0,-1.1) {$S=$ left circular polariz};
+\draw[-{Stealth}] (1.9,0) -- (1.05,0);
+\node[anchor=west] at (1.95,0) {equator $=$ lin.\ polariz};
+\node[align=left,anchor=east] at (-2.1,0) {elliptic\\ polariz.};
+\draw[-{Stealth}] (-2.0,0.3) to[bend left=25] (-1.05,0.15);
+\draw[-{Stealth}] (-2.0,-0.3) to[bend right=40] (-1.0,-0.65);
+\end{tikzpicture}
+\end{lfigure}
+This is the space of polarization states.
+
+The mathematics of this light-wave-polarization example is the same as modding out by the normalization and phase of a 2-component spinor in QM.
+Call the spinor $|\chi\rangle$.
+The point on the 2-sphere is specified by a unit vector $\hat{\bm{n}}$ in $\mathbb{R}^3$, and is given by
+\[
+\hat{\bm{n}}=\frac{\langle\chi|\bm{\sigma}|\chi\rangle}{\langle\chi|\chi\rangle}\ ,
+\]
+where $\bm{\sigma}$ are the Pauli matrices.
+$\hat{\bm{n}}$ is the direction the spinor is ``pointing in''.
+
+\emph{Ex.\ 7}. \ The definition of $\mathbb{C}P^n$ can be modified to use real numbers, whereupon we obtain the ``real projective space''
+
+% scan p. 22
+Some extra notes on lecture, covering some ideas that were introduced.
+
+First, define the \emph{Cartesian product}.
+If $X$ and $Y$ are sets, then the Cartesian product of $X$ and $Y$ is the set of all ordered pairs that can be constructed out of elements of these sets, that is,
+\[
+\underset{\substack{\nearrow\\ \text{set ``}X\text{''}\\ \text{big }X}}{X}\ \underset{\substack{\nwarrow\\ \text{``times''}\\ \text{small }x}}{\times}\ Y\ =\ \{(x,y)\mid x\in X,\ y\in Y\}.
+\]
+For example, $\mathbb{R}\times\mathbb{R}$ is $\{(x,y)\mid x,y\in\mathbb{R}\}=\mathbb{R}^2$, and $\mathbb{C}\times\mathbb{C}=\mathbb{C}^2$ etc.
+
+Next, the \emph{projection map}.
+Let $\sim$ be an equivalence relation on set $X$.
+Then every $x\in X$ belongs to one equivalence class, that is, $[x]$.
+Thus we define the projection map,
+\[
+\pi\colon X\to\frac{X}{\sim}\colon x\mapsto[x]
+\]
+It seems obligatory to use the symbol $\pi$ for projection maps.

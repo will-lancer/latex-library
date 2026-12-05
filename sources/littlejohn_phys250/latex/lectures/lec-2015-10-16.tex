@@ -1,0 +1,113 @@
+\lecture{Friday}{October 16, 2015}
+% scan p. 1
+Another ($r=1$) example of $d$.  Let $A\in\Omega^1(M)$,
+\[
+A = A_\mu\,dx^\mu
+\]
+Then
+\begin{align*}
+dA &= A_{\mu,\nu}\,dx^\nu\wedge dx^\mu\\
+&= \underbrace{\frac{1}{2}\left(A_{\nu,\mu}-A_{\mu,\nu}\right)}_{\mathclap{\hookrightarrow\ \text{components of}\ F=dA\,,\quad F\in\Omega^2(M).}}\,dx^\mu\wedge dx^\nu.
+\end{align*}
+\[
+F=\frac{1}{2}F_{\mu\nu}\,dx^\mu\wedge dx^\nu\,.
+\]
+
+Example with $r=2$.  Let $F\in\Omega^2(M)$,
+\begin{align*}
+F &= \frac{1}{2}F_{\mu\nu}\,dx^\mu\wedge dx^\nu\\
+dF &= \frac{1}{2}F_{\mu\nu,\sigma}\,dx^\sigma\wedge dx^\mu\wedge dx^\nu\\
+&= \underbrace{\frac{1}{3!}\left(F_{\mu\nu,\sigma}+F_{\sigma\mu,\nu}+F_{\nu\sigma,\mu}\right)}_{\text{components of $dF$.}}dx^\mu\wedge dx^\nu\wedge dx^\sigma
+\end{align*}
+We recognize these examples from E+M  ($A_\mu=$ vector potential, $F_{\mu\nu}=$ field tensor).
+
+\topicbreak
+
+\topic{Properties of $d$.}
+
+(1)  Distributive law on $\wedge$ product.  Let $\alpha\in\Omega^r(M)$, $\beta\in\Omega^s(M)$.
+Then
+\[
+d(\alpha\wedge\beta)=(d\alpha)\wedge\beta+(-1)^r\,\alpha\wedge(d\beta).
+\]
+
+(2)  If $\alpha\in\Omega^r(M)$, then \hfill $\downarrow$ omit.
+\begin{multline*}
+d\alpha(X_1,\ldots,X_{r+1})=\sum_{i=1}^{r+1}(-1)^{i+1}X_i\,\alpha(X_1,\ldots,\hat{X}_i,\ldots,X_{r+1})\\
++\sum_{i<j}(-1)^{i+j}\,\alpha([X_i,X_j],X_1,\ldots,\hat{X}_i,\ldots,\hat{X}_j,\ldots,X_{r+1}).
+\end{multline*}
+% scan p. 2
+(3)  $d^2=0$.
+
+\emph{Comments.}  Property (2) is equivalent to defn of $d$ (since it gives action
+of $d\alpha$ on arb. set of vectors).  Turns out properties (1)+(3) also imply
+defn of $d$.  Prop. (1) follows easily from ``$d=\partial\wedge$'' (you use a
+chain rule, but in order to bring the $d$ in to act on $\beta$ in the 2nd
+term, you must commute it through $\alpha$, which introduces $(-1)^r$ factor.)
+
+\emph{Proof of property (3):}
+\begin{align*}
+\alpha &= \frac{1}{r!}\,\alpha_{\mu_1\ldots\mu_r}\,dx^{\mu_1}\wedge\cdots\wedge dx^{\mu_r}\\
+d\alpha &= \frac{1}{r!}\,\alpha_{\mu_1\ldots\mu_r,\nu}\,dx^\nu\wedge dx^{\mu_1}\wedge\cdots\wedge dx^{\mu_r}\qquad\text{(defn.\ of $d$).}\\
+dd\alpha &= \frac{1}{r!}\,\underbrace{\alpha_{\mu_1\ldots\mu_r,\nu\sigma}}_{\text{symm}}\,\underbrace{dx^\sigma\wedge dx^\nu}_{\text{antisymm}}\wedge\cdots\wedge dx^{\mu_r}=0.
+\end{align*}
+
+\emph{Special cases of (2):}
+\begin{gather*}
+r=0,\quad f\in\mathcal{F}(M).\\
+df(X)=Xf.\\
+r=1,\quad \alpha\in\Omega^1(M)\\
+d\alpha(X,Y)=X\alpha(Y)-Y\alpha(X)-\alpha([X,Y])\\
+r=2,\quad \beta\in\Omega^2(M)
+\end{gather*}
+\begin{multline*}
+d\beta(X,Y,Z)=X\beta(Y,Z)-Y\beta(X,Z)+Z\beta(X,Y)\\
+-\beta([X,Y],Z)+\beta([X,Z],Y)-\beta([Y,Z],X).
+\end{multline*}
+% scan p. 3
+(4)  Another property of $d$.  Let $f\colon M\to N$ be a map (not nec. a
+diffeo.).  Let $\alpha\in\Omega^r(N)$, so $f^*\alpha\in\Omega^r(M)$.  Then
+\[
+\boxed{f^*(d\alpha)=d(f^*\alpha)}\qquad\sidenote{$d$ commutes with pull-backs.}
+\]
+Easy to prove in components/coordinates.
+
+\topicbreak
+
+\topic{Important terminology.}
+
+An $r$-form $\alpha\in\Omega^r(M)$ is \emph{closed} if $d\alpha=0$.
+It is \emph{exact} if $\exists\ \beta\in\Omega^{r-1}(M)$ such that $\alpha=d\beta$.
+
+\topicbreak
+
+Now we consider the \emph{interior product}.  Let $X\in\mathfrak{X}(M)$, then
+the interior product is an operator $i_X\colon\Omega^r(M)\to\Omega^{r-1}(M)$, defined by
+($\alpha\in\Omega^r(M)$):
+\[
+(i_X\alpha)(Y_1,\ldots,Y_{r-1})=\alpha(X,Y_1,\ldots,Y_{r-1}).
+\]
+This is a purely algebraic operation (just insert $X$ into 1st slot of $\alpha$),
+no differentiation required.  Notice that $i_X$ lowers the rank of $\alpha$,
+while $d$ raises it.  Properties of $i_X$:
+
+(1)  $i_X(\alpha\wedge\beta)=(i_X\alpha)\wedge\beta+(-1)^r\,\alpha\wedge(i_X\beta)$,\qquad $\alpha\in\Omega^r(M)$
+
+(2)  $i_X^{\,2}=0$
+
+(3)  $\boxed{\mathcal{L}_X=i_X d+d\,i_X}$\qquad (Acting on forms).
+
+Property (3) is the Cartan formula.  The geometrical meaning
+of this formula must wait until we cover Stokes' theorem.
+A proof is given in the book.  The proof I prefer runs along
+% scan p. 4
+these lines:
+
+\textcircled{1}  Show that the Cartan formula works for $r=0$ and $r=1$.
+
+\textcircled{2}  Show that $i_Xd+d\,i_X$ is a \emph{derivation}  (obeys Leibnitz)
+when acting on $\wedge$ products.
+
+These steps are straightforward.  They prove the Cartan formula because
+an arbitrary form can be represented as a linear combination of
+$\wedge$ products of 0-forms and 1-forms.

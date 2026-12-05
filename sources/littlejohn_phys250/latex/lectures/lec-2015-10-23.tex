@@ -1,0 +1,340 @@
+\lecture{Friday}{October 23, 2015}
+% scan p. 1
+Next we consider \emph{induced vector fields}, which you have when you have
+an action of a Lie group $G$ on a manifold $M$.  First the intuitive picture.
+Consider a vector $V\in\mathfrak{g}$.  Intuitively its base is the identity $e$ and its tip is
+a nearby (near-identity) group element, call it $\epsilon$.  The map $\Phi_\epsilon=\mathrm{id}_M$ does
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth,scale=0.8]
+\draw[smooth cycle] plot coordinates {(0.2,2.8) (1.0,3.7) (2.4,3.7) (3.4,2.6) (3.5,1.2) (2.6,0.3) (1.0,0.4) (0.1,1.4)};
+\node at (1.5,3.2) {$G$};
+\fill (1.56,1.8) circle (1.2pt); \draw[->] (1.56,1.8) -- (2.0,2.1);
+\node[above left] at (1.6,1.75) {\small $V$}; \node[right] at (2.0,1.9) {\small $\epsilon$};
+\draw[smooth cycle] plot coordinates {(7.1,2.6) (7.4,3.6) (9.0,3.8) (10.6,3.4) (11.04,2.0) (10.6,1.0) (9.2,0.6) (7.8,1.0) (7.2,1.6)};
+\node at (9.0,3.35) {$M$};
+\foreach \x/\y/\a in {7.56/2.9/60, 8.24/2.9/55, 9.82/3.0/55, 10.6/2.3/55, 7.56/1.8/30, 8.88/2.0/25, 9.8/1.6/20, 10.3/1.6/20, 8.2/1.3/20}
+  \draw[->] (\x,\y) -- ++(\a:0.55);
+\end{tikzpicture}
+\end{lfigure}
+
+nothing to points of $M$, but $\Phi_\epsilon$ causes the points of $M$ to get up and move
+a short distance, creating a vector field on $M$.  In this way we associate
+$V\in\mathfrak{g}$ with a vector field $V_M\in\mathfrak{X}(M)$.  ($V_M$ is denoted $V^\#$ by
+Nakahara.)
+% UNCLEAR: margin note "a single vector" with arrow pointing at "V in g"; placed here as a bracketed remark
+[a single vector]
+
+% UNCLEAR: boxed paragraph "To make this more precise, replace epsilon by sigma(t) = ... e = exp(tV) for small t, ..." is struck out with a large X in the scan; omitted
+To make this more precise we need to talk about advance maps
+on the group manifold, earlier denoted $\Phi_{V,t}$, and the action of
+$G$ on $M$, which will be denoted $g\mapsto\Phi_g$.  To avoid confusion, let's
+use $\Psi_{V,t}$ for the advance map on $G$, $\Phi_g$ for the action of $G$ on $M$.
+When $t$ is small, $\Psi_{V,t}\,e$ ($=\exp(tV)$) is close to $e$, so we can
+identify it with $\epsilon$ above in the picture.  When acting on $x\in M$,
+$\Phi_\epsilon=\Phi_{\exp(tV)}$ causes $x$ to move to a nearby point,
+% scan p. 2
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth,scale=1.5]
+\fill (0,0) circle (1.2pt) node[below] {$x$};
+\fill (1.4,0.75) circle (1.2pt) node[right] {$\Phi_{\exp(tV)}\,x$};
+\draw[->] (0.1,0.05) -- (1.25,0.69);
+\end{tikzpicture}
+\end{lfigure}
+
+thereby making a small vector on $M$.  Letting this vector act on
+a scalar $f\colon M\to\mathbb{R}$, we have
+\begin{align*}
+&f\left(\Phi_{\exp(tV)}\,x\right)-f(x)\\
+&=\left(\Phi^*_{\exp(tV)}f\right)(x)-f(x)\\
+&=\left(\left(\Phi^*_{\exp(tV)}-1\right)f\right)(x).\qquad\text{(think $t$ small).}
+\end{align*}
+Suggests we define $V_M\in\mathfrak{X}(M)$ by
+\[
+(V_Mf)(x)=\left(\left(\left.\frac{d}{dt}\right|_{t=0}\Phi^*_{\exp(tV)}\right)f\right)(x),
+\]
+or, since $x$ and $f$ are arbitrary,
+\[
+\boxed{V_M=\left.\frac{d}{dt}\right|_{t=0}\Phi^*_{\exp(tV)}}\qquad\sidenote{(Both sides understood as operators: $\mathcal{F}(M)\to\mathcal{F}(M)$.)}
+\]
+See Nakahara Eq.\ 5.160.  He drops the star on $\Phi$ and justo writes
+$g$ instead of $\Phi_g$, where here $g=\exp(tV)$.
+
+$V_M$ is called the \emph{induced vector field}.  It is also called the
+\emph{infinitesimal generator} of the action $g\mapsto\Phi_g$.
+% scan p. 3
+An equivalent way to define the induced vector field.  $V_M$ eval.
+at a point $x\in M$ is an equivalence class of curves.  One of these
+curves is easy to write down.  Let \ \ $c\colon\mathbb{R}\to M$ be defined by
+\[
+c(t)=\Phi_{\exp(tV)}\,x.
+\]
+Then $c(0)=x$, and $[c]=V_M|_x$.
+
+An application of induced vector fields.  Let $M$ be the configuration
+space of a mechanical system.  Impose a chart with coordinates $q^\mu$.
+The Lagrangian is a function $L(q,\dot q)$.  Let $G$ be a group with
+an action $g\mapsto\Phi_g$ on $M$, and suppose that $L$ is invariant under
+the group action.  This means that $\Phi_g^*L=L$, $\forall\ g\in G$.  (But
+we won't define what $\Phi_g^*$ means here, just say that there is an
+obvious definition.)  Then for every $V\in\mathfrak{g}$ there is a conserved
+quantity $C_V$, where
+\[
+C_V=(p,V_M)=p_\mu\,(V_M)^\mu\,,\qquad \frac{dC_V}{dt}=0.
+\]
+Here $p_\mu=\partial L/\partial\dot q^\mu$ is the canonical momentum.  This is
+\emph{Noether's theorem}.
+% scan p. 4
+Now an application of induced vector fields and an intro to
+geometric mechanics, namely, \emph{Noether's theorem}.  Let $M$ be
+the configuration manifold of a mechanical system, and let $x^i$
+be coordinates on $M$.  They need not be rectangular coordinates.
+The Lagrangian is a function $L(x^i,\dot x^i)$.  It is not a function on $M$,
+but rather on $TM$.  A point of $TM$ is a tangent vector $v$ attached
+to a point $x\in M$.  If $x^i$ are the coordinates of $x$ and $v=\dot x^i\,\partial/\partial x^i$,
+then $x^i,\dot x^i$ are coordinates on $TM$, and the Lagrangian is usually
+expressed in terms of these coordinates.  Let's henceforth use $v^i$ instead
+of $\dot x^i$ for coordinates on the fiber $T_xM$, since it's less confusing.
+Thus
+\[
+v=v^i\,\partial/\partial x^i\qquad\sidenote{(or rather, we'll use $\dot x^i$ or $v^i$, whichever seems less confusing.)}
+\]
+and
+\[
+L\colon TM\to\mathbb{R}.
+\]
+Here's a picture of the tangent bundle and some fibers:
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth,scale=1.1]
+\draw (3.0,0.73) ellipse (3.0 and 0.8);
+\node at (4.55,0.6) {$M$};
+\draw (0.47,3.8) -- (0.47,1.0); \fill (0.5,0.7) circle (0.8pt);
+\draw (1.14,2.6) -- (1.14,1.1); \fill (1.18,0.85) circle (0.8pt);
+\draw (2.41,3.5) -- (2.41,1.05); \fill (2.41,0.75) circle (0.8pt) node[below] {$x$};
+\fill (2.41,2.7) circle (1.2pt) node[right,xshift=1pt] {$v$};
+\draw (3.2,3.9) -- (3.2,0.2); \fill (3.2,0.12) circle (0.8pt);
+\draw (3.86,3.8) -- (3.86,1.1); \fill (3.86,1.08) circle (1.2pt) node[below right,xshift=-2pt] {$x'$};
+\draw (4.9,3.85) -- (4.9,1.65); \fill (4.85,1.2) circle (0.8pt);
+\node at (2.4,4.15) {$T_xM$}; \node at (4.1,4.2) {$T_{x'}M$};
+\draw[->] (6.65,3.75) -- (6.65,2.35); \node[right] at (6.7,3.0) {$\pi$};
+\node at (-2.2,1.95) {$TM$};
+\draw[decorate,decoration={brace,amplitude=6pt}] (-0.6,0.2) -- (-0.6,3.75);
+\end{tikzpicture}
+\end{lfigure}
+
+The bundle has the usual projection,
+\[
+\pi\colon TM\to M\colon (x,v)\mapsto x,
+\]
+which just throws away the velocity information.  Notice that
+\[
+\pi^{-1}x=T_xM=\text{the fiber over }x.
+\]
+% scan p. 5
+Now suppose we have a
+Lie group $G$ with an action $g\mapsto\Phi_g$ on
+$M$, so that $\Phi_g\Phi_h=\Phi_{gh}$, and $\Phi_g\colon M\to M$.  Let $V\in\mathfrak{g}$, and let
+$\exp(\lambda V)$ be the corresponding 1-parameter subgroup of $G$, with
+$\lambda$ as a parameter.  Then the corresponding induced vector
+field on $M$ is \hfill (Since we will use $t$ for ``real'' time.)
+\[
+V_M=\left.\frac{d}{d\lambda}\right|_{\lambda=0}\Phi^*_{\exp(\lambda V)}\qquad\text{acting on }\mathcal{F}(M),
+\]
+or as an equivalence class of curves through $x\in M$,
+\[
+V_M|_x=\left[\Phi_{\exp(\lambda V)}\,x\right],
+\]
+i.e., $c(\lambda)=\Phi_{\exp(\lambda V)}\,x$, $c\colon\mathbb{R}\to M$.
+
+Noether's theorem applies when the Lagrangian is invariant
+under the group action (this is the simplest version of the
+theorem).  But the Lagrangian is not a function on $M$, rather it's
+on $TM$, so we have to say what this means.  This is easy in
+coordinates.  Let
+\[
+y=\Phi_{\exp(\lambda V)}\,x,
+\]
+(Here $y^i$ are the coordinates of point $y$, and $x^i$ of point $x$, both in the same coordinate system.)
+
+or, in coordinates,
+\[
+y^i=\Phi^i(\lambda,x)\qquad\text{($V$ understood).}\tag{A}
+\]
+Then we will say that $L$ is invariant under the group action
+if
+\[
+L(x^i,\dot x^i)=L(y^i,\dot y^i),\tag{B}
+\]
+where $y^i$ is a function of $x$ and $\lambda$ as in (A), and where $\dot y^i$ means
+\[
+\dot y^i=\frac{\partial y^i}{\partial x^j}\,\dot x^j=\frac{\partial\Phi^i(\lambda,x)}{\partial x^j}\,\dot x^j\tag{C}
+\]
+% scan p. 6
+Eq.\ (C) is the obvious application of the chain rule to (A).
+% UNCLEAR: scribbled "Eq (D)" at end of first line, struck through; omitted
+Note that the induced vector field has components,
+\[
+(V_M)^i=\left.\frac{\partial\Phi^i}{\partial\lambda}\right|_{\lambda=0},\tag{D}
+\]
+because that is the rate of change of the coordinates w.r.t.\ $\lambda$ when
+the group action $\Phi_{\exp(\lambda V)}$ is applied to $x\in M$.  Now Eq.\ (B) is
+supposed to hold for all $\lambda$, but the LHS doesn't depend on $\lambda$,
+so if we apply $d/d\lambda$ we get
+\[
+0=\frac{\partial L}{\partial y^i}\frac{\partial\Phi^i}{\partial\lambda}+\frac{\partial L}{\partial\dot y^i}\frac{\partial^2\Phi^i}{\partial\lambda\,\partial x_j}\,\dot x^j\,.
+\]
+Now setting $\lambda=0$, where $x^i=y^i$, $\dot x^i=\dot y^i$, and (D) holds, we get
+\[
+0=\frac{\partial L}{\partial x^i}\,V^i_M+\frac{\partial L}{\partial\dot x^i}\frac{\partial V^i_M}{\partial x^j}\,\dot x^j\,.
+\]
+But by Euler Lagrange eqns,
+\[
+\frac{d}{dt}\left(\frac{\partial L}{\partial\dot x^i}\right)=\frac{\partial L}{\partial x^i}\,,
+\]
+this gives
+\begin{align*}
+0&=\frac{d}{dt}\left(\frac{\partial L}{\partial\dot x^i}\right)V^i_M+\frac{\partial L}{\partial\dot x^i}\frac{d}{dt}\left(V^i_M\right)\\
+&=\frac{d}{dt}\left(\frac{\partial L}{\partial\dot x^i}\,V^i_M\right)=0.
+\end{align*}
+The quantity $\partial L/\partial\dot x^i\equiv p_i$ is the \emph{momentum} conjugate to $x^i$,
+so we have
+\[
+\frac{d}{dt}\left(p_i\,V^i_M\right)=0.\tag{E}
+\]
+% UNCLEAR: scan may read "withe the" (a flourish on "with" at the end of the line); typed as "with the"
+The conserved quantity is the momentum contracted with the
+% scan p. 7
+induced vector field of the group action.  This is Noether's theorem.
+It provides a map from $\mathfrak{g}$ to conserved quantities, that is
+scalars on $TM$ that are invariant under the time evolution.
+
+Now for some geometrical interpretation.  We started with
+an action of $G$ on $M$, $g\mapsto\Phi_g$, $\Phi_g\colon M\to M$.  But to talk about
+the invariance of $L$ under the group action, we need an action
+of $G$ on $TM$.  The key formula is (C), which shows how the
+velocity should transform.  The Jacobian $\partial y^i/\partial x^j$ in this formula
+shows that the new velocity $\dot y^i$ is the tangent map of $\Phi_g$ applied
+to the old velocity.  To draw a picture, let $y=\Phi_g\,x$ and let
+$v\in T_xM$.
+
+\begin{lfigure}
+\begin{tikzpicture}
+\draw plot[smooth cycle] coordinates {(-1.2,0) (0,0.6) (2.2,0.7) (4.5,0.5) (4.8,-0.2) (3.5,-0.8) (1.2,-0.9) (-0.4,-0.7)};
+\node at (4.2,0.0) {\small $M$};
+\draw (0,-0.4) -- (0,1.9);
+\draw (3.2,-0.4) -- (3.2,1.9);
+\fill (0,-0.4) circle (1pt) node[below] {\small $x$};
+\fill (3.2,-0.4) circle (1pt) node[below] {\small $y$};
+\node at (0,2.15) {\small $T_xM$};
+\node at (3.2,2.15) {\small $T_yM$};
+\fill (0,1.0) circle (1.5pt) node[left] {\small $v$};
+\fill (3.2,1.0) circle (1.5pt) node[right] {\small $w$};
+\draw[->] (0.1,1.05) .. controls (0.8,1.7) and (2.4,1.7) .. (3.1,1.05);
+\node at (1.6,1.9) {\scriptsize $\Phi_{g*}|_x$};
+\draw[->] (0.3,-0.35) .. controls (1.0,0.0) and (2.2,0.0) .. (2.9,-0.35);
+\node at (1.6,-0.2) {\small $\Phi_g$};
+\end{tikzpicture}
+\end{lfigure}
+
+Let $v=\dot x^i\,\partial/\partial x^i|_x$ and $w=\dot y^i\,\partial/\partial x^i|_y$.  Then $w=\Phi_{g*}|_x\,v$
+is equivalent to (C).  What we obtained is a \emph{lifted}
+action of $G$ on $TM$, call it $g\mapsto\tilde\Phi_g$, $\tilde\Phi_g\colon TM\to TM$, associ-
+ated with $\Phi_g$ on $M$.
+\[
+\tilde\Phi_g(x,v)=\left(\Phi_g\,x,\ \Phi_{g*}|_x\,v\right),
+\]
+where $v\in T_xM$.  Then (B) is equivalent to
+\begin{gather*}
+L(x,v)=L\left(\tilde\Phi_g(x,v)\right)=\left(\tilde\Phi_g^*L\right)(x,v),\\
+\text{or}\qquad\tilde\Phi_g^*L=L.
+\end{gather*}
+% scan p. 8
+The Lagrangian is invariant under the lifted action.  If
+we now set $g=\exp(\lambda V)$ and apply $d/d\lambda|_{\lambda=0}$, we get
+% UNCLEAR: struck-out word before "set" and a scribble before the display, omitted; derivative variable read as lambda
+\[
+\mathcal{L}_{V_{TM}}L=0,
+\]
+where $V_{TM}$ is the induced vector field on $TM$ assoc.\ with
+the action $\tilde\Phi_{\exp(tV)}$, and $\mathcal{L}$ is the Lie derivative.
+
+The final result (E) for the conserved qty is obviously
+the contraction of a 1-form with components $p_i$ with the
+induced vector field $V_M$ of the symmetry.  The momentum
+appears as the components of a 1-form.  But it is not a
+field of forms over $M$, that is, it is not a member of $\Omega^1(M)$,
+because $p_i=\partial L/\partial x^i$ is a function of both $x^i$ and $\dot x^i$.
+That it, it is an association of each point of $TM$ with
+a specific covector.  This is usually regarded as a map
+from the tangent bundle to the cotangent bundle.
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth,scale=0.9]
+\draw (2.4,0.85) ellipse (2.4 and 0.85);
+\node at (4.0,0.85) {$M$};
+\draw (2.56,3.6) -- (2.56,1.3); \fill (2.56,1.3) circle (0.8pt) node[below] {$x$};
+\fill (2.56,3.0) circle (1.5pt) node[left] {$v$};
+\node at (2.5,4.1) {$T_xM$};
+\draw (9.54,0.85) ellipse (2.55 and 0.85);
+\node at (11.5,1.0) {$M$};
+\draw (9.4,3.6) -- (9.4,0.95); \fill (9.4,0.95) circle (0.8pt) node[below] {$x$};
+\fill (9.4,3.0) circle (1.5pt) node[right] {$p$};
+\node at (9.4,4.1) {$T^*_xM$};
+\draw[->] (2.66,3.05) .. controls (4.0,4.1) and (7.5,4.1) .. (9.3,3.05);
+\node at (6.2,4.15) {$F$};
+\node[align=left,anchor=east] at (-0.4,2.2) {$F\colon TM\to T^*M$\\ $\colon(x,v)\to(x,p)$};
+\end{tikzpicture}
+\end{lfigure}
+
+where
+\[
+p_i=\frac{\partial L}{\partial\dot x^i}(x,\dot x)\qquad\qquad v=v^i\left.\frac{\partial}{\partial x^i}\right|_x\qquad\qquad p=p_i\,dx^i|_x
+\]
+This map $F$ is essentially the \emph{Legendre transformation} of
+mechanics.  It preserves fibers, so it can also be thought
+of as a map: $T_xM\to T^*_xM$ ($x$ does not change under the
+map).  \hfill for every $x\in M$.
+% scan p. 9
+Just looking at what $F\colon T_xM\to T^*_xM$ does on a single fiber,
+the equation specifying $F$ is just the usual definition of the
+momentum,
+\[
+p_i=\frac{\partial L}{\partial v^i}\,(x,v).
+\]
+The map is invertible if the Jacobian
+\[
+\frac{\partial p_i}{\partial v_j}=\frac{\partial^2L}{\partial v_i\,\partial v_j}
+\]
+has full rank everywhere, i.e., if its determinant is $\ne0$.
+Lagrangians for which
+\[
+\det\left(\frac{\partial^2L}{\partial v_i\,\partial v_j}\right)\ne0
+\]
+everywhere on $TM$ are said to be \emph{regular}.  For a regular
+Lagrangian, $F\colon TM\to T^*M$ is a diffeomorphism, which
+can be used to push-forward any geometrical structure
+(e.g.\ the time flow) from $TM$ to $T^*M$, or conversely to
+pull anything back from $T^*M$ to $TM$.
+
+In particular, the Hamiltonian, defined as
+\[
+H=p_i\dot x^i-L(x,\dot x)
+\]
+begins life as a function on $TM$, but pushed forward under
+$F$ to $T^*M$ it becomes a function of $(x,p)$.  Then one can
+show that the equations of motion on $T^*M$ are Hamilton's
+equations,
+\[
+\left.\begin{aligned}\dot x^i&=\partial H/\partial p_i\\ \dot p_i&=-\partial H/\partial x^i\end{aligned}\right\}.
+\]
+% scan p. 10
+This is a vector field on $T^*M$, that is, a section of $T(T^*M)$.
+
+This is the beginning of geometrical mechanics, about which we
+will say more later.
+
+The Lagrangians of elementary, nonrelativistic mechanics
+are almost always regular, but relativistic mechanics
+and field theory (and general relativity) lead to (usually)
+irregular Lagrangians.  More about that later.

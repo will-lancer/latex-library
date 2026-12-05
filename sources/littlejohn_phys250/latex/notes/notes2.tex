@@ -1,0 +1,567 @@
+\hwnotes{2}{Differential Geometry of Lie Groups}
+
+% scan p. 1
+\sect{1. Introduction}
+
+These notes concern the differential geometry of Lie groups.  This is a large and rich subject, and we provide only an introduction to some of the main ideas.
+
+\sect{2. Group Actions}
+
+We begin with some material on \emph{group actions}, an extremely useful concept.  Most of this has already been discussed in various homeworks.
+
+Let $X$ be a space (a set of points of any kind).  Let $\mathrm{Bij}(X)$ be the set of all bijections of $X$ onto itself.  Such a bijection can be thought of as a permutation of the points of the set $X$.  The set $\mathrm{Bij}(X)$ forms a group under the composition.  If $X=M$ is a differentiable manifold, we may wish to consider instead the space $\mathrm{Diff}(M)$, the space of all diffeomorphisms of $M$ onto itself, which also forms a group.  Sometimes we refer to the elements of $\mathrm{Bij}(X)$ or $\mathrm{Diff}(M)$ as \emph{transformations} of $X$ or $M$ (Lorentz transformations, canonical transformations, unitary transformations, etc).
+
+Now let $G$ be a group.  A homomorphism $\colon G\to\mathrm{Bij}(X)$ is said to be an \emph{action} of $G$ on $X$.  We often denote the action by $g\mapsto\Phi_g$, where $\Phi_g\colon X\to X$ is a bijection, and where
+\begin{equation}
+\Phi_g\Phi_h=\Phi_{gh}.
+\end{equation}
+The transformations $\Phi_g$ reproduce the group multiplication law.
+
+In a sense, $G$ is the ``abstract'' group (a set of objects that obey the group multiplication law, but have no other properties), and the set $\{\Phi_g\}$ is the ``concrete'' group (a set of objects that obey the group multiplication law, but have other properties as well).  In the case that $X=V$ is a vector space and the transformations $\Phi_g\colon V\to V$ are linear, the action of $G$ on $V$ is called a \emph{representation}.
+
+\sect{3. Orbits of a Group Action}
+
+Let $G$ act on $X$, and let $x\in X$.  Then the set,
+\begin{equation}
+\{\Phi_g x|g\in G\},
+\end{equation}
+is called the \emph{orbit} of the point $x$ under the action $g\mapsto\Phi_g$.  The orbit of $x$ is the set of all points in $X$ that can be reached from $x$ by applying group operations.  The orbit can consist of discrete points, a smooth submanifold (if $X$ is a manifold), or other possibilities, depending on $G$, $X$, and
+% scan p. 2
+the action.  As an example, think of the action of $SO(3)$ on $\mathbb{R}^3$; the orbit of a vector $\bm{x}\in\mathbb{R}^3$ is a sphere (a 2-dimensional surface) if $\bm{x}\neq 0$, otherwise it is a single point.
+
+Don't confuse this (mathematical) use of the word ``orbit'' with an orbit in the sense in classical mechanics.  However, an orbit in phase space in classical mechanics actually is an orbit in the mathematical sense.  A point $x$ in phase space contains the initial positions and momenta of all the particles, and the time-advance map $\Phi_t$ applied to this point, for $t\in\mathbb{R}$, generates the orbit in the sense of classical mechanics.  It is also the orbit of the group action of $\mathbb{R}$ on phase space, that is, $t\mapsto\Phi_t$.
+
+Given an action of $G$ on $X$, obviously every point of $X$ belongs to some orbit.  Moreover, the individual orbits are disjoint.  Therefore a group action divides the space $X$ into mutually disjoint subsets.  The points on a given orbit can be thought of as belonging to an equivalence class (points $x,y\in X$ are equivalent if $x=\Phi_g y$ for some $g\in G$).  With this understanding, we can write the orbit itself as $[x]$ (using a representative element to define the set).
+
+\sect{4. The Isotropy Subgroup}
+
+Given a point $x\in X$, we define
+\begin{equation}
+I_x=\{g\in G|\Phi_g x=x\},
+\end{equation}
+called the \emph{isotropy subgroup} or \emph{stabilizer} of $x$ under the group action.  It is the set of all group elements that leave $x$ invariant.  The isotropy subgroup actually is a subgroup of $G$ (as you can easily show).  The isotropy subgroup $I_x$ may depend on $x$ (it is generally different for different points $x$).  For example, in the action of $SO(3)$ on $\mathbb{R}^3$, the isotropy subgroup of any nonzero vector $\bm{x}$ is the $SO(2)$ subgroup of rotations about the axis defined by $\bm{x}$, whereas if $\bm{x}$ is the zero vector, then it is the whole group $SO(3)$.  Extreme cases of an isotropy subgroup are $I_x=\{e\}$, in which case every group element except the identity does something to $x$, and $I_x=G$, in which case all group elements leave $x$ invariant.  In the latter case, we say that $x$ is a \emph{fixed point} of the group action.
+
+In the case $I_x=\{e\}$ it is possible to label the points of an orbit $[x]$ by group elements, that is, we assign $y$ the label $g$ if $y=\Phi_g x$.  In this case, we have a one-to-one correspondence between points of $G$ and points of the orbit $[x]$.  If various smoothness and niceness conditions are met, then $G$ and $[x]$ are diffeomorphic.  Notice that the point $x$ itself is assigned the identity element $e$; effectivly $x$ plays the role of an ``origin'' in the orbit.  However, since $x$ was just a representative element, so is the ``origin''; by choosing a different representative element in place of $x$, we obtain a different labeling of the points of the orbit by group elements.
+
+In the general case ($I_x$ is any subgroup of $G$), the set of group elements that map $x$ to some given $y\in[x]$ is a coset of $I_x$ in $G$.  That is, if
+\begin{equation}
+y=\Phi_g x=\Phi_{g'}x,
+\end{equation}
+then
+\begin{equation}
+\Phi_{g^{-1}}\Phi_{g'}x=x,
+\end{equation}
+% scan p. 3
+so $g^{-1}g'\in I_x$, or $g'=ga$ where $a\in I_x$.  This means that $g$ and $g'$ belong to the same left coset of $I_x$ in $G$.  Thus, the points of the orbits are placed into one-to-one correspondence with the cosets of $I_x$ in $G$.  If all spaces are manifolds and all maps smooth, then the orbit $[x]$ is diffeomorphic to the coset space, $G/I_x$.  For example, consideration of the orbits of $\bm{x}\neq 0$ in $\mathbb{R}^3$ under the action of $SO(3)$ shows that
+\begin{equation}
+\frac{SO(3)}{SO(2)}=S^2.
+\end{equation}
+If points $x,y\in X$ belong to the same orbit, then $I_x$ and $I_y$ are conjugate subgroups in $G$, that is, there exists some $g\in G$ such that $I_y=gI_xg^{-1}$.  Conjugate subgroups are isomorphic, and in particular have the same number of elements.
+
+\sect{5. Terminology for Group Actions}
+
+Here is some terminology regarding group actions.  The definitions can be written in several equivalent forms.  All three definitions that follow refer to an action $g\mapsto\Phi_g$ of a group $G$ on a space $X$.
+
+The action is \emph{transitive} if $X$ consists of a single orbit, that is, if every point of $X$ can be reached from every other point by applying some group operation.
+
+The action is \emph{free} if all transformations except $\Phi_e=\mathrm{id}_X$ move all points of $X$.  That is, the action is free if $I_x=\{e\}$ for all $x\in X$.  That is, the action is free if every orbit can be placed in one-to-one correspondence with $G$ (the orbits are ``copies'' of $G$, or diffeomorphic to $G$ in the case that everything is smooth).
+
+The action is \emph{effective} if all transformations except $\Phi_e=\mathrm{id}_X$ move some point of $X$.  That is, the action is effective if the kernel of the action $G\to\mathrm{Bij}(X)$ is the trivial subgroup $\{e\}$, that is, if the mapping $\colon G\to\{\Phi_g|g\in G\}$ is an isomorphism.
+
+\sect{6. Actions of $\bm{G}$ on Itself}
+
+An arbitrary group $G$ has an action on itself by left and right translations.  Let $a\in G$, and define
+\begin{align}
+L_a\colon G\to G&\colon g\mapsto ag,\tag{7a}\\
+R_a\colon G\to G&\colon g\mapsto ga,\tag{7b}
+\end{align}
+\addtocounter{equation}{1}%
+where $L_a$ and $R_a$ are called \emph{left} and \emph{right translations}, respectively.  The mapping $a\mapsto L_a$ is an action.  The mapping $a\mapsto R_a$ is not a (left) action, but $a\mapsto R_{a^{-1}}$ is.
+
+A third action of a group on itself is given by $a\mapsto I_a$, where $I_a\colon G\to G$ is the ``inner automorphism''
+\begin{equation}
+I_a g=aga^{-1}.
+\end{equation}
+% scan p. 4
+In other words,
+\begin{equation}
+I_a=L_aR_{a^{-1}}=R_{a^{-1}}L_a.
+\end{equation}
+
+Nakahara (p. 224) denotes $I_a$ by $\mathrm{ad}_a$ and calls it the ``adjoint representation.''  As far as I know, this terminology is not generally used.  The word ``representation'' is usually used for the action of a group on a vector space by linear transformations.  The maps $I_a$ are not linear, and $G$ is not a vector space.  There is something called the ``adjoint representation,'' to be defined later.  It is indeed a linear action on a vector space, as we shall see.
+
+In general (for a non-Abelian group), operations $L_a$ and $L_b$ do not commute, $L_aL_b\neq L_bL_a$, and similarly $R_aR_b\neq R_bR_a$.  But left and right translations always commute, $L_aR_b=R_bL_a$, for all $a,b\in G$.  If $G$ is Abelian, then $L_a=R_a$, and $I_a=\mathrm{id}_G$ ($a\mapsto I_a$ is a trivial action).
+
+\sect{7. Notation for Tangent Maps}
+
+We now develop some notation to distinguish the tangent map at a point from the tangent map acting on vector fields.
+
+\begin{lfigure}
+\begin{minipage}[t]{2.95in}
+\centering
+\begin{tikzpicture}[x=0.0077in,y=-0.0077in,line width=0.4pt]
+\draw[thick] plot[smooth cycle] coordinates {(48,70)(75,25)(120,12)(165,30)(195,70)(197,110)(170,160)(120,175)(85,168)(68,135)(68,100)(52,88)};
+\draw[thick] plot[smooth cycle] coordinates {(237,70)(268,28)(315,12)(360,30)(388,75)(385,125)(350,165)(305,175)(265,168)(245,140)(245,105)(238,92)};
+\node at (120,22) {$M$};\node at (314,22) {$N$};
+\fill (125,105) circle (1.3);\fill (316,101) circle (1.3);
+\node at (122,121) {$x$};\node at (332,117) {$y=F(x)$};
+\draw[-{Stealth[length=1.6mm,width=1mm]}] (130,98) .. controls (170,70) and (240,55) .. (306,92);
+\node at (220,48) {$F$};
+\end{tikzpicture}
+\lcaption{A map $F$ between two manifolds, $F\colon M\to N$.}
+\end{minipage}\hspace{0.05in}\begin{minipage}[t]{2.95in}
+\centering
+\begin{tikzpicture}[x=0.0077in,y=-0.0077in,line width=0.4pt]
+\draw[thick] plot[smooth cycle] coordinates {(452,70)(475,25)(520,12)(565,30)(595,70)(598,110)(570,160)(520,175)(485,168)(468,135)(468,100)(455,88)};
+\draw[thick] plot[smooth cycle] coordinates {(640,70)(670,28)(718,12)(762,30)(790,75)(788,125)(752,165)(708,175)(668,168)(648,140)(648,105)(641,92)};
+\node at (522,22) {$M$};\node at (716,22) {$N$};
+\draw (514,86) rectangle (537,108);\draw (706,86) rectangle (729,108);
+\fill (525.5,97) circle (1.3);\fill (717.5,97) circle (1.3);
+\node at (525,73) {$T_xM$};\node at (717,73) {$T_yN$};
+\draw[-{Stealth[length=1.6mm,width=1mm]}] (540,110) .. controls (570,140) and (650,145) .. (703,113);
+\node at (627,153) {$F_*|_x$};
+\end{tikzpicture}
+\lcaption{The tangent map $F_*|_x$ is a linear map between $T_xM$ and $T_yN$, where $y=F(x)$.  There is one such map for each $x\in M$.}
+\end{minipage}
+\end{lfigure}
+
+Let $F\colon M\to N$ be a smooth map between manifolds, let $x\in M$ and let $y=F(x)\in N$ (see Fig.~1).  Then the tangent map at $x$ is a linear map between the tangent spaces at $x\in M$ and $F(x)\in N$:
+\begin{equation}
+F_*|_x\colon T_xM\to T_{F(x)}N
+\end{equation}
+(see Fig.~2).  Although in some places we might write simply $F_*$ for the tangent map, really there is a different map for each point $x\in M$, so here we are adding ``$|_x$'' to indicate which tangent map is intended.  In this usage, there is no restriction on the map $F$, and, in particular, the manifolds $M$ and $N$ may have different dimensions.
+
+If, however, $F$ is a diffeomorphism (in which case $\dim M=\dim N$), then the tangent map can be used to map vector fields on $M$ into vector fields on $N$,
+\begin{equation}
+F_*\colon\mathfrak{X}(M)\to\mathfrak{X}(N),
+\end{equation}
+% scan p. 5
+where we omit the ``$|_x$'' designation.  The relation between the notations of Eq.~(10) and (11) is
+\begin{equation}
+(F_*|_x)(X|_x)=(F_*X)|_{F(x)},
+\end{equation}
+where $F\colon M\to N$ is a diffeomorphism, where $X\in\mathfrak{X}(M)$, and where $X|_x$ means $X$ evaluated at $x\in M$, that is, $X|_x\in T_xM$ (in other places in this course we might use notation such as $X(x)$ instead of $X|_x$).
+
+\sect{8. Lie Groups}
+
+Now we begin the differential geometry of Lie groups.  A Lie group is a group that is also a manifold, in which the operations of multiplication and taking the inverse are smooth.  The group axioms endow a group manifold with a certain geometrical structure.  First, we note that a group has a privileged point $e$, the identity.
+
+The group manifold may consist of more than one connected component.  For example, $O(3)$ consists of two components, the proper and improper rotations (distinguished by $\det R=\pm 1$), and the Lorentz group consists of four components.  The component containing the identity is called the \emph{identity component}, and it is a subgroup of the full group.  By restricting consideration to the identity component, we have a group manifold that is connected.
+
+The groups commonly encountered in physics, such as $SU(2)$ and $SO(3,1)$ (the spin rotation group and Lorentz group, respectively) are matrix groups, defined by a set of constraints on (usually) real or complex matrices.  For example, $SU(2)$ consists of $2\times 2$ complex matrices $u$ that satisfy $uu^\dagger=1$ and $\det u=1$.  The set of matrices of a finite dimension can be seen as a vector space, for example, the set of all $2\times 2$ complex matrices is the vector space $\mathbb{C}^4=\mathbb{R}^8$, where the the real coordinates are the real and imaginary parts of the complex coordinates.  The points (that is, matrices) of this space can be multiplied with one another, so this space has more structure than a bare vector space.  However, it is not a group, for example, it contains the zero matrix.  The constraints that are used to define a group such as $SU(2)$ can be seen geometrically as the specification of a submanifold of matrix space.  For example, an easy dimension count of the constraints involved in the definition of $SU(2)$ shows that it is a 3-dimensional submanifold of matrix space $\cong\mathbb{R}^8$.  (Here $\cong$ mean, ``is diffeomorphic to.'')  In fact, we know from earlier lectures that $SU(2)\cong S^3$.  In a similar manner the Lorentz group can be seen as a 6-dimensional submanifold of the matrix space of $4\times 4$ real matrices ($\cong\mathbb{R}^{16}$).
+
+\sect{9. Left- and Right-Invariant Vector Fields}
+
+Next we consider vector fields on $G$.  The space of such vector fields, $\mathfrak{X}(G)$, is an infinite-dimensional space, but there are certain privileged vector fields of special interest.  These are the \emph{left-invariant vector fields} (LIVF's) and \emph{right-invariant vector fields} (RIVF's), defined respectively
+% scan p. 6
+by
+\begin{align}
+L_{a*}X&=X,\tag{13a}\\
+R_{a*}X&=X,\tag{13b}
+\end{align}
+\addtocounter{equation}{1}%
+for all $a\in G$, where $X\in\mathfrak{X}(G)$.  Everything that can be done with LIVF's can also be done with RIVF's, so for now we concentrate on LIVF's.  A LIVF can also be defined by
+\begin{equation}
+(L_{a*}|_g)(X|_g)=X|_{ag},
+\end{equation}
+for all $a,g\in G$, which comes from evaluating both sides of Eq.~(13a) at $ag$ and using Eq.~(12).  When we map the vector $X|_g$ attached to point $g\in G$ using $L_{a*}$, we get a new vector attached to point $ag$, which, if $X$ is a LIVF, equals the vector field $X$ evaluated at that point.  Intuitively, the mapping $L_{a*}$ proceeds by acting on both the base and the tip of the infinitesimal arrow by $L_a$ (see Fig.~3).
+
+\begin{lfigure}
+\begin{minipage}[t]{2.95in}
+\centering
+\begin{tikzpicture}[x=0.0077in,y=-0.0077in,line width=0.4pt]
+\draw plot[smooth cycle] coordinates {(90,215)(125,150)(185,110)(240,87)(310,92)(360,120)(362,170)(325,240)(280,300)(220,345)(160,370)(115,340)(88,270)};
+\node at (201,100) {$G$};
+\fill (266,302) circle (1.3);\node at (287,302) {$e$};
+\fill (188,288) circle (1.3);\node at (202,291) {$g$};\node at (167,298) {$X$};
+\node at (306,173) {$ag$};\node at (298,150) {$Y$};
+\node at (180,203) {$L_a$};\node at (236,224) {$L_a$};
+\draw[-{Stealth[length=1.6mm,width=1mm]}] (188,288) .. controls (205,235) and (250,200) .. (290,170);
+\draw[dashed,-{Stealth[length=1.6mm,width=1mm]}] (165,282) .. controls (170,225) and (230,170) .. (278,150);
+\draw[-{Stealth[length=1.6mm,width=1mm]}] (188,288) -- (165,282);
+\draw[-{Stealth[length=1.6mm,width=1mm]}] (290,170) -- (278,150);
+\end{tikzpicture}
+\lcaption{A Lie group $G$ is a differentiable manifold with a privileged point $e$ (the identity).  Since $L_a\colon g\mapsto ag$, $L_{a*}|_g$ maps $T_gG$ to $T_{ag}G$.  Intuitively, the tangent map proceeds by mapping both the base and tip of an infinitesimal displacement at $g$ (the vector $X$ in the figure) by the map $L_a$, to produce an infinitesimal displacement at $ag$ (the vector $Y$ in the figure).}
+\end{minipage}\hspace{0.05in}\begin{minipage}[t]{2.95in}
+\centering
+\begin{tikzpicture}[x=0.0077in,y=-0.0077in,line width=0.4pt]
+\draw plot[smooth cycle] coordinates {(494,215)(529,150)(589,110)(644,87)(714,92)(764,120)(766,170)(729,240)(684,300)(624,345)(564,370)(519,340)(492,270)};
+\node at (603,100) {$G$};
+\node at (620,165) {$L_{a*}|_eV=X|_a$};
+\node at (567,215) {$a$};\fill (593,207) circle (1.3);
+\fill (668,302) circle (1.3);\node at (678,318) {$e$};
+\draw[-{Stealth[length=1.6mm,width=1mm]}] (668,302) .. controls (665,250) and (640,230) .. (598,208);
+\draw[dashed,-{Stealth[length=1.6mm,width=1mm]}] (722,290) .. controls (720,240) and (680,215) .. (617,187);
+\draw[-{Stealth[length=1.6mm,width=1mm]}] (668,302) -- (695,291);
+\draw[-{Stealth[length=1.6mm,width=1mm]}] (593,207) -- (612,186);
+\node at (678,222) {$L_a$};\node at (632,257) {$L_a$};\node at (713,287) {$V$};
+\end{tikzpicture}
+\lcaption{By left-translating a vector $V$ at the identity, we can create a vector field on $G$.  This vector field is left-invariant.}
+\end{minipage}
+\end{lfigure}
+
+The space of LIVF's is a subset of $\mathfrak{X}(G)$, a rather small subset, in fact, as we see when we note from Eq.~(14) that a LIVF is determined at all points of $G$ once its value is known at one point of $G$.  In fact, the identity is a convenient reference location.  Let $X\in\mathfrak{X}(G)$ be a LIVF, and let $V=X|_e$.  See Fig.~4.  Note that $V\in T_eG$ is a vector at a point, not a vector field.  Then by setting $g=e$ in Eq.~(14), we have
+\begin{equation}
+X|_a=(L_{a*}|_e)V,\qquad\forall a\in G.
+\end{equation}
+Thus, every LIVF can be associated with a vector in $T_eG$ (its value at $e$).  Conversely, let $V$ be any vector in $T_eG$, and define a vector field $X\in\mathfrak{X}(G)$ by Eq.~(15).  Then this vector field is left-invariant,
+% scan p. 7
+as we see by left-translating it:
+\begin{equation}
+(L_{b*}|_a)(X|_a)=(L_{b*}|_a)(L_{a*}|_e)V=(L_bL_a)|_{*e}V=(L_{ba*})|_eV=X|_{ba},
+\end{equation}
+where we use the property of the tangent map, $F_*G_*=(FG)_*$, and the fact that $a\mapsto L_a$ is an action.  Thus, every vector $V\in T_eG$ is associated with a LIVF.  We see that there is a one-to-one correspondence between LIVF's and vectors in $T_eG$, given by Eq.~(15).
+
+Notice that the association is linear.  Since $T_eG$ is a vector space isomorphic to $\mathbb{R}^n$ (where $n=\dim G$), so is the space of LIVF's.
+
+Henceforth we will write $X_V$, $X_W$, etc., to denote the LIVF's whose value at $e$ is $V$, $W$, etc.  To go from $V$ to $X_V$, we use Eq.~(15); to go from $X_V$ to $V$ we just evaluate at the identity,
+\begin{equation}
+V=X_V|_e.
+\end{equation}
+
+\sect{10. The Lie Algebra}
+
+The space $T_eG$ is called the \emph{Lie algebra} of the group $G$.  It is denoted $\mathfrak{g}$, and it is a real, $n$-dimensional vector space, isomorphic to the space of LIVF's, where $n=\dim G$.  Why it is called a Lie algebra will be explained momentarily.
+
+Note that since $L_a$ is a diffeomorphism, $L_{a*}|_e\colon\mathfrak{g}\to T_aG$ has full rank, so Eq.~(15) can be used to map a basis $\{V_\mu,\mu=1,\ldots,n\}$ in $\mathfrak{g}$ into a basis in $T_aG$.  Said another way, the set of LIVF's defined by
+\begin{equation}
+X_\mu=X_{V_\mu}\qquad\text{or}\qquad X_\mu|_a=L_{a*}|_eV_\mu
+\end{equation}
+are linearly independent at each point $a\in G$ (they form a basis of LIVF's).  In a homework problem it is shown that a basis of vector fields $\{e_\mu\}$ (generally only defined locally) is a coordinate basis, that is, $e_\mu=\partial/\partial x^\mu$ for some coordinates $x^\mu$, if and only if $[e_\mu,e_\nu]=0$.  As we will see, the LIVF's $\{X_\mu\}$ generally do not commute and thus are not a coordinate basis.  They are, however, a particularly useful basis when tensors must be expressed in components.
+
+Note also that the basis vector fields $\{X_\mu\}$ are defined everywhere on $G$ (not just locally).  We see that it is always possible to define a smooth set of frames in the tangent spaces over all of $G$, for any Lie group (the frames are the linearly independent values of the fields $X_\mu$ at points of $G$).  This cannot be done on just any manifold.  For example, on the sphere $S^2$ there does not exist a pair of smooth vector fields that are linearly independent at every point.  In fact, there does not exist even one vector field that is linearly independent at each point, that is, that vanishes nowhere.  This is the ``hair on the coconut'' theorem.  Accepting this theorem, we see that $S^2$ cannot be a group manifold.  On the other hand, $S^3$ is a group manifold, that of $SU(2)$, and possesses a global frame.
+
+The set of LIVF's on $G$ is closed under the Lie bracket.  This follows easily from the rule, $F_*[X,Y]=[F_*X,F_*Y]$, valid when $F$ is a diffeomorphism.  In the present case, let $X_V$ and $X_W$ be two LIVF's associated with $V,W\in\mathfrak{g}$.  Then
+\begin{equation}
+L_{a*}[X_V,X_W]=[L_{a*}X_V,L_{a*}X_W]=[X_V,X_W],
+\end{equation}
+% scan p. 8
+where we use Eq.~(13a) in the last step.  Thus, the Lie bracket of two LIVF's is a LIVF.  This new LIVF must be the left translate of some vector $U$ at the identity, that is, writing $[X_V,X_W]|_e=U$, we must have $[X_V,X_W]=X_U$.  We now write
+\begin{equation}
+U=[V,W],
+\end{equation}
+thereby defining the bracket operation $[\ ,\ ]$ on $\mathfrak{g}$.  In words, to compute $[V,W]$ for $V,W\in\mathfrak{g}$, we first promote $V$ and $W$ into vector fields $X_V$, $X_W$ by left translation, when then compute the Lie bracket of these vector fields, then we evaluate the resulting vector field at $e$.  This is not the Lie bracket, which is not defined on vectors at a point (only on vector fields), but rather a new bracket operation.  Note that on an arbitrary manifold (not a group), there is no meaning to the bracket of two vectors in a single tangent space.  It is only because of the group structure that this is meaningful on a Lie group.  We can summarize the above relations by writing,
+\begin{equation}
+[X_V,X_W]|_e=[V,W],
+\end{equation}
+or, by left translating both sides,
+\begin{equation}
+[X_V,X_W]=X_{[V,W]}.
+\end{equation}
+
+The new bracket operation on $\mathfrak{g}$ is antisymmetric and satisfies the Jacobi identity.  The latter follows from the Jacobi identity for vector fields, since if $U,V,W\in\mathfrak{g}$, then
+\begin{equation}
+[U,[V,W]]=[X_U,X_{[V,W]}]|_e=[X_U,[X_V,X_W]]|_e,
+\end{equation}
+where we use Eqs.~(21) and (22).  If we cycle $U$, $V$, and $W$ in this expression and use the Jacobi identity on the Lie bracket for vector fields, we find that vectors in $\mathfrak{g}$ also satisfy the Jacobi identity.  Thus, $\mathfrak{g}$ is a Lie algebra in the technical sense of that phrase.
+
+[A Lie algebra is a real vector space $A$ with a bracket operation $[\ ,\ ]\colon A\times A\to A$, such that the bracket is linear in both operands, antisymmetric, and satisfies the Jacobi identity.]
+
+The space of vector fields $\mathfrak{X}(M)$ on any manifold $M$ is a Lie algebra under the Lie bracket, $[\ ,\ ]\colon\mathfrak{X}(M)\times\mathfrak{X}(M)\to\mathfrak{X}(M)$.  Equation (21) defines the bracket operation on the Lie algebra of the group, $[\ ,\ ]\colon\mathfrak{g}\times\mathfrak{g}\to\mathfrak{g}$, and the process of left translation defines a map $\colon\mathfrak{g}\to\mathfrak{X}(G)$.  By Eq.~(22), this map is a Lie algebra homomormphism.
+
+\sect{11. Advance Maps of Left-Invariant Vector Fields}
+
+Let us now consider the advance maps and integral curves associated with LIVF's.  Let $X_V$ be the LIVF associated with $V\in\mathfrak{g}$, and let $\Phi_{V,t}$ be the advance map.  Let $\sigma\colon\mathbb{R}\to G$ be the integral curve passing through $e$ at $t=0$, that is, let
+\begin{equation}
+\sigma(t)=\Phi_{V,t}e.
+\end{equation}
+See Fig.~5.  Then it turns out that other integral curves of $X_V$ passing through other points at $t=0$ can be expressed in terms of $\sigma(t)$.
+% scan p. 9
+
+\begin{lfigure}
+\begin{tikzpicture}[x=0.0077in,y=-0.0077in,line width=0.4pt]
+\draw plot[smooth cycle] coordinates {(280,190)(300,125)(335,95)(355,50)(390,32)(450,33)(520,55)(558,95)(560,150)(535,210)(480,265)(420,300)(375,320)(330,290)(295,240)};
+\node at (396,46) {$G$};
+\foreach \x/\y in {329/135,368/118,408/108,497/103,316/190,348/176,383/163,461/152,426/200,500/200,536/206,358/222,461/240,493/242}{\draw[thick,-{Stealth[length=1.4mm,width=0.9mm]}] (\x,\y) -- ++(6,-15);}
+\draw[thick] (364,258) .. controls (390,190) and (430,130) .. (468,76);
+\draw[thick] (402,274) .. controls (440,220) and (490,170) .. (527,118);
+\draw[thick,-{Stealth[length=1.4mm,width=0.9mm]}] (396,198) -- ++(6,-12);\draw[thick,-{Stealth[length=1.4mm,width=0.9mm]}] (432,134) -- ++(6,-12);
+\draw[thick,-{Stealth[length=1.4mm,width=0.9mm]}] (433,245) -- ++(6,-9);\draw[thick,-{Stealth[length=1.4mm,width=0.9mm]}] (491,182) -- ++(6,-9);
+\node at (468,65) {$\psi(t)$};\node at (528,106) {$\sigma(t)$};
+\node at (398,212) {$g$};\node at (413,230) {$V$};\node at (431,251) {$e$};
+\end{tikzpicture}
+\lcaption{A left-invariant vector field $X$ is illustrated, corresponding to $V\in\mathfrak{g}$.  The integral curve passing through $e$ at $t=0$ is $\sigma(t)$, and the one passing through $g$ at $t=0$ is $\psi(t)$.}
+\end{lfigure}
+
+To prove this we use the following fact.  If $F\colon M\to N$ is a diffeomorphism between manifolds $M$ and $N$, and $X\in\mathfrak{X}(M)$, so that $F_*X\in\mathfrak{X}(N)$, and if $\Phi_t$ is the advance map for $X$ and $\Psi_t$ is the advance map for $F_*X$, then
+\begin{equation}
+F\Phi_t x=\Psi_t Fx,\qquad\forall x\in M.
+\end{equation}
+This fact was proved in a homework exercise (it is simply the chain rule plus the uniqueness theorem when expressed in coordinates).  It can also be written,
+\begin{equation}
+Fe^{tX}=e^{tF_*X}F,
+\end{equation}
+using the formal exponental notation for advance maps.
+
+In the present case we identify both $M$ and $N$ with $G$, we identify $F$ with $L_a$ for some $a\in G$, and we identify $X$ with $X_V$, a LIVF.  Then Eq.~(26) becomes
+\begin{equation}
+L_a\Phi_{V,t}=L_ae^{tX_V}=e^{tL_{a*}X_V}L_a=e^{tX_V}L_a=\Phi_{V,t}L_a,
+\end{equation}
+where we use $L_{a*}X_V=X_V$.  We see that the advance maps for the flow of a left-invariant vector field commute with left translations.  Now let $\psi(t)=\Phi_{V,t}g$ be the integral curve of $X_V$ passing through $g$ at $t=0$.  Then we have
+\begin{equation}
+\psi(t)=\Phi_{V,t}g=\Phi_{V,t}L_ge=L_g\Phi_{V,t}e=L_g\sigma(t).
+\end{equation}
+We may abbreviate this by writing,
+\begin{equation}
+\Phi_{V,t}g=g\sigma(t)=R_{\sigma(t)}g,
+\end{equation}
+or simply,
+\begin{equation}
+\Phi_{V,t}=R_{\sigma(t)}.
+\end{equation}
+As claimed, an arbitrary integral curve of $X_V$ can be expressed in terms of the special integral curve $\sigma(t)$ passing through $e$ at $t=0$.
+% scan p. 10
+
+Now suppose $g$ lies on $\sigma$, that is, let $g=\sigma(s)$ for some $s$.  Then
+\begin{equation}
+\Phi_{V,t}g=\Phi_{V,t}\sigma(s)=\Phi_{V,t}\Phi_{V,s}e=\Phi_{V,s+t}e=\sigma(s+t)=g\sigma(t)=\sigma(s)\sigma(t),
+\end{equation}
+where we use Eq.~(29) and the composition rule for advance maps.  We summarize this by writing,
+\begin{equation}
+\sigma(s)\sigma(t)=\sigma(s+t)=\sigma(t)\sigma(s).
+\end{equation}
+Thus the integral curve $\sigma\colon\mathbb{R}\to G$ of $X_V$ passing through $e$ at $t=0$ is a group homomorphism (where $\mathbb{R}$ is a group under addition).  Such a homomorphism of $\mathbb{R}$ onto a group $G$ is called a \emph{one-parameter subgroup}.  We have shown that every LIVF (hence every element of $\mathfrak{g}$) corresponds to a one-parameter subgroup.
+
+Conversely, any one-parameter subgroup $\sigma\colon\mathbb{R}\to G$ has a tangent vector $V=\sigma'(0)\in\mathfrak{g}$ at $t=0$, associated with a LIVF $X_V$ of which $\sigma$ is an integral curve.  Altogether, we see that there is a one-to-one association between vectors in the Lie algebra $\mathfrak{g}$, left-invariant vector fields, and one-parameter subgroups.
+
+\begin{lfigure}
+\begin{tikzpicture}[x=0.0077in,y=-0.0077in,line width=0.4pt]
+\draw (413,312) circle (132);
+\draw[dashed] (281,312) arc (180:360:132 and 36);\draw (281,312) arc (180:0:132 and 36);
+\draw (347,428) -- (480,197);
+\draw[-{Stealth[length=1.4mm,width=0.9mm]}] (370,388) -- (376,378);
+\draw[-{Stealth[length=1.4mm,width=0.9mm]}] (458,235) -- (464,225);
+\draw[thick,-{Stealth[length=1.4mm,width=0.9mm]}] (413,312) -- (424,293);
+\fill (413,312) circle (1.3);\fill (347,428) circle (1.3);\fill (480,197) circle (1.3);
+\node at (396,308) {$e$};\node at (438,297) {$V$};
+\node at (368,153) {$SO(3)=$};
+\node at (457,140) {$D^3$};\node at (457,164) {$\sim$ (antipodal)};
+\draw (420,152) -- (496,152);
+\end{tikzpicture}
+\lcaption{The group $SO(3)$ is represented as the 3-disk $D^3$ with antipodal points on the surface identified.  The identity element is in the center, and a 1-parameter subgroup is a straight line that proceeds from the center to the surface, continuing from the antipodal point back to the center again.  The one-parameter subgroup consists of rotations about a fixed axis, specified by $V$; the subgroup itself is $SO(2)$ (a circle).}
+\end{lfigure}
+
+It is easy to visualize the one-parameter subgroups in the case of $SO(3)$.  We use the 3-disk model of $SO(3)$, in which $SO(3)$ is $D^3$ of radius $\pi$ in $\bm{\theta}=(\theta_x,\theta_y,\theta_z)$-space with antipodal points on the surface $S^2$ identified (see Fig.~6).  Then the identity element is at the center and the one-parameter subgroups are straight lines passing through the identity, progressing to the surface whereupon they reappear at the antipodal point, and continuing on a straight line until they return to the identity.  Topologically, these subgroups are circles.  The vector $V\in\mathfrak{g}$ indicates the initial direction of the line, and its magnitude indicates the rate at which the one-parameter subgroup is traversed.  Geometrically, the subgroup is the $SO(2)$ subgroup of rotations about the axis indicated by $V$.  The picture with $SU(2)$ is similar, except the sphere has radius $2\pi$ and all points on the $S^2$ surface of
+% scan p. 11
+the sphere are identified as a single point (the south pole of $S^3$, if the identity is placed at the north pole).
+
+\sect{12. The Exponential Map}
+
+If a vector $V\in\mathfrak{g}$ is scaled by some constant factor, $V\mapsto kV$ for $k\in\mathbb{R}$, then $X_V\mapsto kX_V$.  This does not change the integral curves regarded as subsets of $G$, but it does change their parameterization, causing them to be traversed $k$ times as fast.  Therefore to traverse the same amount of an integral curve, we should scale the time by $t\mapsto t/k$.  Thus we have the identity,
+\begin{equation}
+\Phi_{V,t}=\Phi_{kV,t/k}=\Phi_{tV,1},
+\end{equation}
+where in the last equality we have set $t=k$.  The advance map $\Phi_{V,t}$ actually depends only on the product $tV$.
+
+This leads to a definition of the exponential map $\exp\colon\mathfrak{g}\to G$, given by
+\begin{equation}
+\exp(V)=\Phi_{V,1}e,
+\end{equation}
+or,
+\begin{equation}
+\exp(tV)=\Phi_{V,t}e.
+\end{equation}
+This is one of several uses of the symbol $\exp$ in differential geometry, and in this case it is not to be interpreted literally as a power series (but see below regarding matrix groups).
+
+The exponential map can be thought of intuitively as follows.  Let $V\in\mathfrak{g}$.  Multiplying this by a small scale factor $\epsilon$, the vector $\epsilon V$ can be thought of as a small displacement at the identity, taking us from $e$ to point ``$e+\epsilon V$''.  We put this expression in quotes because in general there is no way to add points of a manifold, but intuitively we are identifying a small region of $G$ in the neighborhood of the identity with the tangent space, which is a vector space.  This small displacement can be thought of as a small step in following the left-invariant vector field $X_V$, starting at $e$.  To take successive steps, we just compute powers (square, cube, etc) of the small group element $e+\epsilon V$.  There is a limit of elementary calculus,
+\begin{equation}
+\lim_{n\to\infty}\left(1+\frac{x}{n}\right)^n=e^x,
+\end{equation}
+where $x$ is a number.  This limit suggests the notation
+\begin{equation}
+\lim_{n\to\infty}\left(e+\frac{V}{n}\right)^n=\exp(V),
+\end{equation}
+where $\epsilon$ is identified with $1/n$, which conveys the correct idea of the exponential map, as well as giving an intuitive idea of why the integral curve of the left-invariant vector field through $e$ is actually a one-parameter subgroup.  For example, in Fig.~6, the one-parameter subgroup of $SO(3)$ is generated by compounding small rotations about a fixed axis (the direction of $V$ in $\bm{\theta}$-space).
+% scan p. 12
+
+A question is whether any point of the group can be reached by exponentiating some element of the Lie algebra, that is, whether the exponential map is onto (surjective).  In fact, $\exp$ is onto for connected, compact Lie groups, but not generally otherwise.
+
+Whether or not $\exp$ is onto, the exponential map provides a coordinate system on the group manifold in some neighborhood of the identity.  We simply choose some coordinates in $\mathfrak{g}$ (by choosing a basis $\{V_\mu\}$), and then use the exponential map to identify coordinates in $\mathfrak{g}$ with coordinates on $G$ itself.  We will call these \emph{exponential coordinates}.  Such coordinates have much in common with Riemann normal coordinates in Riemannian geometry, a topic we will consider later.  In the case of $SO(3)$, the $\bm{\theta}=(\theta_x,\theta_y,\theta_z)$ coordinates discussed earlier in class in the 3-disk model of $SO(3)$ are exponential coordinates.  If you have to use coordinates on a group manifold (something to be avoided if possible), exponential coordinates may be the best choice.
+
+\sect{13. Left-Invariant Forms}
+
+Just as we created left-invariant vector fields by left-translating a vector at the identity, we can create left-invariant 1-forms by left-translating a covector at the identity.  More generally, a differential $r$-form at the identity can be left-translated to create a left-invariant field of differential $r$-forms on $G$ (an element of $\Omega^r(G)$).
+
+We begin with some notation regarding pull-backs.  See Sec.~7 for the corresponding notation regarding tangent maps (also called ``push-forwards'').  If $A\colon V\to W$ is a linear map between real vector spaces, then the pull-back of $A$ is a linear map $A^*\colon W^*\to V^*$, defined by $A^*\beta=\beta\circ A$, where both sides act on $V$ (they are both forms in $V^*$).  Now identify $A$ with the tangent map $F_*|_x$, as in Figs.~1 and 2, where $F_*|_x\colon T_xM\to T_{F(x)}N$.  Then the pull-back of this map is $(F_*|_x)^*$, for which we write simply $F^*|_x$.  It is a map,
+\begin{equation}
+F^*|_x\colon T^*_{F(x)}N\to T^*_xN.
+\end{equation}
+If $\beta$ is a form in $T^*_{F(x)}N$ and $X$ is a vector in $T_xM$, then
+\begin{equation}
+(F^*|_x\beta)(X)=\beta(F_*|_xX).
+\end{equation}
+
+It may seem illogical to label the pull-back $F^*|_x$ by $x$, the point at which the target space (the range of the map) is attached, while in the case of tangent maps the $x$ in $F_*|_x$ was a label of the domain of the map.  However, since in general $F^{-1}$ does not exist, these maps cannot be labelled by $F(x)$, since more than one $x\in M$ might correspond to the same $F(x)\in N$ (the map $F$ need not be injective).  We are labelling both the tangent map $F_*|_x$ and the pull-back $F^*|_x$ by the same label (the point $x\in M$).
+
+Equation (38) applies to a single form $\beta$ attached to $F(x)\in N$, mapping it to a single form attached to $x\in M$.  If we reinterpret $\beta$ as a field of 1-forms, that is, a member of $\mathfrak{X}^*(N)=\Omega^1(N)$, and $X$ as a vector field on $M$, then Eq.~(39) becomes
+\begin{equation}
+(F^*|_x\beta|_{F(x)})(X|_x)=\beta|_{F(x)}(F_*|_xX|_x).
+\end{equation}
+% scan p. 13
+This specifies a covector field on $M$, denoted $F^*\beta$ (without the ``$|_x$'' attached).  The relation between the notations is
+\begin{equation}
+(F^*\beta)|_x=(F^*|_x)(\beta|_{F(x)}).
+\end{equation}
+Here $F^*$ (the ``pull-back'' of $F$) is regarded as a map,
+\begin{equation}
+F^*\colon\Omega^1(N)\to\Omega^1(M).
+\end{equation}
+Unlike the case of the push-forward of vector fields, the pull-back $F^*$ in this sense is defined for all smooth maps $F\colon M\to N$ (in Eq.~(11) $F$ had to be a diffeomorphism).
+
+Now return to Lie groups.  Let the space dual to $\mathfrak{g}$ be $\mathfrak{g}^*$.  It consists of linear maps $\colon\mathfrak{g}\to\mathbb{R}$.  Let $\beta\in\mathfrak{g}^*$ be a single 1-form at the identity.  To left-translate this to another point $a\in G$, we must have a map from $\mathfrak{g}^*=T^*_eG$ to $T^*_aG$.  This is not the pull-back of $L_a$, which maps $T^*_aG$ to $T^*_eG$ (it goes in the wrong direction).  Instead we must use the pull-back of $L_{a^{-1}}$.  Therefore we define a 1-form $\theta\in\Omega^1(G)$ by
+\begin{equation}
+\theta|_a=L^*_{a^{-1}}|_a\beta.
+\end{equation}
+\noindent .
+
+This form is left-invariant, that is,
+\begin{equation}
+L^*_g\theta=\theta,\qquad\forall g\in G,
+\end{equation}
+where we use the pull-back in the sense of Eq.~(42) (with $M=N=G$).  To prove this, we evaluate the left-hand side of Eq.~(44) at $a\in G$, and use Eq.~(41) and (43),
+\begin{equation}
+(L^*_g\theta)|_a=(L^*_g|_a)(\theta|_{ga})=L^*_g|_aL^*_{(ga)^{-1}}|_{ga}\beta.
+\end{equation}
+The product of pull-back maps in this equation is defined, since
+\begin{equation}
+\begin{aligned}
+L^*_{(ga)^{-1}}|_{ga}&\colon T^*_eG\to T^*_{ga}G,\\
+L^*_g|_a&\colon T^*_{ga}G\to T^*_aG,
+\end{aligned}
+\end{equation}
+and in fact
+\begin{equation}
+L^*_g|_aL^*_{(ga)^{-1}}|_{ga}=(L_{(ga)^{-1}}L_g)^*|_a=L^*_{a^{-1}}|_a,
+\end{equation}
+where we follow the rule that the order of the composition of maps is reversed on taking the pull-back.  Therefore the expression (45) becomes
+\begin{equation}
+L^*_{a^{-1}}|_a\beta=\theta|_a,
+\end{equation}
+which proves Eq.~(44).
+
+In this way we define left-invariant 1-forms on $G$.  If $\theta$ is a left-invariant 1-form defined by left-translating $\beta\in\mathfrak{g}^*$, as in Eq.~(43), and $X$ is a left-invariant vector field that is obtained by left-translating $V\in\mathfrak{g}$, as in Eq.(15) (for simplicity we write $X$ instead of $X_V$), then we can evaluate $\theta$ on $X$ at some group element $g$.  This is
+\begin{equation}
+\theta|_g(X|_g)=(L^*_{g^{-1}}|_g\beta)(L_{g*}|_eV)=\beta(L_{g^{-1}*}|_gL_{g*}|_eV)=\beta((L_{g^{-1}}L_g)_{*e}V)=\beta(V).
+\end{equation}
+% scan p. 14
+We see that $\theta(X)$ is the same at $g$ as it is at $e$ (and therefore it has the same value everywhere on $G$).  This makes sense: By pairing a left-invariant 1-form with a left-invariant vector field we get a left-invariant scalar field.  But a left-invariant scalar must have the same value everywhere, that is, it must be a constant.
+
+This has an implication for basis vectors and forms.  Let $\{X_\mu,\mu=1,\ldots,\dim G\}$ be a set of left-invariant vector fields associated with a basis $\{V_\mu\}$ in $\mathfrak{g}$, as defined in Eq.~(18).  As explained previously, the vector fields $X_\mu$ are linearly independent everywhere on $G$, defining a frame in each tangent space.  Now let $\{\beta^\mu\}$ be a set of 1-forms in $\mathfrak{g}^*$ that is dual to the basis $\{V_\mu\}$ in $\mathfrak{g}$, that is, let
+\begin{equation}
+\beta^\mu(V_\nu)=\delta^\mu_\nu.
+\end{equation}
+Then if we left translate the basis $\{\beta^\mu\}$ to create a set of (fields of) 1-forms $\{\theta^\mu\}$, where $\theta^\mu\in\Omega^1(G)$ for each $\mu=1,\ldots,\dim G$, then their action on the basis vector fields $\{X_\mu\}$ have the same values everywhere as at the identity, that is, $\delta^\mu_\nu$ as in Eq.~(50).  In other words, the basis of 1-forms $\{\theta^\mu\}$ is dual to the basis of vector fields $\{X_\mu\}$ at every point of $G$.
+
+\sect{14. Fields of Frames}
+
+This is an opportunity to speak of fields of frames in general, that is, on any manifold.  We have just seen that fields of frames arise naturally on group manifolds, but they are useful in many other contexts, too.  Let $M$ be a manifold, let $n=\dim M$ and let $\{e_\mu,\mu=1,\ldots,n\}$ be a set of vector fields that are linearly independent at each point over some region of $M$.  Although group manifolds always possess global frames, this is not true of other manifolds, so in general the constructions we are about to present are only local.  For this reason it may be best to think of the vector fields $e_\mu$ as defined only over some open set $U\subset M$.
+
+Certainly if we have a coordinate chart defined over some open set $U\subset M$, then we obtain a field of frames over this set by letting
+\begin{equation}
+e_\mu=\frac{\partial}{\partial x^\mu}.
+\end{equation}
+Given a field of frames $\{e_\mu\}$, we will call it a \emph{coordinate frame} if there exist local scalar fields $x^\mu$ such that Eq.~(51) holds.  Obviously, in the case of a coordinate frame, we have
+\begin{equation}
+[e_\mu,e_\nu]=0,
+\end{equation}
+since the partial derivative operators (51) commute with one another, so if we have a frame for which the condition (52) does not hold then the frame is not a coordinate frame.  In particular, this condition does not hold for left-invariant frames on the manifold $G$ of a non-Abelian group.  In a homework problem it was asked to show that a field of frames $\{e_\mu\}$ is a coordinate basis if and only if Eq.~(52) is satisfied.  The hard part is to show that if Eq.~(52) is satisfied, then coordinates $x^\mu$ exist such that Eq.~(51) is satisfied.  In the homework problem it was expected that you would just work this out in coordinates.  A more elegant proof will be given below.
+% scan p. 15
+
+Given a field of frames, the Lie brackets of the vector fields among themselves, whatever they are, are themselves vector fields, so they can expressed as linear combinations of the basis fields.  That is, there exist coefficients $c^\sigma{}_{\mu\nu}$ such that
+\begin{equation}
+[e_\mu,e_\nu]=c^\sigma{}_{\mu\nu}e_\sigma.
+\end{equation}
+These coefficients are called \emph{structure constants}, a bad terminology since they are not constant (they depend on position on the manifold, in general).  By whatever name, however, these coefficients are useful.  Because of the antisymmetry of the Lie bracket, the structure constants are antisymmetric in their lower two indices,
+\begin{equation}
+c^\sigma{}_{\mu\nu}=-c^\sigma{}_{\nu\mu}.
+\end{equation}
+Given a field of frames $\{e_\mu\}$ and the dual basis of 1-forms $\{\theta^\mu\}$, we can compute the components of tensors with respect to these in the usual way.  For example, if $g$ is a metric tensor, its components with respect to the basis $\{e_\mu\}$ are
+\begin{equation}
+g_{\mu\nu}=g(e_\mu,e_\nu),
+\end{equation}
+and the components of a vector field $Y$ are
+\begin{equation}
+Y^\mu=Y(\theta^\mu)=\theta^\mu(Y).
+\end{equation}
+Sometimes in the literature people distinguish the components of tensors with respect to a coordinate basis from those with respect to a non-coordinate basis by using different indices (for example, Greek for one kind and Roman for the other).  In this course, however, we will not follow any rigid rules about this.  Rather when writing tensors and tensor-like objects in components we will henceforth take a non-coordinate basis as a default, and make an explicit note if we intend a coordinate basis.
+
+It is of interest to compute the exterior derivatives of the basis forms $\theta^\mu$.  The components of these forms can be computed by the general formula for the exterior derivative of a form acting on a set of vector fields, which in this case (the exterior derivative of a 1-form) gives
+\begin{equation}
+d\theta^\mu(e_\sigma,e_\tau)=e_\sigma\theta^\mu(e_\tau)-e_\tau\theta^\mu(e_\sigma)-\theta^\mu([e_\sigma,e_\tau]),
+\end{equation}
+where the first term on the right means the action of the vector field $e_\sigma$ (a differential operator) on the scalar $\theta^\mu(e_\tau)$, and similarly for the second term.  But these two terms vanish, since $\theta^\mu(e_\tau)=\delta^\mu_\tau$ and $\theta^\mu(e_\sigma)=\delta^\mu_\sigma$, which are constants.  As for the third term, the Lie bracket can be expanded according to Eq.~(53).  Thus we find the components of $d\theta^\mu$,
+\begin{equation}
+d\theta^\mu(e_\sigma,e_\tau)=-c^\mu{}_{\sigma\tau}.
+\end{equation}
+Then expressing the 2-form $d\theta^\mu$ in terms of its components, we have
+\begin{equation}
+d\theta^\mu=-\frac{1}{2}c^\mu{}_{\sigma\tau}\theta^\sigma\wedge\theta^\tau.
+\end{equation}
+This is a differential equation satisfied by the basis of 1-forms, analogous to Eq.~(53), which is satisfied by the basis of vector fields.  Equation (59) is essentially the same as the Maurer-Cartan equation, which is discussed by Nakahara.
+% scan p. 16
+
+Now suppose the basis $\{e_\mu\}$ is a coordinate basis, so $e_\mu=\partial/\partial x^\mu$, for some local scalar fields $x^\mu$.  Then the dual basis is $\theta^\mu=dx^\mu$, and $d\theta^\mu=ddx^\mu=0$, since $dd=0$.  Then Eq.~(59) implies $c^\mu{}_{\sigma\tau}=0$, which in turn implies $[e_\mu,e_\nu]=0$.  We knew this already, but it is interesting to see the same conclusions emerge from a treatment of the dual basis.  As for the converse, suppose $[e_\mu,e_\nu]=0$, so $c^\mu{}_{\sigma\tau}=0$.  This implies $d\theta^\mu=0$, that is, the 1-forms of the dual basis are closed.  Now the question is, are they also exact, that is, do there exist 0-forms (scalars) $x^\mu$ (which only need to be defined locally) such that $\theta^\mu=dx^\mu$?  The answer is yes, locally a closed form is always exact.  This is called the \emph{Poincar\'e lemma}, and we will discuss it in more detail later.  Accepting this, we see that if the basis vector fields commute, then there exist local scalars $x^\mu$ such that $\theta^\mu=dx^\mu$, and the basis is a coordinate basis.
+
+Another perspective on this question is the following.  There is a theorem of differential geometry that if two vector fields commute, then their advance maps commute.  As we have explained, the Lie bracket of two vector fields is related to the first nonvanishing term in the Taylor series of the commutator of the two advance maps, properly defined.  So if the Lie bracket vanishes, then this commutator also vanishes to second order.  But it is a fact that if it vanishes to second order, then it vanishes exactly.  Now suppose the vector fields $e_\mu$ commute, so that their advance maps also commute.  To start from a given point of $U\subset M$ and to reach another point, we can apply these advance maps with certain unique elapsed parameters, in any order, to the initial point.  Call the elapsed parameters $x^\mu$, with $x^\mu=0$ at the initial point.  Then these are the coordinates for which $e_\mu=\partial/\partial x^\mu$.
+
+\sect{15. Frames on Lie Groups}
+
+To return to the case of Lie groups, let $\{V_\mu\}$ be a basis in $\mathfrak{g}$, as above.  Then the Lie algebra bracket of two of the basis vectors is another vector in $\mathfrak{g}$, which can be expanded as a linear combination of the basis vectors.  That is, we can write,
+\begin{equation}
+[V_\mu,V_\nu]=\bar{c}^\sigma{}_{\mu\nu}V_\sigma,
+\end{equation}
+where we write $\bar{c}^\sigma{}_{\mu\nu}$ with an overbar to indicate that these are the structure constants for the bracket $[\ ,\ ]\colon\mathfrak{g}\times\mathfrak{g}\to\mathfrak{g}$, not the Lie bracket of vector fields $[\ ,\ ]\colon\mathfrak{X}(G)\times\mathfrak{X}(G)\to\mathfrak{X}(G)$, as in Eq.~(53).  The coefficients $\bar{c}^\sigma{}_{\mu\nu}$ in this context are just numbers, not scalar fields on the manifold as in Eq.~(53).
+
+But if we left-translate both sides of Eq.~(60), writing $e_\mu$ for the left-invariant vector field that is the left-translate of $V_\mu$, then we have
+\begin{equation}
+[e_\mu,e_\nu]=\bar{c}^\sigma{}_{\mu\nu}e_\sigma,
+\end{equation}
+showing that the structure constants for the field of left-invariant frames $\{e_\mu\}$ are the same as the structure constants of the Lie algebra, and, in fact, they are independent of position on $G$.  That is, we can drop the overbar in Eq.~(60).
+
+In this context it is more appropriate to call the $c^\sigma{}_{\mu\nu}$ ``structure constants,'' since they do not depend on $g\in G$.  They still depend, however, on the choice of basis $\{V_\mu\}$ in $\mathfrak{g}$.  They may be thought
+% scan p. 17
+of as the components of a type $(1,2)$ tensor on $\mathfrak{g}$.  The structure constants are usually thought of as a characteristic of the group (but we should keep in mind that they also depend on the choice of basis in $\mathfrak{g}$).  Intuitively, they give the multiplication law for group elements in an infinitesimal neighborhood of the identity.
+
+A question is whether two groups whose multiplication laws agree in a small neighborhood of the identity (that is, two groups whose Lie algebras are isomorphic) are themselves isomorphic.  The answer is no, two groups with the same Lie algebra can be placed in one-to-one correspondence of some (finite) neighborhood of the identity, but need not be isomorphic globally.  Generally speaking, one group is a covering space of the other, and there exists a projection map from the covering group to the covered group, which is a group homomorphism.  Examples of this include $SU(2)$ which covers $SO(3)$ twice, and $\mathbb{R}$ which covers $U(1)$ an infinite number of times.
+
+\sect{16. The Adjoint Representation}
+
+Let us return to the inner automorphism $I_g$, defined in Eq.~(8).  The map $g\to I_g$ is an action of $G$ on itself, as noted in Sec.~6.  The orbits of this action are called the \emph{conjugacy classes} of the group; they consist of sets of group elements that are conjugate to one another ($a,b\in G$ are conjugate if there exists $g\in G$ such that $a=gbg^{-1}$).  The quotient space of this action ($G$ divided by the equivalence relation induced by the action $g\to I_g$) is the space of conjugacy classes.
+
+As an aside, we will mention the role played by this quotient space in representation theory, which is important in many physical applications.  The space of conjugacy classes is in a sense the space conjugate to the space of irreducible representations.  That is, there exists a set of ``wave functions'' on this space that are orthonormal with respect to a natural measure on this space.  The ``quantum numbers'' of these wave functions are the labels of the irreducible representations of the group.  These ``wave functions'' are called the ``characters'' of the representation.
+
+The identity element $e$ is always in a conjugacy class by itself, since $geg^{-1}=e$ for all $g\in G$.  Thus,
+\begin{equation}
+I_ge=e,\qquad\forall g\in G.
+\end{equation}
+This means that the tangent map of $I_g$, evaluated at the identity, is a linear map of the Lie algebra into itself,
+\begin{equation}
+I_{g*}|_e\colon T_eG\to T_eG.
+\end{equation}
+This map actually constitutes an action of $G$ on the Lie algebra, called the \emph{adjoint action}, and it has a special notation,
+\begin{equation}
+\mathrm{Ad}_g=I_{g*}|_e,\qquad\mathrm{Ad}_g\colon\mathfrak{g}\to\mathfrak{g}.
+\end{equation}
+To show that $g\to\mathrm{Ad}_g$ is an action, we write
+\begin{equation}
+\mathrm{Ad}_g\mathrm{Ad}_h=I_{g*}|_eI_{h*}|_e=R_{g^{-1}*}|_gL_{g*}|_eR_{h^{-1}*}|_hL_{h*}|_e,
+\end{equation}
+using Eq.~(9).  Now working on the middle two factors we have
+\begin{equation}
+L_{g*}|_eR_{h^{-1}*}|_h=(L_gR_{h^{-1}})_*|_h=(R_{h^{-1}}L_g)_*|_h=R_{h^{-1}*}|_{gh}L_{g*}|_h,
+\end{equation}
+% scan p. 18
+where we use Eq.~(9) again.  Now combining the first factor on the right hand side of Eq.~(65) with the first of Eq.~(66), we have
+\begin{equation}
+R_{g^{-1}*}|_gR_{h^{-1}*}|_{gh}=(R_{g^{-1}}R_{h^{-1}})_*|_{gh}=R_{(gh)^{-1}*}|_{gh}.
+\end{equation}
+Similarly treating the last factors in Eqs.~(66) and (65) we have
+\begin{equation}
+L_{g*}|_hL_{h*}|_e=(L_gL_h)_*|_e=L_{gh*}|_e,
+\end{equation}
+and thus
+\begin{equation}
+\mathrm{Ad}_g\mathrm{Ad}_h=R_{(gh)^{-1}*}|_{gh}L_{gh*}|_e=(R_{(gh)^{-1}}L_{gh})_*|_e=\mathrm{Ad}_{gh}.
+\end{equation}
+
+An action of a group on a vector space by linear operators is called a \emph{representation}, and the adjoint representation $g\mapsto\mathrm{Ad}_g$ is a representation that every group carries on its own Lie algebra.  It plays an important role in the general theory of representations.

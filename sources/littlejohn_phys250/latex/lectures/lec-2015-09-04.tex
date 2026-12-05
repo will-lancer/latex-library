@@ -1,0 +1,580 @@
+\lecture{Friday}{September 4, 2015}
+% scan p. 1
+Leads to definition, \quad $\tilde f\colon W\to V$, the \emph{adjoint} of $f$, by
+\[
+\tilde f=g^{-1}f^*G\ .\ (=g^{-1}\circ f^*\circ G).
+\]
+This is equivalent to
+\[
+g(\tilde fw,v)=G(w,fv)\ ,\qquad\forall\ v\in V,\ w\in W,
+\]
+or
+\[
+\langle\tilde fw,v\rangle_g=\langle w,fv\rangle_G\ ,\qquad\text{which should look familiar.}
+\]
+(exercise to show this).
+
+\topicbreak
+
+Now what changes when you go to metrics on \emph{complex} vector spaces.
+
+Now \quad $g\colon V\times V\to\mathbb{C}$, such that:
+\begin{enumerate}
+\item[1)] $g$ is linear in 2nd operand, and \emph{anti-linear} in the first,
+\begin{align*}
+g(c_1u_1+c_2u_2,v)&=\bar c_1\,g(u_1,v)+\bar c_2\,g(u_2,v)\\
+g(u,c_1v_1+c_2v_2)&=c_1\,g(u,v_1)+c_2\,g(u,v_2)
+\end{align*}
+\item[2)] $g(v,v)=$ real, $>0$, \quad $\forall\ v\in V$
+\[
+g(v,v)=0\quad\text{iff }v=0
+\]
+\item[3)] $g(u,v)=\overline{g(v,u)}\ .$
+\end{enumerate}
+(overbar $=$ complex conjugate).
+
+The associated mapping \quad $g\colon V\to V^*$ is defined as before,
+\[
+u\mapsto g_u\ ,\qquad g_u(v)=g(u,v)=\langle u,v\rangle,
+\]
+but it is now an \emph{antilinear} map (point missed by Nakahara).
+
+The adjoint is defined as above, \quad $\tilde f=g^{-1}f^*G$.
+Note that it is \emph{linear}, since $g^{-1}$ and $G$ are antilinear.
+\ (Usual notation in QM, $\tilde f=f^+$).
+
+% scan p. 2
+\emph{Note}: usually in QM when we talk about the adjoint of a linear operator, we are thinking of the case $W=V$, so $G=g$, and so \quad $\tilde f=g^{-1}f^*g$, \quad and
+\[
+\langle\tilde fu,v\rangle=\langle u,fv\rangle.
+\]
+
+\topicbreak
+
+Next, \emph{tensors}. \qquad ($K=\mathbb{R}$ here).
+
+A \emph{tensor $T$ of type $(p,q)$} is a multilinear map,
+\[
+T\colon\underbrace{V^*\times\dots\times V^*}_{p\text{ times}}\times\underbrace{V\times\dots\times V}_{q\text{ times}}\to\mathbb{R}
+\]
+\emph{Examples}:
+
+A \emph{covector} $\alpha\in V^*$ is a tensor of type $(0,1)$, since $\alpha\colon V\to\mathbb{R}$.
+
+A vector $v\in V$ is considered a tensor of type $(1,0)$, since it can be considered a map $v\colon V^*\to\mathbb{R}\colon\alpha\mapsto\alpha(v)\equiv v(\alpha)$.
+
+$g\colon V\times V\to\mathbb{R}$ \ is a tensor of type $(0,2)$
+
+$g^{-1}\colon V^*\times V^*\to\mathbb{R}$ \ \ '' \ '' \ '' \ '' \ \ $(2,0)$
+
+etc.
+
+There are 2 operations on tensors, the \emph{tensor product} and the \emph{contraction}.
+
+Let \quad $\mu=$ tensor of type $(p,q)$
+
+\hspace{3.1em}$\nu=$ \ '' \ \ '' \ \ '' \ \ \ $(r,s)$
+
+Then \quad $\mu\otimes\nu=$ \ '' \ \ '' \ \ '' \ \ \ $(p+r,\,q+s)$.
+
+\emph{Def}: \quad $\mu\otimes\nu(\alpha_1,\dots,\alpha_p,\beta_1,\dots,\beta_r;\,v_1,\dots,v_q,u_1,\dots,u_s)$
+\[
+=\mu(\alpha_1,\dots,\alpha_p;\,v_1,\dots,v_q)\,\nu(\beta_1,\dots,\beta_r;\,u_1,\dots,u_s).
+\]
+
+% scan p. 3
+The \emph{contraction} takes a tensor of type $(p,q)$ and produces one of type $(p-1,q-1)$.
+It does not require a metric for its definition.
+We illustrate in case of contraction on first slots.
+Let $\mu=$ a tensor of type $(p,q)$.
+\[
+(\text{contracted }\mu)(\alpha_2,\dots,\alpha_p;\,v_2,\dots,v_q)=\sum_i\mu(e^{i*},\alpha_2,\dots,\alpha_p;\,e_i,v_2,\dots,v_p)
+\]
+where $\{e_i\}$ is a basis in $V$ and $\{e^{i*}\}$ is the dual basis in $V^*$.
+
+The contraction is independent of the basis (but it does depend in general on which slots are contracted).
+
+% scan p. 4
+Now some background on spaces, manifolds, topology, etc.
+First some overview of the hierarchy of spaces you get as you add more and more structure.
+
+At the most primitive level, a ``space'' is just a set of objects we call ``points'' without any additional structure.
+
+To this we may add the structure required to give the space a \emph{topology}.
+Intuitively, topology tells you something about which points are ``close'' to one another, so that you can think about ``neighborhoods'' of points and how different neighborhoods fit together to make the whole space.
+
+Naively, it would seem that the concept of ``closeness'' requires a definition of ``distance'' between points, but this is not so.
+Instead, all one needs is a definition of the \emph{open subsets} of the space (if it is to be a topological space).
+Here is the official definition:
+
+\noindent\fbox{\parbox{0.96\textwidth}{\hspace{1.5em}A \emph{topological space} is a set $X$ plus a set $\{U_i\}$ of subsets, the ``open subsets'', such that
+\begin{enumerate}
+\item[1)] Both $X$ and $\phi$ (the empty set) are in $\{U_i\}$
+\item[2)] The union of any number (finite or infinite) of open subsets is open (i.e., it is in $\{U_i\}$)
+\item[3)] The intersection of any finite number of open sets is in $\{U_i\}$.
+\end{enumerate}}}
+
+We won't work at the level of this definition very much, but
+
+% scan p. 5
+it is worthwhile to have it.
+
+On the other hand, if we take our space $X$ and introduce a distance function, then we obtain a \emph{metric space}, and open sets can be defined in the usual way using the concept of distance.
+For example, an ``open ball'' centered at $x_0$ is the set of all points $x$ such that $d(x_0,x)<r$ for some radius $r>0$, where $d(\ ,\ )$ is the distance function.
+Thus, all metric spaces automatically become topological spaces (they form a subset of all topological spaces).
+(The distance function is not to be confused with a metric tensor; the latter can be used to construct a distance function, but that is just a special case.)
+Thus we have a diagram like this:
+\begin{lfigure}
+\begin{tikzpicture}
+\draw (0,3.6) ellipse (1.0 and 0.6);
+\node[align=center] at (0,3.6) {Set of pts\\ (no structure)};
+\draw (0,-0.3) circle (1.25);
+\draw (-0.75,-0.55) circle (0.55);
+\node[align=center,font=\scriptsize] at (-0.75,-0.55) {Metric\\ Spaces};
+\node[align=center] at (0.35,-0.15) {Topological\\ Spaces.};
+\draw[-{Stealth}] (-0.9,3.45) to[out=-170,in=95] (-1.1,0.2);
+\draw[-{Stealth}] (0,3.0) -- (0,0.95);
+\node[align=center,anchor=east] at (-1.3,1.5) {Add \underline{Distance}\\ \underline{function}};
+\node[anchor=west] at (0.4,2.0) {add defn of \underline{Open sets}};
+\end{tikzpicture}
+\end{lfigure}
+The distance function has to satisfy certain requirements.
+But since topological matters can be expressed purely in terms of
+% scan p. 6
+the open sets (this is the more primitive concept), we use that in developing topology, not distances.
+
+For example, let $f\colon X\to Y$ be a map between two topological spaces.
+Then we say that $f$ is \emph{continuous} if the inverse images of open sets (in $Y$) are open sets (in $X$).
+This is the topological definition of continuity.
+It coincides with usual $\epsilon$ and $\delta$ definition in the case of a metric space, but is more general.
+
+The definition of topology leaves open the possibility that a given set $X$ can be endowed with a topology in more than one way, (that is, you define open sets in more than one way), and this is true.
+
+In the case of $X=\mathbb{R}$, the \emph{usual topology} is given by defining open sets to be open intervals and their unions and finite intersections.
+This is the same as the topology given by the distance function $d(x,y)=|x-y|$, $x,y\in\mathbb{R}$.
+The usual topology on $\mathbb{R}^n$ is defined similarly.
+In this course we will only use the usual topology.
+We can also define the usual topology on subsets of $\mathbb{R}^n$, which covers all the finite dimensional spaces we will use in this course.
+
+The usual topology has the \emph{Hausdorff property}.
+See book for definition.
+We will use the usual topology, so all our spaces will have the Hausdorff property (usual in physical applications).
+
+% scan p. 7
+Let's look at some of the structure that exists at the level of a topological space.
+
+Let $X=$ a topological space.
+
+\emph{Def}. A subset $A\subset X$ is \emph{closed} if the complement $X-A$ is open.
+\hfill also define \emph{closure}, \emph{interior} (see text).
+
+Definition of \emph{continuity} given above.
+
+Now compactness, a property that is a little mysterious if you've never taken a course in topology.
+
+\emph{Def}. A subset $A\subset X$ of a topological space is \emph{compact} if every \emph{open cover} contains a finite subcover.
+(An open cover is a set of open sets whose union contains $A$.).
+
+\emph{Example}, $\mathbb{Z}\in\mathbb{R}$.
+\begin{lfigure}
+\begin{tikzpicture}
+\draw[-{Stealth}] (-0.3,0) -- (4.8,0) node[right] {$\mathbb{R}$};
+\foreach \x/\l in {0.4/{-1}, 1.4/{0}, 2.4/{1}, 3.4/{2}} {
+  \node at (\x-0.25,0) {$($};
+  \node at (\x+0.25,0) {$)$};
+  \fill (\x,0) circle (0.9pt);
+  \node[font=\scriptsize] at (\x,-0.4) {$\l$};
+}
+\end{tikzpicture}
+\end{lfigure}
+\noindent$X=\mathbb{R}$
+
+\noindent$A=\mathbb{Z}$.\qquad\qquad Open cover has $\infty$ \# of open intervals, surrounding each integer.
+Remove any one and $\mathbb{Z}$ is no longer covered.
+Therefore $\mathbb{Z}$ is not compact in $\mathbb{R}$.
+
+Important thm.\ for compactness in $\mathbb{R}^n$ (Heine-Borel):
+
+\noindent\fbox{\parbox{0.96\textwidth}{\emph{Thm}. A subset of $\mathbb{R}^n$ is \emph{compact} if and only if it is closed and bounded.}}
+
+\emph{Examples}: \qquad 1) \quad Open interval in $\mathbb{R}$ \hfill
+\tikz[baseline=-0.5ex]{\draw[-{Stealth}] (0,0) -- (1.8,0); \node at (0.3,0) {$($}; \node at (0.9,0) {$)$};} \quad noncompact.
+
+\hspace{4.4em}2) \quad Closed \ '' \ \ '' \ \ '' \hfill
+\tikz[baseline=-0.5ex]{\draw[-{Stealth}] (0,0) -- (1.8,0); \node at (0.3,0) {$[$}; \node at (0.9,0) {$]$};} \quad compact.
+
+\hspace{4.4em}3) \quad $S^1$ (circle) in $\mathbb{R}^2$:
+\begin{lfigure}
+\begin{tikzpicture}
+\draw (-1.2,0) -- (1.2,0); \draw (0,-1.0) -- (0,1.0);
+\draw (0,0) circle (0.7);
+\node[anchor=west] at (2.0,-0.5) {compact.};
+\end{tikzpicture}
+\end{lfigure}
+\hspace{4.4em}4) \quad Hyperbola in $\mathbb{R}^2$
+\begin{lfigure}
+\begin{tikzpicture}
+\draw (-1.4,0) -- (1.4,0); \draw (0,-1.2) -- (0,1.2);
+\draw[domain=0.3:1.0,samples=20] plot ({\x},{0.3/\x});
+\draw[domain=0.3:1.0,samples=20] plot ({-\x},{-0.3/\x});
+\node[anchor=west] at (2.0,0.2) {non compact.};
+\end{tikzpicture}
+\end{lfigure}
+
+% scan p. 8
+Mention impact compactness has on group representation theory, e.g.\ compact groups such as $SU(n)$, $SO(n)$, etc.
+
+\noindent vs.\ noncompact ones like Lorentz, $GL(n,\mathbb{R})$, $Sp(2n)$ etc.
+
+Now, \emph{Connectedness}.
+There are 2 kinds of notions, \emph{connected} and \emph{arc-wise connected}, which are the same in most physical applications.
+Idea corresponds to intuitive notion of connectedness.
+Official defns:
+
+A space $X$ is \emph{connected} if it cannot be written as the disjoint union of two open sets.
+
+It is \emph{arcwise connected} if for $\forall\ x,y\in X$, there exists a continuous curve in $X$ connecting $x$ and $y$ (i.e., a continuous map: $[0,1]\to X$ with $f(0)=x$ and $f(1)=y$.)
+
+Finally, $X$ is \emph{simply connected} if every closed loop can be continuously contracted to a point.
+
+\topicbreak
+
+Now we turn to the principal notion of topological equivalence, namely, the \emph{homeomorphism}.
+
+\noindent\fbox{\parbox{0.96\textwidth}{\emph{Def}. Given two topological spaces $X$ and $Y$.
+A map $f\colon X\to Y$ is said to be a \emph{homeomorphism} if it is continuous and possesses a continuous inverse $f^{-1}\colon Y\to X$.
+If such an $f$ exists, $X$ and $Y$ are said to be \emph{homeomorphic}.}}
+
+Nakahara discusses this concept in the framework of a \emph{continuous deformation} of one space into another (the coffee mug to the doughnut, for example).
+Continuous deformation, however, requires an embedding space (in which $X$ and $Y$ are subsets), and this plays no part in the definition of homeomorphism.
+
+% scan p. 9
+A central problem of topology is to classify topological spaces, to within a homeomorphism.
+One can easily show that the relation ``homeomorphic'' is an \emph{equivalence relation}, thus topological spaces are divided into equivalence classes.
+
+It is not known how to classify all equivalence classes of topological spaces.
+That is, given two spaces, it may not be easy to show that they are homeomorphic, apart from finding the homeomorphism that connects them.
+However, it may be relatively easy to show that they are not homeomorphic, by using topological invariants.
+
+A \emph{topological invariant} is a quantity or characteristic that is invariant under homeomorphisms.
+Thus, if two spaces have different invariants, they are not homeomorphic.
+
+See book for more on topological invariants, Euler characteristic.
+
+Examples of topological invariants:
+\begin{enumerate}
+\item[1.] Compactness
+\item[2.] Connectedness.
+\item[3.] Simply-Connectedness
+\end{enumerate}
+\hspace{2.2em}(and many more)
+
+\topicbreak
+
+Now we restrict topological spaces further by requiring the Hausdorff property, and requiring that the space be ``locally homeomorphic to $\mathbb{R}^n$''!
+The result is a \emph{topological manifold}.
+We will deal exclusively with topological manifolds.
+At this level we can talk about continuity, but not differentiability.
+The latter requires additional structure (later in course) to turn a topological manifold into a \emph{differentiable manifold}.
+
+Finally, a differentiable manifold may be given additional structure (such as a metric tensor) to get a \emph{Riemannian manifold}, \emph{complex manifold}, \emph{symplectic manifold}, etc.
+
+% scan p. 10
+\begin{lfigure}
+\begin{tikzpicture}[blob/.style={draw,ellipse,align=center,inner sep=2pt,font=\scriptsize}]
+\node[blob] (set) at (0,0) {Set\\ (no structure)};
+\node[blob,minimum width=2.8cm,minimum height=2.3cm] (top) at (0,-2.8) {};
+\node[font=\scriptsize,align=center] at (0,-2.25) {Topological\\ Space};
+\node[blob] (met) at (0,-3.3) {Metric\\ Space};
+\node[blob,minimum height=1.1cm] (tm) at (0,-5.2) {Topological\\ manifolds};
+\node[blob,minimum height=1.3cm] (dm) at (0,-7.3) {Differentiable\\ manifolds};
+\node[blob,minimum height=1.3cm] (rm) at (-2.1,-9.4) {Riemannian\\ manifolds};
+\node[blob,minimum height=1.3cm] (cm) at (0.3,-9.6) {Complex\\ manifolds};
+\node[blob,minimum height=1.2cm] (sm) at (2.6,-9.2) {Symplectic\\ manifolds};
+\draw[-{Stealth}] (0.3,-0.6) -- node[right=2pt,font=\scriptsize] {Open sets} (0.3,-1.65);
+\draw[-{Stealth}] (-0.9,-0.4) to[out=-120,in=150] node[left=2pt,font=\scriptsize,align=right] {distance\\ function\\ (metric)} (-0.6,-3.1);
+\draw[-{Stealth}] (0.3,-3.95) -- node[right=2pt,font=\scriptsize,align=left] {Hausdorff,\\ locally homeomorphic\\ to $\mathbb{R}^n$} (0.3,-4.65);
+\draw[-{Stealth}] (0.3,-5.75) -- node[right=2pt,font=\scriptsize] {differentiable structure} (0.3,-6.65);
+\draw[-{Stealth}] (1.3,-7.4) to[bend right=8] (3.0,-7.7) node[right,font=\scriptsize] {etc.};
+\draw[-{Stealth}] (-0.5,-7.95) -- node[left=2pt,font=\scriptsize,align=right] {metric\\ tensor} (-1.5,-8.75);
+\draw[-{Stealth}] (0.3,-7.95) -- node[right=2pt,font=\scriptsize] {Complex} (0.3,-8.95);
+\draw[-{Stealth}] (1.0,-7.8) -- (1.9,-8.65);
+\end{tikzpicture}
+\end{lfigure}
+
+% scan p. 11
+Turn now to a motivation for \emph{homology theory}, ch.\ 3 of Nakahara.
+Nakahara's presentation starts out rather technically, so motivate some first.
+
+Consider Stokes' Theorem in 3D \ ($\mathbb{R}^3$):
+\begin{lfigure}
+\begin{tikzpicture}
+\node at (0,0) {$\displaystyle\int_C\bm{F}\cdot d\bm{x}\ =\ \int_A\nabla\times\bm{F}\cdot d\bm{a}$};
+\draw (4.6,0) ellipse (0.35 and 0.3);
+\node at (4.5,0) {$A$};
+\draw[-{Stealth[length=5pt]}] (4.95,-0.12) -- (4.95,0.08);
+\node at (5.2,-0.1) {$C$};
+\node[align=left,anchor=west] at (3.5,0.85) {Both $C$ and $A$ have an\\ \underline{orientation}.};
+\node[align=left,anchor=west] at (3.6,-0.8) {Curve $C$ is \underline{boundary} of\\ area $A$.};
+\end{tikzpicture}
+\end{lfigure}
+$C$, $A$ examples of \emph{chains} (defined later).
+\[
+\left.\begin{aligned}C&=\text{1-chain}\\ A&=\text{2-chain}\end{aligned}\right\}\text{ things you integrate over.}\qquad\qquad
+\begin{array}{l}\text{Write,}\\ C=\partial A\\ \uparrow\ \text{\emph{boundary operator}}\end{array}
+\]
+$C$ is a \emph{closed curve}, called a \emph{cycle} (or 1-cycle).
+
+On $\mathbb{R}^3$, every closed curve (1-cycle) is the boundary of some 2D region $A$.
+But on other spaces this is not true.
+The 2-torus, for example
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.4]
+\draw (0,0) ellipse (1.2 and 0.85);
+\draw (-0.55,0.15) to[bend left=50] (0.55,0.15);
+\draw (-0.4,0.05) to[bend right=50] (0.4,0.05);
+\draw (0,-0.3) circle (0.17); \node[font=\tiny] at (0,-0.3) {$A$};
+\node at (0.38,-0.3) {\scriptsize $C$};
+\node at (0,-1.4) {$C=\partial A$};
+\begin{scope}[xshift=3.6cm]
+\draw (0,0) ellipse (1.2 and 0.85);
+\draw (-0.55,0.15) to[bend left=50] (0.55,0.15);
+\draw (-0.4,0.05) to[bend right=50] (0.4,0.05);
+\draw (-0.35,0.1) to[bend right=15] (-0.4,-0.65);
+\draw[dashed] (-0.35,0.1) to[bend left=15] (-0.4,-0.65);
+\draw[-{Stealth[length=4pt]}] (-0.38,-0.3) -- (-0.42,0.0);
+\node at (0,-1.4) {$C\ne\partial A$};
+\end{scope}
+\end{tikzpicture}
+\end{lfigure}
+This fact conveys \emph{topological} information about the manifold.
+More precisely, introduce equivalence classes of cycles.
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.4]
+\draw (0,0) ellipse (1.2 and 0.85);
+\draw (-0.55,0.15) to[bend left=50] (0.55,0.15);
+\draw (-0.4,0.05) to[bend right=50] (0.4,0.05);
+\draw (-0.5,0.1) to[bend right=10] (-0.55,-0.7); \draw[dashed] (-0.5,0.1) to[bend left=15] (-0.55,-0.7);
+\draw (0.5,0.1) to[bend left=10] (0.55,-0.7); \draw[dashed] (0.5,0.1) to[bend right=15] (0.55,-0.7);
+\node at (-0.6,-1.2) {$C_1$}; \node at (0.6,-1.2) {$C_2$};
+\begin{scope}[xshift=3.2cm]
+\draw (0,0) ellipse (1.2 and 0.85);
+\draw (-0.55,0.15) to[bend left=50] (0.55,0.15);
+\draw (-0.4,0.05) to[bend right=50] (0.4,0.05);
+\draw (-0.5,0.1) to[bend right=10] (-0.55,-0.7); \draw[dashed] (-0.5,0.1) to[bend left=15] (-0.55,-0.7);
+\draw (0.5,0.1) to[bend left=10] (0.55,-0.7); \draw[dashed] (0.5,0.1) to[bend right=15] (0.55,-0.7);
+\foreach \y in {-0.1,-0.25,-0.4} \draw (-0.35,\y) -- (0.35,\y);
+\node at (-0.6,-1.2) {$C_1$}; \node at (0.6,-1.2) {$-C_2$};
+\draw (0,-1.0) -- (0,-1.5); \node at (0,-1.7) {$A$};
+\end{scope}
+\node[align=left,anchor=west] at (5.3,0.3) {We say, $C_1\sim C_2$ if\\ \qquad $C_1-C_2=\partial A$.\\ \qquad\ \ some $A$.\\ We say, $C_1$ and $C_2$ are\\ \qquad \underline{homologous}.};
+\end{tikzpicture}
+\end{lfigure}
+
+% scan p. 12
+On $\mathbb{R}^3$, every 1-cycle is a boundary, \quad $C_1=\partial A_1$ , \ $C_2=\partial A_2$,
+so their difference is a boundary, too, $C_1-C_2=\partial(A_1-A_2)$, and all 1-cycles belong to the same equivalence class.
+On $\mathbb{R}^3$, there is only one equivalence class.
+$[C]$, any 1-cycle $C$, in particular, $C=0$ (the curve that doesn't go anywhere).
+
+But on the 2-torus, two 1-cycles are equivalent iff their ``winding numbers'' $n_1,n_2$ are the same.
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.4]
+\draw (0,0) ellipse (1.3 and 0.95);
+\draw (-0.6,0.2) to[bend left=50] (0.6,0.2);
+\draw (-0.45,0.1) to[bend right=50] (0.45,0.1);
+\draw[-{Stealth}] (-1.0,-0.6) to[bend right=35] (0.9,-0.95);
+\draw[dotted] (-1.0,-0.6) to[bend left=45] (-0.7,0.6);
+\node at (0,-0.75) {\scriptsize $C$};
+\node[anchor=west] at (2.0,0.7) {$C$ has winding numbers $(1,1)$.};
+\begin{scope}[xshift=2.9cm,yshift=-0.3cm]
+\draw (0,0) ellipse (0.55 and 0.4);
+\draw (-0.25,0.05) to[bend left=50] (0.25,0.05);
+\draw[dashed] (-0.05,-0.05) to[bend left=15] (-0.05,-0.38);
+\node[font=\tiny] at (-0.2,-0.6) {$C_1$};
+\end{scope}
+\begin{scope}[xshift=4.2cm,yshift=-0.3cm]
+\draw (0,0) ellipse (0.55 and 0.4);
+\draw (0,0) ellipse (0.4 and 0.28);
+\draw (-0.25,0.05) to[bend left=50] (0.25,0.05);
+\node[font=\tiny] at (0.1,-0.6) {$C_2$};
+\end{scope}
+\node[anchor=west] at (5.3,-0.3) {$C=C_1+C_2$.};
+\end{tikzpicture}
+\end{lfigure}
+Thus the equivalence classes of 1-cycles on $T^2$ are numbered by 2 integers $(n_1,n_2)$.
+The space of equivalence classes is $\mathbb{Z}^2=\mathbb{Z}\times\mathbb{Z}$.
+Can think of this as lattice of points in a plane:
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.4]
+\draw (-1.1,0) -- (2.0,0) node[right] {$n_1$};
+\draw (0,-1.15) -- (0,1.05) node[above right,pos=1.0] {\scriptsize $n_2$};
+\foreach \x in {-1,0,1,2,3} \foreach \y in {-1,0,1,2} \fill (0.5*\x,0.5*\y) circle (0.8pt);
+\end{tikzpicture}
+\end{lfigure}
+Can also think of it as an \emph{Abelian group}, with composition law
+\[
+(n_1,n_2)(m_1,m_2)=(n_1+m_1,\,n_2+m_2).
+\]
+(vector addition of lattice vectors).
+This is expressed by saying,
+\begin{align*}
+H_1(T^2)&=\mathbb{Z}^2\\
+H_1(\mathbb{R}^3)&=\{0\}.
+\end{align*}
+$H_1(\text{manifold})=$ 1st \emph{homology group} of the manifold.
+It is a \emph{topological invariant}.
+
+% scan p. 13
+What does it mean to use expressions like $-C$, $C_1+C_2$, $C_1-C_2$, etc?
+
+Let $C=$ any oriented curve on a manifold $M$, (not necessarily a cycle).
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.4]
+\draw[-{Stealth}] (0,0) to[out=60,in=200] (1.3,0.7);
+\fill (0,0) circle (1pt); \fill (1.3,0.7) circle (1pt);
+\node[font=\scriptsize,anchor=east] at (0,-0.2) {$x(0)$};
+\node[font=\scriptsize,anchor=west] at (1.4,0.7) {$x(1)$};
+\end{tikzpicture}
+\end{lfigure}
+Formally, this is a map \ $C\colon[0,1]\to M\colon t\mapsto x(t)$.
+It is \emph{something} you integrate over,
+\[
+\int_C\alpha
+\]
+where $\alpha=$ a differential 1-form $(\overset{\substack{\text{on }\mathbb{R}^3\\ \swarrow}}{\text{like}}\ \bm{F}\cdot d\bm{x})$.
+Let $-C$ be the same curve traversed in the opposite direction,
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.4]
+\draw (0,0) to[out=60,in=200] (1.3,0.7); \draw[-{Stealth[length=5pt]}] (0.45,0.2) -- (0.75,0.38);
+\fill (0,0) circle (1pt); \fill (1.3,0.7) circle (1pt);
+\node at (0.6,-0.5) {$C$};
+\begin{scope}[xshift=2.2cm]
+\draw (0,0) to[out=60,in=200] (1.3,0.7); \draw[-{Stealth[length=5pt]}] (0.75,0.38) -- (0.45,0.2);
+\fill (0,0) circle (1pt); \fill (1.3,0.7) circle (1pt);
+\node at (0.6,-0.5) {$-C$};
+\end{scope}
+\end{tikzpicture}
+\end{lfigure}
+So that
+\[
+\int_{-C}\alpha=-\int_C\alpha.
+\]
+If you have several segments of a curve, (not necessarily concatenated) define their sum by sums of integrals:
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.4]
+\draw (0,0) rectangle (1.6,1.3);
+\draw[-{Stealth[length=5pt]}] (0.55,1.3) -- (1.0,1.3);
+\draw[-{Stealth[length=5pt]}] (1.0,0) -- (0.55,0);
+\draw[-{Stealth[length=5pt]}] (0,0.45) -- (0,0.85);
+\draw[-{Stealth[length=5pt]}] (1.6,0.85) -- (1.6,0.45);
+\node at (0.8,1.55) {\scriptsize $C_2$}; \node at (-0.3,0.65) {\scriptsize $C_1$};
+\node at (1.9,0.65) {\scriptsize $C_3$}; \node at (0.8,-0.25) {\scriptsize $C_4$};
+\node[anchor=west] at (3.2,0.65) {$\displaystyle\int_{C_1+C_2+C_3+C_4}\alpha\ =\ \int_{C_1}\alpha+\int_{C_2}\alpha+\int_{C_3}\alpha+\int_{C_4}\alpha.$};
+\end{tikzpicture}
+\end{lfigure}
+Thus we can define ``linear combinations'' of curves with integer coefficients, and
+
+% scan p. 14
+\[
+\int_{\sum_in_iC_i}\alpha\ =\ \sum_in_i\int_{C_i}\alpha\ ,\qquad n_i\in\mathbb{Z}.
+\]
+These linear combinations of 1-dimensional, oriented curves with integer coefficients are called \emph{1-chains}.
+They are things you integrate 1-forms over.
+
+\noindent\fbox{\parbox{0.96\textwidth}{Thus a 1-chain is a \emph{formal linear combination} of oriented 1-curves with integer \emph{coefficients}.}}
+
+[Actually, in homology theory, one can choose the coefficients to be things other than integers.
+The favorite choices are $\mathbb{Z}$, $\mathbb{R}$ and $\mathbb{Z}_2$ (the spaces from which the coefficients are chosen).
+For now we use only $\mathbb{Z}$, but later we'll return to other types of coefficients.]
+
+There is an huge infinite number of possible oriented curves on a given manifold.
+In our approach to homology theory, we will reduce this to a finite number by using a \emph{triangulation} of a manifold (this is a homeomorphism between a \emph{polyhedron} in $\mathbb{R}^n$ and the manifold $M$ we wish to study).
+
+The set of 1-chains that can be formed out of a finite \# of $N$ distinct oriented curves $\{C_1,\dots,C_N\}$ is
+\[
+\sum_{i=1}^Nn_iC_i\ ,\qquad n_i\in\mathbb{Z},
+\]
+it is the space $\mathbb{Z}^N=\mathbb{Z}\times\dots\times\mathbb{Z}$ consisting of $N$-vectors $(n_1,\dots,n_N)$ with integer coefficients.
+This space is not a vector space (because $\mathbb{Z}$ is not a field), in fact it is usually regarded as an \emph{Abelian group} in which the ``multiplication law'' is just addition of integer vectors and the identity is the zero vector $(0,\dots,0)$.
+
+% scan p. 15
+[\emph{Note}: Nakahara writes $\mathbb{Z}\oplus\mathbb{Z}$ instead of $\mathbb{Z}\times\mathbb{Z}=\mathbb{Z}^2$.
+It is just the space of integer vectors $(n_1,n_2)$, a lattice in the plane.]
+
+Don't confuse $\mathbb{Z}^2$ with $\mathbb{Z}_2$; the latter is the set $\{0,1\}$ with addn modulo 2.
+
+\topicbreak
+
+$\nwarrow=$ set $\{(n_1,n_2)\mid n_1,n_2\in\mathbb{Z}\}$.
+
+Begin with another excursion into group theory.
+We'll only need Abelian groups for homology theory, but for now we'll consider some issues that apply to any group (Abelian or non-Abelian).
+
+Recall that a \emph{group homomorphism} is a map $f\colon G\to X$ between groups $G$ and $X$ such that $f(g_1)f(g_2)=f(g_1g_2)$, $\forall\ g_1,g_2\in G$.
+
+\emph{Defs}:
+\begin{align*}
+\ker f&=\{g\in G\mid f(g)=e_X\}\qquad\qquad\begin{array}{l}e_X=\text{identity element in }X\\ e_G=\ ''\ \ ''\ \ ''\ \ G.\end{array}\\
+\operatorname{im} f&=\{x\in X\mid x=f(g),\text{ some }g\in G\}\qquad\text{(usual defn.\ of image).}
+\end{align*}
+
+Let \qquad $\begin{aligned}K&=\ker f\subset G\\ I&=\operatorname{im} f\subset X\end{aligned}$ \qquad for brevity.
+
+\emph{Thm}: \qquad $\ker f=K$ is a normal subgroup of $G$.
+
+\emph{Proof}: \ First show $K$ is a subgroup.
+Let $k_1,k_2\in K$.
+Then
+\begin{align*}
+f(k_1)f(k_2)&=f(k_1k_2)\\
+&=e_Xe_X=e_X,
+\end{align*}
+so $k_1k_2\in K$.
+
+Similarly show $K$ satisfies other axioms of a group,
+Next show that $K$ is a \emph{normal} subgroup.
+This means that $gkg^{-1}\in K$ for all $g\in G$, $k\in K$.
+Easy:
+\begin{align*}
+f(gkg^{-1})&=f(g)f(k)f(g^{-1})=f(g)e_Xf(g^{-1})\\
+&=f(g)f(g^{-1})=f(gg^{-1})=f(e_G)=e_X.
+\end{align*}
+Hence $gkg^{-1}\in K$.
+
+% scan p. 16
+\emph{Note}: Should have pointed this out earlier, but if $K$ is a normal subgroup of $G$, then the left cosets $gK$ and right cosets $Kg$ are identical (as subsets of $G$).
+This is what $gkg^{-1}\in K$ $\forall\ g\in G$, $k\in K$ means.
+If a subgroup is not normal, then the left and right cosets are generally different.
+
+\emph{Thm}: \quad $\operatorname{im} f=I$ is isomorphic to the quotient group $G/K$,
+\[
+\frac{G}{\ker f}\cong\operatorname{im} f\ .\qquad\text{(The isomorphism is }[g]\mapsto f(g).\text{)}
+\]
+\emph{Proof}: \ First show that there is a 1-2-1 corresp.\ between cosets in $G/K$ and elements of $I$.
+To do this we need to show that 2 elements $g_1,g_2$ of $G$ map onto the same element of $I$ iff they belong to the same coset of $G/K$.
+So suppose $f(g_1)=f(g_2)$.
+This means $f(g_1)f(g_2)^{-1}=e_X=f(g_1g_2^{-1})\Rightarrow g_1g_2^{-1}\in K\Rightarrow$ $g_1=kg_2$ for some $k\Rightarrow g_1,g_2$ belong to same coset.
+Converse is easily proven.
+Thus $[g]\to f(g)$ is a bijection.
+Next we need to show that $[g]\mapsto f(g)$ is an isomorphism.
+This is easy.
+(That is, it's a homomorphism, since we already know it's a bijection.)
+
+\topicbreak
+
+Now specialize to Abelian groups.
+Note, for an Abelian group, every subgroup is normal, so the quotient group is always defined.
+
+For Abelian groups, convenient to change notation, use ``+'' for ``group multiplication'' etc.
+Table:
+\begin{lfigure}
+\begin{tabular}{@{}r@{\qquad}c@{\qquad}l@{}}
+\underline{general case} & & \underline{Abelian}\\
+$xy$ & $\longrightarrow$ & $x+y$\\
+$x^{-1}$ & $\longrightarrow$ & $-x$\\
+$e$ & $\longrightarrow$ & $0$\\
+$x^n$ & $\longrightarrow$ & $nx$\\
+$\times$ & $\longrightarrow$ & $\oplus$ \quad (Cartesian product)
+\end{tabular}
+\end{lfigure}

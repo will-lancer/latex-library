@@ -1,0 +1,299 @@
+\lecture{Friday}{September 11, 2015}
+% scan p. 1
+Examples of Abelian groups include:
+\[
+\underset{\substack{\nearrow\\ \text{vector}\\ \text{space}}}{\mathbb{R}^n},\ \underset{\substack{\uparrow\\ \{e^{i\theta}\}.}}{S^1},\ \mathbb{Z},\ \underset{\substack{\uparrow\\ \text{integers}\\ \text{modulo }k}}{\mathbb{Z}_k}\ =\{0,1,\dots,k-1\}.
+\]
+We will only be interested in \emph{discrete} Abelian groups, which excludes things like $\mathbb{R}^n$ and $S^1$.
+
+If $G$ is a discrete Abelian group and $x_1,\dots,x_r$ are elements of $G$ such that any $g\in G$ can be written in the form,
+\[
+g=\sum_{i=1}^rn_ix_i\ ,\qquad n_i\in\mathbb{Z},
+\]
+then $G$ is said to be \emph{generated} by the $\{x_i\}$ and the $\{x_i\}$ are said to be the \emph{generators}.
+If $r<\infty$, then we say that $G$ is \emph{finitely generated}.
+For homology theory we only need finitely generated Abelian groups.
+Notice that so far we're not saying that the generators are minimal in number (and in any case they are not unique).
+
+Either the group elements $\sum_{i=1}^rn_ix_i$ for $n_i\in\mathbb{Z}$ are all unique, or there is some duplication (some group elements can be represented as a ``linear combination'' of the generators in more than one way).
+
+In the former case we say that the group is \emph{freely generated}, and that $G$ is a \emph{free Abelian group of rank $r$}.
+In this case, every $g\in G$ can be \emph{uniquely} represented as
+\[
+g=\sum_{i=1}^rn_ix_i\ ,
+\]
+% scan p. 2
+and $G$ is isomorphic to $\mathbb{Z}^r$, \qquad $G\cong\mathbb{Z}^r$, \quad $g\mapsto(n_1,\dots,n_r)$.
+In effect, there \emph{is} only one free Abelian group of rank $r$, it is $\mathbb{Z}^r$, and it can be visualized as the integer lattice in $r$-dimensional $\mathbb{R}^r$.
+
+\topicbreak
+
+About the non-uniqueness of the generators.
+Take the case $r=2$ for illustration.
+Represent the generators $x_1,x_2$ as unit vectors in the plane, and the group as the lattice.
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.6]
+\draw (-1.7,0) -- (1.7,0); \draw (0,-1.5) -- (0,1.5);
+\foreach \x in {-2,-1,0,1,2,3} \foreach \y in {-2,-1,0,1} \fill (0.35*\x,0.35*\y) circle (0.8pt);
+\draw[-{Stealth}] (0,0) -- (0.35,0); \draw[-{Stealth}] (0,0) -- (0,0.35);
+\node[font=\scriptsize] at (0.25,0.5) {$x_2$}; \node[font=\scriptsize] at (0.55,-0.15) {$x_1$};
+\end{tikzpicture}
+\end{lfigure}
+The ``basis'' $(x_1,x_2)$ spans the lattice, but it is not unique.
+We could use
+\begin{lfigure}
+\begin{tikzpicture}
+\node[anchor=east] at (0,1.2) {$\begin{aligned}y_1&=2x_1-x_2\\ y_2&=-x_1+x_2\end{aligned}$};
+\node[anchor=east] at (-0.3,0) {or};
+\node[anchor=west] at (-0.2,0) {$\begin{pmatrix}y_1\\ y_2\end{pmatrix}=\begin{pmatrix}2&-1\\ -1&1\end{pmatrix}\begin{pmatrix}x_1\\ x_2\end{pmatrix}$};
+\node at (1.7,-0.9) {$\uparrow$ note $\det=+1$.};
+\begin{scope}[xshift=5.4cm,yshift=0.2cm,scale=1.4]
+\draw (-0.5,0) -- (1.9,0); \draw (0,-1.0) -- (0,1.5);
+\foreach \x in {-1,0,1,2,3,4} \foreach \y in {-2,-1,0,1,2,3} \fill (0.35*\x,0.35*\y) circle (0.8pt);
+\draw[-{Stealth}] (0,0) -- (0.7,-0.35); \node[font=\scriptsize] at (0.9,-0.5) {$y_1$};
+\draw[-{Stealth}] (0,0) -- (-0.35,0.35); \node[font=\scriptsize] at (-0.1,0.55) {$y_2$};
+\end{scope}
+\end{tikzpicture}
+\end{lfigure}
+But not any linear combination will work.
+The new basis $(y_1,y_2)$ must span a cell that does contain any points inside or on the boundary, except at the 4 corners (= avg.\ of one point per cell, since each corner is shared among 4 cells).
+
+% scan p. 3
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.0]
+\begin{scope}
+\draw (-0.5,0) -- (3.2,0); \draw (0,-0.3) -- (0,2.3);
+\foreach \x in {0,1,2,3} \foreach \y in {0,1,2} \fill (0.7*\x,0.7*\y) circle (1pt);
+\draw[-{Stealth}] (0,0) -- (0.7,0.7); \draw[-{Stealth}] (0,0) -- (0.7,0);
+\draw[dotted] (0.7,0.7) -- (1.4,0.7) -- (0.7,0);
+\node at (1.6,-1.0) {OK};
+\end{scope}
+\begin{scope}[xshift=5.2cm]
+\draw (-0.5,0) -- (3.2,0); \draw (0,-0.3) -- (0,2.3);
+\foreach \x in {0,1,2,3} \foreach \y in {0,1,2} \fill (0.7*\x,0.7*\y) circle (1pt);
+\draw[-{Stealth}] (0,0) -- (0.7,0.7); \draw[-{Stealth}] (0,0) -- (0.7,1.4);
+\node at (1.6,-1.0) {OK};
+\end{scope}
+\begin{scope}[yshift=-3.6cm]
+\draw (-0.5,0) -- (3.2,0); \draw (0,-0.3) -- (0,2.3);
+\foreach \x in {0,1,2,3} \foreach \y in {0,1,2} \fill (0.7*\x,0.7*\y) circle (1pt);
+\draw[-{Stealth}] (0,0) -- (0,0.7); \draw[-{Stealth}] (0,0) -- (1.4,0);
+\draw[dotted] (0,0.7) -- (1.4,0.7) -- (1.4,0);
+\node at (1.6,-1.0) {not OK};
+\end{scope}
+\begin{scope}[xshift=5.2cm,yshift=-3.6cm]
+\draw (-0.5,0) -- (3.2,0); \draw (0,-0.3) -- (0,2.3);
+\foreach \x in {0,1,2,3} \foreach \y in {0,1,2} \fill (0.7*\x,0.7*\y) circle (1pt);
+\draw[-{Stealth}] (0,0) -- (0.7,1.4); \draw[-{Stealth}] (0,0) -- (1.4,0.7);
+\node at (1.6,-1.0) {not OK};
+\end{scope}
+\end{tikzpicture}
+\end{lfigure}
+The requirement for a valid change of basis is that the $r\times r$ matrix $M$,
+\[
+\begin{pmatrix}y_1\\ \vdots\\ y_r\end{pmatrix}=M\begin{pmatrix}x_1\\ \vdots\\ x_r\end{pmatrix}
+\]
+must consist of integers and must have an inverse $M^{-1}$ that consists of integers.
+This means $M\in GL(r,\mathbb{Z})$.
+It also means that $\det M=\pm1$.
+
+\topicbreak
+
+Notice if we have a freely generated Abelian group (of rank) generated by $(x_1,\dots,x_r)$, then the only way $\sum_{i=1}^rn_ix_i=0$ is when $n_i=0$, $\forall\ i$.
+Then we may borrow terminology from linear algebra and say that $(x_1,\dots,x_r)$ are \emph{linearly independent}.
+
+% scan p. 4
+To handle the general case (free or not free) of a finitely generated Abelian group, let $G=$ the group, $\{x_1,\dots,x_r\}$ a set of generators, and consider the map
+\[
+f\colon\mathbb{Z}^r\to G\colon(n_1,\dots,n_r)\mapsto\sum_{i=1}^rn_ix_i\ .
+\]
+This map is \emph{onto}, $\operatorname{im} f=G$, by the definition of ``generators''.
+The condition that the group is free is precisely the condition $\ker f=\{(0,\dots,0)\}$, that is, $\ker f$ is the trivial subgroup of $\mathbb{Z}^r$ containing the identity.
+Then
+\[
+G\cong\frac{\mathbb{Z}^r}{\ker f}\cong\mathbb{Z}^r,\qquad\text{same conclusion as above.}
+\]
+But if the group is not free, then $\ker f$ contains more than the identity element.
+In fact, it must be a \emph{sublattice} of $\mathbb{Z}^r$, since it's closed under addition.
+
+\topicbreak
+
+As an example, consider the case $r=1$, so only one generator $x$.
+An Abelian group with one generator is called \emph{cyclic}.
+If the group is free, then $G\cong\mathbb{Z}$.
+But suppose for example, that $2x=0$.
+\begin{lfigure}
+\begin{tikzpicture}
+\draw[-{Stealth}] (-0.3,0) -- (6.2,0);
+\foreach \x/\l in {0.4/{-2}, 1.3/{-1}, 2.2/{0}, 3.1/{1}, 4.0/{2}, 4.9/{3}, 5.8/{4}} {
+  \fill (\x,0) circle (1.1pt);
+  \node[font=\scriptsize] at (\x,-0.4) {$\l$};
+}
+\draw (0.4,0.7) -- (6.2,0.7) node[right,font=\scriptsize] {$\ker f$};
+\foreach \x in {0.4,2.2,4.0,5.8} \draw[-{Stealth}] (\x,0.7) -- (\x,0.15);
+\draw[-{Stealth}] (2.2,-0.8) -- (4.0,-0.8); \draw[-{Stealth}] (3.5,0) -- (3.9,0);
+\node[font=\scriptsize,anchor=west] at (4.1,-0.8) {basis vector of sublattice for $\ker f$.};
+\end{tikzpicture}
+\end{lfigure}
+Then $\ker f$ is the set $(\dots,-2,0,2,4,\dots)$, the sublattice spanned by $(2)$.
+Call this subgroup $2\mathbb{Z}$.
+\quad $\llcorner\!\!\to$ also sublattice.
+
+[More generally, $k\mathbb{Z}$ is the set $\{kn\mid n\in\mathbb{Z}\}$ for $k\ge1$]
+
+Then \quad $G=\mathbb{Z}/2\mathbb{Z}\cong\mathbb{Z}_2=\{0,1\}$, \quad integers modulo 2.
+
+% scan p. 5
+More generally,
+\[
+\frac{\mathbb{Z}}{k\mathbb{Z}}\cong\mathbb{Z}_k=\{0,1,\dots,k-1\}=\ \underset{\text{modulo }k.}{\text{integers}}
+\]
+We see that a cyclic group either contains an $\infty$ number of elements, in which case it is isomorphic to $\mathbb{Z}$, or else it contains a finite number $k\ge1$ elements, in which case it is isomorphic to $\mathbb{Z}_k$.
+
+\topicbreak
+
+Now we quote the facts (without proof) for the case of arbitrary $r$.
+
+As above, $G=$ finitely generated Abelian group with generators $\{x_1,\dots,x_r\}$, and $f\colon\mathbb{Z}^r\to G\colon(n_1,\dots,n_r)\mapsto\sum_{i=1}^rn_ix_i$.
+Again, $\operatorname{im} f=G$.
+
+\emph{Fact 1}. Any subgroup of $\mathbb{Z}^r$ is a sublattice of $\mathbb{Z}^r$ which can be spanned by some set (lin.\ independent.) of integer vectors (elements of $\mathbb{Z}^r$), call them $\{y_1,\dots,y_p\}$, $p\le r$.
+In particular, $\ker f$ can be written,
+\[
+\ker f=\left\{\sum_{i=1}^pm_iy_i\ \middle|\ m_i\in\mathbb{Z}\right\}.
+\]
+\emph{Fact 2}.
+\[
+\frac{\mathbb{Z}^r}{\ker f}\ \cong\ \underbrace{\mathbb{Z}_{k_1}\times\mathbb{Z}_{k_2}\times\dots\times\mathbb{Z}_{k_p}}_{p\text{ factors}}\ \overset{\substack{\text{This is the general form of}\\ \text{a finitely generated Abelian}\\ \text{group.}\\ \downarrow}}{\times}\ \underbrace{\mathbb{Z}\times\dots\times\mathbb{Z}}_{r-p\text{ factors.}}\ \cong\ G.
+\]
+\[
+k_i\ge1,\quad i=1,\dots,p.
+\]
+Note that $\mathbb{Z}_1$ (the case $k=1$) is just the trivial group $\{0\}$ (the cyclic group with one element); if this occurs in the list it can be dropped.
+Note also that we never had to say that the generators $\{x_1,\dots,x_r\}$ were ``minimal''; if a smaller set of generators would work, then there will appear $\mathbb{Z}_1$ factors in the final product.
+
+% scan p. 6
+Now we turn to the machinery needed to formalize the idea of a polyhedron.
+
+\emph{Def}. \ A \emph{r-simplex} is a region of $\mathbb{R}^m$ $(m\ge r)$ specified by $r+1$ ``geometrically independent'' points, $p_0,p_1,\dots,p_r$, denoted $\sigma=\langle p_0p_1\dots p_r\rangle$, and defined by
+\[
+\sigma=\langle p_0p_1\dots p_r\rangle=\left\{\sum_{i=0}^rc_ip_i\ \middle|\ \sum_{i=1}^rc_i=1,\ c_i\ge0\right\}.
+\]
+Coefficients $\{c_i\}$ are \emph{barycentric coordinates}.
+The \emph{order} of the points in $\langle p_0\dots p_r\rangle$ is \emph{unimportant} (any permutation represents the same simplex.)
+
+\emph{Examples}: \qquad $\sigma_0=\langle p_0\rangle=$ a point
+\begin{lfigure}
+\begin{tikzpicture}
+\fill (0,0) circle (1.2pt);
+\end{tikzpicture}
+\end{lfigure}
+\hspace{3.4em}$\sigma_1=\langle p_0p_1\rangle=$ an edge
+\begin{lfigure}
+\begin{tikzpicture}
+\draw (0,0) -- (1.3,0.6);
+\fill (0,0) circle (1.2pt); \fill (1.3,0.6) circle (1.2pt);
+\node[font=\scriptsize,below] at (0,0) {$p_0$}; \node[font=\scriptsize,right] at (1.3,0.6) {$p_1$};
+\node[align=left,anchor=west,font=\scriptsize] at (2.6,0.1) {$x=c_0p_0+c_1p_1$\\ $\phantom{x}=c_0p_0+(1-c_0)p_1$\\ \phantom{x=}$0\le c_0\le1.$};
+\end{tikzpicture}
+\end{lfigure}
+\hspace{3.4em}$\sigma_2=\langle p_0p_1p_2\rangle=$ a face (triangle)
+\begin{lfigure}
+\begin{tikzpicture}
+\coordinate (p0) at (0,0.5); \coordinate (p1) at (0.4,-0.4); \coordinate (p2) at (1.4,0.1);
+\draw (p0) -- (p1) -- (p2) -- cycle;
+\foreach \i in {0.2,0.5,0.8} \draw ($(p0)!\i!(p1)$) -- ($(p0)!\i!(p2)$);
+\node[font=\scriptsize,above left] at (p0) {$p_0$}; \node[font=\scriptsize,below] at (p1) {$p_1$}; \node[font=\scriptsize,right] at (p2) {$p_2$};
+\node[draw,rounded corners=8pt,align=center,font=\scriptsize,text width=4.6cm] at (4.6,0.1) {Here, ``geometrically independent'' means $p_0p_1p_2$ do not lie on a line: the triangle has positive area.};
+\end{tikzpicture}
+\end{lfigure}
+\emph{Def}. \ Let $\sigma_r=\langle p_0\dots p_r\rangle=$ a simplex
+\[
+\sigma_q=\langle p_{i_0}\dots p_{i_q}\rangle=\text{ a $q$-face of }\sigma_r,\qquad(q\le r)
+\]
+where $\{p_{i_0},\dots,p_{i_q}\}$ is a subset of $\{p_0,\dots,p_r\}$.
+
+Denote $\sigma_q\le\sigma_r$.
+
+\emph{Example}:
+\begin{lfigure}
+\begin{tikzpicture}
+\coordinate (a) at (0,0); \coordinate (b) at (1.2,-0.3); \coordinate (c) at (0.7,1.0); \coordinate (d) at (1.5,0.3);
+\draw (a) -- (c) -- (b) -- cycle; \draw (c) -- (d) -- (b); \draw (a) -- (d);
+\node[align=left,anchor=west] at (2.8,0.9) {$\sigma_3=$ tetrahedron $=$ 3-simplex};
+\node[align=left,anchor=west] at (2.8,0.0) {4 \ \ 2-faces\\ 6 \ \ 1-faces\\ 4 \ \ 0-faces};
+\node at (0.5,-1.1) {$\#\ q\text{-faces}=\dbinom{r+1}{q+1}$};
+\end{tikzpicture}
+\end{lfigure}
+
+% scan p. 7
+\emph{Def}. \ A \emph{simplicial complex} is a set $K=\{\sigma_i\}$ of simplexes such that:
+\begin{enumerate}
+\item[1)] If $\sigma\in K$ then $K$ also contains all the faces of $\sigma$
+\item[2)] If $\sigma,\sigma'\in K$ then either $\sigma\cap\sigma'=\phi$ or $\sigma$ and $\sigma'$ intersect in a common face.
+\end{enumerate}
+Property 2 means that simplicial complexes are ``nicely fitted together''
+\begin{lfigure}
+\begin{tikzpicture}
+\begin{scope}
+\draw (0,0.5) -- (0.5,0) -- (1.2,0.5) -- (0.5,1.1) -- cycle; \draw (0.5,0) -- (0.5,1.1);
+\foreach \i in {0.2,0.5,0.8} \draw (0.5,0.1+0.9*\i) -- (1.2-0.1,0.5);
+\node at (0.6,-0.5) {ok};
+\end{scope}
+\begin{scope}[xshift=2.6cm]
+\draw (0,0) -- (0.5,0.8) -- (0.9,0) -- cycle; \draw (1.0,0) -- (1.5,0.8) -- (1.9,0) -- cycle;
+\node at (0.95,-0.5) {ok};
+\end{scope}
+\begin{scope}[xshift=5.5cm]
+\draw (0,0) -- (0.6,0.7) -- (0.9,-0.1) -- cycle; \draw (0.5,0.5) -- (0.9,0.8);
+\node at (0.5,-0.5) {ok};
+\end{scope}
+\begin{scope}[xshift=7.4cm]
+\draw (0,0.1) -- (1.0,0.8) -- (1.0,-0.1) -- cycle; \draw (0.1,0.8) -- (1.1,0.0);
+\node at (0.5,-0.5) {not ok};
+\end{scope}
+\end{tikzpicture}
+\end{lfigure}
+\emph{Def}. \ A \emph{polyhedron} $|K|$ is the set
+\[
+|K|=\bigcup_{\sigma_i\in K}\sigma_i\ .
+\]
+\emph{Def}. \ A topological $\overset{\substack{\\ X\longrightarrow}}{\text{space}}$ is \emph{triangulable} if $\exists$ a polyhedron $|K|$ and homeomorphism $f\colon|K|\to X$.
+
+\emph{Example}: \ A cylinder (square with 2 sides identified, $\boxed{\uparrow\ \uparrow}$).
+\begin{lfigure}
+\begin{tikzpicture}
+\draw (0,0) rectangle (3.0,1.2);
+\draw (0,0) -- (1.5,1.2); \draw (1.5,0) -- (1.5,1.2); \draw (1.5,0) -- (3.0,1.2);
+\draw[-{Stealth}] (0,0.4) -- (0,0.7); \draw[-{Stealth}] (3.0,0.4) -- (3.0,0.7);
+\node[font=\scriptsize,above left] at (0,1.2) {$p_1$}; \node[font=\scriptsize,above] at (1.5,1.2) {$p_2$}; \node[font=\scriptsize,above right] at (3.0,1.2) {$p_1$};
+\node[font=\scriptsize,below left] at (0,0) {$p_0$}; \node[font=\scriptsize,below] at (1.5,0) {$p_3$}; \node[font=\scriptsize,below right] at (3.0,0) {$p_0$};
+\node[align=left,anchor=west] at (3.6,0.6) {doesn't work, because $|K|$ is not homeomorphic\\ to the cylinder ( it is two rectangles\\ superimposed, i.e., one rectangle).};
+\node[anchor=east] at (-0.4,1.0) {This};
+\end{tikzpicture}
+\end{lfigure}
+\begin{lfigure}
+\begin{tikzpicture}
+\draw (0,0) rectangle (4.5,1.2);
+\draw (0,0) -- (1.5,1.2); \draw (1.5,0) -- (3.0,1.2); \draw (3.0,0) -- (4.5,1.2); \draw (1.5,0) -- (1.5,1.2); \draw (3.0,0) -- (3.0,1.2);
+\draw[-{Stealth}] (0,0.4) -- (0,0.7); \draw[-{Stealth}] (4.5,0.4) -- (4.5,0.7);
+\node[font=\scriptsize,above left] at (0,1.2) {$p_1$}; \node[font=\scriptsize,above] at (1.5,1.2) {$p_2$}; \node[font=\scriptsize,above] at (3.0,1.2) {$p_4$}; \node[font=\scriptsize,above right] at (4.5,1.2) {$p_1$};
+\node[font=\scriptsize,below left] at (0,0) {$p_0$}; \node[font=\scriptsize,below] at (1.5,0) {$p_3$}; \node[font=\scriptsize,below] at (3.0,0) {$p_5$}; \node[font=\scriptsize,below right] at (4.5,0) {$p_0$};
+\node[anchor=east] at (-0.4,1.0) {Instead, use};
+\node[anchor=west] at (5.2,0.6) {6 triangles.};
+\node[align=left,anchor=west] at (5.2,-0.6) {\underline{Note}: the triangulation is\\ \underline{not unique}, because we\\ can always \underline{refine} it\\ (add more simplexes).};
+\end{tikzpicture}
+\end{lfigure}
+\begin{lfigure}
+\begin{tikzpicture}
+\node at (-0.6,0.7) {$f\colon$};
+\coordinate (A) at (0.25,1.15); \coordinate (B) at (1.1,1.3); \coordinate (C) at (1.95,1.35); \coordinate (T) at (0.9,2.05);
+\coordinate (D) at (0.28,0); \coordinate (E) at (1.1,0.35); \coordinate (F) at (2.05,0.25);
+\draw (A) -- (T) -- (C) -- (B) -- (A); \draw (T) -- (B);
+\draw (A) -- (D) -- (E) -- (F) -- (C); \draw (B) -- (E); \draw (D) to[bend right=5] (F);
+\draw[-{Stealth}] (2.55,0.85) -- (3.45,0.85);
+\draw (4.3,1.6) -- (4.3,0.25); \draw (5.8,1.6) -- (5.8,0.25);
+\draw (5.05,1.6) ellipse (0.75 and 0.17);
+\draw (4.3,0.25) arc (180:360:0.75 and 0.17); \draw (4.3,0.25) arc (180:0:0.75 and 0.17);
+\end{tikzpicture}
+\end{lfigure}

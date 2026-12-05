@@ -1,0 +1,83 @@
+\homework{Homework 9}{Due Friday, October 30, 2015}
+
+% scan p. 1
+\runin{Reading Assignment:} Nakahara, pp.\ 207-225.  See also Frankel, pp.\ 80--109, 391--410.
+
+\runin{Notes.} We have skipped Nakahara's section 5.5 (on the integration of differential forms).  We'll return to that next week.
+
+On p. 208, Nakahara has an exercise to show that $O(1,3)$ (the Lorentz group) has four connected components.  This was mentioned in class (the four components are resolved by parity and time reversal).  The identity component consists of the ``proper'' Lorentz transformations, the ones that do not reverse time or change the orientation of the spatial axes.  This group (the identity component) has a double cover representing Lorentz transformations on spinors, which turns out to be $SL(2,\mathbb{C})$.  The 4-component Dirac spinors are Lorentz transformed by a direct sum of two inequivalent representations of $SL(2,\mathbb{C})$.
+
+On p. 210, Nakahara's Eq. (5.112) is meaningless, at least in the center term, since there is no meaning to the bracket of vectors at a specific point $g\in G$ (unless $g=e$).  This is just sloppy notation in proving the theorem, which is done right in the notes.
+
+On p. 212, Nakahara's definition of a 1-parameter subgroup is fine, it is a homomorphism $\phi\colon\mathbb{R}\to G$ ($\phi$ was denoted $\sigma$ in the lectures).  But in Eq. (5.118) he wants to define a vector field associated with the 1-parameter subgroup as the vector field that has the 1-parameter subgroup as an integral curve.  The problem with this is that you cannot define a \emph{field} by means of a single \emph{integral curve}, which in general does not explore the whole manifold.  You can use a single integral curve to define a vector at each point of the curve, but it doesn't make a whole field.  So at this point I stop reading up through Eq. (5.122).  This subject is treated more carefully without such sloppy reasoning in the lecture notes.
+
+On p. 213, the paragraph beginning with ``Conversely, \ldots'' is covering the same territory covered in lecture, but I think it's done more clearly in lecture.  Nakahara's notation $\sigma(t,g)$ means the same thing as $\Phi_tg$ in the lecture notes.  When he writes,
+\begin{equation}\tag{9.1}
+\frac{d\sigma(t,g)}{dt}=X,
+\end{equation}
+what he means is that $X$ is the vector field whose advance map is $\sigma$ (his notation) or $\Phi$ (mine).  This is the general relation between vector fields and advance maps (on any manifold).  I would write it this way,
+\begin{equation}\tag{9.2}
+\left.\frac{d}{dt}\right|_{t=0}\Phi^*_t=X,
+\end{equation}
+where $X\in\mathfrak{X}(M)$, $\Phi_t\colon M\to M$ is the advance map, and both sides are understood to act on $\mathfrak{F}(M)$.  Again, I think this material is covered more clearly in the notes.
+% scan p. 2
+
+On p. 216, Nakahara defines the action of a Lie group on a manifold.  His map $\sigma\colon G\times M\to M$ is what I called $\Phi$ in lecture.  Actually, I've tended to use the alternative notation, $\Phi(g,x)=\Phi_gx$, where $x\in M$, so that $\Phi_g\colon M\to M$.  The remark at the top of p. 217 is a warning about an upcoming abuse of notation, in which $\Phi_gx$ is simply written $gx$.
+
+On p. 224, Nakahara calls $\mathrm{ad}_a$ the ``adjoint representation''.  I don't know anyone else who uses that terminology.  I used the notation $I_a$ for what he calls $\mathrm{ad}_a$ (it is the ``inner automorphism'' action).  What he calls the ``adjoint map'' is what most people call the ``adjoint representation.''
+
+\problem{1} (DTB) In class we developed the differential geometric theory of Lie algebras of a group by using left-invariant vector fields.  But one can also define right-invariant vector fields.  Do these give a different definition of the Lie algebra of a group (that is, of the Lie algebraic structure on $T_eG=\mathfrak{g}$)?  In this problem we explore this question.
+
+\hwpart{a} A right-invariant vector field is defined by $X^R_V|_a=(R_{a*}|_e)V$, where the $R$ superscript means ``right,'' and $a\in G$, $V\in\mathfrak{g}$.  When necessary to distinguish right- and left-invariant vector fields, we will write $X^R_V$ and $X^L_V$, otherwise we will assume $X_V$ (without a superscript) is left-invariant.  Let $\sigma^R(t)$ be the integral curve of $X^R_V$ passing through $e$ at $t=0$.  Show that $\sigma^R(t)=\sigma^L(t)$, where $\sigma^L(t)=\sigma(t)$ is the integral curve of the left-invariant vector field $X^L_V$, passing through $e$ at $t=0$, which was discussed in lecture.
+
+Hint: Do this by showing that $X^R_V=X^L_V$ when evaluated at a point on the integral curve $\sigma^L(t)=\sigma(t)$.  The easiest way I found to do this was to represent a vector at a point by an equivalence class of curves $[c]$, and to note that the tangent map $F_*$ can be defined by $F_*[c]=[F\circ c]$.
+
+Thus, we can drop any superscript and just write $\sigma(t)=\exp(tV)$, as in the lecture notes.  Find an expression for other integral curves of $X^R_V$ (with other initial conditions) in terms of $\exp(tV)$.
+
+\hwpart{b} Suppose we define a new bracket $[\ ,\ ]^R$ of elements $V,W\in\mathfrak{g}$ by writing
+\begin{equation}\tag{9.3}
+[V,W]^R=[X^R_V,X^R_W]|_e.
+\end{equation}
+What is the relation between this bracket and the bracket defined in class (which used left-invariant vector fields)?
+
+Hint: Think about the geometrical meaning of the Lie bracket in terms of the commutativity of flows.  By this time you should know how to compute flows for arbitrary initial conditions for both left- and right-invariant vector fields, in terms of $\exp(tV)$.
+
+\problem{2} (DTB) Induced vector fields were discussed in class.  We are given an action of a Lie group $G$ on a manifold $M$ by means of diffeomorphisms $\Phi_g\colon M\to M$.  We let $V\in\mathfrak{g}$.  We associate $V$ with a vector field $V_M\in\mathfrak{X}(M)$ by writing,
+\begin{equation}\tag{9.4}
+V_M=\left.\frac{d}{dt}\right|_{t=0}\Phi^*_{\exp(tV)},
+\end{equation}
+% scan p. 3
+where it is understood that both sides act on $\mathfrak{F}(M)$.  More explicitly, this is
+\begin{equation}\tag{9.5}
+(V_Mf)(x)=\left.\frac{d}{dt}\right|_{t=0}f(\Phi_{\exp(tV)}x),
+\end{equation}
+for all $x\in M$, $f\in\mathfrak{F}(M)$.
+
+Since we are using the symbol $\Phi$ for the action of $G$ on $M$, let us use the symbol $\Psi$ for advance maps.  If $X$ is a vector field (on any manifold), let the corresponding advance map be denoted by $\Psi_{X,t}$.  The relation between the advance map and the vector field is
+\begin{equation}\tag{9.6}
+X=\left.\frac{d}{dt}\right|_{t=0}\Psi^*_{X,t},
+\end{equation}
+where again both sides are acting on scalar fields.
+
+Returning to the induced vector field $V_M$, note that its integral curves are given by the action of the 1-parameter subgroup $\exp(tV)$ on an initial point, that is,
+\begin{equation}\tag{9.7}
+\Psi_{V_M,t}\,x=\Phi_{\exp(tV)}\,x.
+\end{equation}
+
+\hwpart{a} If $V,W\in\mathfrak{g}$, express the Lie bracket $[V_M,W_M]$ in terms of the Lie algebra bracket $[V,W]$.  Hint: I found it useful to introduce the notation,
+\begin{equation}\tag{9.8}
+K_x\colon G\to M\colon g\to\Phi_gx,
+\end{equation}
+and then to use $K^*_x$ to pull back functions from $M$ to $G$, where brackets can be evaluated.  Note that $\mathrm{im}\,K_x$ is the orbit of the group action through $x$.
+
+\hwpart{b} Find the induced vector fields for the actions $g\mapsto L_g$ and $g\mapsto R_{g^{-1}}$ of $G$ on itself.
+
+\hwpart{c} The adjoint representation (my terminology, not Nakahara's) is the linear representation of $G$ acting on its own Lie algebra, $g\mapsto\mathrm{Ad}_g$, where $\mathrm{Ad}_g\colon\mathfrak{g}\to\mathfrak{g}$ is a linear map defined by
+\begin{equation}\tag{9.9}
+\mathrm{Ad}_gW=(I_{g*}|_e)W.
+\end{equation}
+Here $I_g$ is the inner automorphism, $I_g\colon G\to G\colon a\mapsto gag^{-1}$.  The infinitesimal generator of this action is a vector field on $\mathfrak{g}$.  However, since $\mathfrak{g}$ is a vector space, the value of the vector field at any point $W\in\mathfrak{g}$ can be regarded as just another vector in $\mathfrak{g}$, parameterized by the point $W$ at which the field is evaluated.  That is, the vector can be translated parallel to itself to move its base to the origin.  With this understanding, show that
+\begin{equation}\tag{9.10}
+\mathrm{ad}_VW=\left.\frac{d}{dt}\right|_{t=0}\mathrm{Ad}_{\exp(tV)}W=[V,W],
+\end{equation}
+where $\mathrm{ad}_VW$ is standard notation for this infinitesimal generator.  As you see, it is an alternative notation for the bracket of elements of $\mathfrak{g}$.

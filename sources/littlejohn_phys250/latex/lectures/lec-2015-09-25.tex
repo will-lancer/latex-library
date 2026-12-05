@@ -1,0 +1,682 @@
+\lecture{Friday}{September 25, 2015}
+% scan p. 1
+Take it as geometrically obvious that an arbitrary (proper) rotation
+can be written in axis-angle form:
+\[
+R(\hat{n},\theta) \;=\; \raisebox{-1.0em}{%
+\begin{tikzpicture}[>=Stealth,baseline=(base),scale=1.9]
+\coordinate (base) at (0,0);
+\draw[->] (0,0) -- (0.5,0.45); \node[above] at (0.5,0.45) {$\hat{n}$};
+\draw[->] (0.15,-0.1) arc (-60:130:0.15 and 0.2);
+\draw[->] (0.1,0.0) .. controls (0.25,-0.2) and (0.45,-0.2) .. (0.55,0.0);
+\node[right] at (0.55,-0.05) {$\theta$};
+\draw (-0.35,-0.3) -- (0,0);
+\end{tikzpicture}} \quad\text{using right hand rule.}
+\qquad\qquad \hat{n}\in S^2\,,\quad 0\le\theta\le\pi
+\]
+The parameterization is unique except when $\theta=0$, where $R(\hat{n},0)=I$
+for any $\hat{n}$, and at $\theta=\pi$, where
+\[
+R(\hat{n},\pi)=R(-\hat{n},\pi) \qquad
+\raisebox{-2.0em}{%
+\begin{tikzpicture}[>=Stealth,baseline=(base),scale=1.9]
+\coordinate (base) at (0,0);
+\draw[->] (-0.5,-0.5) -- (0.55,0.5); \node[above right] at (0.55,0.5) {$\hat{n}$};
+\draw[->] (0.05,0.05) -- (-0.5,-0.5); \node[below left] at (-0.5,-0.5) {$-\hat{n}$};
+\node at (-0.25,0.2) {\scriptsize $\pi$}; \node at (0.55,0.0) {\scriptsize $\pi$};
+\draw[->] (0.05,0.15) arc (90:-50:0.2);
+\draw[->] (-0.1,-0.1) arc (-90:90:-0.15 and 0.1);
+\end{tikzpicture}}
+\]
+\hfill (same rotn)\hspace{2.5em}
+
+So if we write $\bm{\theta}=\hat{n}\theta$, so that $\bm{\theta}\in\mathbb{R}^3$, then SO(3) is
+identified with a sphere (the 3D, solid interior of a sphere in
+$\mathbb{R}^3$) out to a radius of $\pi$, including the surface ($S^2$) at $\theta=\pi$,
+but with antipodal points $(\hat{n},-\hat{n})$ on the surface identified.  In
+other words,
+\[
+\text{SO(3)} = \mathbb{R}P^3.
+\]
+This is an example of a \emph{group manifold}.
+
+As for SU(2), physically, spin rotations, it is the set of 2x2, complex, unitary matrices
+with det $=+1$:
+\begin{align*}
+&U\in\text{SU(2)} \quad\Rightarrow\quad UU^\dagger=U^\dagger U=I\\
+&\hphantom{U\in\text{SU(2)} \quad\Rightarrow\quad}\text{and } \det U=+1.
+\end{align*}
+The condition $UU^\dagger=U^\dagger U=I$ means that the rows and columns form
+pairs of orthonormal, complex, unit vectors (in $\mathbb{C}^2$).  Write
+\[
+U=\begin{pmatrix}a&b\\c&d\end{pmatrix} \qquad\qquad a,b,c,d\in\mathbb{C},
+\]
+% scan p. 2
+Because of the conditions $U^\dagger U=1$, $\det U=+1$, the 4 complex
+components of $U$ satisfy certain constraints, and $U$ can be
+written in terms of 4 real parameters $\underbrace{(x_0,x_1,x_2,x_3)}_{\equiv\,(x_0,\bm{x})}\in\mathbb{R}^4$
+\[
+\underset{\substack{\cap\\ \text{SU(2)}}}{U} = x_0 I - i\bm{x}\cdot\bm{\sigma} =
+\begin{pmatrix} x_0-ix_3 & -x_2-ix_1\\ x_2-ix_1 & x_0+ix_3\end{pmatrix}
+\]
+where $x_0^2+x_1^2+x_2^2+x_3^2=1$.  The $(x_0,x_1,x_2,x_3)$ are the Cayley-Klein parameters, and they show that topologically,
+\[
+\text{SU(2)}=S^3.
+\]
+The relation between SU(2)$=S^3$ and SO(3)$=\mathbb{R}P^3$ is
+just the identification of antipodal points $U$ and $-U$ in $S^3$
+with a single element \quad $R\in\text{SO(3)}=\mathbb{R}P^3$.
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth,scale=1.5]
+\draw (0,0) circle (1.0);
+\draw[dashed] (-1.0,0.0) .. controls (-0.4,0.15) and (0.4,0.15) .. (1.0,0.0);
+\draw (-1.0,0.0) .. controls (-0.4,-0.3) and (0.4,-0.3) .. (1.0,0.0);
+\draw[->] (-0.4,-0.85) -- (0.5,0.85);
+\node[above right] at (0.5,0.9) {$U$}; \node[below left] at (-0.4,-0.9) {$-U$};
+\fill (0.05,0.0) circle (0.8pt);
+\node[align=left,anchor=east] at (-1.4,0.0) {``equator'' is $S^2$};
+\draw[->] (-1.35,0.0) -- (-1.05,0.0);
+\draw[<-] (1.1,0.9) -- (1.4,0.9);
+\node[align=left,anchor=west] at (1.5,0.7) {surface supposed to represent\\ $S^3$ in $\mathbb{R}^4$};
+\end{tikzpicture}
+\end{lfigure}
+SO(3) can be thought of as the ``northern hemisphere'' with
+antipodal points on the ``equator'' ($S^2$) identified.  This
+is the solid ball picture of SO(3) \quad (in $\bm{\theta}$ coordinates).
+% scan p. 3
+Motivation for studying relationship between SO(3) and SU(2).  Consider
+evolution of spin 1/2 particle neutron maybe in magnetic field $\bm{B}=\bm{B}(t)$ which we allow
+to be time-dep.  Define
+\[
+\bm{\omega}(t) = g\,\frac{e}{2mc}\,\bm{B}(t)
+\]
+a vector with dimensions of frequency ($g=g$-factor of particle).
+Let $\chi=\begin{pmatrix}\chi_\uparrow\\ \chi_\downarrow\end{pmatrix}\in\mathbb{C}^2$ be the usual spinor.  The Schr\"odinger eqn is
+\[
+i\hbar\,\frac{\partial\chi}{\partial t} = \bm{\omega}(t)\cdot\left(\frac{\hbar}{2}\bm{\sigma}\right)\chi \tag{Qu}
+\]
+where $(\hbar/2)\bm{\sigma}$ is the spin operator.  Let $\bm{S}(t)$ be the expectation value
+of the spin operator,
+\[
+\bm{S}(t) = \langle\chi(t)|\,(\hbar/2)\bm{\sigma}\,|\chi(t)\rangle
+\]
+so that $\bm{S}$ is a c-number vector (not a vector of operators, $\bm{S}\in\mathbb{R}^3$).
+Then
+\[
+\frac{d\bm{S}}{dt} = \bm{\omega}(t)\times\bm{S} \tag{cl}
+\]
+(Qu) is the ``quantum eqn'' and (cl) is the ``classical'' eqn.  (classical
+in the sense that eqns just like this occur in classical mechanics, they
+are the Euler equations).  The solutions of (Qu) and (cl) are
+\begin{align*}
+\chi(t) &= U(t)\chi_0\,, & U(t)&\in\text{SU(2)}\\
+\bm{S}(t) &= R(t)\bm{S}_0, & R(t)&\in\text{SO(3)}.
+\end{align*}
+where $U(0)=1$ (the 2x2 identity) and $R(t)=I$ (the 3x3 identity).
+The functions $U(t)$ and $R(t)$ are actually \emph{paths} on the group manifolds
+SU(2) and SO(3).  Let \hfill (T = final time)
+\begin{align*}
+\alpha&\colon[0,T]\to\text{SO(3)}\\
+\tilde{\alpha}&\colon[0,T]\to\text{SU(2)}
+\end{align*}
+% scan p. 4
+be two paths in SO(3) and SU(2), where $\alpha(t)$ means $R(t)$ and
+$\tilde{\alpha}(t)$ means $U(t)$, satisfying $\tilde{\alpha}(0)=1$, $\alpha(0)=I$.  Picture on
+the group manifolds,
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth,scale=1.8]
+\draw (0,0) .. controls (-0.5,0.3) and (-0.4,1.0) .. (0.4,1.1) .. controls (1.1,1.2) and (1.6,0.9) .. (1.5,0.3) .. controls (1.4,-0.3) and (0.9,-0.5) .. (0.4,-0.4) .. controls (-0.1,-0.3) and (0.1,-0.1) .. (0,0);
+\fill (0.3,0.3) circle (0.8pt); \node[below left] at (0.3,0.3) {$1$};
+\draw[->] (0.5,0.2) .. controls (0.9,0.4) and (0.9,0.8) .. (0.7,0.95);
+\node[above right] at (0.5,0.95) {\scriptsize $\tilde{\alpha}(T)$};
+\node[right] at (1.7,0.95) {SU(2)};
+\end{tikzpicture}
+\end{lfigure}
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth,scale=1.8]
+\draw (0,0) .. controls (-0.5,0.3) and (-0.4,1.0) .. (0.4,1.1) .. controls (1.1,1.2) and (1.6,0.9) .. (1.5,0.3) .. controls (1.4,-0.3) and (0.9,-0.5) .. (0.4,-0.4) .. controls (-0.1,-0.3) and (0.1,-0.1) .. (0,0);
+\fill (0.3,0.3) circle (0.8pt); \node[below left] at (0.3,0.3) {$I$};
+\draw[->] (0.5,0.2) .. controls (0.9,0.4) and (0.9,0.8) .. (0.7,0.95);
+\fill (0.7,0.95) circle (0.8pt); \node[above left] at (0.7,0.95) {\scriptsize $\alpha(T)$};
+\node[right] at (1.7,0.95) {SO(3)};
+\end{tikzpicture}
+\end{lfigure}
+Consider the stmt:  ``If you rotate a neutron by $360^\circ$, it doesn't return
+to its original self but rather undergoes a phase change of $-1$.  You have
+to rotate it by $720^\circ$ to make it return to itself.''  Actually it is not the
+final value of the classical rotation $R(t)$ (or $\tilde{\alpha}(t)$) that determines
+the outcome, but rather the \emph{history}.  Here is a correct stmt:
+Let $R(T)=\alpha(T)=I$ (at $t=T$).  Then $\alpha\colon[0,T]\to\text{SO(3)}$ is a loop
+based at $I$.  But SO(3)$=\mathbb{R}P^3$ (topologically speaking), so there
+are two homotopy classes the loop $\alpha$ can be in, the trivial class
+or the nontrivial class, since $\pi_1(\mathbb{R}P^3)=\mathbb{Z}_2$.  Then
+\[
+U(T)=\tilde{\alpha}(T)=\begin{cases}
++1 & \text{if $\alpha\in$ trivial (contractible) class}\\
+-1 & \text{if $\alpha\in$ other class.}
+\end{cases}
+\]
+The final state of the neutron depends on the homotopy class of
+the loop $\alpha$ in SO(3).  In fact one may say that the existence
+of spin is related to this nontrivial homotopy group $\pi_1(\text{SO(3)})=\mathbb{Z}_2$.
+% scan p. 5
+
+There is an important map $p\colon\text{SU(2)}\to\text{SO(3)}$ that occurs in this theory.
+($p$ stands for ``projection.'')  It is defined by $\ldots$
+\[
+R_{ij} = \frac{1}{2}\,\mathrm{tr}\,(U^\dagger\sigma_i U\sigma_j) \qquad\text{where } U\in\text{SU(2)},
+\]
+i.e., it defines a function $R(U)$ or $R=p(U)$.  One can show that
+\[
+R(t)=p(U(t))
+\]
+in the spin problem, i.e., $p$ maps the path $\tilde{\alpha}(t)$ in SU(2) into $\alpha(t)$ in
+SO(3).  Note that $p(U)=p(-U)$, so the inverse $p^{-1}(R)$ of $R\in$ SO(3)
+consists of 2 points $U$ and $-U$ (it turns out there are only these two).
+$p$ is a two-to-one projection.
+
+SU(2) is said to be a \emph{double cover} of SO(3).  This
+is an example of a space $M$ (here SO(3)) and its \emph{covering space} $\tilde{M}$ (here
+SU(2)).  The projection $p$ in the general case is a map
+$p\colon\tilde{M}\to M$ from the covering to the covered spaces.  The path $\tilde{\alpha}(t)$
+defined above in $\tilde{M}=$ SU(2) is called the \emph{lift} of the path $\alpha(t)=R(t)$
+in $M=$ SO(3).  We mention all this (as yet) undefined terminology to
+give an example a preview of what will come.
+
+Covering spaces don't have to be groups, but in this example they
+are, and there is extra structure because of that.  For example, $p\colon$ SU(2) $\to$
+SO(3) is a group homomorphism, with kernel $\{1,-1\}$ \quad (the image is
+all of SO(3)).
+% scan p. 6
+
+Digression on \emph{quaternions}.  Quaternions don't have anything to do
+with homotopy, but they are related to SU(2), so we'll say something
+about them now.  Recall any $u\in$ SU(2) can be written
+\[
+u = x_0 1 - i\bm{x}\cdot\bm{\sigma}
+\]
+where $(x_0,x_1,x_2,x_3)$ are the Cayley-Klein parameters and $\sum_{i=0}^{3}x_i^2=1$.
+Thus every element of SU(2) corresponds to a unit vector in $\mathbb{R}^4$ and
+vice versa, and SU(2) $\cong S^3\subset\mathbb{R}^4$.
+
+We get the quaternions if we drop the constraint on the 4 $x$'s
+and let them run all over $\mathbb{R}^4$.  Thus if $q\in\mathbb{H}$ (the set of
+quaternions), then
+\[
+q = x_0 1 - i\bm{x}\cdot\bm{\sigma}
+\]
+and $\mathbb{H}\cong\mathbb{R}^4$, with a multiplication rule given by the expression
+above and the algebra of Pauli matrices.  Sometimes this is written
+\[
+q = x_0 1 + x_1\hat{\imath} + x_2\hat{\jmath} + x_3\hat{k}\,,
+\]
+where $\hat{\imath}^2=\hat{\jmath}^2=\hat{k}^2=-1$.  Here in a sense we have a representation of
+the quaternions by means of $2\times2$ matrices.
+
+Obviously any vector in $\mathbb{R}^4$ can be written as a magnitude $r$ times
+a unit vector, so
+\[
+q=ru\,, \qquad \begin{array}{l} 0\le r\\ u\in\text{SU(2)}\end{array}
+\]
+The elements of SU(2) are the unit quaternions.  This is like the
+complex numbers, every $z\in\mathbb{C}$ can be written $z=re^{i\phi}$ where
+$0\le r$ and $e^{i\phi}\in$ U(1).  Multiplication of quaternions is noncommutative
+since SU(2) is non-abelian.
+% scan p. 7
+
+Return to SU(2) as a cover of SO(3).  Let's divorce ourselves from
+the eqns. of evolution for $R(t)$ and $U(t)$ and look at topological
+aspects.
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth,scale=1.15]
+\draw[rounded corners=16pt] (0.0,1.25) rectangle (4.0,3.2);
+\draw[rounded corners=10pt] (0.2,1.45) rectangle (3.7,2.15);
+\draw[rounded corners=14pt] (0.0,0.0) rectangle (3.7,1.0);
+\node at (0.7,2.9) {$-1$}; \fill (0.95,2.9) circle (0.5pt);
+\node at (0.6,1.8) {$1$}; \fill (0.85,1.8) circle (0.5pt);
+\draw[->] (1.0,1.8) -- (2.8,1.8); \node[right] at (2.8,1.8) {$U(t)$};
+\draw[dotted] (0.95,2.8) -- (0.95,1.95);
+\draw[dotted] (0.85,1.7) -- (0.85,1.2); \draw[dotted] (0.85,1.2) -- (0.85,0.9);
+\node[right] at (0.9,1.2) {\scriptsize $p$};
+\draw[->] (0.85,1.0) -- (0.85,0.75);
+\node at (0.45,0.5) {$I$}; \fill (0.85,0.5) circle (0.5pt);
+\draw[->] (0.95,0.5) -- (2.6,0.5); \node[right] at (2.6,0.5) {$R(t)$};
+\node at (5.6,2.4) {SU(2)$\cong S^3$}; \node at (5.4,0.5) {SO(3)$\cong\mathbb{R}P^3$};
+\node[align=left,anchor=east] at (-0.6,2.0) {\itshape Not a very $\longrightarrow$\\ \itshape realistic representation\\ \itshape of the relation betw.\\ \itshape SU(2) and SO(3) $\longrightarrow$};
+\end{tikzpicture}
+\end{lfigure}
+Let $R(t)$ be a contin. path in SO(3) starting at $R(0)=I$.  We wish to find
+a path $U(t)$ in SU(2) such that $p\colon U(t)\mapsto R(t)$.  Since $p^{-1}$ is
+contin double-valued, there is no unique answer.  But if we
+require that $U(0)=1$ and that $U(t)$ be continuous, then the
+answer is unique.  First, $U(0)=+1$ picks one of the
+two preimages at $t=0$.  Then, for each small step we make in
+$R(t)$, only one of the two possible preimages is possible if we
+demand $U(t)$ be continuous, because one of the preimages is
+close to the part of $U(t)$ developed already and the other is far
+away.  Note that $U$ and $-U$ are on opposite sides of $S^3$ and
+never come close together.  The path $U(t)$ created in this way
+is the \emph{lift} of $R(t)$.  It is like the lifts we will see later in fiber
+bundle theory, except the law of ``parallel transport'' is determined by
+continuity.
+
+Now let $R(t)$ be a loop, i.e.\ $R(0)=R(T)=I$.  This loop belongs
+either to the trivial or nontrivial class of $\pi_1(\text{SO(3)})=\mathbb{Z}_2$.  We
+now show that \quad $R(t)$ is trivial iff $U(T)=+1$\,, where $U(t)$ is
+% scan p. 8
+the lift of $R(t)$.  This tells us the state of the neutron after the
+classical rotation has returned to the identity.
+
+If $R(t)$ is contractable (trivial), we wish to show that $U(T)=+1$.
+Suppose not, i.e.\ suppose $U(T)=-1$.  Then the lift of the loop $R(t)$ is
+an open path $U(t)$ in SU(2) that ends at $U(T)=-1$.  Now as we
+contract $R(t)$ down to the constant loop $c\colon\underset{\substack{\uparrow\\ [0,T]}}{I}\to\text{SO(3)}\colon t\mapsto\mathrm{Id}$,
+the lift of the contracting loop is a path $U(t)$ that must end
+on either $+1$ or $-1$, since $R(T)=I$.  At the beginning of the
+contraction, $U(T)=-1$ (we are supposing), while at the end we
+have the lift of the constant loop in SO(3) which is the constant
+loop $\colon[0,T]\to$ SU(2)$\colon t\mapsto1$ in SU(2).  But the endpoint cannot
+change continuously from $-1$ to $+1$, while the lifting process
+is continuous.  A continuous function that takes values in a discrete
+set must be constant.  So the assumption $U(T)=-1$ must be wrong,
+and we must have $U(T)=+1$.
+
+Conversely, suppose we have a loop $R(t)$ on SO(3) that lifts
+into a loop $U(t)$ on SU(2), i.e.\ a path that end in $U(T)=+1$.  Since
+SU(2) $\cong S^3$ is simply connected, this loop is contractable.  As it
+contracts, its projection onto SO(3) contracts continuously to the
+constant loop.  Therefore $R(t)$ belonged to the trivial class.
+% scan p. 9
+
+Now we give the official definition of a \emph{covering space}.
+
+\emph{Def.}  Let $M,\tilde{M}$ be connected topological spaces with a map
+$p\colon\tilde{M}\to M$ such that
+
+\noindent\hfill$\left(\begin{array}{l}M=\text{``original'' or ``base'' space}\\ \tilde{M}=\text{``covering'' space}\end{array}\right)$\par
+
+\begingroup\setlength\parindent{0pt}\setlength\leftskip{3.5em}
+\hspace*{-2.2em}(1)\quad $p$ is surjective
+
+\hspace*{-2.2em}(2)\quad for each $x\in M$ $\exists$ a connected open neighborhood $V\subset M$
+containing $x$ such that $p^{-1}(V)$ is a disjoint union
+of open sets $\{V_\alpha\}$ in $\tilde{M}$, each mapped homeomorphically
+onto $V$ by $p$, \ $p(V_\alpha)=V$, \ $\forall\,\alpha$.\par
+\endgroup
+
+Then $\tilde{M}$ is a \emph{covering space} of $M$.  If $\tilde{M}$ is simply connected,
+then it is the \emph{universal covering space}.
+
+\emph{Remarks}.  We require $M$ to be connected, because otherwise we
+might as well talk about the cover of each component (piece) of
+$M$ separately:
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth,scale=1.4]
+\draw (0,1.2) ellipse (1.0 and 0.28); \node[right] at (1.0,1.2) {$\tilde{M}_1$};
+\draw (0,0) ellipse (1.0 and 0.33); \node[right] at (1.1,0.05) {$M_1$};
+\fill (0.0,1.1) circle (0.6pt); \draw[->] (0.0,1.1) -- (0.0,0.35); \node[right] at (0.05,0.7) {$p$};
+\begin{scope}[xshift=4.0cm]
+\draw (0,1.2) ellipse (1.0 and 0.28); \node[right] at (1.0,1.2) {$\tilde{M}_2$};
+\draw (0,0) ellipse (1.0 and 0.33); \node[right] at (1.1,0.05) {$M_2$};
+\fill (0.0,1.1) circle (0.6pt); \draw[->] (0.0,1.1) -- (0.0,0.35); \node[right] at (0.05,0.7) {$p$};
+\end{scope}
+\end{tikzpicture}
+\end{lfigure}
+And we require $\tilde{M}$ to be connected, because otherwise $M$
+can be thought of, as having more than one cover, each of
+which can be treated separately:
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth,scale=1.4]
+\draw (0,2.5) ellipse (1.0 and 0.35); \node[right] at (1.0,2.5) {$\tilde{M}_2$};
+\draw (0,1.35) ellipse (1.0 and 0.35); \node[right] at (1.0,1.35) {$\tilde{M}_1$};
+\draw (0,0) ellipse (1.0 and 0.35); \node[right] at (1.0,0.0) {$M$};
+\fill (-0.4,2.5) circle (0.6pt); \draw[->] (-0.4,2.5) -- (-0.4,-0.1); \node[left] at (-0.4,1.9) {\scriptsize $p_2$};
+\fill (0.25,1.4) circle (0.6pt); \draw[->] (0.25,1.4) -- (0.25,-0.1); \node[right] at (0.25,1.0) {\scriptsize $p_1$};
+\end{tikzpicture}
+\end{lfigure}
+% scan p. 10
+
+Look at requirement (2), regarding open sets, in the case of
+SU(2) covering SO(3).  Represent SO(3) as the northern
+hemisphere of $S^3$, let $R\in$ SO(3), and let $V$ be a neighborhood
+of it:
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth,scale=1.6]
+\draw (-1.0,0) arc (180:0:1.0);
+\draw[dashed] (-1.0,0) .. controls (-0.4,-0.1) and (0.4,-0.1) .. (1.0,0);
+\draw (-1.0,0) .. controls (-0.4,-0.35) and (0.4,-0.35) .. (1.0,0);
+\fill (0.55,0.7) circle (0.6pt); \node[right] at (0.65,0.65) {$R$};
+\draw (0.35,0.75) arc (160:-20:0.2);
+\draw[->] (0.45,1.15) -- (0.52,0.85); \node[above] at (0.4,1.15) {\scriptsize $V$};
+\node at (-2.0,0.6) {$\mathbb{R}P^3$}; \draw[->] (-1.6,0.6) -- (-1.1,0.6);
+\end{tikzpicture}
+\end{lfigure}
+Then look at $p^{-1}(V)$ on SU(2), represented as the whole of $S^3$:
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth,scale=1.5]
+\draw (0,0) circle (1.0);
+\draw[dashed] (-1.0,0.0) .. controls (-0.4,0.15) and (0.4,0.15) .. (1.0,0.0);
+\draw (-1.0,0.0) .. controls (-0.4,-0.3) and (0.4,-0.3) .. (1.0,0.0);
+\draw[<->] (-0.6,-0.8) -- (0.6,0.8);
+\fill (0,0) circle (0.6pt);
+\draw (0.4,0.75) arc (150:-30:0.25); \draw (-0.45,-0.7) arc (-30:150:0.25);
+\node[above] at (0.6,0.85) {\scriptsize $u$}; \node[left] at (-0.55,-0.85) {\scriptsize $-u$};
+\draw[<-] (0.95,0.85) -- (1.2,0.9); \node[right] at (1.2,0.9) {$V_1$};
+\draw[<-] (-0.15,-0.95) -- (0.1,-1.2); \node[right] at (0.1,-1.2) {$V_2$};
+\node at (-1.8,0.4) {$S^3$}; \draw[->] (-1.5,0.4) -- (-1.1,0.4);
+\node[align=left] at (3.2,0.2) {$p^{-1}(V)=V_1\cup V_2$\\[4pt] $V_1\cap V_2=\emptyset$};
+\end{tikzpicture}
+\end{lfigure}
+It means that in the neighborhood of each pre-image
+of $p^{-1}(R)$, SU(2) ``looks like'' SO(3), topologically
+speaking.  The fact that $V_1\cap V_2=\emptyset$ means that the
+preimages $(u,-u)$ are well separated from each other, and remain
+so as $R$ moves around on SO(3).  This is what allows us to
+make a unique choice of preimage, when we are lifting a
+curve and following it around by demanding continuity.
+
+Apropos lifts, a theorem.
+
+\emph{Thm}.  Let $\alpha\colon I\to M$ be a continuous path on $M$ with $\alpha(0)=x_0$,
+and let $\tilde{x}_0$ be a choice of a point in $p^{-1}(x_0)$.  Then there
+exists a \emph{unique} continuous path $\tilde{\alpha}\colon I\to\tilde{M}$ such that
+% scan p. 11
+$\tilde{\alpha}(0)=\tilde{x}_0$ and $p(\tilde{\alpha}(t))=\alpha(t)$, $t\in I$.
+
+The covering space is intuitively an ``unrolling''
+of the original space, e.g.\ SU(2) is obtained by ``unrolling''
+SO(3) once.  The metaphor is especially clear in the
+case of the circle.  We now examine $\pi_1(S^1)$.  Previously
+we argued on intuitive grounds that $\pi_1(S^1)=\mathbb{Z}$, wrapping
+rubber bands around doorknobs, etc.  Now we outline
+a more rigorous proof.  Nakahara's discussion of this
+point is hard to follow.
+
+I identify $S^1$ with the unit circle in the complex plane:
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth,scale=1.6]
+\draw (0,0) circle (0.9);
+\draw[<->] (-1.1,0) -- (1.1,0); \draw (0,-1.1) -- (0,1.1);
+\node[above left] at (0,1.1) {\scriptsize Im}; \node[right] at (1.1,0.0) {\scriptsize Re};
+\node at (-1.2,0.9) {$S^1$}; \draw[->] (-1.0,0.8) -- (-0.7,0.6);
+\fill (0.64,0.64) circle (1pt); \draw[<-] (0.72,0.74) -- (1.2,1.0);
+\node[right] at (1.2,1.0) {$e^{ix}\ ,\ x\in\mathbb{R}.$};
+\draw[->] (4.0,-0.5) .. controls (2.5,-1.0) and (1.3,-0.8) .. (0.95,-0.1);
+\node[right] at (3.0,-0.2) {$1=e^{i0}$};
+\end{tikzpicture}
+\end{lfigure}
+Introduce map $p\colon\mathbb{R}\to S^1\colon x\mapsto e^{ix}$.  $p^{-1}$ has an infinite
+number of branches, e.g.\ $p^{-1}(1)=\{\ldots,-2\pi,0,2\pi,4\pi,\ldots\}$.
+$\mathbb{R}$ is a covering space of $S^1$.  Wrap $\mathbb{R}$ around in a helix that
+sits over $S^1$ to make the projection more geometrical.  Notice
+that $\exists$ an open interval $V$ around $1\in S^1$ s.t.\ $p^{-1}(V)$ is
+the union of an $\infty$ number of preimages $V_\alpha$, disjoint.
+Each local part of the circle ``looks like'' the local part of $\mathbb{R}$
+% scan p. 12
+in a neighborhood of each preimage.
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth,x=1.2cm,y=1.05cm]
+\draw (0,-1.0) -- (0,5.2); \node[above] at (0,5.2) {$\mathbb{R}$};
+\foreach \y/\l in {4.6/{6\pi},3.4/{4\pi},2.2/{2\pi},1.0/{0},-0.2/{-2\pi}} {\draw (-0.1,\y) -- (0.1,\y); \node[left] at (-0.1,\y) {\scriptsize $\l$};}
+\foreach \y in {4.6,3.4,2.2,1.0} {
+  \draw (1.5,\y) .. controls (1.5,\y+0.7) and (3.3,\y+0.85) .. (3.4,\y+0.2) .. controls (3.5,\y-0.3) and (1.2,\y-0.5) .. (1.5,\y);
+  \draw (3.4,\y+0.2) .. controls (3.7,\y+0.6) and (3.7,\y+0.6) .. (3.5,\y+0.65);
+  \draw[->] (2.2,\y+0.0) -- (2.5,\y+0.0);
+  \fill (2.3,\y+0.05) circle (0.5pt);
+}
+\draw (0.0,-0.2) -- (1.5,-0.2) .. controls (1.8,-0.2) and (2.4,-0.3) .. (2.5,-0.2);
+\draw[dotted] (2.3,5.2) -- (2.3,-0.4);
+\node[anchor=west] at (3.9,4.1) {\scriptsize $V_2$}; \node[anchor=west] at (3.9,2.9) {\scriptsize $V_1$}; \node[anchor=west] at (3.9,1.7) {\scriptsize $V_0$}; \node[anchor=west] at (3.9,0.5) {\scriptsize $V_{-1}$};
+\foreach \y in {4.1,2.9,1.7,0.5} \draw[<-] (2.45,\y-0.05) -- (3.85,\y);
+\draw[->] (2.3,-0.4) -- (2.3,-0.9); \node[right] at (2.4,-0.65) {\scriptsize $p$};
+\draw (2.3,-2.2) ellipse (1.4 and 0.5); \node[right] at (3.9,-2.2) {$S^1$};
+\fill (2.3,-2.7) circle (1pt); \node[above] at (2.3,-2.55) {\scriptsize $V$};
+\node[below] at (2.3,-2.85) {$1=e^{i0}$};
+\node[align=left,anchor=east,text width=1.3in] at (-1.0,2.6) {Thus, $\mathbb{R}$ is a covering space of $S^1$, in fact it is the universal cover since $\pi_1(\mathbb{R})=\{e\}$ (since $\mathbb{R}$ is contractable).};
+\end{tikzpicture}
+\end{lfigure}
+Now let $\alpha\colon I\to S^1$ be
+a \emph{loop} on $S^1$ based at
+1, so
+\[
+\alpha(0)=\alpha(1)=1.
+\]
+Let $\tilde{\alpha}\colon I\to\mathbb{R}$ be the lifted loop starting at $\tilde{\alpha}(0)=0$ in $\mathbb{R}$.
+since $\alpha(1)=1$, \quad $\tilde{\alpha}(1)$ must belong to $p^{-1}(1)$, \quad i.e. $\tilde{\alpha}(1)$ must
+$=2n\pi$ for some $n\in\mathbb{Z}$.  Note that $\tilde{\alpha}$ is not a loop if $n\ne0$.
+
+Now let $\alpha,\alpha'$ be two loops on $S^1$ constructed as above
+with lifts $\tilde{\alpha},\tilde{\alpha}'$ both starting at 0 and ending at $2\pi n$ and
+$2\pi n'$.  Then we have that $\alpha\sim\alpha'$ iff $n=n'$.
+
+\emph{Proof}.  First suppose $\alpha\sim\alpha'$.  Then there is a homotopy
+that deforms $\alpha$ into $\alpha'$.  Lift each curve of the deformation; this
+will create a homotopy deforming $\tilde{\alpha}$ into $\tilde{\alpha}'$.  But the endpoint
+of $\tilde{\alpha}$ or $\tilde{\alpha}'$ cannot change discontinuously, and so cannot
+% scan p. 13
+
+change at all.  Thus $n=n'$.  Conversely, suppose $n=n'$,
+so the lifted curves $\tilde{\alpha},\tilde{\alpha}'$ start and end at the same points.
+Since $\mathbb{R}$ is simply connected, any two curves connecting the
+same points can be continuously deformed into one another.
+Do this, and use $p$ to project the deformation onto $S^1$, whereupon
+we obtain a deformation of $\alpha$ into $\alpha'$.  Thus $\alpha\sim\alpha'$.
+
+Thus we conclude that there is a one-to-one, onto
+mapping between homotopy classes in $\pi_1(S^1)$ and the integers
+$\mathbb{Z}$.  With a little more effort, we can show that multiplication
+of homotopy classes corresponds to addition in $\mathbb{Z}$.  Thus,
+\[
+\pi_1(S^1)=\mathbb{Z}.
+\]
+$\mathbb{R}$ is the \emph{universal covering space} of $S^1$; $S^1$ has been
+``unrolled'' an $\infty$ number of times.
+
+It is not necessary to unroll all the way.  Consider
+the single edge ABA of the M\"obius strip, itself a circle,
+and the center line CC, which is also a circle.
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth]
+\draw (0,1.0) -- (4.6,1.0) -- (4.6,0.0) -- (0,0.0);
+\draw (0,0.5) -- (4.6,0.5);
+\draw (0,0.0) -- (0,1.0);
+\node[left] at (-0.05,1.0) {B}; \node[left] at (-0.05,0.5) {C}; \node[left] at (-0.05,0.0) {A};
+\node[right] at (4.65,1.0) {A}; \node[right] at (4.65,0.5) {C}; \node[right] at (4.65,0.0) {B};
+\draw[->] (-0.2,0.35) -- (-0.2,0.5);
+\draw[->] (1.4,0.9) -- (1.4,0.55); \node[left] at (1.3,0.75) {\scriptsize $p$};
+\draw[->] (3.0,0.9) -- (3.0,0.55); \node[left] at (2.9,0.75) {\scriptsize $p$};
+\draw[->] (2.1,0.1) -- (2.1,0.45); \node[left] at (2.0,0.25) {\scriptsize $p$};
+\draw[->] (3.9,0.1) -- (3.9,0.45); \node[left] at (3.8,0.25) {\scriptsize $p$};
+\end{tikzpicture}
+\end{lfigure}
+Define $p\colon$ ABA $\to$ CC, and ABA becomes a covering space of
+CC.  One circle covers another (twice).
+% scan p. 14
+
+In another example, the 2-torus $T^2$ is a \emph{double}
+cover of the Klein bottle.  Finding the map $p\colon T^2\to$ Klein
+will be left as an exercise.  The 2-torus itself has a
+\emph{universal cover}, $p\colon\mathbb{R}^2\to T^2$.  The plane is divided
+into parallelograms, with opposite sides identified.
+
+It turns out that every connected space $M$ has
+a covering space, although if $M$ is simply connected then
+its only cover is $M$ itself (covering once).  If $M$ is not
+simply connected, then it possesses one or more covers.
+The following is a construction of $\tilde{M}$, the universal.
+covering space of $M$.
+
+Let $M$ be connected and $x_0\in M$.  Let $G=\pi_1(M,x_0)$,
+so elements $g\in G$ are equivalence classes of loops based
+at $x_0$.
+
+Let $(x,\gamma)$ be a (point, path) pair, where $x\in M$ and
+$\gamma$ is a continuous path $\colon[0,1]\to M$, with $\gamma(0)=x_0$, $\gamma(1)=x$.
+It is redundant to write $(x,\gamma)$, since $x=\gamma(1)$, but it is
+notationally convenient.  Then let \ $(x,\gamma)\sim(x',\gamma')$
+if $x=x'$ and $\gamma$ homotopic to $\gamma'$.  This is an equivalence
+relation.  Define $\tilde{M}$ as the space of all equivalence classes,
+\[
+\tilde{M} = \left\{\,[(x,\gamma)]\ \middle|\ x\in M,\ \gamma \text{ a path } x_0\to x\right\}.
+\]
+% scan p. 15
+
+also, define $p\colon\tilde{M}\to M\colon [(x,\gamma)]\mapsto x$.
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth]
+\node at (-0.5,2.0) {(M)};
+\fill (0.0,0.0) circle (1pt); \node[below] at (0.0,-0.1) {$x_0$};
+\fill (5.0,1.1) circle (1pt); \node[right] at (5.1,1.1) {$x$};
+\draw (0.0,0.0) .. controls (0.8,1.8) and (2.2,2.6) .. (5.0,1.1);
+\draw[->] (3.2,2.15) -- (3.6,2.0); \node[above] at (4.3,2.1) {$\gamma''$};
+\draw (0.0,0.0) .. controls (1.0,0.4) and (2.0,0.8) .. (2.4,0.8) .. controls (2.9,0.8) and (2.8,0.3) .. (2.4,0.3) .. controls (2.1,0.3) and (2.1,0.7) .. (2.6,0.9) .. controls (3.5,1.2) and (4.2,1.2) .. (5.0,1.1);
+\node[above] at (3.7,1.25) {$\gamma'$};
+\draw (0.0,0.0) .. controls (1.5,-0.3) and (3.5,-0.2) .. (5.0,1.1);
+\draw[->] (3.4,0.0) -- (3.9,0.15); \node[below right] at (3.9,0.15) {$\gamma$};
+\draw[pattern=north east lines] (1.9,1.6) circle (0.3);
+\draw[fill=white] (1.9,1.6) circle (0.17);
+\node[right] at (2.25,1.55) {\itshape hole};
+\end{tikzpicture}
+\end{lfigure}
+\begin{align*}
+[(x,\gamma)] = [(x,\gamma')] &= \text{one point of } \tilde{M}\\
+[(x,\gamma'')] &= \text{a different point of } \tilde{M}
+\end{align*}
+We want to show that $\tilde{M}$ is the universal cover of $M$, but
+first it is better to get some feel for what $\tilde{M}$ looks like.
+To specify a point of $\tilde{M}$ we must first choose a point $x\in M$
+and then an equivalence class of curves connecting $x_0$ to $x$.
+The projection $p$ just throws away the information regarding
+the equiv.\ class and returns $x$.
+
+It turns out the equivalence classes of paths connecting $x_0$ to
+$x$ can be labelled by elements of $G=\pi_1(M,x_0)$.  This is obvious
+in the case $x=x_0$, since then the paths are loops based at
+$x_0$ and the equiv.\ classes of paths connecting $x_0$ to $x$ \emph{are} the
+elements of $G$.  But it is true when $x\ne x_0$, too.  Since $G$ is
+a discrete group, the specification of a point $\tilde{x}\in\tilde{M}$ requires
+a point $x\in M$ plus a choice from a discrete set. (i.e.\ $G$).
+
+To label the homotopic equivalence classes of paths $\gamma$ taking
+$x_0\to x$, let $\Gamma$ be a \emph{standard} (fixed) path from $x_0$ to $x$ and
+% scan p. 16
+
+let $\gamma$ be any path $x_0\to x$:
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth]
+\fill (0,0) circle (1pt); \node[below] at (0,-0.1) {$x_0$};
+\fill (3.5,1.0) circle (1pt); \node[right] at (3.6,0.95) {$x$};
+\draw (0,0) .. controls (1.2,0.15) and (2.5,0.5) .. (3.5,1.0);
+\draw[->] (1.7,0.3) -- (2.1,0.4); \node[above] at (1.7,0.15) {};
+\draw (0,0) .. controls (0.4,0.9) and (1.5,1.3) .. (3.5,1.0);
+\draw[->] (1.9,1.2) -- (2.3,1.2); \node[above] at (2.3,0.9) {$\gamma$};
+\draw (0,0) .. controls (0.2,1.3) and (1.6,1.7) .. (3.5,1.0);
+\draw[->] (2.3,1.55) -- (2.6,1.5); \node[above] at (2.8,1.55) {$\gamma'$};
+\draw (0,0) .. controls (-0.2,2.3) and (2.5,3.1) .. (3.5,3.0) .. controls (4.4,2.9) and (4.6,2.0) .. (4.2,1.8) .. controls (3.9,1.6) and (3.7,1.2) .. (3.5,1.0);
+\draw[->] (2.2,2.75) -- (2.6,2.8); \node[above] at (3.4,3.05) {$\gamma''$};
+\draw[pattern=north east lines] (3.6,2.3) circle (0.22); \draw[fill=white] (3.6,2.3) circle (0.1);
+\node[right] at (3.85,2.3) {\itshape hole};
+\node[below] at (3.0,-0.25) {$\Gamma=$ std.\ path};
+\end{tikzpicture}
+\end{lfigure}
+Then associate paths $\gamma$ $(x_0\to x)$ with loops $\alpha$ (based at $x_0$) by
+\[
+\alpha=\gamma*\Gamma^{-1}.
+\]
+Then it's easy to see that $\gamma\sim\gamma'$ (homotopic, as in picture above,
+but $\gamma$ not$\sim\gamma''$) iff $\alpha\sim\alpha'$.  Thus, equivalence classes of paths $\gamma$
+$(x_0\to x)$ can be labelled by equivalence classes of loops $\alpha$ (based
+at $x_0$), i.e, by elements of $G=\pi_1(M,x_0)$.  Therefore the number
+of preimages of $p^{-1}(x)$, for any $x\in M$, is the number of elements
+in $G$ (the order of $G$).  (This may be infinite.)  The number of
+preimages of $x$ under $p$ is independent of $x\in M$; it is ``the number
+of times'' $\tilde{M}$ covers $M$.
+
+But note that the labelling of points of $p^{-1}(x)$ by elements of $G$
+depends on the choice of the standard path $\Gamma$.  Thus there
+arises the question of whether this labelling is the ``same'' as we had
+for points of $p^{-1}(x_0)$, that is, is it continuously connected with
+the labelling we used at $x_0$?
+
+Here is a partial answer.  It turns out we can label points
+of $p^{-1}(x)$ by elements of $G$ in a continuous manner over any
+simply connected region of $M$.  Let $V$ be such a region
+($x_0$ need not be in $V$), let $x_1$ be a chosen point in $V$, and
+% scan p. 17
+
+let $\Gamma$ be a
+standard
+path going
+from $x_0$ to $x_1$.
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth]
+\fill (0,0) circle (1pt); \node[below right] at (0.0,-0.05) {$x_0$};
+\fill (4.1,0.55) circle (1pt); \node[right] at (4.15,0.5) {$x_1$};
+\draw (0,0) -- (3.0,0.1);
+\draw[->] (1.9,0.07) -- (2.2,0.08); \node[below] at (1.8,-0.1) {$\Gamma$};
+\draw (0,0) .. controls (1.0,1.0) and (1.4,1.6) .. (1.7,1.1) .. controls (1.9,0.6) and (1.0,0.5) .. (1.5,1.5) .. controls (1.8,2.0) and (2.6,2.2) .. (3.1,1.7);
+\draw[->] (1.9,1.9) -- (2.3,2.05); \node[above] at (2.0,2.1) {$\gamma$};
+\draw (3.1,1.7) -- (3.2,1.4);
+\draw (3.2,0.7) .. controls (3.1,1.8) and (3.4,2.1) .. (4.1,2.2) .. controls (5.0,2.2) and (5.4,1.4) .. (5.1,0.7) .. controls (4.8,-0.1) and (3.9,-0.4) .. (3.4,0.0) .. controls (3.2,0.2) and (3.1,0.5) .. (3.2,0.7);
+\node at (4.5,1.9) {$V$}; \node at (3.5,1.2) {$x$};
+\draw (3.4,1.1) -- (4.1,0.55); \node[above] at (3.85,0.75) {\scriptsize $\tau_x$};
+\draw[<-] (5.2,0.8) -- (5.6,0.8); \node[anchor=west] at (5.65,0.8) {\itshape simply connected};
+\end{tikzpicture}
+\end{lfigure}
+Now let $x$ be any point in $V$ and let $\tau_x$ be a path \raisebox{0.4em}{\scriptsize\fbox{inside $V$}}
+from $x_1$ to $x$.
+We wish to use this to label points of $p^{-1}(x)$, i.e.\ equiv.\ classes
+of curves $\gamma$ $(x_0\to x)$.  again associate a path $\gamma$ $(x_0\to x)$
+with a loop $\alpha$ based at $x_0$ by
+\[
+\alpha=\gamma*\tau_x^{-1}*\Gamma^{-1}.
+\]
+Again, $\alpha\sim\alpha'$ iff $\gamma\sim\gamma'$.  This follows since $\Gamma$ is fixed, and
+since $V$ is simply connected, any 2 paths $\tau_x,\tau_x'$ $(x_1\to x)$
+are homotopic.  Thus, not only are points of $p^{-1}(x)$ labelled by
+elements of $G$ (as before), but the labelling is continuous as $x$
+moves around inside $V$.  This shows that
+\[
+p^{-1}(V)\cong V\times G\,,
+\]
+which, since $G$ is a discrete set, means that $p^{-1}(V)$ consists of
+a discrete set of sets $V_g$ \ ($g\in G$) which are disjoint and
+homeomorphic to $V$.  So $\tilde{M}$ is a covering space, by the definition.
+
+However, the continuous labelling of points of $p^{-1}(x)$ by
+elements $g\in G$ cannot be extended to all of $M$ (unless it is
+simply connected, in which case $G$ has only one element and
+$\tilde{M}\cong M$.)  So, in general, $\tilde{M}\not\cong M\times G$.  In fiber bundle
+language, we would say that the fiber bundle is nontrivial.
+% scan p. 18
+
+Here are some exercises if you want to understand
+this construction better.
+
+\hspace*{1.5em}1.\ \ Show that the branches (points) of $p^{-1}(x)$ can be
+labelled continuously by elements of $G$ as $x$ moves along
+a path starting at $x_0$, as long as the path does
+not cross itself.  What happens if the path does cross itself
+(what happens to the labelling)?  In particular, suppose the path
+returns to $x_0$, making a loop?
+
+\hspace*{1.5em}2.\ \ Show that $\tilde{M}$ is simply connected, hence the universal
+covering space.
+
+One more remark.  If $M$ is a \emph{group manifold}, then $\tilde{M}$ (the
+\emph{universal covering group}) can be given the structure of a group, and
+$p$ is a homomorphism.  This is the relation between SU(2) and SO(3),
+and $\mathbb{R}$ and $S^1$.

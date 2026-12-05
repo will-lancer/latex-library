@@ -1,0 +1,437 @@
+\notes{1}{Manifolds, Tangent Vectors and Covectors}
+
+% scan p. 1
+\sect{1. Introduction}
+
+Most of the ``spaces'' used in physical applications are technically \emph{differentiable manifolds}, and this will be true also for most of the spaces we use in the rest of this course.  After a while we will drop the qualifier ``differentiable'' and it will be understood that all manifolds we refer to are differentiable.  We will build up the definition in steps.
+
+A differentiable manifold is basically a topological manifold that has ``coordinate systems'' imposed on it.  Recall that a topological manifold is a topological space that is Hausdorff and locally homeomorphic to $\mathbb{R}^n$.  The number $n$ is the \emph{dimension} of the manifold.  On a topological manifold, we can talk about the continuity of functions, for example, of functions such as $f\colon M\to\mathbb{R}$ (a ``scalar field''), but we cannot talk about the derivatives of such functions.  To talk about derivatives, we need coordinates.
+
+\sect{2. Charts and Coordinates}
+
+Generally speaking it is impossible to cover a manifold with a single coordinate system, so we work in ``patches,'' technically \emph{charts}.  Given a topological manifold $M$ of dimension $m$, a \emph{chart} on $M$ is a pair $(U,\phi)$, where $U\subset M$ is an open set and $\phi\colon U\to V\subset\mathbb{R}^m$ is a homeomorphism.  See Fig.~1.  Since $\phi$ is a homeomorphism, $V$ is also open (in $\mathbb{R}^m$), and $\phi^{-1}\colon V\to U$ exists.  If $p\in U$ is a point in the domain of $\phi$, then $\phi(p)=(x^1,\ldots,x^m)$ is the set of \emph{coordinates} of $p$ with respect to the given chart.  We use upper (contravariant) indices for the coordinates.  Note that the number of coordinates $m$ is the dimension of $M$ (otherwise $\phi$ cannot be a homeomorphism).
+
+Given a chart, it becomes possible to talk about the smoothness of a scalar field on $M$, that is, a function $f\colon M\to\mathbb{R}$.  That is, we just express $f$ as a function of the coordinates $f(x^1,\ldots,x^m)$, and declare that $f$ is smooth if this coordinate function is smooth.  Actually, this is abuse of notation, since $f$ depends on points $p$ of $M$, not on coordinate $m$-tuples.  We should really write $f\circ\phi^{-1}$ instead of $f$ above, that is, $f\circ\phi^{-1}\colon V\to\mathbb{R}$ is a real-valued
+% scan p. 2
+
+\begin{lfigure}
+\begin{tikzpicture}[x=0.0125in,y=-0.0125in,line width=0.4pt]
+\draw[thick] plot[smooth cycle] coordinates {(242,136)(262,128)(290,132)(315,152)(327,180)(315,210)(285,228)(258,222)(240,200)(248,175)(240,152)};
+\draw (277,173) circle (12);
+\node at (270,143) {$M$};\node at (279,163) {$U$};
+\draw[-{Stealth[length=1.6mm,width=1mm]}] (290,176) -- (385,255);
+\node at (350,203) {$\phi$};
+\draw[thick] (393,251) circle (20);
+\node at (384,237) {$V$};
+\draw (355,232) -- (355,272) -- (403,272);\draw (355,272) -- (325,297);
+\node at (337,255) {$\mathbb{R}^m$};
+\end{tikzpicture}
+\lcaption{A chart establishes coordinates in some open set $U$ on a manifold $M$.  The coordinates of $p\in U$ are $\phi(p)=(x^1,\ldots,x^m)$.}
+\end{lfigure}
+
+function of a collection of real coordinates, so its partial derivatives are meaningful.  Thus, smoothness is defined relative to a given chart.
+
+\sect{3. Smoothness}
+
+In this course \emph{smooth} will mean $C^\infty$, that is, a smooth function is one that possesses continuous derivatives of all orders.  It is convenient in differential geometry (and in this course) to assume that all functions are smooth (where this is meaningful), unless otherwise specified.  Thus we will not have to qualify every theorem we encounter with warnings about how many continuous derivatives are needed for the theorem to be true.  We will not, however, assume that functions are analytic, since this is too strong for much of differential geometry, and is not needed in any case.  (We make an exception to this when we discuss complex manifolds.)
+
+\sect{4. Atlases}
+
+Since in general $M$ cannot be covered by a single coordinate chart, we introduce the concept of an \emph{atlas}, which is a collection of charts $\{(U_i,\phi_i)\}$ such that the open sets $U_i$ cover $M$,
+\begin{equation}
+\bigcup_i U_i = M,
+\end{equation}
+that is, every point of $M$ is contained in at least one chart, and such that a certain \emph{compatibility condition} is satisfied for any two charts that overlap.  The compatibility condition is required so that functions that are smooth in one chart remain smooth in an overlapping
+% scan p. 3
+chart.  Let $(U_i,\phi_i)$, $(U_j,\phi_j)$ be two charts on $M$ such that $U_i\cap U_j\neq\emptyset$ (see Fig.~2).  In the diagram the two ``coordinate spaces'' $\mathbb{R}^m$ are drawn separately for convenience (two copies of $\mathbb{R}^m$), but you can combine them if you want.  A point $p$ in the overlap region $U_i\cap U_j$ has two sets of coordinates, the ``$i$-coordinates'' $\phi_i(p)=(x^1,\ldots,x^m)$ and the ``$j$-coordinates'' $\phi_j(p)=(x'^1,\ldots,x'^m)$.  As shown in the figure, regions $W_i$ and $W_j$ of the two coordinate spaces correspond to the overlap region,
+\begin{equation}
+W_i=\phi_i(U_i\cap U_j),\qquad W_j=\phi_j(U_i\cap U_j).
+\end{equation}
+Then by mapping coordinates to points and back to coordinates again we can define a map $\psi_{ij}\colon W_i\to W_j$, where
+\begin{equation}
+\psi_{ij}=\phi_j\circ\phi_i^{-1}.
+\end{equation}
+(Actually $\psi_{ij}$ is this function restricted to the domain $W_i$.)  Note that $\psi_{ij}^{-1}$ exists since $\phi_i$ and $\phi_j$ are invertible.  Then the compatibility condition is that $\psi_{ij}$ and $\psi_{ij}^{-1}$ be smooth, which guarantees that the smoothness of functions does not depend on the chart.  An \emph{atlas} is a collection of charts that cover $M$ such that any two charts with nonempty overlap satisfy this compatibility condition.
+
+\begin{lfigure}
+\begin{tikzpicture}[x=0.00625in,y=-0.00625in,line width=0.4pt]
+\draw[thick] plot[smooth cycle] coordinates {(250,60)(290,32)(340,45)(400,70)(445,110)(455,160)(430,205)(370,240)(300,252)(255,225)(250,180)(270,140)(255,100)(240,75)};
+\draw[thick] (338,118) circle (48);\draw[thick] (390,118) circle (48);
+\node at (287,52) {$M$};\node at (315,100) {$U_i$};\node at (361,103) {$p$};\fill (361,117) circle (1.2);\node at (411,108) {$U_j$};
+\draw[-{Stealth[length=1.6mm,width=1mm]}] (328,150) .. controls (270,170) and (230,215) .. (190,255);
+\draw[-{Stealth[length=1.6mm,width=1mm]}] (400,148) .. controls (450,185) and (480,225) .. (503,255);
+\node at (207,198) {$\phi_i$};\node at (481,201) {$\phi_j$};
+\draw[thick] (178,289) circle (55);\draw[thick] (505,305) circle (55);
+\draw[thick] (207,243) .. controls (180,262) and (180,318) .. (207,336);
+\draw[thick] (479,255) .. controls (503,278) and (503,330) .. (471,347);
+\node at (149,272) {$V_i$};\node at (212,285) {$W_i$};
+\node at (470,298) {$W_j$};\node at (528,274) {$V_j$};
+\draw[thick,-{Stealth[length=1.6mm,width=1mm]}] (222,308) .. controls (300,318) and (380,326) .. (468,323);
+\node at (335,305) {$\psi_{ij}$};
+\draw (93,283) -- (93,362) -- (188,362);\draw (93,362) -- (30,408);
+\draw (586,263) -- (586,346) -- (682,346);\draw (586,346) -- (523,391);
+\node at (60,285) {$\mathbb{R}^m$};\node at (630,278) {$\mathbb{R}^m$};
+\end{tikzpicture}
+\lcaption{Any two overlapping charts of an atlas must satisfy a compatibility condition in the overlap region.}
+\end{lfigure}
+
+In more ordinary language, the function $\psi_{ij}$ gives the ``new'' coordinates as functions of the ``old'' coordinates,
+\begin{equation}
+x'^\mu=x'^\mu(x^\nu),
+\end{equation}
+and $\psi_{ij}^{-1}$ is the inverse function,
+\begin{equation}
+x^\nu=x^\nu(x'^\mu).
+\end{equation}
+% scan p. 4
+Thus, $\psi_{ij}$ or $\psi_{ij}^{-1}$ is a ``coordinate transformation.''  The compatibility condition implies that all partial derivatives of all orders of both of these functions exist.  This means in particular that the Jacobian matrix and its inverse,
+\begin{equation}
+J^\mu{}_\nu=\frac{\partial x'^\mu}{\partial x^\nu},\qquad (J^{-1})^\nu{}_\mu=\frac{\partial x^\nu}{\partial x'^\mu},
+\end{equation}
+exist.  But since these matrices are inverses of one another, each matrix is nonsingular.
+
+Two comments on this definition of charts and atlases.  In practice, we often use coordinate systems for which the map $\phi$ or $\phi^{-1}$ does not exist everywhere, that is, there are ``coordinate singularities.''  An example of this is ordinary spherical coordinates $(\theta,\phi)$ at the north or south pole, where the angle $\phi$ is not defined, or on one meridian (Greenwich, for example) where the angle $\phi$ jumps discontinuously from $2\pi$ to $0$.  Such coordinates are excluded from the formalism presented here, or at least the domain $U$ of definition of the coordinates must be restricted (excluding the ``bad points'') so that the map $\phi$ is a homeomorphism.  If we do that, then ordinary spherical coordinates make a perfectly good chart for the sphere $S^2$, but the chart does not cover all of the sphere.  This is an example of how in general a manifold cannot be covered by a single chart (for the sphere at least two overlapping charts are necessary).
+
+A second comment is that in the applied, nongeometrical literature it is common to confuse a manifold with some standard system of coordinates on it (for example, Euler angles on $SO(3)$).  Thus, coordinate singularities are confused with supposed ``singularities'' of the manifold itself (which do not exist).  Understanding a geometrical object by means of some coordinate representation always runs the risk of confusing the idiosyncracies of the coordinate system with geometrical issues on the manifold itself that have an invariant meaning.  It is part of the philosophy of geometrical methods that we think as much as possible in terms of the invariant (coordinate-independent) geometrical constructions on a manifold itself.  Nevertheless, it must be noted that a differentiable manifold is one upon which coordinates can be imposed, so it is never wrong to look at something through a coordinate representation.  Traditional (nongeometrical) physics literature tends to view things exclusively through coordinate representations, often examining how those representations change under a change of coordinates, in order to extract invariant meaning.  The modern mathematical literature, on the other hand, sometimes goes to the other extreme, never putting anything in coordinate language no matter how convoluted it may be to say it in purely geometrical language.  In this course we will not be ashamed to use a coordinate representation if it makes something easier to understand or a derivation shorter.
+% scan p. 5
+
+\sect{5. Differentiable Structure}
+
+Obviously there are an infinite number of ways of imposing an atlas on a given manifold.  In order that two atlases agree as to which functions are smooth, it is necessary that the atlases satisfy a compatibility condition.  This is that any two charts taken from either of the two atlases must satify the compatibility condition for charts given above.  This compatibility condition for atlases is an equivalence relation, so the space of all possible atlases on a given topological manifold breaks up into equivalence classes, such that all atlases in a given equivalence class agree on which functions are smooth.  An equivalence class of compatible atlases constitutes a \emph{differentiable structure} on $M$, and a topological manifold plus a differentiable structure constitutes a \emph{differentiable manifold}.  Henceforth all manifolds we encounter will be assumed to be differentiable manifolds.
+
+This definition of a differentiable manifold leaves open the possibility that a given topological manifold can possess more than one differentiable structure, and, indeed, this happens.  In physical applications, however, manifolds are usually ``born'' with one obvious differentiable structure imposed on them (for example, they may arise as submanifolds of $\mathbb{R}^n$), and the alternative possibile differentiable structures play no role.  As far as I know, there are no physical applications for such alternative differentiable structures.  In this course we will always assume that there is one differentiable structure we are working with (usually an obvious one).
+
+\sect{6. Manifolds With Boundary}
+
+What we have defined so far is a \emph{manifold without boundary}.  It is also possible to have a \emph{manifold with boundary}.  The official definition is given in the text, and will not be repeated here (it takes a little thinking to see what it means).  Here we will just give two examples.  The subset of $\mathbb{R}^3$ defined by
+\begin{equation}
+x^2+y^2+z^2=1
+\end{equation}
+is just the 2-sphere $S^2$, a manifold without boundary, $\partial S^2=0$.  The subset of $\mathbb{R}^3$ defined by
+\begin{equation}
+x^2+y^2+z^2\le 1
+\end{equation}
+is the 3-disk $D^3$, a manifold with boundary, $\partial D^3=S^2$.  Manifolds with boundary are more difficult to handle than manifolds without boundary, since the boundary points are exceptional and obey special rules.  In the following, when we say simply ``manifold,'' we will mean a manifold without boundary.
+% scan p. 6
+
+\sect{7. Maps Between Manifolds}
+
+Consider now a mapping between (differentiable) manifolds, $f\colon M\to N$ (see Fig.~3).  Let $\dim M=m$ and $\dim N=n$ (the manifolds do not have to have the same dimensionality).  Let $x\in M$ and $y\in N$ be points such that $y=f(x)$, and let $\phi$ be a chart on $M$ containing $x$ and $\psi$ a chart on $N$ containing $y$.  Then we will say that $f$ is smooth at $x$ if the coordinate representation of $f$ (in the given charts), $\psi\circ f\circ\phi^{-1}$, is smooth.  Note that in coordinates, the derivative matrix of $f$,
+\begin{equation}
+D^i{}_j=\frac{\partial y^i}{\partial x^j},
+\end{equation}
+is an $m\times n$ matrix.  It is rectangular (not square) if the dimensions of $M$ and $N$ are different.
+
+\begin{lfigure}
+\begin{tikzpicture}[x=0.00625in,y=-0.00625in,line width=0.4pt]
+\draw[thick] plot[smooth cycle] coordinates {(45,70)(60,42)(100,35)(160,38)(205,70)(225,120)(205,170)(160,200)(115,215)(70,200)(52,170)(68,128)(50,95)};
+\draw[thick] plot[smooth cycle] coordinates {(277,70)(292,42)(332,35)(392,38)(437,70)(457,120)(437,170)(392,200)(347,215)(302,200)(284,170)(300,128)(282,95)};
+\node at (120,48) {$M$};\node at (358,46) {$N$};
+\draw (141,137) circle (33);\draw (373,137) circle (33);
+\fill (141,137) circle (1.5);\fill (373,137) circle (1.5);
+\node at (141,153) {$x$};\node at (373,153) {$y$};
+\draw[-{Stealth[length=1.6mm,width=1mm]}] (155,130) .. controls (230,100) and (320,85) .. (362,125);
+\node at (250,88) {$f$};
+\draw[-{Stealth[length=1.6mm,width=1mm]}] (160,153) .. controls (195,220) and (195,270) .. (181,312);
+\draw[-{Stealth[length=1.6mm,width=1mm]}] (392,153) .. controls (425,220) and (425,270) .. (413,312);
+\node at (203,240) {$\phi$};\node at (434,237) {$\psi$};
+\draw (173,322) circle (33);\draw (405,322) circle (33);
+\draw (115,295) -- (115,375) -- (209,375);\draw (115,375) -- (50,422);
+\draw (347,295) -- (347,375) -- (441,375);\draw (347,375) -- (282,422);
+\node at (72,320) {$\mathbb{R}^m$};\node at (310,320) {$\mathbb{R}^n$};
+\end{tikzpicture}
+\lcaption{A map $f\colon M\to N$ connects two differentiable manifolds.  The dimensions $m=\dim M$ and $n=\dim N$ need not be the same (all possibilities, $m<n$, $m=n$ and $m>n$ are allowed).  The smoothness of $f$ is judged by the smoothness of $\psi\circ f\circ\phi^{-1}$ connecting the coordinate spaces.}
+\end{lfigure}
+
+As a special case, let $N=\mathbb{R}$.  Then we have a \emph{scalar field}, $f\colon M\to\mathbb{R}$.  The set of all smooth scalar fields on a manifold will be denoted by
+\begin{equation}
+\mathfrak{F}(M)=\{f\colon M\to\mathbb{R}\,|\,f\text{ smooth}\}.
+\end{equation}
+
+The coordinate functions $x^i\colon U\to\mathbb{R}$ (the $i$-th coordinate in a chart on $M$) are like scalar fields, but they are only defined locally (inside the chart $U$).  For many purposes, they can be treated as scalar fields.  This confuses people who have learned that a ``scalar'' is something that is invariant under changes of coordinates.
+
+As another special case, consider $c\colon I\to M$, where $I=[a,b]\in\mathbb{R}$ is an interval.  Usually we assume $c$ is smooth.  Then $c$ is a \emph{parameterized curve}, see Fig.~4.  Although the map $c$ is
+% scan p. 7
+smooth, the image of $c$, that is, the curve itself as a subset of $M$, may have self-intersections or cusps or other places where it is not a smooth subset of $M$.  The \emph{constant curve} is a curve that remains at one point, $c\colon I\to M\colon t\mapsto x_0$, for some fixed $x_0\in M$.
+
+\begin{lfigure}
+\begin{tikzpicture}[x=0.00625in,y=-0.00625in,line width=0.4pt]
+\draw[thick] plot[smooth cycle] coordinates {(275,50)(300,28)(340,22)(390,28)(430,60)(458,105)(450,150)(420,185)(380,205)(340,205)(305,190)(285,165)(298,130)(300,105)(278,75)};
+\node at (337,42) {$M$};
+\draw (60,158) -- (152,158);\fill (60,158) circle (1.3);\fill (152,158) circle (1.3);
+\node at (60,175) {$a$};\node at (152,176) {$b$};
+\draw[-{Stealth[length=1.6mm,width=1mm]}] (142,145) .. controls (180,118) and (260,105) .. (335,115);
+\node at (225,98) {$c$};
+\draw (355,148) .. controls (385,130) and (410,105) .. (398,95) .. controls (385,88) and (365,110) .. (385,125) .. controls (395,133) and (405,138) .. (411,143);
+\fill (355,148) circle (1.3);\fill (411,143) circle (1.3);
+\node at (348,164) {$c(a)$};\node at (405,162) {$c(b)$};
+\end{tikzpicture}
+\lcaption{A parameterized curve on a manifold $M$ is a map $c\colon I\to M$, where $I=[a,b]\in\mathbb{R}$ is an interval.}
+\end{lfigure}
+
+Another special case that is important in practice is a map $f\colon M\to N$ that is an isomorphism insofar as the differentiable structure is concerned.  This is a mapping $f$ that is a bijection (so $f^{-1}$ exists), and such that both $f$ and $f^{-1}$ are smooth.  Such a map is called a \emph{diffeomorphism}.  If there exists a diffeomorphism between two manifolds, they are said to be \emph{diffeomorphic}.  Notice that if ``smooth'' were replaced by ``continuous'', the definition would be that of a homeomorphism.  Since smoothness implies continuity, a diffeomorphism is always a homeomorphism, but the converse is not true.  But since $M$ and $N$ are homeomorphic if they are diffeomorphic, they must have the same dimension, $\dim M=\dim N$, since dimension is a topological invariant.  This means that if we write $f$ in terms of local charts on the two manifolds, the matrix $D^i{}_j$ of Eq.~(9) above is a square matrix (the Jacobian).  Moreover, since both $f$ and $f^{-1}$ are smooth, the inverse Jacobian exists, and both Jacobian matrices are nonsingular (just as in the compatibility condition between charts).
+
+\sect{8. Tangent Vectors}
+
+Now we turn to the concept of a \emph{tangent vector}.  This is a case in which the official definition is somewhat unintuitive, but a good intuitive understanding is necessary to use differential geometry effectively.  So we will begin with intuitive ideas, and build up to the formal definition.
+
+The word ``vector'' has many different meanings.  The original meaning of the word is something that carries something from one place to another, for example, a mosquito is a vector of disease.  In $\mathbb{R}^n$, a vector is a displacement from one point to another along a straight line, and such vectors (if based at a common point such as the origin) can be added
+% scan p. 8
+
+\begin{lfigure}
+\begin{minipage}[t]{2.85in}
+\centering
+\begin{tikzpicture}[x=0.00625in,y=-0.00625in,line width=0.4pt]
+\draw (117,143) -- (117,225) -- (213,225);\draw (117,225) -- (53,270);
+\fill (117,225) circle (1.3);\fill (160,164) circle (1.3);
+\draw[-{Stealth[length=1.6mm,width=1mm]}] (117,225) -- (159,166);
+\node at (162,147) {$p_1$};\node at (118,242) {$p$};\node at (66,185) {$\mathbb{R}^n$};
+\draw (358,194) circle (78);
+\draw[dashed] (280,194) arc (180:360:78 and 25);\draw (280,194) arc (180:0:78 and 25);
+\fill (332,214) circle (1.3);\fill (339,139) circle (1.3);
+\draw[-{Stealth[length=1.6mm,width=1mm]}] (332,214) .. controls (326,180) and (334,160) .. (339,141);
+\node at (332,231) {$p$};\node at (357,132) {$p_1$};
+\end{tikzpicture}
+\end{minipage}\hspace{0.25in}\begin{minipage}[t]{2.85in}
+\centering
+\begin{tikzpicture}[x=0.00625in,y=-0.00625in,line width=0.4pt]
+\draw (738,154) circle (119);
+\draw[dashed] (619,154) arc (180:360:119 and 30);\draw (619,154) arc (180:0:119 and 30);
+\draw (692,62) rectangle (806,110);
+\node at (716,85) {$p$};\fill (735,86) circle (1.3);\fill (748,70) circle (1.3);
+\draw[thick] (735,86) -- (748,70);
+\node at (763,74) {$p_1$};
+\end{tikzpicture}
+\end{minipage}
+
+\vskip 8pt
+\begin{minipage}[t]{2.85in}
+{\captionfont\noindent\textbf{Fig.~5a.}\ On $\mathbb{R}^n$, it makes sense to regard a displacement along a straight line from point $p$ to a point $p_1$ as a ``vector,'' since such displacements can be added and multiplied by scalars.  On a manifold such as the sphere $S^2$, however, there may not be any simple meaning to ``straight,'' nor can the addition of such displacements be defined in any useful manner.\par}
+\end{minipage}\hspace{0.25in}\begin{minipage}[t]{2.85in}
+{\captionfont\noindent\textbf{Fig.~5b.}\ (Continning with the thought from Fig.~5a.)  Small displacements on a manifold do, however, form something like a vector space, because they lie approximately in the plane tangent to the manifold, if the latter is thought of as imbedded in some higher dimensional space $\mathbb{R}^n$.\par}
+\end{minipage}
+\addtocounter{figure}{1}
+\end{lfigure}
+
+and multiplied by scalars, that is, they form a vector space.  On a manifold (such as $S^2$, see Fig.~5a), one can talk about displacements from one point $p$ to another $p_1$ along some path, but such displacements cannot be added or multiplied by scalars (no such definition is useful).  The exception is when the base $p$ and tip $p_1$ of the displacement are close together, since a small region of the manifold can be approximated by a plane (of the same dimensionality as the manifold).  If the manifold is imbedded in some higher dimensional $\mathbb{R}^n$ space, then the plane in question can be thought of as the tangent plane to the manifold at the point $p$.  Then small vectors form something like a vector space (as long as they remain small, the tangent plane is a good approximation to the surface of the manifold).  See Fig.~5b.
+
+A first, intuitive idea of a vector $X$ tangent to a manifold $M$ at a point $p$ is simply a small displacement based at $p$, as illustrated in Fig.~5b.  There are two obstacles to be dealt with, however, before this can be turned into a precise definition.  The first is that ``small'' has no precise meaning.  In fact, usually when using tangent vectors there is some small elapsed parameter (``time'') in the background, call it $\Delta t$, and the vector is to be seen not as one specific displacement, but rather part of a motion that takes place (going from $p$ to $p_1$) in time $\Delta t$.  By dividing suitable quantities by $\Delta t$, we obtain derivatives that are ordinary numbers and not infinitesimals.  The motion in question can be thought of as a small part of a parameterized curve passing through $p$ at $t=0$.
+
+The second obstacle is that we require a definition of a tangent vector that is intrinsic to the manifold, one that does not rely on any picture of an imbedding space with tangent planes sticking out into that space (and colliding with one another).  If the manifold $M$ (or its imbedding space) were a vector space, then we could subtract points $p_1-p$, and use
+% scan p. 9
+that as a measure of the small displacement, but on a general manifold the subtraction of points is not meaningful.  Therefore we shift attention to the functions defined on $M$, that is, the scalar fields, and consider the difference $f(p_1)-f(p)$, where $f\colon M\to\mathbb{R}$.  This is meaningful, because we can subtract values of $f$.  In this way we are led to associate with the tangent vector $X$ a differential operator acting on scalar fields,
+\begin{equation}
+Xf=\lim_{\Delta t\to 0}\frac{f(p_1)-f(p)}{\Delta t}=\frac{df}{dt}(0),
+\end{equation}
+where the $d/dt$ is the convective derivative of $f$ along the small segment of parameterized curve joining $p$ and $p_1$.  It is evaluated at $t=0$ because we are assuming that the parameterized curve passes through $p$ at $t=0$.  This is a second interpretation of a tangent vector at a point $p\in M$: it is a differential operator $d/dt$ along a curve passing through $p$.  By this interpretation, $X$ is a linear mapping $X\colon\mathfrak{F}(M)\to\mathbb{R}$.
+
+\sect{9. Equivalence Classes of Curves}
+
+The curve passing through $p$ at $t=0$ and $p_1$ at $t=\Delta t$ is free to do anything it wants when we move out of the neighborhood of $p$.  In effect, we only need an infinitesimal segment of the curve to define the action of the $d/dt$ operator.  But we cannot talk precisely about an infinitesimal segment of a curve, so we talk about finite curve segments, that is mappings $c\colon[a,b]\to M$, $a<0<b$, which satisfy $c(0)=p$.  We will consider any two such curves equivalent if they have the same $d/dt$ operator at $t=0$, that is, $c_1\sim c_2$ if
+\begin{equation}
+\left.\frac{d(f\circ c_1)}{dt}\right|_{t=0}=\left.\frac{d(f\circ c_2)}{dt}\right|_{t=0},\qquad\text{for all }f\in\mathfrak{F}(M).
+\end{equation}
+Here we are being careful to indicate the convective derivative of a scalar field $f$ along a curve $c$ by $(d/dt)(f\circ c)$, since $f\circ c\colon[a,b]\to\mathbb{R}$ is a function whose $t$ derivative is meaningful.  (The simpler notation $df/dt$ is abusive.)
+
+\begin{lfigure}
+\begin{tikzpicture}[x=0.00625in,y=-0.00625in,line width=0.4pt]
+\draw[thick] plot[smooth cycle] coordinates {(92,50)(110,28)(150,22)(200,40)(250,75)(272,125)(265,160)(230,185)(170,202)(130,190)(100,165)(100,145)(112,125)(95,95)(88,70)};
+\node at (130,40) {$M$};
+\draw (130,135) .. controls (155,128) and (185,112) .. (215,97);
+\draw (148,158) .. controls (165,135) and (185,105) .. (198,62);
+\draw[-{Stealth[length=1.6mm,width=1mm]}] (172,119) -- (213,78);
+\fill (172,119) circle (1.3);
+\node at (197,63) {$c'$};\node at (231,68) {$X$};\node at (231,95) {$c$};\node at (184,133) {$p$};
+\end{tikzpicture}
+\lcaption{A vector $X$ tangent to a manifold $M$ at the point $p$ may be defined as an equivalence class of curves $[c]$ passing through $p$ at $t=0$, where two curves are equivalent if the specify the same operator $d/dt$ when acting on scalars $f\colon M\to\mathbb{R}$.  In the figure, $c\sim c'$.}
+\end{lfigure}
+% scan p. 10
+
+Then any curve in an equivalence class of such curves serves to define the same $d/dt$ operator.  This leads to a precise definition of a tangent vector to $M$ at $p$: Such a vector $X$ is an equivalence class of curves $X=[c]$, all passing through $p$ at $t=0$ and satisfying the above equivalence relation (see Fig.~6).  This equivalence class is also interpreted as a map
+\begin{equation}
+X\colon\mathfrak{F}(M)\to\mathbb{R}\colon f\mapsto\frac{d(f\circ c)}{dt}(0),
+\end{equation}
+for any $c$ in the equivalence class $X$.  This map only makes use of the values of $f$ in the immediate neighborhood of $p$.
+
+\sect{10. Tangent Vectors in Coordinates}
+
+Finally, let us introduce a chart on $M$ containing $p$, and let $\{x^i\}$ be the coordinates.  Then by the chain rule
+\begin{equation}
+\frac{df}{dt}=\sum_i\frac{\partial f}{\partial x^i}\frac{dx^i}{dt},
+\end{equation}
+where we revert to the simpler (but abusive) notation for the convective derivative of scalars.  The convective derivative of an arbitrary scalar $f$ is expressed in terms of the convective derivatives of the coordinates $x^i$.  But for any scalar, $(df/dt)(0)=Xf$, where $X$ is the given vector.  Let us define
+\begin{equation}
+X^i=Xx^i=\frac{dx^i}{dt}(0),
+\end{equation}
+and call the numbers $(X^1,\ldots,X^n)$ the \emph{components} of $X$ with respect to the coordinates $\{x^i\}$.  Then
+\begin{equation}
+Xf=\sum_i X^i\frac{\partial f}{\partial x^i},
+\end{equation}
+where the partial derivatives are evaluated at $p$.  Since $f$ is arbitrary, we can strip it off and write
+\begin{equation}
+X=\sum_i X^i\left.\frac{\partial}{\partial x^i}\right|_p,
+\end{equation}
+which provides yet another interpretation of a tangent vector at $p\in M$, namely, as a \emph{first order, linear, partial differential operator} acting at $p$ (on scalar fields, producing a number).
+
+Finally, let us consider what happens if we have two overlapping charts, with coordinates $\{x^i\}$ and $\{x'^i\}$.  Then $X$ has two representations,
+\begin{equation}
+X=\sum_i X^i\left.\frac{\partial}{\partial x^i}\right|_p=\sum_i X'^i\left.\frac{\partial}{\partial x'^i}\right|_p,
+\end{equation}
+% scan p. 11
+where
+\begin{equation}
+X'^i=Xx'^i=\frac{dx'^i}{dt}(0)=\sum_j\frac{\partial x'^i}{\partial x^j}\frac{dx^j}{dt}(0)=\sum_j\frac{\partial x'^i}{\partial x^j}X^j,
+\end{equation}
+where the partial derivatives are evaluated at the point $p$.  This is what would be called the transformation law for \emph{contravariant vectors} in old-fashioned tensor analysis.  In this sense, contravariant vectors are tangent vectors.
+
+\begin{lfigure}
+\begin{tikzpicture}[x=0.00625in,y=-0.00625in,line width=0.4pt]
+\draw plot[smooth] coordinates {(62,282)(110,215)(150,165)(205,118)(320,50)};
+\draw plot[smooth] coordinates {(100,328)(150,265)(190,210)(232,170)(357,95)};
+\draw plot[smooth] coordinates {(137,380)(200,300)(260,235)(310,190)(388,140)};
+\draw plot[smooth] coordinates {(190,400)(255,330)(310,270)(350,230)(412,192)};
+\draw plot[smooth] coordinates {(45,157)(110,195)(170,255)(215,320)(237,397)};
+\draw plot[smooth] coordinates {(84,110)(150,165)(190,210)(260,285)(335,355)};
+\draw plot[smooth] coordinates {(130,70)(200,130)(250,190)(320,250)(378,315)};
+\draw plot[smooth] coordinates {(180,35)(250,95)(300,160)(338,225)};
+\draw[thick,-{Stealth[length=1.6mm,width=1mm]}] (190,210) -- (150,165);\draw[thick,-{Stealth[length=1.6mm,width=1mm]}] (190,210) -- (232,170);
+\fill (190,210) circle (1.3);
+\node at (190,238) {$p$};
+\node at (150,206) {$\partial/\partial x^2$};\node at (228,207) {$\partial/\partial x^1$};
+\node at (82,76) {$x^2$};\node at (397,100) {$x^1$};
+\end{tikzpicture}
+\lcaption{The basis vectors $\partial/\partial x^i$ associated with a coordinate system $x^i$ at a point $p$ can be interpreted as equivalence classes of curves passing through $p$.  One of the curves in the equivalence class for $\partial/\partial x^i$ is the coordinate curve formed by holding all the coordinates fixed except $x^i$, which itself is the parameter along the curve.}
+\end{lfigure}
+
+In Eq.~(17) $X$ is a vector and the $X^i$ are just numbers, so the operators $(\partial/\partial x^i)|_p$ must be vectors.  This is certainly correct, these are first order differential operators evaluated at $p$.  But what is the equivalence class of curves associated with $(\partial/\partial x^i)|_p$?  The answer is shown in Fig.~7, where the coordinate mesh (due to some chart) in the neighborhood of the point $p$ is illustrated.  One of the curves corresponding to $(\partial/\partial x^1)|_p$ is just the coordinate line passing through $p$ on which all the $x^i$'s are constant except $x^1$.  The parameter along this line is just the coordinate $x^1$ itself.  This curve (and any other equivalent to it in the sense of Eq.~(12)) constitutes the equivalence class for $(\partial/\partial x^1)|_p$.  This gives a nice interpretation to the rule of calculus, that $\partial/\partial x^1$ means holding all the $x^i$ fixed except $x^1$, which is allowed to vary.
+
+\sect{11. The Tangent Space}
+
+Equation (17) illustrates another fact, which is that the vectors $\{\partial/\partial x^i)|_p\}$ (in some chart) form a basis for the space of all tangent vectors to $M$ at $p$.  This space is denoted
+% scan p. 12
+$T_pM$, and is called the \emph{tangent space to} $M$ \emph{at} $p$.  It is a real vector space that can be thought of as the space of all first order, linear differential operators evaluated at $p$.  This is the intrinsic definition of the tangent space that we desired; notice that the tangent space at one point does not ``collide'' with the tangent space at any other point.  Another fact which emerges from Eq.~(17) is that the dimension of the tangent space is the same as that of the manifold,
+\begin{equation}
+\dim T_pM=\dim M.
+\end{equation}
+This of course is what we expect, based on ``tangent plane'' diagrams like Fig.~5b.  All the different tangent spaces at different points are $n$-dimensional, real vector spaces ($n=\dim M$).
+
+In general, the tangent spaces at different points should be thought of as distinct vector spaces.  Thus, there are an infinite number of such tangent spaces on a manifold $M$.  Although any two vector spaces of the same dimensionality are isomorphic (there exists an invertible linear map, a linear isomorphism, between them), there is in general no \emph{natural} isomorphism among the different tangent spaces $T_pM$ at different $p$.  The word \emph{natural} here means that there is no way to construct such an isomorphism using the geometrical structures presented so far.  Although many such isomorphisms exist, there is nothing to pick out any one of them as privileged.
+
+An exception is the case when $M$ is a vector space $\mathbb{R}^m$.  Then the vector space structure of $M$ allows different tangent spaces to be identified, not only with each other, but also with $M$ itself.  In that case it is customary to think of just one vector space $M$, in which all tangent vectors live.  This is the usual point of view in physical applications when one is working in ordinary three-dimensional space, for example.
+
+Another exception, which we will discuss in detail later, is when the manifold $M$ is endowed with a \emph{connection}, which allows nearby tangent spaces to be identified.
+
+\sect{12. Covectors}
+
+Now we turn to \emph{covectors}.  As we know, every real vector space $V$ is associated with a dual space $V^*$, consisting of real-valued linear maps on that vector space.  The dual space to the tangent space $T_pM$, $(T_pM)^*$, is usually denoted $T_p^*M$, and is called the \emph{cotangent space} at $p\in M$.  An element of the cotangent space is variously called a \emph{covector}, \emph{cotangent vector}, or \emph{1-form}.
+
+The most important example of a covector is one associated with a scalar field $f\colon M\to\mathbb{R}$, which a vector $X\in T_pM$ maps into a real number $Xf$ by Eq.~(16).  In that
+% scan p. 13
+equation, if we regard $f$ as fixed and $X$ as variable, we have the specification of a linear map $\colon T_pM\to\mathbb{R}$, associated with the scalar $f$, which by convention is denoted $df|_p$.  That is, we define
+\begin{equation}
+df|_p\colon T_pM\to\mathbb{R}\colon X\mapsto Xf=\sum_i X^i\left.\frac{\partial f}{\partial x^i}\right|_p.
+\end{equation}
+Thus, $df|_p$ is a covector at $p$.  It is called the \emph{differential} of the scalar $f$ at $p$.
+
+The most confusing thing for novices about this definition is that there is nothing small or ``infinitesimal'' about $df|_p$.  In traditional theoretical physics the notation $df$ usually denotes a small increment in the function $f$.  This kind of notation was also used in mathematics in the nineteenth century and earlier, but in more modern times the meaning of the symbol $df$ has morphed into something like that given by (21), in which $df|_p$ is an \emph{operator} (acting on vectors), instead of a \emph{value}.  The relation between the two notations is the following.  In the traditional notation, the small increment $df$ is associated with a small change in the variables upon which $f$ depends (this is usually implicit in the use of this notation).  That is, there is a small displacement vector, call it $X$, in the space of variables upon which $f$ depends (as we would say in old-fashioned language).  In more modern language, would say that $X$ is a small tangent vector at a point $p$ to a manifold $M$, small because only a small movement in $M$ results from a change $\Delta t=1$ in the parameter of one of the curves associated with $X$.  Then
+\begin{equation}
+(df)_{\text{traditional}}=(df|_p)(X).
+\end{equation}
+In other words, the traditional interpretation of $df$ is the (small) value of the operator $df|_p$ acting on a (small) vector.  The operator $df|_p$ is not small.
+
+\sect{13. Differentials of Coordinates}
+
+The coordinates $x^i$ in some chart are examples of (local) scalar fields, and their differentials $dx^i|_p$ are of interest.  If we allow one of these to act on an arbitary vector $X\in T_pM$, we obtain,
+\begin{equation}
+(dx^i|_p)(X)=Xx^i=X^i,
+\end{equation}
+according to the definition (21) and Eq.~(15).  That is, we get the components of $X$ in the given coordinate system.  Now let $\alpha\in T_p^*M$ be an arbitary covector at $p$.  We define the \emph{components} of $\alpha$ with respect to a given chart by
+\begin{equation}
+\alpha_i=\alpha\left(\left.\frac{\partial}{\partial x^i}\right|_p\right)
+\end{equation}
+% scan p. 14
+(this is the normal definition of the components of a covector in $V^*$, you just let the covector act on a basis in $V$).  We will frequently use Greek letters for covectors.  Also, the use of a lower (``covariant'') index on the components of a covector is conventional, just as we use upper (``contravariant'') indices on the components of a tangent vector.  Then we can evaluate the action of $\alpha$ on any vector $X\in T_pM$ in component language just by linearity.  That is, we use Eq.~(17) to write,
+\begin{equation}
+\alpha(X)=\alpha\left(\sum_i X^i\left.\frac{\partial}{\partial x^i}\right|_p\right)=\sum_i X^i\alpha\left(\left.\frac{\partial}{\partial x^i}\right|_p\right)=\sum_i X^i\alpha_i.
+\end{equation}
+But by Eq.~(23) this can also be written,
+\begin{equation}
+\alpha(X)=\sum_i\alpha_i(dx^i|_p)(X).
+\end{equation}
+Since this is true for arbitrary $X$, we have
+\begin{equation}
+\alpha=\sum_i\alpha_i\,dx^i|_p,
+\end{equation}
+and we see that the set $\{dx^i|_p\}$ (the differentials of the coordinates at $p$) forms a basis in $T_p^*M$.  In fact, this basis in $T_p^*M$ is dual to the basis $\{(\partial/\partial x^i)|_p\}$ in $T_pM$, as follows from setting $X=(\partial/\partial x^j)|_p$ in Eq.~(23):
+\begin{equation}
+(dx^i|_p)\left.\left(\frac{\partial}{\partial x^j}\right)\right|_p=\frac{\partial}{\partial x^j}x^i=\delta^i_j.
+\end{equation}
+Notice that the components of the differential of a function $df|_p$ are given by the ``chain rule'':
+\begin{equation}
+df|_p=\sum_i\left.\frac{\partial f}{\partial x^i}\right|_p(dx^i)|_p.
+\end{equation}
+Finally, suppose we have two overlapping charts with coordinates $\{x^i\}$ and $\{x'^i\}$, so that $\alpha\in T_p^*M$ has two representations:
+\begin{equation}
+\alpha=\sum_i\alpha_i\,dx^i|_p=\sum_i\alpha'_i\,dx'^i|_p.
+\end{equation}
+But by Eq.~(29) we have
+\begin{equation}
+dx^i|_p=\sum_j\frac{\partial x^i}{\partial x'^j}\,dx'^j|_p,
+\end{equation}
+or,
+\begin{equation}
+\alpha'_i=\sum_j\frac{\partial x^j}{\partial x'^i}\,\alpha_j,
+\end{equation}
+% scan p. 15
+which is the transformation law for the components of ``covariant vectors'' in old-fashioned tensor analysis.  Thus, covectors or cotangent vectors are the same as ``covariant vectors''.
+
+This concludes our basic introduction to tangent vectors and covectors on a manifold.  Quite a few of the formulas on the preceding pages would be unnecessary if we were completely commited to ``thinking geometrically,'' and avoiding coordinate representations as much as possible.  But the traditional way of viewing problems in physics is through coordinate representations, so it is worthwhile to explain the connections with the more modern and abstract points of view.  Notice that several of the formulas above are ``obvious'' under an old interpretation of the symbols involved, for example, Eq.~(29) is the chain rule.
+
+\sect{14. Tangent and Cotangent Vector Fields}
+
+So far we have only been talking about tangent and cotangent vectors \emph{at a point}, but now we shall say a few things about tangent and cotangent vector \emph{fields}.  The basic idea is simple; a tangent vector field on a manifold $M$ is an assignment of a tangent vector at each point of $M$, and similarly for a covector field.  Nevertheless, to avoid confusion you will often find it important to distinguish carefully between a field and a geometrical object defined at a point.  We will use the same symbols ($X$, $Y$, etc.) for tangent vector fields as we use for tangent vectors at a point, and likewise the same symbols ($\alpha$, $\beta$, etc.) for covector fields as for covectors at a point.  Thus you must keep clear by context which is meant (any notation distinguishing the two would be awkward).  When talking about fields, we drop the specification of the point at which something is evaluated, and components of vectors or covectors become functions of position (although note that the components are only defined within the domain of a given chart).  For example, the expression for a vector field $X$ or covector field $\alpha$ in terms of its components can be written,
+\begin{equation}
+X=\sum_i X^i(x)\frac{\partial}{\partial x^i},\qquad\alpha=\sum_i\alpha_i(x)\,dx^i,
+\end{equation}
+where $x$ represents a point of $M$ with coordinates $x^i$.
+
+\sect{15. Tangent and Cotangent Bundles}
+
+Another point of view on vector and covector fields relates them to \emph{bundles}.  We define the \emph{tangent bundle} to a manifold $M$, denoted $TM$ (without any $p$ subscript) as the set of all tangent vectors to $M$ at all points of $M$:
+\begin{equation}
+TM=\bigcup_{p\in M}T_pM,
+\end{equation}
+% scan p. 16
+and similarly the \emph{cotangent bundle}, denoted $T^*M$, is the set of all covectors at all points $p$ of $M$:
+\begin{equation}
+T^*M=\bigcup_{p\in M}T_p^*M.
+\end{equation}
+A vector (at a point) $X\in TM$ is a tangent vector to $M$ at some point $p$, so we can define a mapping (a projection) $\pi\colon TM\to M$ such that $\pi(X)$ is the point of $M$ where $X$ is attached.  In other language,
+\begin{equation}
+\pi(T_pM)=p,
+\end{equation}
+showing the action of $\pi$ on the subset $T_pM$ of $TM$ (and thereby defining $\pi$).  Similarly, for the cotangent bundle, we define a projection map $\pi\colon T^*M\to M$ such that if $\alpha$ is a covector (at a point) in $T^*M$, then $\pi(\alpha)$ is the point at which $\alpha$ is attached.  Equivalently,
+\begin{equation}
+\pi(T_p^*M)=p.
+\end{equation}
+Of course the two $\pi$'s are not the same (one is the projection map for the tangent bundle, the other for the cotangent bundle).
+
+In terms of bundles, we can say that a vector field is a map $X\colon M\to TM$, such that the vector $X(p)$ is actually attached to $p$, that is, such that
+\begin{equation}
+\pi(X(p))=p.
+\end{equation}
+Similarly, a covector field is a map $\alpha\colon M\to T^*M$, such that
+\begin{equation}
+\pi(\alpha(p))=p.
+\end{equation}
+
+We shall denote the set of all (smooth) vector fields on $M$ by $\mathfrak{X}(M)$, and the set of all (smooth) covector fields by $\mathfrak{X}^*(M)$.
+
+Recall that a vector at a point is regarded as a map $X\colon\mathfrak{F}(M)\to\mathbb{R}$.  For a vector field $X$, we have vectors acting on the scalar at every point, so a vector field can be considered a map, $X\colon\mathfrak{F}(M)\to\mathfrak{F}(M)$.  In local coordinates, this is just
+\begin{equation}
+Xf=\sum_i X^i(x)\frac{\partial f}{\partial x^i}.
+\end{equation}
+Similarly, a covector at a point is a map of a vector (at the same point) to a real number, so a covector field $\alpha$ can be regarded as a map $\alpha\colon\mathfrak{X}(M)\to\mathfrak{F}(M)$, given explicitly in local coordinates by
+\begin{equation}
+\alpha(X)(x)=\sum_i\alpha_i(x)X^i(x).
+\end{equation}

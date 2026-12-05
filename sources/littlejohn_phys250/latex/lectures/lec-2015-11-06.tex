@@ -1,0 +1,592 @@
+\lecture{Friday}{November 6, 2015}
+% scan p. 1
+\topic{Potentials, continued.}
+\underline{Proof}.  Every $p\in M$ possesses a neighborhood $U$ (sufficiently small) that is diffeomorphic to the $m$-ball (where $m=\dim M$).  Take this as obvious.
+
+\begin{lfigure}
+\begin{tikzpicture}
+\node at (-0.2,1.6) {$\mathbb{R}^m$};
+\draw (0.3,1.4) -- (0.3,0.3) -- (-0.4,-0.3);
+\draw (0.3,0.3) -- (1.0,0.2);
+\draw (0.3,0.3) circle (0.6);
+\node at (1.0,1.35) {\small $m$-ball};
+\draw[-{Stealth[length=3pt]}] (4.3,0.7) .. controls (3.2,1.1) and (2.0,1.0) .. (0.95,0.4);
+\node at (2.6,1.75) {$\phi$};
+\draw plot[smooth cycle] coordinates {(4.2,2.2) (4.5,3.0) (5.5,3.4) (6.6,3.0) (6.8,1.6) (6.0,0.4) (4.8,0.1) (4.0,0.5) (4.4,1.4)};
+\node at (5.6,3.1) {$M$};
+\draw (5.3,1.5) circle (0.6);
+\node at (5.3,1.95) {\small $U$};
+\fill (5.3,1.6) circle (0.8pt);
+\node at (5.3,1.3) {\small $p$};
+\end{tikzpicture}
+\end{lfigure}
+Let $\phi\colon U\to m$-ball be the diffeomorphism defining a coordinate chart, Let $x^\mu$ be the coordinates, and assume $x^\mu(p)=0$.  Let $\omega_{\mu_1\cdots\mu_r}(x)$ be the components of $\omega$ in this chart.  Define $\psi\in\Omega^{r-1}(M)$ by its components,
+\[
+\boxed{\psi_{\mu_1\cdots\mu_{r-1}}(x) = \int_0^1dt\ t^{r-1}\,x^\sigma\,\omega_{\sigma\mu_1\cdots\mu_{r-1}}(tx) .}
+\]
+This is the \emph{Volterra formula}.  From it one can prove directly that $\omega=d\psi$ inside the ball (or $U$).  The formula is written in components, but you can see that it involves integrating $\omega$ along a straight radial path (in the given coordinates) from $p$ to $x$, to get the value of $\psi$ at $x$.
+
+\underline{Proof} of the Volterra formula for $r=2$: Change notation, $\omega\to F$, $\psi\to A$ to make it look more like E+M.
+% scan p. 2
+
+Then the Volterra formula is
+\[
+A_\mu(x) = \int_0^1dt\ t\ x^\sigma F_{\sigma\mu}(tx) .
+\]
+Then calculate:
+\[
+A_{\mu,\nu}(x) = \int_0^1dt\left[\underbrace{t\,\delta^\sigma{}_\nu F_{\sigma\mu}(tx)}_{} + t^2x^\sigma F_{\sigma\mu,\nu}(tx)\right]
+\]
+\noindent\hspace{9.5em}$\hookrightarrow\ F_{\nu\mu}(tx)$.
+\[
+A_{\nu,\mu}(x) = \int_0^1dt\left[t\,F_{\mu\nu}(tx) + t^2x^\sigma F_{\sigma\nu,\mu}(tx)\right]
+\]
+\[
+(dA)_{\mu\nu}(x) = \int_0^1dt\left[2t\,F_{\mu\nu}(tx) + t^2x^\sigma\underbrace{\left(F_{\sigma\nu,\mu}+F_{\mu\sigma,\nu}\right)(tx)}_{}\right]
+\]
+\noindent\hspace{16em}$\hookrightarrow\ =-F_{\nu\mu,\sigma}=+F_{\mu\nu,\sigma}$\\
+\hspace*{18.5em}since $dF=0$.
+\[
+= \int_0^1dt\,\frac{d}{dt}\left[t^2F_{\mu\nu}(tx)\right] = F_{\mu\nu}(x). \qquad\text{QED,}\qquad \underline{F=dA}.
+\]
+
+\topicbreak
+
+Next, another version of the Poincar\'e lemma, this time restricted to 1-forms.  A basic theorem in calculus is the following.  Consider the differential equations on $\mathbb{R}^n$,
+\[
+\frac{\partial f}{\partial x^\mu} = A_\mu(x),
+\]
+where $A_\mu(x)$ are given functions.  Then this set of equations has a solution for $f$ on a simply connected region iff $A_{\mu,\nu}=A_{\nu,\mu}$, i.e., if $dA=0$.  In other words, closed $\Rightarrow$ exact on a simply connected region of $\mathbb{R}^n$.
+% scan p. 3
+
+We will prove a version of this on manifolds.  Let $R$ be a simply connected region of a manifold $M$, let $\omega\in\Omega^1(M)$ be closed, $d\omega=0$.  Let $y$ be a fixed pt.\ of $R$ and $x$ another such point, and let $C$ be a curve joining $y$ to $x$ (confined to $R$).  The integral $\displaystyle\int_C\omega$ does not depend on the path connecting $y$ to $x$, because if we choose another path $C'$, $C$ can be continuously deformed into $C'$ (they are homotopic, thereby sweeping out a 2-dimensional region $B$ with boundary $\partial B=C-C'$:
+
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.5]
+\draw (0,0) .. controls (-0.3,1.0) and (0.6,1.9) .. (1.5,2.1);
+\draw (0,0) .. controls (0.9,0.5) and (1.4,1.4) .. (1.5,2.1);
+\fill (0,0) circle (1pt);
+\fill (1.5,2.1) circle (1pt);
+\node at (1.7,2.3) {$x$};
+\node at (-0.15,-0.3) {$y$};
+\node at (0.0,1.45) {$C$};
+\node at (0.75,1.1) {$B$};
+\node at (1.55,1.0) {$C'$};
+\draw[-{Stealth[length=3pt]}] (0.6,1.7) -- (0.85,1.8);
+\draw[-{Stealth[length=3pt]}] (1.15,1.15) -- (1.3,1.45);
+\end{tikzpicture}
+\end{lfigure}
+and
+\[
+\int_C\omega - \int_{C'}\omega = \int_{\partial B}\omega = \int_B d\omega = 0.
+\]
+So this integral defines a function
+\[
+f(x) = \int_C\omega
+\]
+that is, it depends only on the endpoints.  Now let $X_0$ be a specific vector in $T_xM$,
+
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.5]
+\draw (0,0) .. controls (0.2,1.0) and (1.0,1.7) .. (1.9,1.9);
+\fill (0,0) circle (1pt);
+\fill (1.9,1.9) circle (1pt);
+\draw[-{Stealth[length=3pt]}] (1.9,1.9) -- (2.1,1.4);
+\draw[-{Stealth[length=3pt]}] (0.9,1.45) -- (1.05,1.52);
+\node at (1.9,2.2) {$x$};
+\node at (2.4,1.4) {$X_0$};
+\node at (0.7,1.7) {$C$};
+\node at (0.0,-0.3) {$y$};
+\end{tikzpicture}
+\end{lfigure}
+We wish to compute $(X_0f)$.
+% scan p. 4
+
+Promote $X_0$ into a smooth vector field such that $X=X_0$ at $x$, and $X=0$ at $y$.  Otherwise $X$ is arbitrary.  Let $\Phi_t$ be the advance map.  Let each point of $C$ flow with $\Phi_t$ to create a new curve $\Phi_t\circ C$:
+
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.6]
+\draw (0,0) .. controls (0.3,0.9) and (1.2,1.5) .. (2.2,1.7);
+\draw (0,0) .. controls (0.9,0.3) and (1.9,0.5) .. (2.5,1.1);
+\draw[-{Stealth[length=3pt]}] (2.2,1.7) .. controls (2.55,1.6) and (2.6,1.4) .. (2.5,1.1);
+\fill (0,0) circle (1pt);
+\fill (2.2,1.7) circle (1pt);
+\fill (2.5,1.1) circle (1pt);
+\node at (2.15,2.0) {$x$};
+\node at (0.25,1.35) {$C$};
+\node at (1.4,0.0) {$\Phi_t\circ C$};
+\node at (3.0,0.9) {$\Phi_tx$};
+\node at (-0.25,-0.2) {$y$};
+\foreach \a/\b in {0.33/0.62, 0.9/1.11, 1.48/1.48} {
+  \draw[-{Stealth[length=3pt]}] (\a,\b) -- ++(0.12,-0.4);
+}
+\draw[-{Stealth[length=3pt]}] (1.3,0.43) -- (1.5,0.47);
+\end{tikzpicture}
+\end{lfigure}
+The point $y$ does not move under the flow since $X|_y=0$.  To compute $f(\Phi_tx)$ we can use any path connecting $y$ to $\Phi_tx$.  The path $\Phi_t\circ C$ is convenient.  Thus,
+\[
+f(\Phi_tx) = \int_{\Phi_t\circ C}\omega
+\]
+or
+\[
+(\Phi_t^*f)(x) = \int_C\Phi_t^*\omega .
+\]
+Now apply $d/dt|_{t=0}$, use $d/dt|_{t=0}\Phi_t^* = \underset{\substack{\nearrow\\ \text{the Lie derivative}}}{\mathcal{L}_X}$ when acting on forms.
+
+This gives
+\[
+(\mathcal{L}_Xf)(x) = \int_C\mathcal{L}_X\omega \qquad \text{use Cartan formula.}
+\]
+or
+\[
+(Xf)(x) = df(x)|_x = \int_C\left(i_Xd\omega + di_X\omega\right) \qquad \text{since $d\omega=0$}
+\]
+\[
+= \int_{\partial C}i_X\omega = \left.\omega(X)\right|_y^x = \left.\omega(X)\right|_x .
+\]
+% scan p. 5
+
+So, \quad $df(x)|_x=\omega(x)|_x$, \quad so \quad $df(X_0)=\omega(X_0)$ \quad so \ $\boxed{df=\omega}$ since $x$ and $X_0$ were arbitrary.  QED.
+
+This result is interesting because it mixes homotopy and cohomology.  It is discussed in different form in the book.
+
+Actually it is very easy to understand this result from another standpoint, using the machinery discussed so far in the course.  For simplicity suppose $M$ is simply connected (instead of some region of $M$).  Then $\pi_1(M)=\{0\}$.  But we know that $H_1(M)$ is $\pi_1(M)$ divided by the commutator subgroup.  But since $\pi_1(M)=\{0\}$, $H_1(M)=\{0\}$, too.  This means that all closed 1-forms are exact.  Note that the condition that $M$ be simply connected is actually too strong; we could have a nontrivial $\pi_1(M)$, as long as all 1-cycles were boundaries ($H_1(M)=\{0\}$).
+
+\topicbreak
+% scan p. 6
+
+Earlier we promised a geometrical interpretation of the Cartan formula,
+\[
+L_X = i_Xd+di_X
+\]
+(when acting on forms).  Our proof of this formula was nongeometrical (in a HW).  It turns out that the Cartan formula is closely related to the proof of the Poincar\'e lemma.
+
+Let $\omega\in\Omega^r(M)$, $c\in C_r(M)$.  We will draw the chain $c$ as if it is a piece of an $r$-dimensional surface, but everything goes through for actual chains.  Let $X\in\mathfrak{X}(M)$ be a vector field on $M$ with advance map $\Phi_t$.  Let the chain $c$ flow with the flow, sweeping out an $(r+1)$-chain, like a ``tube''.  after time $t=T$:
+
+\begin{lfigure}
+\begin{tikzpicture}[x=0.0152cm,y=-0.0152cm]
+\draw plot[smooth cycle] coordinates {(135,265) (170,235) (240,250) (297,325) (280,400) (200,420) (135,375)};
+\draw plot[smooth cycle] coordinates {(430,130) (470,105) (540,125) (575,190) (540,265) (490,285) (445,230)};
+\draw (170,235) -- (430,118);
+\draw[-{Stealth[length=4pt]}] (289,181) -- (300,176);
+\draw (133,357) -- (445,236);
+\draw[-{Stealth[length=4pt]}] (278,301) -- (289,296);
+\draw (268,268) -- (412,208);
+\draw[-{Stealth[length=4pt]}] (329,243) -- (340,238);
+\draw (280,405) -- (495,285);
+\draw[-{Stealth[length=4pt]}] (377,351) -- (388,345);
+\draw (450,190) -- (555,145);
+\draw[-{Stealth[length=4pt]}] (512,163) -- (524,158);
+\draw[-{Stealth[length=3pt]}] (230,445) .. controls (270,440) and (275,415) .. (245,385);
+\node at (210,455) {\small $c$};
+\draw[-{Stealth[length=3pt]}] (640,235) .. controls (645,215) and (600,215) .. (550,215);
+\node at (610,290) {\small $\Phi_Tc$};
+\end{tikzpicture}
+\end{lfigure}
+We can integrate $d\omega$ over the tube and use Stokes' theorem:
+\[
+\int_{\text{tube}}d\omega = \int_{\Phi_Tc}\omega - \int_c\omega + \int_{\text{walls}}\omega .
+\]
+Let $(u^1,\ldots,u^r)$ be coordinates on $c$,
+
+\begin{lfigure}
+\begin{tikzpicture}[scale=2.1]
+\draw plot[smooth cycle] coordinates {(-1.1,0.2) (-0.9,0.9) (-0.2,1.2) (0.7,1.0) (1.1,0.2) (0.6,-0.5) (-0.3,-0.6)};
+\draw[-{Stealth[length=3pt]}] (0.0,0.0) -- (0.1,0.6);
+\draw[-{Stealth[length=3pt]}] (0.0,0.0) -- (0.6,0.35);
+\node at (-0.45,0.62) {\scriptsize $\partial/\partial u^2$};
+\node[anchor=west] at (0.55,0.58) {\scriptsize $\partial/\partial u^1$};
+\node at (0.05,-0.25) {\scriptsize $x(u)$};
+\draw[-{Stealth[length=3pt]}] (0.6,-0.95) .. controls (0.95,-1.0) and (1.0,-0.8) .. (0.8,-0.55);
+\node at (0.35,-1.1) {\small $c$};
+\end{tikzpicture}
+\end{lfigure}
+% scan p. 7
+
+so that
+\[
+\int_c\omega = \int du^1\cdots du^r\ \left.\omega\right|_{x(u)}\left(\frac{\partial}{\partial u^1},\ldots,\frac{\partial}{\partial u^r}\right).
+\]
+where $x(u)$ is the mapping $\colon\mathbb{R}^r\to M$ giving coordinates on $c$ (or, rather, the mapping defining the $r$-chain).  As for the $(r+1)$-chain ``tube'' swept out by $c$, coordinates on it are $(t,u^1,\ldots,u^r)$, where $0\le t\le T$.  These coordinates correspond to a point
+\[
+(t,u^1,\ldots,u^r)\longmapsto\Phi_t\,x(u).
+\]
+So,
+\[
+\int_{\text{tube}}d\omega = \int_0^Tdt\int du^1\cdots du^r\ \underbrace{\left.(d\omega)\right|_{\Phi_tx(u)}\left(X,\Phi_{t*}\frac{\partial}{\partial u^1},\ldots,\Phi_{t*}\frac{\partial}{\partial u^r}\right)}_{} .
+\]
+\[
+= \left.(i_Xd\omega)\right|_{\Phi_tx(u)}\left(\Phi_{t*}\frac{\partial}{\partial u^1},\ldots,\Phi_{t*}\frac{\partial}{\partial u^r}\right)
+\]
+\[
+= \left.\left(\Phi_t^*\,i_Xd\omega\right)\right|_{x(u)}\left(\frac{\partial}{\partial u^1},\ldots,\frac{\partial}{\partial u^r}\right).
+\]
+So,
+\[
+\int_{\text{tube}}d\omega = \int_0^Tdt\int_c\Phi_t^*\,i_Xd\omega .
+\]
+Similarly, let $(v^1,\ldots,v^{r-1})$ be coordinates for $\partial c$, so that $(t,v^1,\ldots,v^{r-1})$ are coordinates for the walls.  Then
+% scan p. 8
+\[
+\int_{\text{walls}}\omega = -\int_0^Tdt\int_{\partial c}\Phi_t^*\,i_X\omega = -\int_0^Tdt\int_c d\,\Phi_t^*\,i_X\omega .
+\]
+The minus sign takes some attention to orientation rules.
+
+Finally,
+\[
+\int_{\Phi_Tc}\omega = \int_c\Phi_T^*\omega ,
+\]
+using property of integrals under maps.  altogether, we have
+\[
+\boxed{\int_0^Tdt\int_c\Phi_t^*\,i_Xd\omega = \int_c\Phi_T^*\omega - \int_c\omega - \int_0^Tdt\int_c d\,\Phi_t^*\,i_X\omega .}
+\]
+Now apply $d/dT|_{T=0}$, use $d/dT|_{T=0}\Phi_T^*\omega = L_X\omega$, $\Phi_0^*=\mathrm{id}$.
+
+Find,
+\[
+\int_c i_Xd\omega = \int_c L_X\omega - 0 - \int_c di_X\omega ,
+\]
+or, since $c$ is arbitrary,
+\[
+L_X\omega = i_Xd\omega + di_X\omega .
+\]
+The Cartan formula arises when surfaces or chains are allowed to flow under some advance map of a vector field.  It arises when we apply $d/dt$ to the integral of $\omega$ over a chain being transported by flow.
+
+\begin{lfigure}
+\begin{tikzpicture}
+\node[anchor=east] at (-0.6,0.0) {Like a small disk.};
+\draw (0,0) ellipse (0.4 and 0.35);
+\draw (0.05,0.05) ellipse (0.3 and 0.28);
+\end{tikzpicture}
+\end{lfigure}
+% scan p. 9
+
+Let's apply the boxed formula in another extreme.  Suppose the surface $c$ is a small parallelepiped, spanned by $r$ vectors at a point $x\in M$.  This surface is allowed to flow under $\Phi_T$ to a point $y$.
+
+\begin{lfigure}
+\begin{tikzpicture}[x=0.0135cm,y=-0.0135cm]
+\draw (70,190) -- (55,150) -- (95,117) -- (110,157) -- cycle;
+\draw (55,150) .. controls (200,100) and (400,50) .. (555,38);
+\draw (95,117) .. controls (240,75) and (420,35) .. (545,32);
+\draw (110,157) .. controls (250,125) and (400,100) .. (520,102);
+\draw (70,190) .. controls (200,160) and (400,135) .. (525,128);
+\draw (555,38) -- (545,75) -- (520,102);
+\draw (545,32) -- (545,75);
+\draw[-{Stealth[length=3pt]}] (70,190) -- (108,157);
+\draw[-{Stealth[length=3pt]}] (70,190) -- (55,152);
+\draw[-{Stealth[length=3pt]}] (330,140) -- (385,128);
+\draw[-{Stealth[length=3pt]}] (500,100) -- (510,60);
+\node at (70,235) {$x$};
+\node at (535,170) {$y$};
+\end{tikzpicture}
+\end{lfigure}
+Allowing the small parallelogram to flow means the vectors are mapped by $\Phi_{t*}$.  Suppose also that $d\omega=0$.  Then boxed formula implies,
+\[
+\int_{\Phi_Tc}\omega = \int_c\omega + \int_0^Tdt\int_c d\,\Phi_t^*\,i_X\omega .
+\]
+Now suppose the flow generates a deformation retract to the point $y$.  Then it looks like this:
+
+\begin{lfigure}
+\begin{tikzpicture}[x=0.0135cm,y=-0.0135cm]
+\draw (50,318) -- (22,250) -- (65,208) -- (93,276) -- cycle;
+\draw (22,250) .. controls (200,205) and (450,200) .. (600,232);
+\draw (65,208) .. controls (230,190) and (450,200) .. (600,232);
+\draw (93,276) .. controls (250,265) and (450,250) .. (600,232);
+\draw (50,318) .. controls (250,290) and (450,265) .. (600,232);
+\fill (600,232) circle (1.2pt);
+\fill (50,318) circle (1.2pt);
+\draw[-{Stealth[length=3pt]}] (50,318) -- (91,278);
+\draw[-{Stealth[length=3pt]}] (50,318) -- (24,252);
+\draw[-{Stealth[length=3pt]}] (400,258) -- (440,252);
+\node at (50,365) {$x$};
+\node at (615,285) {$y$};
+\end{tikzpicture}
+\end{lfigure}
+and all transported vectors collapse to 0 when they reach $y$.  Thus
+\[
+\int_{\Phi_Tc}\omega = 0 , \qquad\text{and}\qquad \int_c\omega = -\int_c\int_0^Tdt\ d\Phi_t^*\,i_X\omega .
+\]
+But since $c$ is arbitrary, this implies
+\[
+\omega = -d\int_0^Tdt\ \Phi_t^*\,i_X\omega
+\]
+% scan p. 10
+
+Thus we see that on a contractible region, every closed form is exact (another version of the Poincar\'e lemma).  If you make the contraction flow along radial lines in some coordinates,
+\[
+\frac{dx^\mu}{dt} = -x^\mu , \qquad x^\mu(t) = x_0^\mu\,e^{-t} ,
+\]
+then (with $T\to\infty$) the result above implies the Volterra formula.
+
+Note: Since $\mathbb{R}^n$ is contractible, closed$\Leftrightarrow$exact on $\mathbb{R}^n$.
+
+A third application of the boxed formula concerns the behavior of cohomology groups under maps.  Let $f\colon M\to N$ be a smooth map.
+
+\begin{lfigure}
+\begin{tikzpicture}
+\draw (0,0) circle (0.8);
+\node at (0,0) {$M$};
+\draw (2.6,0) circle (0.8);
+\node at (2.6,0) {$N$};
+\draw[-{Stealth[length=3pt]}] (-0.4,0.7) .. controls (0.4,1.5) and (1.8,1.5) .. (2.4,0.75);
+\node at (1.2,1.5) {$f$};
+\end{tikzpicture}
+\end{lfigure}
+We know $f^*$ can be used to pull-back forms on $N$ to forms on $M$.  Can this also be used to pull back elements of cohomology groups?  Let $\omega\in\Omega^r(N)$, $d\omega=0$.  Then $[\omega]\in H^r(N)$.  The obvious definition is
+\[
+f^*[\omega] = [f^*\omega] ,
+\]
+but we have to check that this makes sense.  First, $df^*\omega=f^*d\omega=0$, so $f^*\omega$ is closed on $M$.  Next, if $\omega'=\omega+d\psi$, then $f^*\omega'=f^*\omega+f^*d\psi=f^*\omega+d(f^*\psi)$.  So, $[f^*\omega]=[f^*\omega']$, and the answer (the pull-back of $[\omega]$) does not depend on which representative element we choose in $[\omega]$.
+% scan p. 11
+
+Now let $f,g$ be two maps $\colon M\to N$.  Suppose they are \emph{homotopic} $(f\sim g)$.  (We explore some connections between homotopy and cohomology.).  Let $c$ be an $r$-chain in $M$, gives 2 $r$-chains $f\circ c$ and $g\circ c$ in $N$, that can be deformed into one another by the homotopy that deforms $f$ into $g$.
+
+\begin{lfigure}
+\begin{tikzpicture}
+\draw (0,0) circle (1.2);
+\node at (-0.6,0.7) {$M$};
+\draw (-0.3,-0.35) circle (0.2);
+\node at (-0.3,-0.75) {\small $c$};
+\draw[-{Stealth[length=3pt]}] (-0.1,-0.25) .. controls (0.8,0.5) and (1.9,0.8) .. (2.6,0.65);
+\draw[-{Stealth[length=3pt]}] (-0.1,-0.4) .. controls (0.8,-0.1) and (1.9,0.0) .. (2.6,-0.05);
+\node at (1.1,0.95) {$f$};
+\node at (1.3,0.28) {$g$};
+\node at (1.1,-1.0) {$f\sim g$};
+\draw (3.6,0) circle (1.5);
+\node at (2.9,1.0) {$N$};
+\draw (3.2,0.55) .. controls (3.4,0.35) and (3.8,0.35) .. (4.0,0.55);
+\draw (3.2,-0.55) .. controls (3.4,-0.35) and (3.8,-0.35) .. (4.0,-0.55);
+\draw (3.2,0.55) -- (3.2,-0.55);
+\draw (4.0,0.55) -- (4.0,-0.55);
+\draw (3.2,0.55) .. controls (3.4,0.75) and (3.8,0.75) .. (4.0,0.55);
+\node[anchor=west] at (5.2,0.65) {\small $f\circ c$};
+\node[anchor=west] at (5.2,-0.85) {\small $g\circ c$};
+\end{tikzpicture}
+\end{lfigure}
+Now let $[\omega]\in H^r(N)$, so $d\omega=0$, and integrate $d\omega$ over the volume of the tube in $N$, using the boxed formula.  Assume that the deformation given by the homotopy is the advance map of a flow associated with a vector field $X$ on $N$.  Then we find (replacing $c$ in the boxed formula with $f\circ c$)
+\[
+0 = \int_{g\circ c}\omega - \int_{f\circ c}\omega - d\int_{f\circ c}\int_0^1dt\ \Phi_t^*\,i_X\omega
+\]
+or
+\[
+0 = \int_c g^*\omega - \int_c f^*\omega - \int_c d\int_0^1dt\ f^*\Phi_t^*\,i_X\omega
+\]
+or since $c$ is arbitrary,
+\[
+g^*\omega = f^*\omega + d\psi , \qquad\qquad \psi = -\int_0^1dt\ f^*\Phi_t^*\,i_X\omega
+\]
+or
+\[
+[g^*\omega] = [f^*\omega]
+\]
+or
+\[
+g^*[\omega] = f^*[\omega].
+\]
+% scan p. 12
+
+So pull-backs of cohomology groups under homotopic maps are identical,
+\[
+f^*H^r(N) = g^*H^r(N) \qquad\text{if } f\sim g.
+\]
+In the applications above of the boxed formula, p.3, it was assumed that the deformation associated with the homotopy could be realized as an advance map of some vector field.  This was done only for reasons of laziness.  You can fix this up, and the answers still hold.
+
+Nakahara discusses ``Poincar\'e duality,'' but his arguments cannot be understood on the basis of material covered so far in the course.  So I will just quote the result.  Let $M$ be compact, so the $H^r(M)$ are finite dimensional.  Let $\dim M=m$.  Then
+\[
+\dim H^r(M) = \dim H^{m-r}(M),
+\]
+\[
+\text{or}\qquad b_r(M) = b_{m-r}(M)\qquad\text{(Betti numbers).}
+\]
+The proof of this requires \emph{harmonic} forms, which we consider later.
+
+He also discusses the K\"unneth formula, which concerns the cohomology of Cartesian product spaces.  We'll come back to this later if we need it.
+
+\topicbreak
+% scan p. 13
+
+Now we turn to a new type of geometrical structure, a \emph{connection}.  Connections are often discussed in the context of a metric, but the two ideas are actually distinct, and you don't need a metric to have a connection.  For example, connections are sometimes important on symplectic manifolds.
+
+In general, on a manifold there is no \emph{natural} way to identify two tangent spaces at two different points $x,x_1$, even though both are $n$-dimensional ($n=\dim M$).  To create such an identification, it is necessary to introduce some additional geometrical structure.  An \emph{exception} is the case that $M=$ a vector space $=\mathbb{R}^n$, then all tangent spaces can be identified with one another (and with $M=\mathbb{R}^n$ itself).  You just use the vector space structure to move a vector based at one point parallel to itself over to another point.
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.15]
+\draw plot[smooth cycle] coordinates {(0,0) (0.1,1.4) (1.0,2.2) (2.2,2.1) (3.0,1.2) (2.9,0.0) (1.8,-0.7) (0.6,-0.6)};
+\node at (1.5,1.9) {$M$};
+\draw (0.4,0.9) rectangle (1.0,1.5);
+\fill (0.7,1.25) circle (0.8pt);
+\node at (0.7,1.05) {\scriptsize $x$};
+\draw (1.8,0.4) rectangle (2.6,0.9);
+\fill (2.0,0.65) circle (0.8pt);
+\node at (2.3,0.65) {\scriptsize $x_1$};
+\end{tikzpicture}
+\end{lfigure}
+% scan p. 14
+
+\begin{lfigure}
+\begin{tikzpicture}
+\node at (-1.6,1.6) {$M=\mathbb{R}^2$};
+\draw (0,-0.5) -- (0,2.6);
+\draw (-0.9,0.4) -- (3.2,0.4);
+\fill (0.9,1.7) circle (1pt);
+\node at (0.65,1.55) {$x$};
+\draw[-{Stealth[length=3pt]}] (0.9,1.7) -- (1.25,2.2);
+\draw[dashed,-{Stealth[length=3pt]}] (1.0,1.6) -- (2.0,1.2);
+\fill (2.3,1.1) circle (1pt);
+\node at (2.3,0.8) {$x_1$};
+\draw[-{Stealth[length=3pt]}] (2.3,1.1) -- (2.65,1.6);
+\end{tikzpicture}
+\end{lfigure}
+Another example to think about is the case of a submanifold $M$ ($\dim M=m$) of Euclidean $\mathbb{R}^n$ ($n\ge m$).  For now we speak intuitively (use infinitesimals, etc.)
+
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.2]
+\draw (0,0.2) -- (0,2.0);
+\draw (0,0.2) -- (-0.9,-0.6);
+\draw (0,0.2) -- (1.0,0.1);
+\node at (-0.2,2.2) {$\mathbb{R}^n$};
+\draw plot[smooth cycle] coordinates {(1.0,1.1) (1.4,2.0) (2.5,2.2) (3.4,1.5) (3.4,0.5) (2.4,-0.1) (1.4,0.1)};
+\node at (2.4,2.4) {$M$};
+\draw (1.7,1.1) rectangle (2.3,1.6);
+\draw (2.3,1.1) rectangle (2.9,1.6);
+\fill (1.85,1.35) circle (0.7pt);
+\fill (2.45,1.35) circle (0.7pt);
+\node at (2.05,1.35) {\scriptsize $x$};
+\node at (2.7,1.35) {\scriptsize $x_1$};
+\end{tikzpicture}
+\end{lfigure}
+In this case you can use the geometry (vector space + Euclidean) of $\mathbb{R}^n$ to create an isomorphism between tangent space at nearby (infinitesimally separated) points $x$ and $x_1$ on $M$.  The rule is the following.  \textcircled{1}.  Take a vector $Y\in T_xM$ and move it parallel to itself (in $\mathbb{R}^n$) over to the nearby point $x_1=x+\Delta x$.  Unfortunately, this transported vector is not tangent to $M$ at $x_1$ (it belongs to $T_{x_1}\mathbb{R}^n$, but not $T_{x_1}M$).  To fix this, \textcircled{2} use the metric in $\mathbb{R}^n$ to project the vector onto the tangent plane at $x_1$, producing $Y'\in T_{x_1}M$.
+
+You could use this construction to identify tangent spaces to $M$ at remote points, but it would not be a useful definition.  Instead, it's best to identify distant tangent spaces by linking them by a chain of infinitesimal increments.  Then you find that the identification is
+% scan p. 15
+path-dependent.  So for now concentrate on the identification of nearly tangent spaces only.
+
+In general, we want a map,
+\[
+\colon T_xM\to T_{x+\Delta x}M\colon Y\mapsto Y', \quad\text{say, when $\Delta x$ small,}
+\]
+such that $Y'$ is linear in $Y$.  Notice that we cannot say, we want the mapping to be close to the identity when $\Delta x$ is small, since we have no way of defining the identity map between $T_xM$ and $T_{x+\Delta x}M$.  But if we impose coordinates $\{x^\mu\}$ and use the coordinate basis $\{\partial/\partial x^\mu\}$ to compute components, then the components $Y'^\mu$ should be close to $Y^\mu$, and the correction should be linear in $\Delta x$.  Thus we want
+\begin{align*}
+Y'^\mu &= Y^\mu + (\text{something linear in }\Delta x,Y)\\
+&= Y^\mu - \Gamma^\mu{}_{\alpha\beta}\,\Delta x^\alpha Y^\beta .
+\end{align*}
+The minus sign is conventional.  $\Gamma^\mu{}_{\alpha\beta}$ are the \emph{connection coefficients}, they are the coefficients of the linear relationship.
+
+In a sense, $Y'$ is the ``same'' vector at $x+\Delta x$ as $Y$ was at $x$.  More precisely, $Y'$ is the \emph{parallel transported} version of $Y$.  Here we have just transported a specific vector $Y$ \underline{at the point $x$} over to a nearby point.  But if $Y$ is a vector \emph{field}, then it has a value at $x+\Delta x$, and in general, $Y(x+\Delta x)\ne Y'$.  But since
+\[
+Y^\mu(x+\Delta x) = Y^\mu(x) + \Delta x^\alpha\,Y^\mu{}_{,\alpha} \qquad\qquad \sidenote{called simply $Y$ above.}
+\]
+then the difference is
+\[
+Y^\mu(x+\Delta x) - Y'^\mu = \Delta x^\alpha\left(Y^\mu{}_{,\alpha} + \Gamma^\mu{}_{\alpha\beta}Y^\beta\right).
+\]
+% scan p. 16
+
+Now replace $\Delta x^\alpha$ by $\epsilon X^\alpha$, where $X$ is some vector in $T_xM$ (representing the displacement), and define the \emph{covariant derivative} of $Y$ along $X$ to be
+\begin{align*}
+(\nabla_XY)^\mu &= \lim_{\epsilon\to0}\frac{1}{\epsilon}\left[Y^\mu(x+\epsilon X)-Y'^\mu\right]\\
+&= X^\alpha\left(Y^\mu{}_{,\alpha}+\Gamma^\mu{}_{\alpha\beta}Y^\beta\right).
+\end{align*}
+In this construction, $Y$ must be a \emph{vector field}, while $X$ need only be defined at one point $x$ (of course, it may be a field, too).
+
+The covariant derivative gives a notion of the \emph{directional derivative} of a vector field $Y$ along $X$, although it depends on a connection.  The Lie derivative does not do this, since the Lie derivative $\mathcal{L}_XY$ involves derivatives of $X$ as well as $Y$.
+
+Now we make an \emph{abstract approach} to covariant derivatives.  We wish to define,
+\begin{align*}
+\nabla\colon T_xM\times\mathfrak{X}(M)&\to T_xM &&\text{($X$ a vector at a pt)}\\
+\text{or}\quad\nabla\colon\mathfrak{X}(M)\times\mathfrak{X}(M)&\to\mathfrak{X}(M) &&\text{($X$ a vector field)}
+\end{align*}
+such that:
+\[
+\left.\begin{aligned}
+&1.\quad\nabla_{fX}Y = f\,\nabla_XY\\
+&2.\quad\nabla_{(X+Y)}Z = \nabla_XZ+\nabla_YZ\\
+&3.\quad\nabla_X(Y+Z) = \nabla_XY+\nabla_XZ\\
+&4.\quad\nabla_X(fY) = (Xf)Y+f\,\nabla_XY
+\end{aligned}\right\}\ \begin{matrix}\text{these properties are}\\ \text{all satisfied by our}\\ \text{definition above.}\end{matrix}
+\]
+% scan p. 17
+
+Put this into a basis.  For now use only a coordinate basis, so that $e_\mu=\partial/\partial x^\mu$.  Define connection components by
+\begin{align*}
+\nabla_{e_\alpha} &\equiv \nabla_\alpha\\
+\nabla_\alpha e_\beta &= \text{a vector}=e_\gamma\,\Gamma^\gamma{}_{\alpha\beta}.
+\end{align*}
+Now use rules above to compute $\nabla_XY$ in components.  Write $X=X^\mu e_\mu$, $Y=Y^\mu e_\mu$.  Then
+\begin{align*}
+\nabla_XY &= \nabla_{X^\mu e_\mu}\left(Y^\nu e_\nu\right)\\
+&= X^\mu\nabla_\mu\left(Y^\nu e_\nu\right)\\
+&= X^\mu\left[\left(\nabla_\mu Y^\nu\right)e_\nu + Y^\nu\nabla_\mu e_\nu\right]\\
+&= X^\mu\left[Y^\nu{}_{,\mu}e_\nu + Y^\nu e_\alpha\Gamma^\alpha{}_{\mu\nu}\right]\\
+&= X^\mu\left[Y^\alpha{}_{,\mu} + Y^\nu\Gamma^\alpha{}_{\mu\nu}\right]e_\alpha .
+\end{align*}
+agrees with earlier calculation of $(\nabla_XY)^\mu$.  Shows or indicates equivalence of two points of view.
+
+\topicbreak
+
+\underline{Parallel transport}.  Now that we know how to parallel transport a vector over an infinitesimal segment, by integration we can transport over a finite distance, along a curve.  Let $x_0$ be the beginning of a curve, let $Y_0\in T_{x_0}M$ be a given tangent vector at the initial point.  $Y_0$ need only be defined at one point, i.e., it need not be a field.  Let $s$ be a parameter of the curve (any parameter).
+% scan p. 18
+
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.5]
+\draw (0,0) .. controls (0.4,-0.3) and (0.9,0.3) .. (1.5,0.55) .. controls (2.0,0.7) and (2.9,0.75) .. (3.2,0.9);
+\fill (0,0) circle (1pt);
+\fill (1.5,0.55) circle (1pt);
+\fill (2.4,0.7) circle (1pt);
+\fill (3.2,0.9) circle (1pt);
+\draw[-{Stealth[length=3pt]}] (2.9,0.8) -- (3.15,0.88);
+\node at (0.0,-0.3) {$x_0$};
+\draw[-{Stealth[length=3pt]}] (0,0) -- (-0.3,0.3);
+\node at (-0.55,0.35) {$Y_0$};
+\draw[-{Stealth[length=3pt]}] (1.5,0.55) -- (1.5,1.0);
+\draw[-{Stealth[length=3pt]}] (2.4,0.7) -- (2.4,1.1);
+\node[anchor=east] at (1.6,1.3) {$Y(s)$};
+\node[anchor=west] at (2.3,1.3) {$Y(s+\Delta s)$};
+\node at (1.35,0.2) {\small $x^\mu(s)$};
+\node[anchor=west] at (1.9,0.2) {\small $x^\mu(s)+(dx^\mu/ds)\Delta s$};
+\end{tikzpicture}
+\end{lfigure}
+We let $Y(s)$ be the parallel transported vector, $Y(s)\in T_{x(s)}M$.  Then
+\begin{align*}
+Y^\mu(s+\Delta s) &= Y^\mu(s) + \frac{dY^\mu}{ds}\Delta s\\
+&= Y^\mu(s) - \Gamma^\mu{}_{\alpha\beta}\left(\frac{dx^\alpha}{ds}\Delta s\right)Y^\beta .
+\end{align*}
+\[
+\Rightarrow\qquad\boxed{\frac{dY^\mu}{ds}+\Gamma^\mu{}_{\alpha\beta}\frac{dx^\alpha}{ds}Y^\beta=0}\qquad\begin{matrix}\text{Eqn.\ of parallel transport.}\\ \text{homog.\ in $s$, \& transport indep.}\\ \text{of param.\ $s$ of curve.}\end{matrix}
+\]
+a differential eqn.\ that can be solved subject to init conds.  $Y(0)=Y_0$.  Can also write it,
+\[
+\boxed{\nabla_{d/ds}Y=0}\qquad\text{where $d/ds$ is the tangent vector along the curve.}
+\]
+An interesting vector to parallel transport is the tangent vector itself.  If the parallel transport of the tangent vector is the same as the tangent vector itself, then this is a special property of the curve.  Then we have
+\[
+\boxed{\begin{gathered}\nabla_{d/ds}\frac{d}{ds}=0\\[4pt] \text{or}\qquad\frac{d^2x^\mu}{ds^2}+\Gamma^\mu{}_{\alpha\beta}\frac{dx^\alpha}{ds}\frac{dx^\beta}{ds}=0\end{gathered}}\qquad\begin{matrix}\text{Eqn.\ of a \emph{geodesic}.}\\ \text{2nd order ode, requires}\\ x^\mu(0),\ (dx^\mu/ds)(0).\end{matrix}
+\]
+% scan p. 19
+
+More exactly, this is what may be called a ``connection geodesic.''  If the space is a Riemannian manifold, you can also have a \emph{metrical geodesic}, the shortest curve between two points.  These two need not be the same (indeed $M$ can have a connection without having a metric).  But for special connections on Riemannian manifolds, the two kinds of geodesics are identical.
+
+\topicbreak
+
+Now we extend $\nabla$ to other types of tensors (besides vectors).  We postulate:
+\begin{align*}
+\nabla_X(T_1\otimes T_2) &= (\nabla_XT_1)\otimes T_2 + T_1\otimes(\nabla_XT_2) &&\text{(Leibnitz)}\\
+\text{and}\qquad\nabla_X\delta &= 0 &&\text{(Kronecker $\delta$).}
+\end{align*}
+For example, with $T_1=f$ (a scalar) and $T_2=Y$ (a vector field), we have
+\[
+\nabla_X(fY) = (\nabla_Xf)Y + f\,\nabla_XY ,
+\]
+which, comparing to results above, shows that
+\[
+\boxed{\nabla_Xf = Xf}
+\]
+(for scalars, the covariant derivative is the obvious convective derivative).
+
+Next, we can work out the action of $\nabla_X$ on a 1-form $\omega$ by using the rules above:
+\[
+\nabla_X\left[\omega(Y)\right] = (\nabla_X\omega)(Y)+\omega(\nabla_XY)
+\]
+\begin{align*}
+\text{LHS} &= X\left[\omega(Y)\right] = X^\mu\left(\omega_\nu Y^\nu\right)_{,\mu} = X^\mu\left(\omega_{\nu,\mu}Y^\nu+\underbrace{\omega_\nu Y^\nu{}_{,\mu}}_{\text{cancel}}\right)\\
+\text{RHS} &= (\nabla_X\omega)_\nu Y^\nu + \underbrace{\omega_\nu X^\mu\left(Y^\nu{}_{,\mu}+\Gamma^\nu{}_{\mu\alpha}Y^\alpha\right)}_{} .
+\end{align*}

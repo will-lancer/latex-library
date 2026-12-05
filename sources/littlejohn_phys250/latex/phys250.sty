@@ -1,0 +1,250 @@
+% phys250.sty -- page style for Littlejohn's Physics 250 (Fall 2015) collection.
+%
+% Two layouts, measured from Littlejohn's own PDFs:
+%   * Notes layout (typed Notes 1 and 2, and the typed-up handwritten lecture
+%     notes): plain TeX at \magnification=\magstephalf, i.e. Computer Modern
+%     at 10.95pt on a 16.43pt baseline, 6in measure, bold running head with
+%     the folio at the outer edge.
+%   * Homework layout: Computer Modern at 10pt on a 15pt baseline, 6in
+%     measure, folio "-n-" centred at the top, no running head.
+% The master loads fix-cm before \documentclass so that every size scales.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{phys250}[2026/12/05 Physics 250 notes layout]
+
+\RequirePackage{amsmath,amssymb,mathtools,bm}
+\RequirePackage{graphicx}
+\RequirePackage{tikz,tikz-cd}
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing,decorations.markings,
+  decorations.pathmorphing,patterns,positioning,shapes.geometric,intersections,
+  3d,through,backgrounds}
+\RequirePackage[bookmarks=true,bookmarksnumbered=false,hidelinks]{hyperref}
+
+% ---------------------------------------------------------------- geometry
+\setlength\paperwidth{8.5in}
+\setlength\paperheight{11in}
+\setlength\hoffset{0pt}
+\setlength\voffset{0pt}
+\setlength\textwidth{432pt}
+\setlength\oddsidemargin{0pt}
+\setlength\evensidemargin{0pt}
+\setlength\marginparwidth{0pt}
+\setlength\marginparsep{0pt}
+\setlength\headheight{12pt}
+% head baseline 79.5pt from the top of the paper; text block top 113.65pt
+\setlength\topmargin{-4.5pt}
+\setlength\headsep{34.15pt}
+\setlength\textheight{576pt}
+\setlength\footskip{30pt}
+\setlength\parskip{0pt plus 1pt}
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\flushbottom
+
+% ---------------------------------------------------------------- sizes
+% Notes text: cmr10 magnified by 1.095 (\magstephalf); scripts cmr7, cmr5
+% magnified the same way.
+\DeclareMathSizes{10.95}{10.95}{7.665}{5.475}
+\DeclareMathSizes{10}{10}{7}{5}
+\DeclareMathSizes{9.125}{9.125}{6.39}{4.56}
+\DeclareMathSizes{9}{9}{6.5}{5}
+
+\newif\ifphys@hw
+
+% \normalsize follows the current layout; \notesmode and \hwmode switch it.
+\renewcommand\normalsize{%
+  \ifphys@hw
+    \@setfontsize\normalsize{10}{14.95}%
+    \abovedisplayskip 12pt plus 3pt minus 6pt
+    \belowdisplayskip 12pt plus 3pt minus 6pt
+    \abovedisplayshortskip 0pt plus 3pt
+    \belowdisplayshortskip 7pt plus 3pt minus 4pt
+  \else
+    \@setfontsize\normalsize{10.95}{16.43}%
+    \abovedisplayskip 13.1pt plus 3.3pt minus 6.6pt
+    \belowdisplayskip 13.1pt plus 3.3pt minus 6.6pt
+    \abovedisplayshortskip 0pt plus 3.3pt
+    \belowdisplayshortskip 7.7pt plus 3.3pt minus 4.4pt
+  \fi
+  \let\@listi\@listI}
+\newcommand\notesmode{%
+  \phys@hwfalse\normalsize
+  \setlength\parindent{21.9pt}%
+  \setlength\topskip{10.95pt}%
+  \def\phys@sectionbefore{19pt plus 4pt minus 2pt}%
+  \def\phys@sectionafter{7.5pt plus 2pt}}
+\newcommand\hwmode{%
+  \phys@hwtrue\normalsize
+  \setlength\parindent{19.92pt}%
+  \setlength\topskip{10pt}%
+  \def\phys@sectionbefore{18pt plus 4pt minus 2pt}%
+  \def\phys@sectionafter{8pt plus 2pt}}
+% caption size: cmr at 8.33pt magnified by 1.095
+\newcommand\captionfont{\fontsize{9.125}{11.5}\selectfont}
+\newcommand\figfont{\fontsize{9.125}{11}\selectfont}
+
+\AtBeginDocument{\notesmode}
+
+% ---------------------------------------------------------------- heads
+\newcommand\phys@runninghead{}
+\def\ps@notes{%
+  \def\@evenhead{\rmfamily\thepage\hfil{\bfseries\phys@runninghead}\hfil}%
+  \def\@oddhead{\hfil{\bfseries\phys@runninghead}\hfil\rmfamily\thepage}%
+  \def\@evenfoot{}\def\@oddfoot{}}
+\def\ps@homework{%
+  \def\@oddhead{\hfil\rmfamily\fontsize{10}{12}\selectfont
+    \textendash\thepage\textendash\hfil}%
+  \let\@evenhead\@oddhead
+  \def\@evenfoot{}\def\@oddfoot{}}
+\def\ps@firstpage{\def\@oddhead{}\def\@evenhead{}\def\@oddfoot{}\def\@evenfoot{}}
+
+% ---------------------------------------------------------------- titles
+% \phys@titleblock{line}{line}... centred bold lines, first at the top of
+% the text block.
+\newcommand\phys@titlelines[1]{%
+  \begingroup\centering\bfseries #1\par\endgroup}
+
+% contents bookkeeping
+\newcommand\phys@toc[2]{% #1 kind (lecture/notes/homework), #2 text
+  \phantomsection
+  \addcontentsline{toc}{#1}{#2}}
+\newcommand\l@lecture[2]{\phys@tocline{0pt}{#1}{#2}}
+\newcommand\l@notes[2]{\phys@tocline{0pt}{\textbf{#1}}{#2}}
+\newcommand\l@homework[2]{\phys@tocline{21.9pt}{\textit{#1}}{#2}}
+\newcommand\phys@tocline[3]{%
+  \par\noindent\hangindent=#1\hskip #1\relax
+  #2\nobreak\leaders\hbox to 0.8em{\hss.\hss}\hfill\nobreak
+  \hbox to 2em{\hss #3}\par}
+
+% Equation numbers restart in every unit; figures too.
+\newcommand\phys@newunit{%
+  \clearpage
+  \setcounter{equation}{0}%
+  \setcounter{figure}{0}%
+  \setcounter{section}{0}%
+  \setcounter{problem}{0}%
+  \renewcommand\theequation{\arabic{equation}}%
+}
+
+% \lecture{Thursday}{August 27, 2015}
+\newcommand\lecture[2]{%
+  \phys@newunit
+  \notesmode
+  \pagestyle{notes}\thispagestyle{firstpage}%
+  \gdef\phys@runninghead{Lecture Notes: #1, #2}%
+  \phys@toc{lecture}{Lecture Notes: #1, #2}%
+  \pdfbookmark[0]{Lecture Notes: #1, #2}{lec:#2}%
+  \phys@titlelines{Physics 250\\ Fall 2015\\ Lecture Notes\\ #1, #2}%
+  \vskip 44pt plus 6pt minus 6pt\relax
+  \phys@afterheading}
+
+% \notes{1}{Manifolds, Tangent Vectors and Covectors}
+\newcommand\notes[2]{%
+  \phys@newunit
+  \notesmode
+  \pagestyle{notes}\thispagestyle{firstpage}%
+  \gdef\phys@runninghead{Notes #1: #2}%
+  \phys@toc{notes}{Notes #1: #2}%
+  \pdfbookmark[0]{Notes #1: #2}{notes:#1}%
+  \phys@titlelines{Physics 250\\ Fall 2015\\ Notes #1\\ #2}%
+  \vskip 44pt plus 6pt minus 6pt\relax
+  \phys@afterheading}
+
+% \hwnotes{2}{Differential Geometry of Lie Groups}: a typed Notes set that
+% Littlejohn printed in the homework layout (10pt, folio -n- at the top).
+\newcommand\hwnotes[2]{%
+  \phys@newunit
+  \hwmode
+  \pagestyle{homework}\thispagestyle{firstpage}%
+  \phys@toc{notes}{Notes #1: #2}%
+  \pdfbookmark[0]{Notes #1: #2}{notes:#1}%
+  \phys@titlelines{Physics 250\\ Fall 2015\\ Notes #1\\ #2}%
+  \vskip 14.5pt plus 4pt minus 4pt\relax
+  \phys@afterheading}
+
+% \homework{Homework and Notes 1}{Due Friday, September 4, 2015}
+\newcommand\homework[2]{%
+  \phys@newunit
+  \hwmode
+  \pagestyle{homework}\thispagestyle{firstpage}%
+  \phys@toc{homework}{#1, #2}%
+  \pdfbookmark[0]{#1}{hw:#1}%
+  \phys@titlelines{Physics 250\\ Fall 2015\\ #1\\ #2}%
+  \vskip 21.6pt plus 4pt minus 4pt\relax
+  \phys@afterheading}
+
+% After a title or heading the first paragraph is indented, as in the
+% typed notes; after a figure it is not (it usually continues a sentence).
+\newcommand\phys@afterheading{\@afterindenttrue\@afterheading}
+\newcommand\phys@afterfigure{\@afterindentfalse\@afterheading}
+
+% ---------------------------------------------------------------- headings
+% \sect{1. Introduction}: bold heading on its own line, text verbatim
+% (number included), as in the typed notes. Use the same command for the
+% handwritten chapter and section headings, e.g. \sect{Chapter 2.
+% Mathematical preliminaries.}
+\newcommand\sect[1]{%
+  \par\addvspace{\phys@sectionbefore}%
+  \penalty-200
+  {\noindent\bfseries #1\par}\nobreak
+  \vskip\phys@sectionafter\relax
+  \phys@afterheading}
+% \topic{Classification of maps.}: a smaller heading for the handwritten
+% underlined topic labels that stand on their own line.
+\newcommand\topic[1]{%
+  \par\addvspace{8pt plus 3pt minus 2pt}%
+  \penalty-100
+  {\noindent\bfseries #1\par}\nobreak
+  \vskip 2pt\relax
+  \phys@afterheading}
+% \runin{About Homework:} bold run-in label at the start of a paragraph.
+\newcommand\runin[1]{\par\addvspace{6.6pt plus 2pt}\noindent\textbf{#1}\ \ignorespaces}
+% \topicbreak: the horizontal rule Littlejohn draws across the page between
+% topics in the handwritten notes.
+\newcommand\topicbreak{%
+  \par\addvspace{10pt plus 3pt minus 3pt}%
+  \noindent\hfil\rule[2.5pt]{1.5in}{0.4pt}\hfil\par
+  \addvspace{10pt plus 3pt minus 3pt}%
+  \phys@afterheading}
+
+% ---------------------------------------------------------------- homework
+\newcounter{problem}
+% \problem{1} starts problem 1: bold number, indented 7.2pt, after a big skip.
+\newcommand\problem[1]{%
+  \par\addvspace{12.2pt plus 3pt minus 3pt}%
+  \noindent\hskip 7.2pt\textbf{#1.}\ \ignorespaces}
+% \part{a}: a lettered part, flush left, after a medium skip.
+\newcommand\hwpart[1]{%
+  \par\addvspace{12.2pt plus 3pt minus 3pt}%
+  \noindent\textbf{(#1)}\ \ignorespaces}
+
+% ---------------------------------------------------------------- figures
+% Figures sit where they are in the text (no floating).  Use
+%   \begin{lfigure} ... tikz ... \end{lfigure}
+% for an uncaptioned figure, or
+%   \begin{lfigure} ... \lcaption{text} \end{lfigure}
+% for a numbered "Fig. n." caption as in the typed notes.
+\newenvironment{lfigure}{%
+  \par\addvspace{12pt plus 4pt minus 4pt}%
+  \begingroup\centering\figfont
+  \tikzset{every picture/.append style={font=\figfont}}}{%
+  \par\endgroup\addvspace{9.3pt plus 4pt minus 3pt}\phys@afterfigure}
+\newcommand\lcaption[1]{%
+  \par\vskip 16pt\relax
+  \refstepcounter{figure}%
+  {\captionfont\noindent\justifying@caption{\textbf{Fig.~\thefigure.}\ #1}\par}}
+\newcommand\justifying@caption[1]{%
+  \begingroup\leftskip0pt\rightskip0pt\parfillskip0pt plus 1fil
+  \parindent0pt #1\par\endgroup}
+\renewcommand\thefigure{\arabic{figure}}
+
+% Equation numbers: (1), (2), ... per unit; homework sets may use (10.1)
+% style by \setcounter{equation}{...}\renewcommand\theequation{...} locally.
+\renewcommand\theequation{\arabic{equation}}
+
+% A note set beside a display, for Littlejohn's handwritten side remarks:
+%   x = ay \sidenote{a = real, a \ne 0.}
+\newcommand\sidenote[1]{\qquad\text{#1}}
+
+% ---------------------------------------------------------------- misc
+\newcommand\DTB{(DTB)}
+\endinput

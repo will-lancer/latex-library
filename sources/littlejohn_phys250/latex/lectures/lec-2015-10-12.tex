@@ -1,0 +1,279 @@
+\lecture{Monday}{October 12, 2015}
+% scan p. 1
+Then let $\bm{J}$ be a flux vector ( of mass, charge, etc., or maybe $\bm{J}=\bm{B}$
+= magnetic field).  Then the flux through parallelogram is
+\[
+\bm{J}\cdot(\bm{\xi}\times\bm{\eta}).
+\]
+Why $\bm{\xi}\times\bm{\eta}$ and not $\bm{\eta}\times\bm{\xi}$?  Because we have to decide which side of the
+parallelogram is the ``outward'' oriented side (it's a convention, but the
+sign of the answer depends on it).  So the area element is specified
+by $\bm{\xi}\times\bm{\eta}$, which is antisymmetric in the two vectors.  And the \emph{value} of
+the flux is the value of a real-valued \emph{linear operator} that acts on area elements.
+It's like a covector (acts on vectors), except that it acts on 2 vectors
+(effectively area elements).  Note, we can write
+\[
+\bm{J}\cdot(\bm{\xi}\times\bm{\eta})=\frac{1}{2}J_{ij}\left(\xi^i\eta^j-\xi^j\eta^i\right)
+\]
+where \ $J_{ij}=\epsilon_{ijk}J^k$.  $J_{ij}=-J_{ji}$ are the components of
+a \emph{2-form}.
+
+Special cases of $r$-forms:
+
+$r=0$ \ is a \emph{scalar}, or 0-form considered to be antisymmetric in its
+nonexistent operand.
+
+$r=1$ \ is a \emph{covector}, or 1-form considered to be antisymmetric in its
+one operand, \quad $\alpha\colon\mathfrak{X}(M)\to\mathcal{F}(M)$ \quad (as a field)
+
+$r=2$ \ is a \emph{2-form}, an antisymmetric tensor acting on two
+vector fields,
+\[
+\omega\colon\mathfrak{X}(M)\times\mathfrak{X}(M)\to\mathcal{F}(M),
+\]
+\[
+\omega(X,Y)=-\omega(Y,X).
+\]
+% scan p. 2
+\noindent Cases $r=0,1,2$
+
+\emph{In components}:\quad Let $x\in M$, $x^i=$ coordinates of $x$,
+let $e_i=\partial/\partial x^i=$ basis vectors of coordinate system.
+
+A scalar $=$ 0-form $f\colon M\to\mathbb{R}$ has only one component, the value $f(x)$
+of $f$ itself.
+
+A \emph{covector or 1-form} $\alpha$ has components,
+\[
+\alpha_i(x)=\left.\alpha(e_i)\right|_x\,.
+\]
+A \emph{2-form} $\omega$ has components,
+\[
+\omega_{ij}(x)=\left.\omega(e_i,e_j)\right|_x=-\omega_{ji}(x).
+\]
+The \emph{number} of independent components of an $r$-form on an
+$n$-dim'l space is
+\[
+\binom{n}{r}=\begin{cases}
+1 & r=0\\
+n & r=1\\
+\dfrac{n(n-1)}{2} & r=2\\
+\ \vdots\\
+1 & r=n.
+\end{cases}
+\]
+Another special case is an \emph{n-form}, call it $\phi$.  This is a
+completely antisymmetric map of $n$ vectors to scalars,
+\[
+\phi\colon\mathfrak{X}(M)\times\cdots\times\mathfrak{X}(M)\to\mathcal{F}(M)
+\]
+with components
+\[
+\phi_{i_1\ldots i_n}(x)=\text{ completely antisymmetric in indices }(i_1,\ldots,i_n).
+\]
+\[
+=\phi(e_{i_1},\ldots,e_{i_n})
+\]
+% scan p. 3
+Thus, a $n$-form on an $n$-dimensional manifold
+has components in any given chart that have the form
+\[
+\phi_{i_1\ldots i_n}(x)=\sigma(x)\,\epsilon_{i_1\ldots i_n}\,,
+\]
+where $\epsilon_{i_1\ldots i_n}$ is the Levi-Civita symbol, and $\sigma(x)$ is a \emph{scalar
+density}.  $\sigma(x)$ defines the one and only indep.\ component of $\phi$.
+
+We write the set of all smooth $r$-forms on $M$ as $\Omega^r(M)$.  Thus,
+$\Omega^0(M)=\mathcal{F}(M)$, $\Omega^1(M)=\mathfrak{X}^*(M)$, etc.
+
+We consider $r$-forms with $r>n$ to be zero.
+
+\topicbreak
+How to construct $r$-forms.  One way is to take the \emph{exterior product}
+of $r$ 1-forms.  The exterior product is an \emph{antisymmetrized tensor product}.
+% UNCLEAR: "of a r 1-forms": a letter after the r is overwritten (blot), read as a stray mark
+The exterior product of a $r$ 1-forms is defined as follows.
+
+Let $\alpha^1,\ldots,\alpha^r$ be 1-forms \ ($\alpha^i\in\Omega^1(M)$).
+
+Then
+$\alpha^1\wedge\cdots\wedge\alpha^r$ is an $r$-form, defined by its action on $r$ vector
+fields $X_1,\ldots,X_r$ by
+\[
+\underbrace{(\alpha^1\wedge\cdots\wedge\alpha^r)}_{r\text{-form}}(X_1,\ldots,X_r)=\sum_{P\in S_r}(-1)^P\,\alpha^1(X_{P_1})\alpha^2(X_{P_2})\cdots\alpha^r(X_{P_r})
+\]
+where $S_r=$ set of all permutations $P$ of $r$ objects.  More precisely,
+$P$ is a bijection of the set $\{1,2,\ldots,r\}$ to itself, \ $P_i=$ value
+of $P$ acting on $i$ \ ($1\le i\le r$).  \ $(-1)^P$ is the parity of the permutation
+(+1 if even, $-1$ if odd).
+% scan p. 4
+
+Can also write this as
+\[
+(\alpha^1\wedge\cdots\wedge\alpha^r)(X_1,\ldots,X_r)=\begin{vmatrix}
+\alpha^1(X_1)&\cdots&\alpha^1(X_r)\\
+\vdots&&\vdots\\
+\alpha^r(X_1)&\cdots&\alpha^r(X_r)
+\end{vmatrix}
+\]
+\emph{Example}:\quad Let $\alpha,\beta\in\Omega^1(M)$, \ $X,Y\in\mathfrak{X}(M)$
+\[
+(\alpha\wedge\beta)(X,Y)=\begin{vmatrix}\alpha(X)&\alpha(Y)\\ \beta(X)&\beta(Y)\end{vmatrix}=\alpha(X)\beta(Y)-\alpha(Y)\beta(X).
+\]
+\topicbreak
+\emph{Properties}:
+
+\hspace*{1.5em}1)\quad $\alpha^1\wedge\cdots\wedge\alpha^r$ is completely antisymmetric,
+\[
+\alpha^{P_1}\wedge\cdots\wedge\alpha^{P_r}=(-1)^P\,\alpha^1\wedge\cdots\wedge\alpha^r.
+\]
+in particular, \ $\alpha\wedge\beta=-\beta\wedge\alpha$ \quad ($\alpha,\beta\in\Omega^1(M)$).
+
+\hspace*{1.5em}2)\quad If $\alpha^i=\alpha^j$ for any $i\ne j$, then $\alpha^1\wedge\cdots\wedge\alpha^r=0$.
+
+\topicbreak
+A general $r$-form is not the exterior product of a set of $r$
+1-forms, but can always be represented as a linear combination of
+such products.  \emph{Example}:  Let $A$ be an antisymmetric, $(0,2)$ tensor,
+\begin{align*}
+A&=A_{\mu\nu}\,dx^\mu\otimes dx^\nu \qquad\qquad (A_{\mu\nu}=-A_{\nu\mu})\\
+&=\frac{1}{2}A_{\mu\nu}\left[dx^\mu\otimes dx^\nu-dx^\nu\otimes dx^\mu\right]\\
+&=\frac{1}{2}A_{\mu\nu}\,dx^\mu\wedge dx^\nu\,.
+\end{align*}
+% scan p. 5
+
+Thus, $dx^\mu\wedge dx^\nu$ \ ($\mu,\nu=1,\ldots,n$) \ is a \emph{basis} of 2-forms on $M$.
+Similarly, for a general $r$-form,
+\[
+\overset{\substack{r\text{-form}\\ \downarrow}}{\omega}=\frac{1}{r!}\,\omega_{\mu_1\ldots\mu_r}(x)\ \underbrace{dx^{\mu_1}\wedge\cdots\wedge dx^{\mu_r}}_{\text{basis of $r$-forms.}}
+\]
+Here we use summation convention, $\sum_{\mu_1,\ldots,\mu_r}$ implied.  If you some
+only over indices in ascending order,
+\[
+\sum_{\mu_1<\mu_2<\cdots<\mu_r}
+\]
+you can drop the factor of $1/r!$\,.
+
+Now \emph{generalize} the exterior product to arbitrary forms.
+Let $\alpha\in\Omega^r(M)$, $\beta\in\Omega^s(M)$.  Then $\alpha\wedge\beta\in\Omega^{r+s}(M)$, defined by
+\[
+(\alpha\wedge\beta)(X_1,\ldots,X_{r+s})=\frac{1}{r!\,s!}\sum_{P\in S_{r+s}}(-1)^P\,\alpha(X_{P_1},\ldots,X_{P_r})\,\beta(X_{P_{r+1}},\ldots,X_{P_{r+s}}).
+\]
+\hfill {\itshape Can simplify this.}\hspace{3em}
+
+\emph{Properties}:
+\begin{align*}
+&1)\quad (\alpha\wedge\beta)\wedge\gamma=\alpha\wedge(\beta\wedge\gamma) &&\text{(Associative)}\\
+&2)\quad \alpha\wedge\beta=(-1)^{rs}\,\beta\wedge\alpha\,.
+\end{align*}
+\emph{Reason}:  $(-1)^{rs}$ because need $rs$ exchanges to swap order of factors.
+
+\emph{Note}:  2) implies $\alpha\wedge\alpha=0$ when $r=$odd.
+
+Note special case, $r=0$, $\alpha=$ 0-form $\equiv f$.  Then $f\wedge\beta=f\beta$ (ord.\ mult.)
+
+\hspace*{1.5em}3)\quad $f^*(\alpha\wedge\beta)=f^*\alpha\wedge f^*\beta$ \qquad where $f\colon M\to N$.
+% scan p. 6
+
+Behavior of differential forms under maps.  Let $f\colon M\to N$ be a smooth map
+between two manifolds (not necessarily of same dimensionality).  Let
+$x\in M$ and let $y=f(x)\in N$.
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth,scale=0.85,
+  arr/.style={postaction={decorate,decoration={markings,mark=at position 0.55 with {\arrow{Stealth}}}}}]
+\draw[smooth cycle] plot coordinates {(0.14,3.4) (0.5,4.4) (1.7,4.7) (3.3,4.2) (4.14,2.8) (3.9,1.4) (2.7,0.5) (1.1,0.8) (0.14,2.0)};
+\draw[smooth cycle] plot coordinates {(6.7,4.0) (7.3,4.56) (8.9,4.64) (10.1,4.0) (10.46,2.6) (10.1,1.4) (8.9,0.7) (7.4,0.84) (6.74,1.8) (6.8,2.9)};
+\node at (1.94,4.2) {$M$}; \node at (8.4,4.2) {$N$};
+\fill (2.26,2.3) circle (1.2pt) node[below] {$x$};
+\fill (8.56,2.44) circle (1.2pt) node[below right] {$y=f(x)$};
+\draw[arr] (2.26,2.3) .. controls (2.6,3.0) and (4.5,3.4) .. (6.0,3.1) .. controls (7.0,2.9) and (7.9,2.6) .. (8.56,2.44);
+\node[above] at (5.7,3.4) {$f$};
+\end{tikzpicture}
+\end{lfigure}
+Let $\omega\in\Omega^r(N)$.  Thus $\omega$ evaluated at $y=f(x)$, denoted
+$\omega|_y=\omega|_{f(x)}$, is an operator acting on $r$ tangent vectors $\in T_yN$.  Now we
+define $f^*\omega\in\Omega^r(M)$ by showing its action on vectors $X_1,\ldots,X_r\in T_xM$.
+Note that these are vectors \emph{at a point}, not vector \emph{fields}.  Then the definition is
+\[
+\boxed{f^*\omega|_x(X_1,\ldots,X_r)=\omega|_{f(x)}(f_*X_1,\ldots,f_*X_r).} \qquad f_*=\text{tangent map.}
+\]
+Doing this at each point $x\in M$ defines $f^*\omega$, the \emph{pull-back} of $\omega$ under $f$.
+We previously defined the pull-back on scalars (0-forms), and on
+covectors (1-forms).  This definition agrees with those in the cases
+$r=0$ or $r=1$.
+% scan p. 7
+
+Some comments.  The exterior product of a set of 1-forms was defined
+by
+\[
+(\alpha^1\wedge\cdots\wedge\alpha^r)(X_1,\ldots,X_r)=\begin{vmatrix}
+\alpha^1(X_1)&\cdots&\alpha^1(X_r)\\
+\vdots&&\vdots\\
+\alpha^r(X_1)&\cdots&\alpha^r(X_r)
+\end{vmatrix}=\sum_{P\in S_r}(-1)^P\,\alpha^1(X_{P_1})\cdots\alpha^r(X_{P_r}).
+\]
+Note, regarding the tensor product,
+\[
+(\alpha^1\otimes\cdots\otimes\alpha^r)(X_1,\ldots,X_r)=\alpha_1(X_1)\,\alpha_2(X_2)\cdots\alpha^r(X_r).
+\]
+Therefore another definition of wedge product of $r$ 1-forms is
+\[
+\alpha^1\wedge\cdots\wedge\alpha^r=\sum_{P\in S_r}(-1)^P\,\alpha^{P_1}\otimes\cdots\otimes\alpha^{P_r}.
+\]
+Example, \quad $\alpha^1\wedge\alpha^2=\alpha^1\otimes\alpha^2-\alpha^2\otimes\alpha^1$.
+
+Now let \ $\omega\in\Omega^r(M)$.  Then
+\[
+\omega=\omega_{\mu_1\ldots\mu_r}\,dx^{\mu_1}\otimes\cdots\otimes dx^{\mu_r}.
+\]
+Actually, an expression like this holds for any type $(0,r)$ tensor.
+But, since $\omega$ is antisymmetric, we also have
+\[
+\boxed{\omega=\frac{1}{r!}\,\omega_{\mu_1\ldots\mu_r}\,dx^{\mu_1}\wedge\cdots\wedge dx^{\mu_r}.}
+\]
+\fbox{\itshape This is a standard way of writing a diff.\ form in terms of its components.}
+
+Here the (implied) sum is, each $\mu_i=1,\ldots,m$ \ ($m=\dim M$).  If you restrict
+to a definite order, you can drop the $1/r!$\,.  Thus,
+\[
+\omega=\sum_{\mu_1<\mu_2<\cdots<\mu_r}\omega_{\mu_1\ldots\mu_r}\,dx^{\mu_1}\wedge\cdots\wedge dx^{\mu_r}.
+\]
+% scan p. 8
+
+\emph{Now the exterior derivative}.  Real motivation for this requires
+Stoke's theorem, for which later.  For now just imagine integrating a 1-form
+$\alpha$ around a small parallelogram defined by two \emph{small} vectors $\xi,\eta$:
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth,scale=1.5]
+\draw[->] (0,0) -- (0.8,0.8); \node[left] at (0.35,0.6) {$\eta$};
+\draw[->] (0,0) -- (1.0,-0.15); \node[below] at (0.7,-0.2) {$\xi$};
+\draw[dashed] (0.8,0.8) -- (1.7,0.6) -- (1.0,-0.15);
+\node at (3.6,0.3) {$\displaystyle\oint\alpha=\oint\alpha_\mu\,dx^\mu$};
+\end{tikzpicture}
+\end{lfigure}
+Opposite sides obviously cancel to lowest order, so answer must involve
+derivatives of $\alpha_\mu(x)$.  In fact, you find,
+\[
+\oint\alpha=\frac{1}{2}\underbrace{(\alpha_{\nu,\mu}-\alpha_{\mu,\nu})}_{\hookrightarrow\text{ antisymmetric in }\mu,\nu.}(\xi^\mu\eta^\nu-\xi^\nu\eta^\mu)+\text{higher orders.}
+\]
+interpreted as components of the \emph{2-form} $\beta=d\alpha$.
+
+\emph{Idea of exterior derivative}:\quad map \ $d\colon\Omega^r(M)\to\Omega^{r+1}(M)$,
+\[
+d\alpha=``\partial\wedge\alpha\text{''}.
+\]
+Define in coordinates.  Let
+\[
+\alpha=\frac{1}{r!}\,\alpha_{\mu_1\ldots\mu_r}\,dx^{\mu_1}\wedge\cdots\wedge dx^{\mu_r}.
+\]
+Then
+\[
+d\alpha=\frac{1}{r!}\,\alpha_{\mu_1\ldots\mu_r,\nu}\,dx^\nu\wedge dx^{\mu_1}\wedge\cdots\wedge dx^{\mu_r}.
+\]
+\emph{Examples}:\quad Let $f\in\mathcal{F}(M)=\Omega^0(M)$.
+\[
+df=f_{,\mu}\,dx^\mu\,. \qquad\text{This is the covector $df$, the}
+\]
+``differential of a function'' defined earlier.

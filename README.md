@@ -12,6 +12,12 @@ Books and lecture notes typeset in LaTeX. Choose a PDF below to read or download
 | Grojnowski, *Introduction to Lie Algebras and their Representations* (Part III notes) | [PDF](pdfs/grojnowski-lie-algebras/grojnowski-lie-algebras-jhep.pdf) | [Project](sources/grojnowski_lie_algebras/README.md) |
 | Milnor, *Topology from the Differentiable Viewpoint* | [PDF](pdfs/milnor-topology/milnor-topology.pdf) | [Source](sources/milnorTopFromDiffView/latex/) |
 
+## Geometry and topology
+
+| Notes | PDF | LaTeX |
+| --- | --- | --- |
+| Robert Littlejohn, *Geometry and Topology for Physicists*, Physics 250 lecture notes, notes and homework (Berkeley, Fall 2015) | [PDF](pdfs/littlejohn-phys250/littlejohn-phys250.pdf) | [Project](sources/littlejohn_phys250/README.md) |
+
 ## Quantum field theory
 
 | Book | PDFs | LaTeX |

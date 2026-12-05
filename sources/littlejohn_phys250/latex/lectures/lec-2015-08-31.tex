@@ -1,0 +1,680 @@
+\lecture{Monday}{August 31, 2015}
+% scan p. 1
+$\mathbb{R}P^n$.
+It is defined this way.
+Define $\sim$ on $\mathbb{R}^{n+1}-\{0\}$ by
+\[
+x,y\in\mathbb{R}^{n+1}-\{0\}.
+\]
+\[
+x\sim y\quad\text{if}\qquad x=ay,\qquad
+\begin{array}{l}a=\text{real},\\ a\ne0.\end{array}
+\]
+This is not quite the same as what we did above when modding out by the amplitude of $\bm{E}$, because there $a$ or $k$ was required to be positive.
+Thus now the equivalence classes are 2 sided rays in $\mathbb{R}^{n+1}$, e.g.\ for $n=1$,
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.4]
+\draw (-1.7,0) -- (1.7,0);
+\draw (0,-1.0) -- (0,1.2);
+\draw (0,0) circle (0.06);
+\draw (-1.2,-0.7) -- (1.7,0.8);
+\draw[-{Stealth}] (0.4,0.2) -- (0.6,0.3);
+\draw[-{Stealth}] (-0.6,-0.3) -- (-0.8,-0.4);
+\draw[-{Stealth}] (1.95,0.95) -- (1.75,0.82);
+\node[anchor=west] at (2.0,0.8) {2-sided ray.};
+\end{tikzpicture}
+\end{lfigure}
+So if we draw a sphere $S^n$ in $\mathbb{R}^{n+1}$, it intersects each ray in 2 points, antipodal points.
+Thus,
+\[
+\frac{\mathbb{R}^{n+1}-\{0\}}{\sim}\ \underset{\substack{\uparrow\\ \text{this is defn}\\ \text{of }\mathbb{R}P^n}}{=}\ \mathbb{R}P^n\ =\ \frac{S^n}{\sim\text{(antipodal)}}\ .
+\]
+
+% scan p. 2
+For example, with $n=1$, $\mathbb{R}P^1$ is $S^1$ with antipodal points identified,
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.8]
+\draw (0,0) circle (0.7);
+\fill (0.5,0.5) circle (1.3pt); \fill (-0.5,-0.5) circle (1.3pt);
+\draw[Stealth-Stealth] (0.5,0.5) -- (-0.5,-0.5);
+\node[font=\scriptsize,align=center] at (-0.2,0.15) {``same\\ pt.''};
+\end{tikzpicture}
+\end{lfigure}
+We can eliminate most of the double point pairs by cutting the circle in half.
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.4]
+\draw (-0.7,0) arc (180:0:0.7);
+\draw (-0.7,0) -- (0.7,0);
+\draw[Stealth-Stealth] (-0.7,-0.12) -- (0.7,-0.12);
+\node[font=\scriptsize] at (0,-0.3) {ident};
+\draw[-{Stealth}] (1.4,0) -- (2.1,0);
+\draw (2.6,0.2) arc (200:-20:0.45);
+\fill (2.65,0.0) circle (1.3pt); \fill (3.35,0.0) circle (1.3pt);
+\draw[-{Stealth}] (3.8,0) -- (4.3,0);
+\draw (4.9,0) circle (0.35);
+\end{tikzpicture}
+\end{lfigure}
+Then along the upper arc, each point corresponds to a single equiv.\ class (2-sided ray) in $\mathbb{R}^2$.
+At the endpoints, however, there is still one equivalence class represented by 2 points.
+But we can bring these points together to make them into one point, whereupon we obtain a circle again, but only $1/2$ as big as the first one.
+So,
+\[
+\mathbb{R}P^1=S^1\ .
+\]
+Similarly, $\mathbb{R}P^2$ is $S^2$ with antipodal points identified.
+By cutting $S^2$ at the equator and throwing away the southern hemisphere, we get a hemisphere in which
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.8]
+\draw (-0.8,0) arc (180:0:0.8);
+\draw (-0.8,0) arc (180:360:0.8 and 0.25);
+\draw[dashed] (-0.8,0) arc (180:0:0.8 and 0.25);
+\draw[Stealth-Stealth] (-0.3,-0.15) -- (0.3,-0.1);
+\end{tikzpicture}
+\end{lfigure}
+antipodal points on the equator are identified.
+Sim.\ for $\mathbb{R}P^3$ etc.
+
+% scan p. 3
+Most of the examples so far involve equivalence relations that are produced by \emph{group actions}.
+(More on group actions later.)
+Here are some equivalence relations that are not produced by group actions.
+
+\noindent(7) \quad $X=$ square with edges identified.\qquad (Equivalence classes imply \emph{gluing rules}.)
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.4]
+\draw (0,0) rectangle (1.6,1.5);
+\draw[-{Stealth[length=5pt]}] (0,0.5) -- (0,0.9);
+\draw[-{Stealth[length=5pt]}] (1.6,0.5) -- (1.6,0.9);
+\node[above left] at (0,1.5) {\scriptsize $B$}; \node[above right] at (1.6,1.5) {\scriptsize $B$};
+\node[below left] at (0,0) {\scriptsize $A$}; \node[below right] at (1.6,0) {\scriptsize $A$};
+\node at (2.4,0.75) {$=$};
+\node at (3.2,0.75) {$X/{\sim}$};
+\node at (4.0,0.75) {$=$};
+\draw (4.5,0.35) -- (4.5,1.15); \draw (5.1,0.35) -- (5.1,1.15);
+\draw (4.5,1.15) arc (180:0:0.3 and 0.1); \draw (4.5,1.15) arc (180:360:0.3 and 0.1);
+\draw (4.5,0.35) arc (180:360:0.3 and 0.1);
+\node[align=center,anchor=west] at (5.6,0.75) {segment of\\ cylinder.};
+\end{tikzpicture}
+\end{lfigure}
+(Each point $x\in X$ is in an equivalence class by itself, except for points on the right and left sides, which are identified in pairs.)
+Variations on this:
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.4]
+\draw (0,0) rectangle (1.6,1.5);
+\draw[-{Stealth[length=5pt]}] (0,0.5) -- (0,0.9);
+\draw[-{Stealth[length=5pt]}] (1.6,0.9) -- (1.6,0.5);
+\node[above left] at (0,1.5) {\scriptsize $B$}; \node[above right] at (1.6,1.5) {\scriptsize $A$};
+\node[below left] at (0,0) {\scriptsize $A$}; \node[below right] at (1.6,0) {\scriptsize $B$};
+\node[align=left,anchor=west] at (2.0,0.75) {$=$ M\"obius\\ \phantom{$=$ }strip};
+\node at (5.0,1.1) {\scriptsize thick};
+\draw (4.2,0.4) rectangle (5.9,0.9);
+\draw[-{Stealth[length=5pt]}] (4.2,0.5) -- (4.2,0.75);
+\draw[-{Stealth[length=5pt]}] (5.9,0.75) -- (5.9,0.5);
+\end{tikzpicture}
+\end{lfigure}
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.4]
+\draw (0,0) rectangle (1.6,1.5);
+\draw[-{Stealth[length=5pt]}] (0.65,1.5) -- (0.95,1.5);
+\draw[-{Stealth[length=5pt]}] (0.8,1.5) -- (1.1,1.5);
+\draw[-{Stealth[length=5pt]}] (0.65,0) -- (0.95,0);
+\draw[-{Stealth[length=5pt]}] (0.8,0) -- (1.1,0);
+\draw[-{Stealth[length=5pt]}] (0,0.5) -- (0,0.9);
+\draw[-{Stealth[length=5pt]}] (1.6,0.5) -- (1.6,0.9);
+\foreach \x/\y in {0/1.5,1.6/1.5,0/0,1.6/0} {\fill (\x,\y) circle (1pt);}
+\node[above left] at (0,1.5) {\scriptsize $A$}; \node[above right] at (1.6,1.5) {\scriptsize $A$};
+\node[below left] at (0,0) {\scriptsize $A$}; \node[below right] at (1.6,0) {\scriptsize $A$};
+\node at (2.2,0.75) {$=$};
+% torus
+\begin{scope}[xshift=4.2cm,yshift=0.75cm]
+\draw (0,0) ellipse (0.9 and 0.55);
+\draw (-0.35,0.03) to[bend right=40] (0.35,0.03);
+\draw (-0.25,-0.01) to[bend left=40] (0.25,-0.01);
+\end{scope}
+\node[anchor=west] at (5.5,0.75) {$=$ 2-torus, $T^2$};
+\end{tikzpicture}
+\end{lfigure}
+$\leftarrow$ points on corners are in a 4-point equiv.\ class.
+Other points on sides are in 2-point equiv.\ classes.
+Other (interior) points are in 1-point equiv.\ classes.
+
+% scan p. 4
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.4]
+\draw (0,0) rectangle (1.6,1.5);
+\draw[-{Stealth[length=5pt]}] (0.65,1.5) -- (0.95,1.5);
+\draw[-{Stealth[length=5pt]}] (0.8,1.5) -- (1.1,1.5);
+\draw[-{Stealth[length=5pt]}] (0.65,0) -- (0.95,0);
+\draw[-{Stealth[length=5pt]}] (0.8,0) -- (1.1,0);
+\draw[-{Stealth[length=5pt]}] (0,0.5) -- (0,0.9);
+\draw[-{Stealth[length=5pt]}] (1.6,0.9) -- (1.6,0.5);
+\node[above left] at (0,1.5) {\scriptsize $A$}; \node[above right] at (1.6,1.5) {\scriptsize $A$};
+\node[below left] at (0,0) {\scriptsize $A$}; \node[below right] at (1.6,0) {\scriptsize $A$};
+\node at (2.3,0.75) {$=$};
+\node[anchor=west] at (2.6,0.75) {Klein bottle.};
+\node[align=left,anchor=west] at (5.0,0.9) {a 2-dim.\ surface that\\ cannot be imbedded in $\mathbb{R}^3$\\ without self-intersections.};
+\end{tikzpicture}
+\end{lfigure}
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.4]
+\draw (0,0) rectangle (1.6,1.5);
+\draw[-{Stealth[length=5pt]}] (0.65,1.5) -- (0.95,1.5);
+\draw[-{Stealth[length=5pt]}] (0.8,1.5) -- (1.1,1.5);
+\draw[-{Stealth[length=5pt]}] (0.95,0) -- (0.65,0);
+\draw[-{Stealth[length=5pt]}] (1.1,0) -- (0.8,0);
+\draw[-{Stealth[length=5pt]}] (0,0.5) -- (0,0.9);
+\draw[-{Stealth[length=5pt]}] (1.6,0.9) -- (1.6,0.5);
+\node at (2.3,0.75) {$=$};
+\draw (3.4,0.75) circle (0.75);
+\draw[Stealth-Stealth] (2.95,0.25) -- (3.85,1.25);
+\node[align=left,anchor=north] at (3.4,-0.1) {\scriptsize disk with opposite\\ \scriptsize points on boundary\\ \scriptsize identified};
+\node at (4.9,0.75) {$=$};
+\node[anchor=west] at (5.2,0.75) {$\mathbb{R}P^2$};
+\end{tikzpicture}
+\end{lfigure}
+\emph{Note}: the 2-disk $D^2$ is the set $x^2+y^2\le1$ in the $\overset{\text{\fbox{$x$-$y$}}}{\text{plane}}$, i.e.\ it is the interior of a circle \emph{plus} the boundary.
+
+\noindent(8) \quad A different identification for the disk $D^2$.
+Let interior points be in equivalence classes, let all boundary points be in a single equiv.\ class.
+\[
+X=D^2=\ \text{\tikz[baseline=-0.5ex]{\draw (0,0) circle (0.45); \foreach \a in {-0.2,0,0.2} \draw (\a-0.1,-0.25) -- (\a+0.1,0.25);}}\ .\qquad\text{Let }x\sim y\text{ if }|x|=|y|=1.
+\]
+Then
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.3]
+\node at (0,0.3) {$X/{\sim}$}; \node at (0.8,0.3) {$=$}; \node at (1.5,0.3) {$D^2/{\sim}$,};
+\draw (3.0,0.3) circle (0.45);
+\foreach \a in {-0.2,0,0.2} \draw (3.0+\a-0.1,0.05) -- (3.0+\a+0.1,0.5);
+\draw[-{Stealth}] (3.8,0.3) -- (4.3,0.3);
+\draw (5.1,0.3) circle (0.45);
+\draw (4.7,0.45) to[bend right=20] (5.5,0.45);
+\draw[-{Stealth}] (5.9,0.3) -- (6.4,0.3);
+\draw (7.1,0.3) circle (0.4); \fill (7.1,0.7) circle (1pt);
+\node[anchor=west] at (7.7,0.3) {$=S^2$.};
+\end{tikzpicture}
+\end{lfigure}
+\[
+\frac{D^2}{\sim}=S^2.
+\]
+
+% scan p. 5
+Another example of equiv.\ classes, quotient spaces, this time from abstract group theory.
+Let $G=$ a group, $H$ a subgroup, $H\subset G$.
+Let $g,g'\in G$, and define $g'\sim g$ if $\exists\ h\in H$ such that $g'=gh$.
+Easy to show from defn that this is an equivalence relation; can also show this by using group actions, as in HW problem.
+Now identify equivalence classes by representative elements.
+Start with $[e]$, which is
+\[
+[e]=\{eh\mid h\in H\}=H.
+\]
+The equiv.\ class of the identity is the sub gp.\ $H$ itself.
+But since equiv.\ classes are disjoint, $G$ gets divided up like this:
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.3]
+\draw plot[smooth cycle] coordinates {(-1.6,0) (-1.0,0.85) (0,1.15) (1.1,0.9) (1.7,0) (1.1,-0.9) (0,-1.15) (-1.0,-0.85)};
+\draw (0,0) circle (0.55);
+\node at (0,-0.3) {$\bullet e$}; \node at (0,0.2) {\scriptsize $H$};
+\node at (0,1.35) {\scriptsize $G$};
+\draw (0.4,0.38) -- (0.7,1.05);
+\draw (-0.4,0.38) -- (-0.6,1.0);
+\draw (-0.55,0) -- (-1.55,0.05);
+\draw (0.53,0.1) -- (1.65,0.1);
+\draw (-0.4,-0.38) -- (-0.7,-0.95);
+\draw (0.3,-0.45) -- (0.5,-1.1);
+\draw (0.5,0.1) -- (0.95,0.55);
+\node[anchor=west] at (0.75,0.35) {\scriptsize $\bullet g$};
+\node[anchor=west] at (0.75,-0.05) {\scriptsize $\bullet g'$};
+\node[anchor=west] at (2.2,0.25) {$\swarrow$ here $g'\sim g$};
+\end{tikzpicture}
+\end{lfigure}
+Consider $[g]$ for any element $g\in G$.
+This is the set
+\[
+[g]=\{gh\mid h\in H\}=gH
+\]
+where the notation $gH$ means, multiply each element of $H$ by $g$ to get a new list of elements of $G$, which constitute the equiv.\ class $[g]$.
+This equiv.\ class is called a \emph{left coset} (of $H$).
+
+One can also define \emph{right cosets}.
+These are the sets
+\[
+\{hg\mid h\in H\}=Hg,
+\]
+and they correspond to a different equivalence relation, $g'\sim g$
+% scan p. 6
+when $g'=hg$ for some $h\in H$.
+In general, the right cosets are different from the left cosets (the two equivalence relations divide $G$ into equiv.\ classes in two different ways).
+
+Return to left cosets.
+We can define the quotient space
+\[
+\frac{G}{\sim}\ =\ \underset{\substack{\uparrow\\ \text{this is one notation for it.}}}{\frac{G}{H}}\ =\ \text{space of left cosets}\ =\ \text{\emph{coset space}}
+\]
+In using notation like this, the equiv.\ relation intended must be supplied by context (left cosets, right etc.).
+Here we are thinking of left cosets.
+The quotient space is also called a ``homogeneous space.''
+It is a space in which each point represents a coset in $G$.
+
+Does $G/H$ inherit a group structure from $G$?
+That is, is it meaningful to multiply cosets?
+If $a,b\in G$ and $[a],[b]$ are cosets, then the logical definition of the product of two cosets is
+\[
+[a][b]=[ab].
+\]
+But this is only meaningful if the equivalence class on the RHS is independent of the representative elements $a,b$ on the LHS.
+That is, let $a'=ah_1$, $b'=bh_2$ where $h_1,h_2\in H$, so that $a',b'$ are new representative elements on the LHS.
+Is it true that $a'b'\sim ab$, i.e.\ that $a'b'=abh_3$, some $h_3\in H$, i.e.\ that $(ab)^{-1}a'b'\in H$?
+But
+\[
+(ab)^{-1}a'b'=b^{-1}a^{-1}ah_1bh_2=b^{-1}h_1bh_2,
+\]
+and this $\in H$ iff $b^{-1}h_1b\in H$.
+Thus we can say, the proposed multiplication law of cosets is meaningful if for all
+% scan p. 7
+$b\in G$, $h\in H$, \qquad $b^{-1}hb\in H$.
+But this implies
+$b^{-1}Hb=H$ (with the set theoretic interpretation of multiplying a group element times $H$).
+This leads to a definition:
+
+\noindent\fbox{\parbox{0.94\textwidth}{\emph{Def}. A subgroup $H\subset G$ is said to be \emph{normal} if $b^{-1}Hb=H$, $\forall\ b\in G$.}}
+
+This does not mean that each individual element of $H$ is invariant under conjugation by $b\in G$, just that if you conjugate all the elements of $H$ by $b$, you get the same list all over again, perhaps in a different order.
+As we say, $H$ is an invariant subgroup under conjugation by any element of $G$.
+
+So the logic above says that multiplication of cosets is defined if $H$ is normal.
+The converse is also true.
+
+The quotient (or coset) space $G/H$ is defined as a set regardless of the properties of $H$, but it is a group (the \emph{quotient group}) iff $H$ is normal.
+
+If $H$ is normal, then the left cosets and right cosets are identical, so it doesn't matter which equiv.\ relation is used to construct the quotient group.
+If $H$ is not normal, then the 2 spaces of cosets (left and right) are not the same.
+
+If $G$ is abelian, then $b^{-1}Hb=Hb^{-1}b=H$, and all quotient spaces $G/H$ are groups (all subgroups are normal).
+
+% scan p. 8
+Now for some selected topics in \emph{linear algebra}, with a slight geometrical flavor.
+
+Let $V$ be a vector space over a field $K$.
+In practice, $K$ usually $=\mathbb{R}$ or $\mathbb{C}$ (real or complex vector spaces); this means that the coefficients used in forming linear combinations of vectors (the \emph{scalars}) are either real or complex numbers.
+(In general it is not meaningful to say whether the vectors themselves are ``real'' or ``complex''.)
+
+Assume you know definitions of \emph{vector space}, \emph{basis}, \emph{linear (in)dependence}, \emph{span}, \emph{dimension}, etc.
+We will (for now) deal only with finite dimensional vector spaces.
+
+\emph{Psychological problem}: Physicists have a tendency to assume that all vector spaces possess a \emph{metric}, i.e., a definition of a scalar product, but for many problems the vector spaces you encounter do not possess any metric that is natural to the problem at hand.
+(Example: the $(x,p)$ phase space of a mechanical problem in 1D.)
+Of course you can always introduce an arbitrary metric, but this is almost always a bad idea unless the metric is a natural outcome of the structure presented by your problem, or (occasionally) unless you can show that results don't depend on the choice of the metric.
+
+Instead it is better to develop those structures of linear algebra that can be developed without reference to any metric, and to understand those.
+Then we introduce a metric and see what new structures become available.
+This is what we shall do.
+
+% scan p. 9
+First, let $V$ be a vector space and $\{e_1,e_2,\dots,e_n\}$ be a basis in $V$ (Thus, $\dim V=n$).
+If $v\in V$, then we can write in a unique way,
+\[
+v=\sum_{i=1}^n v^i e_i\ ,
+\]
+where $v^i\in K$ are the \emph{components} of $v$ w.r.t.\ the basis $\{e_i\}$.
+The upper (\emph{contravariant}) index on $v$ is deliberate.
+Note, $v^i\in K$ but $e_i\in V$.
+
+Now consider \emph{linear maps}, that is, linear homomorphisms between vector spaces, $f\colon V\to W$.
+These satisfy
+\[
+\begin{aligned}
+f(v_1+v_2)&=f(v_1)+f(v_2)\ ,&&\forall\ v_1,v_2\in V.\\
+f(kv)&=kf(v)&&\forall\ v\in V,\ k\in K\ \swarrow\,\text{the field}
+\end{aligned}
+\]
+There are two spaces that can be defined using only the linear structure:
+\begin{align*}
+\ker f&=\{v\in V\mid f(v)=0\}=\text{set of all vectors in $V$ annihilated by }f\\
+\operatorname{im} f&=\{w\in W\mid w=f(v)\text{ for some }v\in V\}=\text{usual defn.\ of image.}
+\end{align*}
+Note,
+\[
+\left.\begin{aligned}\ker f&\subset V\\ \operatorname{im} f&\subset W\end{aligned}\right\}\ ,\quad\text{note also,}\quad
+\begin{array}{l}\ker f\text{ is a \emph{vector subspace} of }V\\ \operatorname{im} f\text{ is a \emph{vector subspace} of }W\end{array}
+\]
+Picture:
+\begin{lfigure}
+\begin{tikzpicture}[scale=0.8]
+\draw (0,0) circle (2.5);
+\node at (-0.94,2.33) {$V$}; \draw[-{Stealth}] (-0.75,2.3) to[bend left=30] (-0.47,1.9);
+\draw plot[smooth cycle] coordinates {(-0.85,-0.1) (-0.5,0.8) (0.3,1.1) (1.1,0.6) (1.2,-0.4) (0.5,-1.1) (-0.5,-0.9)};
+\fill (0.26,-0.1) circle (1pt); \node[right=-1pt] at (0.26,-0.1) {\scriptsize $O$};
+\node[font=\scriptsize] at (0.9,1.2) {$\ker f$}; \draw[-{Stealth}] (0.6,1.05) to[bend right=25] (0.2,0.55);
+\draw (6.2,-0.2) circle (2.5);
+\node at (6.05,2.37) {$W$}; \draw[-{Stealth}] (6.25,2.3) to[bend left=30] (6.4,1.82);
+\draw plot[smooth cycle] coordinates {(5.15,-0.2) (5.5,0.7) (6.4,0.9) (7.4,0.4) (7.6,-0.4) (6.9,-1.3) (5.8,-1.2)};
+\fill (6.38,-0.3) circle (1pt); \node[right=-1pt] at (6.38,-0.3) {\scriptsize $O$};
+\node[font=\scriptsize] at (7.5,1.0) {$\operatorname{im} f$}; \draw[-{Stealth}] (7.3,0.85) to[bend left=25] (6.95,0.3);
+\draw[-{Stealth}] (0.45,2.28) to[bend left=3] (5.96,0.74);
+\draw[-{Stealth}] (0.51,0.92) to[bend left=3] (6.3,-0.28);
+\draw[-{Stealth}] (1.03,-1.06) to[bend right=8] (6.3,-0.32);
+\draw[-{Stealth}] (1.03,-2.3) to[bend right=6] (6.73,-1.41);
+\node[font=\scriptsize] at (3.0,1.9) {$f$}; \node[font=\scriptsize] at (3.04,0.51) {$f$}; \node[font=\scriptsize] at (3.0,-0.62) {$f$};
+\end{tikzpicture}
+\end{lfigure}
+
+% scan p. 10
+Basic theorem (important):
+\[
+\fbox{$\dim\ker f+\dim\operatorname{im} f=\dim V$}\qquad\qquad\text{Context: }f\colon V\to W,\ \begin{array}{l}\text{linear map.}\\ \text{field }K\ (=\mathbb{R}\text{ or }\mathbb{C})\end{array}
+\]
+\emph{Proof}: \ Let $\{g_1,\dots,g_r\}$ be a basis for $\ker f$ \quad ($g_i\in V$)
+
+\hspace{2.6em}Let $\{h_1',\dots,h_s'\}$ be a basis for $\operatorname{im} f$ \quad ($h_i'\in W$).
+
+Let $v=$ any vector in $V$.
+Note $f(v)\in\operatorname{im} f$, so it can be expanded in the basis $\{h_i'\}$:
+\[
+f(v)=\sum_{i=1}^s c^i h_i'\ ,\qquad c^i=\overset{\text{expansion}}{\text{coefficients}}\ ,\quad c^i\in K.
+\]
+But for each $i$, $\exists$ some vector $h_i\in V$ such that $h_i'=f(h_i)$ \ ($f\colon h_i\mapsto h_i'$) ($h_i$ is not unique, in general).
+So
+\[
+f(v)=\sum_{i=1}^s c^if(h_i)=f\left(\sum_{i=1}^s c^ih_i\right),
+\]
+or
+\[
+f\left(v-\sum_{i=1}^s c^ih_i\right)=0.\qquad\text{Thus}\qquad v-\sum_{i=1}^s c^ih_i\ \in\ \ker f,
+\]
+and this vector can be expanded in the basis $\{g_i\}$, say $\sum_{i=1}^r d^ig_i$, $d^i\in K$
+Thus,
+\[
+v=\sum_{i=1}^r d^ig_i+\sum_{i=1}^s c^ih_i\ ,
+\]
+and we see that any $v\in V$ can be written as a lin.\ comb.\ of $\{g_i\},\{h_i\}$.
+
+Now, are these vectors lin.\ indep?
+To show that they are, let
+\[
+\sum_{i=1}^r a^ig_i+\sum_{i=1}^s b^ih_i=0.
+\]
+Apply $f$ to both sides, use fact that $f(g_i)=0$, $f(h_i)=h_i'$.
+Gives
+\[
+\sum_{i=1}^s b^ih_i'=0\quad\Rightarrow\quad b^i=0\text{ since }\{h_i'\}\text{ are lin.\ indep.}
+\]
+But this $\Rightarrow\ \sum_{i=1}^r a_ig_i=0\ \Rightarrow\ a^i=0$ since the $\{g_i\}$ are lin.\ indep.
+So all coeffs $a^i,b^i$ vanish, and the set $\{g_i,h_i\}$ are lin.\ indep.\ and span $V$ (they form a basis for $V$).
+
+% scan p. 11
+Thus, $\dim V=r+s=\dim\ker f+\dim\operatorname{im} f$.\quad QED
+
+\emph{Some intuition about this theorem}: $f$ acts on $V$ and annihilates some vectors (those in $\ker f$).
+The ones it doesn't annihilate go into $\operatorname{im} f$.
+Therefore $\dim V=\dim\ker f+\dim\operatorname{im} f$.
+(At least this is a way of remembering the theorem.)
+
+\emph{Remark}: Nakahara calls the subspace of $V$ spanned by the $\{h_i\}$ the ``orthogonal complement'' to $\ker f$, and he writes $(\ker f)^\perp$ for it.
+Please \emph{ignore} this.
+We don't have a metric on our vector spaces yet, so ``orthogonal'' is undefined.
+In any case, the vectors $\{h_i\}$ are not unique, because you can add any element of the kernel to them without changing their definition.
+That is, if $k\in\ker f$, then $f(h_i+k)=f(h_i)=h_i'$, so $h_i+k$ works just as well as $h_i$.
+So the ``space spanned by the $\{h_i\}$'' has no invariant meaning.
+
+\emph{Another remark}: It turns out, however, that there \emph{is} a way of defining a space that is ``complementary'' to $\ker f$, in a certain sense, but it is not a \emph{subspace} of $V$, it is a \emph{quotient space}.
+See the HW problems.
+
+% scan p. 12
+Now we move to the concept of the \emph{dual space} to a vector space $V$.
+Setup: Let $K$ be the field over which $V$ is defined ($K=\mathbb{R}$ or $\mathbb{C}$ in practice).
+Elements of $K$ are called ``scalars''.
+We assume $V$ is finite-dimensional.
+
+\topicbreak
+
+Let $\alpha$ be a linear map, $\alpha\colon V\to K$.
+\qquad This is a special case of a linear map, where $W=K$ (a one-dimensional space).
+Such maps are called \emph{dual vectors} or \emph{covectors}.
+
+\noindent\fbox{\parbox{0.94\textwidth}{\emph{Def}. The \emph{dual space} to $V$, denoted $V^*$, is the set of all such linear maps: (dual vectors).
+\[
+V^*=\{\alpha\mid\alpha\colon V\to K,\ \text{linear}\}.
+\]}}
+
+First note that $V^*$ (like $V$) is a vector space, under the obvious definition of multiplication of maps by scalars and the addition of maps:
+\[
+\text{For }\alpha_1,\alpha_2\in V^*\text{ and }c_1,c_2\in K,\text{ define }\quad c_1\alpha_1+c_2\alpha_2\text{ by}
+\]
+\[
+(c_1\alpha_1+c_2\alpha_2)(v)=c_1\alpha_1(v)+c_2\alpha_2(v),\qquad v\in V.
+\]
+Now it turns out that $\fbox{$\dim V=\dim V^*$}$ (important fact).
+Easy way to see this:
+
+Let $\dim V=n$, let $\{e_i,\ i=1,\dots,n\}$ be a basis in $V$.
+Define $\alpha_i=\alpha(e_i)$, call $\{\alpha_i\}$ the \emph{components} of $\alpha\colon V\to K$.
+
+For given $\alpha$, the components $\alpha_i$ uniquely specify $\alpha$.
+That is, if the $n$ scalars $\alpha_i\in K$ are given, then the action of $\alpha$ on any vector $v\in V$ is determined:
+\[
+\alpha(v)=\alpha\left(\sum_{i=1}^n v^ie_i\right)=\sum_{i=1}^n v^i\alpha(e_i)=\sum_{i=1}^n v^i\alpha_i
+\]
+Conversely, if $\alpha$ is given, the $\alpha_i$ are determined by $\alpha_i=\alpha(e_i)$.
+So this provides a 1-to-1 map between $V^*$ and $K^n$ ($=\mathbb{R}^n$ or $\mathbb{C}^n$).
+Moreover, this map is linear (hence a linear isomorphism).
+Hence $\dim V^*=n=\dim V$.
+
+% scan p. 13
+\emph{Remark 1}: \ The lower index on $\alpha_i$ is deliberate, just as is the upper index on $v^i$: the lower index is a ``covariant'' index and the upper is ``contravariant''.
+(Standard terminology in tensor analysis.)
+
+\emph{Remark 2}: \ The concept of the dual space is important.
+Often the analysis of a problem becomes clarified when we switch attention from some space to its dual.
+This will be an important theme in this course.
+
+\topicbreak
+
+Return to dual space.
+We have chosen a basis $\{e_i\}$ in $V$.
+What about a basis in $V^*$?
+This would be a set of $n$ linearly independent covectors, call them $\{e^{*i},\ i=1,\dots,n\}$, which can be defined by specifying their action on the basis $\{e_i,\ i=1,\dots,n\}$ in $V$.
+The definition
+\[
+e^{*i}(e_j)=\delta^i_j
+\]
+is convenient.
+It means
+\[
+\alpha=\sum_i\alpha_ie^{*i}\ ,
+\]
+where $\alpha_i=\alpha(e_i)$ are the components as defined above.
+Thus these components are the components in the usual sense of $\alpha$ w.r.t.\ the basis $\{e^{*i}\}$.
+
+The basis $\{e^{*i}\}$ in $V^*$ is said to be \emph{dual} to the basis $\{e_i\}$ in $V$.
+
+\topicbreak
+
+``Inner product'' notation mentioned by Nakara.
+N.\ wants to use the notation,
+\[
+\langle\alpha,v\rangle=\alpha(v)
+\]
+and call it an ``inner product.''
+This is ok as long as you don't confuse this with the inner product associated with a metric (which we haven't introduced yet).
+This $\langle\ ,\ \rangle$ operation is a map,
+\[
+\langle\ ,\ \rangle\colon V^*\times V\to K\colon(\alpha,v)\mapsto\alpha(v).
+\]
+
+\topicbreak
+
+But to be safe I'd prefer not to call this an ``inner product'' because we will define an different inner product later that does involve the metric.
+
+% scan p. 14
+\emph{Remark}: \ How to visualize a covector.
+To visualize a vector $v\in V$ is easy, e.g.\ if $V=\mathbb{R}^3$,
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.5]
+\draw (0,0) -- (0,1.3) node[above] {\scriptsize $z$};
+\draw (0,0) -- (1.6,-0.1) node[right] {\scriptsize $y$};
+\draw (0,0) -- (-0.9,-0.85) node[below left] {\scriptsize $x$};
+\draw[-{Stealth}] (0,0) -- (1.4,0.55) node[right] {\scriptsize $v$};
+\end{tikzpicture}
+\end{lfigure}
+But what about $\alpha\in V^*$, i.e.\ $\alpha\colon V\to\mathbb{R}$ (we'll take $K=\mathbb{R}$ for this discussion).
+$\alpha$ of course is a vector in $V^*$, but how can we visualize it in $V$?
+
+Well, $\alpha$ is a real-valued function on $V$, so we can look at its contour surfaces (level sets), $\alpha(v)=$ const.
+The value $0$ is particularly interesting, the level set $\alpha(v)=0$ is otherwise just the kernel of $\alpha$.
+
+Can easily show that if $\alpha\ne0$, then $\ker\alpha$ is an $(n-1)$-dimensional vector subspace of $V$ ($\dim V=n$), i.e.\ a hyperplane passing thru the origin.
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.3]
+\draw (-1.35,0.2) -- (-0.55,1.2) -- (1.25,0.25) -- (0.6,-0.75) -- cycle;
+\foreach \x in {-0.7,-0.35,0.2} \draw (\x,0.7) -- (\x-0.2,0.3);
+\draw (0.1,0.15) -- (0.0,1.45);
+\draw (-1.1,-0.95) -- (0.1,0.15);
+\draw (0.1,0.15) -- (2.0,0.15);
+\fill (0.1,0.15) circle (1.3pt);
+\node[anchor=west] at (0.7,-0.95) {\scriptsize $\alpha(v)=0$};
+\draw (0.7,-0.9) -- (0.6,-0.75);
+\end{tikzpicture}
+\end{lfigure}
+And the surfaces $\alpha(v)=$ const $\ne0$ are other hyperplanes parallel to this one.
+So if you specify $\ker\alpha$ (the hyperplane), and the value of $\alpha$ on any parallel (but different) hyperplane, you have specified $\alpha$.
+These hyperplanes, especially $\ker\alpha$, are part of the geometrical interpretation of covectors.
+
+% scan p. 15
+Begin with relation between dual spaces $V^*$ and $W^*$ when we have a map $f\colon V\to W$.
+(There is still no metric.)
+Does $f$, which takes a vector $v\in V$ and produces a vector $w=f(v)\in W$, do something similar to $V^*$ and $W^*$, that is, take a form (=dual vector) in $V^*$ and produce another form in $W^*$?
+The answer is no, in general.
+But it does allow one to take a form in $W^*$ and produce another form in $V^*$ (in the reverse direction from the action of $f$ itself).
+This action on forms, going from $W^*\to V^*$, is called the \emph{pull-back}.
+
+Suppose we are given $f\colon V\to W$ and some $\beta\in W^*$, that is $\beta\colon W\to K$ (the scalars).
+Picture of the maps:
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.4]
+\node (V) at (0,0) {$V$}; \node (W) at (2.2,0) {$W$}; \node (K) at (1.2,-1.8) {$K$};
+\draw[-{Stealth}] (0.3,0) -- node[above=1pt] {$f$} (1.9,0);
+\draw[-{Stealth}] (2.0,-0.4) -- node[right=1pt] {$\beta$} (1.3,-1.45);
+\end{tikzpicture}
+\end{lfigure}
+The picture makes it obvious that we can go directly from $V$ to $K$ by composing the maps, that is, let $\alpha\in V^*$ be defined by
+\[
+\alpha=\beta\circ f\ ,\qquad\alpha\colon V\to K.
+\]
+This specifies a mapping between $W^*$ and $V^*$ which we denote by $f^*\colon W^*\to V^*$, called the \emph{pull-back of $f$}.
+That is,
+\[
+\fbox{$f^*\colon W^*\to V^*\colon\beta\mapsto\beta\circ f.$}
+\]
+An equivalent definition of the pull back is to specify $f^*\beta$ by its action on vectors in $V$:
+\[
+\fbox{$(f^*\beta)(v)=\beta(f(v))\ ,\quad\forall\ v\in V$}\qquad\text{defines }f^*\beta.
+\]
+There is no natural way to define a map: $V^*\to W^*$ (a ``push-forward'') unless $f$ is invertible, whereupon you could use $f^{-1*}$.
+
+% scan p. 16
+We've done almost everything that can be done without a metric, so now let's introduce one.
+Nakahara's discussion of this is backwards, confused, and wrong in part, so ignore what he says and use the following.
+
+Begin with the case $K=\mathbb{R}$ (real vector spaces), since things are somewhat more complicated when $K=\mathbb{C}$.
+Idea of metric is measure of distance.
+
+\emph{Given real vector space $V$}. \qquad A \emph{metric} or (\emph{metric tensor}) is a map
+\[
+g\colon V\times V\to\mathbb{R},
+\]
+such that:
+\begin{enumerate}
+\item[1)] $g$ is linear in both operands,
+\[
+\left.\begin{aligned}
+g(c_1u_1+c_2u_2,v)&=c_1g(u_1,v)+c_2g(u_2,v)\\
+g(u,c_1v_1+c_2v_2)&=c_1g(u,v_1)+c_2g(u,v_2)
+\end{aligned}\right\}\ \begin{array}{l}\forall\ u_1,u_2,u\in V\\ \forall\ v_1,v_2,v\in V\\ \forall\ c_1,c_2\in\mathbb{R}.\end{array}
+\]
+\item[2)] $g$ is positive definite,
+\begin{align*}
+g(v,v)&\ge0\ ,\quad\forall\ v\in V\\
+g(v,v)&=0\quad\text{iff }v=0
+\end{align*}
+\item[3)] $g$ is symmetric,
+\[
+g(u,v)=g(v,u)\ ,\quad\forall\ u,v\in V.
+\]
+\end{enumerate}
+Then the quantity $g(u,v)$ is the \emph{inner product} of 2 vectors, which we may denote by $\langle u,v\rangle$ (another notation for it).
+
+Let $\{e_i\}$ be a basis in $V$.
+Then we define
+\[
+g_{ij}=g(e_i,e_j)=\ \underset{\text{given basis.}}{\text{\emph{component matrix} of $g$ in the}}
+\]
+Condition 2 implies that $g_{ij}$ is a positive definite matrix, hence that $\det g_{ij}\ne0$ ($g_{ij}$ is nonsingular, since all of its eigenvalues are positive.)
+
+% scan p. 17
+Note that in relativity theory, we deal with metrics that are not positive definite.
+In this case, we replace requirement 2) in the definition with the nonsingularity requirement, that $\det g_{ij}\ne0$.
+(This condition makes reference to a basis, but is independent of the basis chosen.)
+A way of writing the nonsingularity condition without reference to a basis is to say, if $g(u,v)=0$ for all $u\in V$, then $v=0$.
+
+A metric, regarded as a distance function on $V$, induces an association between $V$ and $V^*$.
+The latter is an alternative way of looking at a metric.
+In the expression $g(u,v)$, regard $u$ as fixed and $v$ as variable.
+To emphasize this, write
+\[
+g_u(v)=g(u,v),
+\]
+thereby defining a function $g_u\colon V\to\mathbb{R}$.
+Such a function is a form, i.e., $g_u\in V^*$.
+Thus we have a mapping,
+\[
+g\colon V\to V^*\colon u\mapsto g_u\ .\qquad\text{(linear)}
+\]
+It's abuse of notation to use the same symbol $g$ for this map as for the distance function, but they're so closely related that everyone does so anyway.
+Now put this into component language.
+
+Let $u\in V$, let $\{e_i\}$ be a basis in $V$ and write $u=\sum_{i=1}^n u^ie_i$, and let $\alpha=g_u\in V^*$.
+Find components $\alpha_i$ of $\alpha$ w.r.t.\ the dual basis.
+\[
+\alpha(v)=\sum_j\alpha_jv^j=g_u(v)=\sum_{ij}u^ig_{ij}v^j,\qquad\forall\ v\in V
+\]
+so
+\[
+\alpha_j=\sum_iu^ig_{ij}.
+\]
+
+% scan p. 18
+The form $\alpha=g_u$ is so closely associated with $u$ that in applications it is often identified with it, and we just write $u_i$ (with a lower index) instead of $\alpha_i$ or $(g_u)_i$.
+This is called \emph{lowering an index}.
+\[
+u_i=\sum_jg_{ij}u^j.
+\]
+Now because $g_{ij}$ is invertible, we have the inverse map: $V^*\to V$.
+Let $g^{ij}$ be the inverse matrix of $g_{ij}$ (std notation), so that
+\[
+\sum_kg_{ik}g^{kj}=\delta^j_i.
+\]
+Then the inverse map $g^{-1}\colon V^*\to V\colon\alpha\mapsto u$ is specified in components by
+\[
+u^i=\sum_jg^{ij}\alpha_j.
+\]
+One often writes $\alpha^i$ instead of $u^i$ (same symbol, but with an upper index) and speaks of \emph{raising an index}.
+
+\emph{Summary}: \ A metric $g$ on $\overset{\substack{\text{real vector space.}\\ \swarrow}}{V}$ induces an (linear) isomorphism between $V$ and $V^*$.
+
+\topicbreak
+
+Now examine how metrics interact with maps.
+Suppose we have a linear map between spaces, each of which possesses a metric.
+Let $g$ be the metric on $V$ and $G$ the metric on $W$, and suppose $f\colon V\to W$ is linear.
+Then we have the following picture of maps and spaces,
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.3]
+\node (V) at (0,2) {$V$}; \node (W) at (3.2,2) {$W$};
+\node (Vs) at (0,0) {$V^*$}; \node (Ws) at (3.2,0) {$W^*$};
+\draw[-{Stealth}] (0.4,2) -- node[above=1pt] {$f$} (2.8,2);
+\draw[-{Stealth}] (0,1.65) -- node[left=2pt] {$g$} (0,0.4);
+\draw[-{Stealth}] (3.2,1.65) -- node[right=2pt] {$G$} (3.2,0.4);
+\draw[-{Stealth}] (2.8,0) -- node[above=1pt] {$f^*$} (0.45,0);
+\node[align=left,anchor=west] at (4.3,1.0) {notice that there is\\ a route to get from\\ $W$ to $V$, since $g$ and\\ $G$ are invertible.};
+\end{tikzpicture}
+\end{lfigure}

@@ -1,0 +1,34 @@
+\homework{Homework 6}{Due Friday, October 9, 2015}
+
+% scan p. 1
+\runin{Reading Assignment:} Nakahara, pp.\ 135--153 and 169--184.  I also recommend Frankel, pp.\ 3--56.
+
+\runin{Notes.} Here are some comments on the text.
+
+The notation in Eq. 4.14, p. 134 (Eq. 4.10 on p. 102 of the first edition) is a little misleading, since he wrote the subset $X$ of $G$ in the form $\{x_j\}$.  The point is that $x_1$, $x_2$, etc., in Eq. 4.14 refer to any elements of $X$ taken in any order, not necessarily the first, second, etc., elements of $X$.  Some of the $x_i$'s in Eq. 4.10 are even allowed to be identical (but not adjacent ones).  On the last line of p. 102 (first edition), he should write $i_j$ instead of $n_j$ (this is corrected in the second edition).
+
+In the first sentence of Sec. 4.9.4, Nakahara means $\pi_3(\mathbb{R}P^2)$ (subscript 3 omitted).
+
+\problem{1} (DTB) A problem on covering spaces.  If $\bar{M}$ is a covering space of a connected space $M$, then $\bar{M}$ covers $M$ a certain number of times.  For example, $SU(2)$ is the double cover of $SO(3)$.  In this problem you will show that the number of times $\bar{M}$ covers $M$ (if finite) is a divisor of the \emph{order} of $\pi_1(M)$.  (The order of a group is the number of elements in it).  Thus, the maximum number of times that $\bar{M}$ can cover $M$ is the order of $\pi_1(M)$ (in this case, $\bar{M}$ is the universal covering space).  I'm marking this whole problem as DTB, but parts (a) and (b) are standard material in introductory group theory, while parts (c) and (d) are rather different material.  So you may want to claim DTB for only half of this problem.
+
+\hwpart{a} Review homework problem 1.1 on group actions.  Let $G$ be a group of finite order, and let $H$ be a subgroup.  Let $G/H$ be the space of cosets (left or right, it won't matter).  $H$ is not necessarily a normal subgroup, so $G/H$ is not necessarily a group.  Let $\#S$ stand for the number of elements in any set $S$.  Thus, $\#G$ is the order of $G$.  Show that every coset of $H$ in $G$ has the same number of elements, namely, $\#H$.  Conclude, therefore, that
+\begin{equation}\tag{5.1}
+\#\left(\frac{G}{H}\right)=\frac{\#G}{\#H},
+\end{equation}
+where $\#(G/H)$ is the number of cosets.  Thus, the order of $H$ must be a divisor of the order of $G$.  (For example, a group with 6 elements can have subgroups of order 2 or 3, but not 4 or 5.)
+
+\hwpart{b} Let $g\mapsto\Phi_g$ be an action of a group $G$ on a space $X$.  Let the orbits of the action be labelled by representative points in them, for example $[x]$ is the set $\{\Phi_gx|g\in G\}$.  For given $x\in X$, let
+\begin{equation}\tag{5.2}
+I_x=\{g\in G|\Phi_gx=x\}.
+\end{equation}
+Show that $I_x$ is a subgroup of $G$.  $I_x$ is called the \emph{isotropy subgroup} or \emph{stabilizer} of $G$ at $x\in X$.  (Different points of $X$ may have different stabilizers.)  Show that points in $[x]$ can be uniquely
+% scan p. 2
+labelled by the cosets in $G/I_x$.  Conclude, therefore, that the number of distinct elements in an orbit is $\#G/\#I_x$.
+
+\hwpart{c} Let $M$ be a connected topological space.  Let $\bar{M}$ be another space that satisfies all the conditions of a covering space (see p. 149 of Nakahara), except that we will not require that $\bar{M}$ be connected.  We let $p\colon\bar{M}\to M$ be the projection map, as in the text.  Let $x_0$ be a chosen point of $M$, and let $F_0=p^{-1}(x_0)$.  Notice that by the definition, $F_0$ consists of a discrete set of points in $\bar{M}$.  Let $G=\pi_1(M,x_0)$.  Given a loop $\alpha$ based at $x_0$ in $M$ and a point $\bar{x}_0\in F_0$, you can follow the lift of $\alpha$ as you go around $\alpha$, and you will return at another point of $F_0$.  This specifies a map $\Phi\colon F_0\to F_0$.
+
+[Here we are invoking the theorem discussed in class, that given a path $\alpha\colon[0,1]\to M$ such that $\alpha(0)=x_0$, and given a point $\bar{x}_0\in p^{-1}(x_0)$, there exists a unique smooth curve in $\bar{M}$, $\bar{\alpha}\colon[0,1]\to\bar{M}$, such that $\bar{\alpha}(0)=\bar{x}_0$ and such that $p(\bar{\alpha}(t))=\alpha(t)$.]
+
+The map $\Phi$ depends on the loop $\alpha$, but show that it is the same map for any loop $\alpha'$ that is homotopic to $\alpha$.  Thus, $\Phi$ only depends on the equivalence class $[\alpha]$, which otherwise is an element of $G=\pi_1(M)$.  Write $g=[\alpha]$, and write $\Phi_g$ for the map previously denoted simply $\Phi$, to indicate the class of loops it depends on.  Find the multiplication law for $\Phi_{g_1}\Phi_{g_2}$.  Is $g\mapsto\Phi_g$ an action of $G$ on $F_0$?  If not, find an action of $G$ on $F_0$.  (Note that $\alpha*\beta$ means, follow $\alpha$ first, then $\beta$.)
+
+\hwpart{d} Show that $\bar{M}$ is connected iff $F_0$ consists of a single orbit of the action you have constructed.  Hence conclude, in the case that $\bar{M}$ is connected and $\#G$ is finite, that $\#F_0$ is a divisor of $\#G$.

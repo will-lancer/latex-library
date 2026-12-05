@@ -1,0 +1,539 @@
+\lecture{Friday}{November 20, 2015}
+% scan p. 1
+Now we begin Hodge $*$ theory and harmonic forms.
+To preview the results a bit, when we add a metric to a manifold we can do new things with differential forms and find new connections to old subjects such as cohomology groups (which do not require a metric for their definition).
+
+If we add a metric to $M$, we can define a scalar product of wave functions,
+% UNCLEAR: a struck-out line (a first version of the scalar product) precedes the display and is left out
+\[
+\langle f_1,f_2\rangle = \int_M d^mx\sqrt{|g|}\;f_1f_2
+\]
+where $m=\dim M$, $f_1,f_2\in\mathcal{F}(M)$.
+(Real valued functions here.)
+Thus the wave functions make a Hilbert space.
+We also have interesting operators that act on these wave fns, such as the generalized Laplacian $\nabla^2$ (which
+% UNCLEAR: a line of faint struck-out text follows "(which" and is left out
+of eigenfunctions.
+
+All this (the scalar product, Laplacians) etc.\ can be generalized to arbitrary $r$-forms.
+It turns out for example that the degeneracy of the 0 eigenvalue of $\nabla^2$ is the same as the Betti number of $M$.
+\topicbreak
+The \emph{permutation} or \emph{Levi-Civita symbol} is familiar:
+\[
+\epsilon_{\mu_1\dots\mu_m} = \begin{cases}
++1 & (\mu_1\dots\mu_m)=\text{even pmut of }(1\dots m)\\
+-1 & (\mu_1\dots\mu_m)=\text{odd pmut of }(1\dots m)\\
+0 & \text{otherwise}
+\end{cases}
+\]
+Just because we put lower indices on it does not mean that it is a tensor.
+In fact, suppose a tensor has components $\epsilon_{\mu_1\dots\mu_m}$ in one coord.\ system $x^\mu$, and examine what its components are in another coord.\ syst.\ $x'^\mu$:
+% scan p. 2
+\[
+T_{\mu_1\dots\mu_m} = \epsilon_{\mu_1\dots\mu_m} \quad\text{in coords }x^\mu\quad\text{(suppose).}
+\]
+Then in coords $y^\mu$,
+\[
+T'_{\mu_1\dots\mu_m} = \frac{\partial x^{\nu_1}}{\partial y^{\mu_1}}\cdots\frac{\partial x^{\nu_m}}{\partial y^{\mu_m}}\,\epsilon_{\nu_1\dots\nu_m} = \det\!\left(\frac{\partial x}{\partial y}\right)\epsilon_{\mu_1\dots\mu_m}.
+\]
+So the $\epsilon$-symbol does not transform as a tensor (and we shall not call it a tensor.)
+Now let $g_{\mu\nu},g'_{\mu\nu}$ be the metric in coords $x^\mu$ and $y^\mu$, so that
+\[
+g'_{\mu\nu} = \frac{\partial x^\alpha}{\partial y^\mu}\frac{\partial x^\beta}{\partial y^\nu}\,g_{\alpha\beta},
+\]
+or
+\[
+g' = \left(\det\frac{\partial x}{\partial y}\right)^2 g \qquad\text{where}\quad \begin{array}{l}g=\det g_{\mu\nu}\\ g'=\det g'_{\mu\nu}\end{array}
+\]
+so
+\[
+\left|\det\frac{\partial x}{\partial y}\right| = \sqrt{\frac{|g'|}{|g|}}.
+\]
+We put $|\ |$ around $g$, since it may be negative (depends on the signature, $\mathrm{sgn}(g)=-1$ in GR).
+Now we suppose $M$ is orientable and we choose an orientation and work only with oriented atlases.
+Then $\det(\partial x/\partial y)>0$, and we can drop the $|\ |$ around $\det(\partial x/\partial y)$.
+Then we see that if $T_{\mu_1\dots\mu_m}=\sqrt{|g|}\,\epsilon_{\mu_1\dots\mu_m}$ in one coordinates, then $T'_{\mu_1\dots\mu_m}=\sqrt{|g'|}\,\epsilon_{\mu_1\dots\mu_m}$ in another.
+We have a tensor, if we restrict to oriented coordinates.
+In fact it is an $m$-form, which we henceforth write as $\Omega$:
+\[
+\Omega = \frac{1}{m!}\sqrt{|g|}\;\epsilon_{\mu_1\dots\mu_m}\,dx^{\mu_1}\wedge\dots\wedge dx^{\mu_m}
+\]
+i.e.
+\begin{align*}
+\Omega &= \sqrt{|g|}\;dx^1\wedge\dots\wedge dx^m & &\text{(coord basis)}\\
+\text{or}\quad \Omega &= \sqrt{|g|}\;\theta^1\wedge\dots\wedge\theta^m & &\text{(any basis).}
+\end{align*}
+% scan p. 3
+Here $\{\theta^\mu\}$ is any basis (coordinate or non-coordinate).
+Note that if $\{\theta^\mu\}$ is an O.N.\ vielbein, then $\sqrt{|g|}=1$ and $\Omega=\theta^1\wedge\dots\wedge\theta^m$.
+
+It is of interest to compute the completely contravariant components of $\Omega$:
+\begin{align*}
+\Omega^{\mu_1\dots\mu_m} &= g^{\mu_1\nu_1}\cdots g^{\mu_m\nu_m}\,\Omega_{\nu_1\dots\nu_m}\\
+&= \det(g^{\mu\nu})\sqrt{|g|}\;\epsilon_{\mu_1\dots\mu_m}
+\end{align*}
+But $\det g^{\mu\nu}=1/g=\mathrm{sgn}(g)/|g|$.
+So,
+\[
+\boxed{\Omega^{\mu_1\dots\mu_m} = \frac{\mathrm{sgn}(g)}{\sqrt{|g|}}\,\epsilon_{\mu_1\dots\mu_m}.} \sidenote{useful later.}
+\]
+We don't worry that LHS has upper indices and RHS has lower, since $\epsilon$ is not a tensor.
+
+$\Omega$ is called the \emph{invariant volume form} since its integral over any region $R\subseteq M$ is the volume of that region in the metrical sense,
+\[
+\int_R\Omega = \mathrm{vol}(R).
+\]
+\topicbreak
+On a space with $m=\dim M$ dimensions, both $r$-forms and $(m-r)$-forms have the same number of indep.\ components,
+\[
+\binom{m}{r}=\binom{m}{m-r}.
+\]
+Thus $r$-forms and $(m-r)$-forms (at a point $x\in M$) are vector spaces of the same dimensionality, and are isomorphic as vector spaces.
+% scan p. 4
+In the absence of a metric or other additional structure, however, there is no \emph{natural} isomorphism between these spaces.
+Now, however, we will assume we have a metric $(M,g)$.
+Then there is a natural an isomorphism, actually, mapping between these space,
+\[
+\text{Hodge }*\colon \Omega^r(M)\to\Omega^{m-r}(M).
+\]
+It is defined by its action on the basis forms of $\Omega^r(M)$, then extended to arb.\ $r$-forms by linearity.
+The defn.\ is
+\[
+\boxed{*\left(\theta^{\mu_1}\wedge\dots\wedge\theta^{\mu_r}\right) = \frac{1}{(m-r)!}\,\Omega^{\mu_1\dots\mu_r}{}_{\nu_1\dots\nu_{m-r}}\left(\theta^{\nu_1}\wedge\dots\wedge\theta^{\nu_{m-r}}\right).}
+\]
+Indices on $\Omega$ are raised with $g^{\mu\nu}$.
+
+As a special case, consider the 0-form $1\in\Omega^0(M)$ (const scalar).
+Then $r=0$ in the above, and we have
+\[
+*1 = \frac{1}{m!}\,\Omega_{\nu_1\dots\nu_m}\,\theta^{\nu_1}\wedge\dots\wedge\theta^{\nu_m} = \Omega,
+\]
+\[
+\boxed{*1=\Omega}
+\]
+The defn above makes it clear that $*$ is linear, but is it an isomorphism (i.e., is it invertible)?
+We answer by computing $**$, a map: $\Omega^r(M)\to\Omega^r(M)$.
+We apply defn above twice, get
+\begin{align*}
+**\left(\theta^{\mu_1}\wedge\dots\wedge\theta^{\mu_r}\right) &= \frac{1}{(m-r)!}\,\Omega^{\mu_1\dots\mu_r}{}_{\nu_1\dots\nu_{m-r}}\\
+&\quad\times\frac{1}{r!}\,\Omega^{\nu_1\dots\nu_{m-r}}{}_{\lambda_1\dots\lambda_r}\left(\theta^{\lambda_1}\wedge\dots\wedge\theta^{\lambda_r}\right).
+\end{align*}
+% scan p. 5
+Transform this.
+First raise $+$ lower $\nu_1\dots\nu_{m-r}$ indices to make indices uniformly upper or lower.
+Next, on $\Omega_{\nu_1\dots\nu_{m-r}\lambda_1\dots\lambda_r}$, migrate $\lambda$ indices to left of $\nu$ indices, This involves $(m-r)r$ sign changes, so
+\[
+\Omega_{\nu_1\dots\nu_{m-r}\lambda_1\dots\lambda_r} = (-1)^{r(m-r)}\,\Omega_{\lambda_1\dots\lambda_r\nu_1\dots\nu_{m-r}}.
+\]
+Thus,
+\begin{align*}
+**\left(\theta^{\mu_1}\wedge\dots\wedge\theta^{\mu_r}\right) &= \frac{1}{(m-r)!}\frac{1}{r!}(-1)^{r(m-r)}\\
+&\quad\times\boxed{\Omega^{\mu_1\dots\mu_r\nu_1\dots\nu_{m-r}}\;\Omega_{\lambda_1\dots\lambda_r\nu_1\dots\nu_{m-r}}}\;\theta^{\lambda_1}\wedge\dots\wedge\theta^{\lambda_r}\\
+\hookrightarrow\qquad &= \frac{\mathrm{sgn}(g)}{\sqrt{|g|}}\,\epsilon_{\mu_1\dots\mu_r\nu_1\dots\nu_{m-r}}\times\sqrt{|g|}\;\epsilon_{\lambda_1\dots\lambda_r\nu_1\dots\nu_{m-r}}\\
+&= \mathrm{sgn}(g)\;\mathrm{sgn}\binom{\mu_1\dots\mu_r}{\lambda_1\dots\lambda_r}\,(m-r)!
+\end{align*}
+where we use identities for products of two $\epsilon$'s and where
+\[
+\mathrm{sgn}\binom{\mu_1\dots\mu_r}{\lambda_1\dots\lambda_r} = \begin{cases}
+\pm1\ \text{ if }(\lambda_1\dots\lambda_r)\text{ is }\genfrac{(}{)}{0pt}{}{\text{even}}{\text{odd}}\text{ pmut of }\mu_1\dots\mu_r\\
+0\quad\text{otherwise.}
+\end{cases}
+\]
+Thus,
+\begin{align*}
+\mathrm{sgn}\binom{\mu_1\dots\mu_r}{\lambda_1\dots\lambda_r}\theta^{\lambda_1}\wedge\dots\wedge\theta^{\lambda_r} &\\
+= r!\;\theta^{\mu_1}\wedge\dots\wedge\theta^{\mu_r}.&
+\end{align*}
+% scan p. 6
+Putting it all together, we have
+\[
+**\left(\theta^{\mu_1}\wedge\dots\wedge\theta^{\mu_r}\right) = \mathrm{sgn}(g)\,(-1)^{r(m-r)}\left(\theta^{\mu_1}\wedge\dots\wedge\theta^{\mu_r}\right).
+\]
+or
+\[
+\boxed{**=\mathrm{sgn}(g)\,(-1)^{r(m-r)}} \sidenote{when acting on $\omega\in\Omega^r(M)$.}
+\]
+equivalently,
+\[
+\boxed{*^{-1}=\mathrm{sgn}(g)\,(-1)^{r(m-r)}\,*}
+\]
+Thus $*$ is invertible, and $*$ is an isomorphism.
+\topicbreak
+Now consider the interaction of $*$ with $\wedge$.
+Let $\alpha,\beta\in\Omega^r(M)$.
+Then $*\beta$ is an $(m-r)$-form, and
+\[
+\alpha\wedge*\beta\in\Omega^m(M).
+\]
+Thus $\alpha\wedge*\beta$ must be proportional to the volume form $\Omega$, i.e., it must be $f\Omega$ for some scalar $f$.
+Now we work out what $f$ is.
+
+Write
+\begin{align*}
+\alpha &= \frac{1}{r!}\,\alpha_{\mu_1\dots\mu_r}\,\theta^{\mu_1}\wedge\dots\wedge\theta^{\mu_r}\\
+\beta &= \frac{1}{r!}\,\beta_{\nu_1\dots\nu_r}\,\theta^{\nu_1}\wedge\dots\wedge\theta^{\nu_r}
+\end{align*}
+Hence
+\[
+*\beta = \frac{1}{r!}\,\beta_{\nu_1\dots\nu_r}\frac{1}{(m-r)!}\,\Omega^{\nu_1\dots\nu_r}{}_{\lambda_1\dots\lambda_{m-r}}\,\theta^{\lambda_1}\wedge\dots\wedge\theta^{\lambda_{m-r}},
+\]
+and
+\begin{align*}
+\alpha\wedge*\beta &= \frac{1}{(r!)^2(m-r)!}\,\alpha_{\mu_1\dots\mu_r}\,\beta_{\nu_1\dots\nu_r}\,\Omega^{\nu_1\dots\nu_r}{}_{\lambda_1\dots\lambda_{m-r}}\\
+&\quad\times\theta^{\mu_1}\wedge\dots\wedge\theta^{\mu_r}\wedge\theta^{\lambda_1}\wedge\dots\wedge\theta^{\lambda_{m-r}}.
+\end{align*}
+% scan p. 7
+Transform this.
+First raise $+$ lower $\nu_1\dots\nu_r$ indices, use
+\[
+\theta^{\mu_1}\wedge\dots\wedge\theta^{\mu_r}\wedge\theta^{\lambda_1}\wedge\dots\wedge\theta^{\lambda_{m-r}} = \epsilon_{\mu_1\dots\mu_r\lambda_1\dots\lambda_{m-r}}\,\theta^1\wedge\dots\wedge\theta^m.
+\]
+Get,
+\begin{align*}
+\alpha\wedge*\beta &= \frac{1}{(r!)^2(m-r)!}\,\alpha_{\mu_1\dots\mu_r}\,\beta^{\nu_1\dots\nu_r}\sqrt{|g|}\;\epsilon_{\nu_1\dots\nu_r\lambda_1\dots\lambda_{m-r}}\\
+&\quad\times\epsilon_{\mu_1\dots\mu_r\lambda_1\dots\lambda_{m-r}}\,\theta^1\wedge\dots\wedge\theta^m\\
+&= \frac{1}{(r!)^2(m-r)!}\,\alpha_{\mu_1\dots\mu_r}\,\beta^{\nu_1\dots\nu_r}\,(m-r)!\;\mathrm{sgn}\binom{\mu_1\dots\mu_r}{\nu_1\dots\nu_r}\,\Omega
+\end{align*}
+\[
+\boxed{\alpha\wedge*\beta = \left(\frac{1}{r!}\,\alpha_{\mu_1\dots\mu_r}\,\beta^{\mu_1\dots\mu_r}\right)\Omega}
+\]
+The scalar multiplying $\Omega$ is the complete contraction of the components of $\alpha$ with those of $\beta$.
+
+Several things to note about this.
+First, the answer is symmetric in $\alpha,\beta$, so
+\[
+\boxed{\alpha\wedge*\beta=\beta\wedge*\alpha}\ .
+\]
+Next, if $g$ is pos.\ def., then $\alpha_{\mu_1\dots\mu_r}\alpha^{\mu_1\dots\mu_r}\ge0$, i.e.\ you get a pos.\ def.\ scalar product of $r$-forms.
+Define
+\[
+\boxed{\langle\alpha,\beta\rangle = \int_M\alpha\wedge*\beta\ . = \langle\beta,\alpha\rangle}
+\]
+Then if $g$ is pos.\ def.\ (a Riemannian manifold) then this scalar product is also pos.\ def., i.e., $\langle\alpha,\alpha\rangle\ge0$ and $\langle\alpha,\alpha\rangle=0$ iff $\alpha=0$.
+% scan p. 8
+Notice that if $\alpha,\beta$ are 0-forms (call them $f_1,f_2$), then we get the obvious scalar product of them,
+\[
+\langle f_1,f_2\rangle = \int\Omega\,f_1f_2 = \int d^mx\sqrt{|g|}\;f_1f_2.
+\]
+More generally, if $g$ is pos.\ def., we have a scalar product on $\Omega^r(M)$ that allows us to define a \emph{Hilbert space of $r$-forms}.
+The functional analysis of this is easiest in the case of compact $M$.
+
+An example of this scalar product.
+Let $F$ be the EM field tensor in 4D space time, (maybe curved),
+\[
+F = \frac{1}{2}\,F_{\mu\nu}\,\theta^\mu\wedge\theta^\nu.
+\]
+Then
+\[
+\langle F,F\rangle = \int F\wedge*F = \frac{1}{2}\int F_{\mu\nu}F^{\mu\nu}\sqrt{|g|}\;d^4x\ .
+\]
+This is $2\times$ the EM field action,
+\[
+S_{EM} = \frac{1}{2}\langle F,F\rangle.
+\]
+(But the scalar product is not pos.\ def.\ on space-time.)
+\topicbreak
+Now consider interaction of $*$ with exterior deriv.\ $d$.
+Let $\alpha\in\Omega^r(M)$, $\beta\in\Omega^{r-1}(M)$.
+Then $\langle\alpha,d\beta\rangle$ is meaningful.
+We define the operator $d^\dagger$ (the adjoint of $d$) by
+\[
+\langle\alpha,d\beta\rangle = \langle d^\dagger\alpha,\beta\rangle, \qquad\forall\,\alpha\in\Omega^r(M),\ \beta\in\Omega^{r-1}(M).
+\]
+$d^\dagger$ is the unique operator that makes this equation true.
+Note that
+\begin{align*}
+d^\dagger\colon \Omega^r(M)&\to\Omega^{r-1}(M)\\
+d\colon \Omega^{r-1}(M)&\to\Omega^r(M)
+\end{align*}
+% scan p. 9
+($d$ and $d^\dagger$ work in opposite directions).
+
+We can find an expression for $d^\dagger$ as follows.
+\[
+\langle d^\dagger\alpha,\beta\rangle = \langle\alpha,d\beta\rangle = \langle d\beta,\alpha\rangle = \int_Md\beta\wedge*\alpha.
+\]
+But $d(\beta\wedge*\alpha) = d\beta\wedge*\alpha + (-1)^{r-1}\beta\wedge d{*\alpha}$, so
+\[
+= \int_Md(\beta\wedge*\alpha) - (-1)^{r-1}\int_M\beta\wedge d{*\alpha}.
+\]
+First term vanishes by Stokes' thm (we assume $\partial M=0$), so
+\begin{align*}
+&= (-1)^r\int_M\beta\wedge d{*\alpha} = (-1)^r\int_M\beta\wedge*\left(*^{-1}d{*\alpha}\right)\\
+&= (-1)^r\langle\beta,*^{-1}d{*\alpha}\rangle = (-1)^r\langle*^{-1}d{*\alpha},\beta\rangle.
+\end{align*}
+This implies,
+\[
+\boxed{d^\dagger = (-1)^r\,*^{-1}d*} \sidenote{acting on $r$-forms.}
+\]
+In this expression, $*^{-1}$ acts on an $(m-r+1)$-form, so
+\[
+*^{-1} = \mathrm{sgn}(g)\,(-1)^{(m-r+1)(r-1)}\,*\ .
+\]
+Since
+\[
+r+(m-r+1)(r-1)\equiv mr+m+1\pmod 2,
+\]
+we have
+\[
+\boxed{d^\dagger = \mathrm{sgn}(g)\,(-1)^{mr+m+1}\,*d*} \sidenote{\parbox[c]{1.4in}{\raggedright alternative expression, acting on $r$-forms.}}
+\]
+% scan p. 10
+We note the identity,
+\[
+\boxed{d^\dagger d^\dagger=0}
+\]
+which is easily proved,
+\[
+d^\dagger d^\dagger = *d**d* = \overset{\text{sign of }**.}{\pm}\ *dd* = 0\ .
+\]
+\topicbreak
+Note that $d^\dagger$ annihilates any 0-form,
+\[
+d^\dagger f=0, \qquad f\in\mathcal{F}(M)
+\]
+because there are no $(-1)$-forms.
+
+% scan p. 11
+
+\noindent\emph{Summary:}
+\topicbreak
+\begin{align*}
+\Omega &= \sqrt{|g|}\;\theta^1\wedge\dots\wedge\theta^m = \frac{\sqrt{|g|}}{m!}\,\epsilon_{\mu_1\dots\mu_m}\,\theta^{\mu_1}\wedge\dots\wedge\theta^{\mu_m}\\
+\Omega_{\mu_1\dots\mu_m} &= \sqrt{|g|}\;\epsilon_{\mu_1\dots\mu_m}\\
+\Omega^{\mu_1\dots\mu_m} &= \frac{\mathrm{sgn}(g)}{\sqrt{|g|}}\,\epsilon_{\mu_1\dots\mu_m}\\
+\Omega &= *1
+\end{align*}
+\topicbreak
+\begin{gather*}
+*\colon\Omega^r(M)\to\Omega^{m-r}(M)\\
+*\left(\theta^{\mu_1}\wedge\dots\wedge\theta^{\mu_r}\right) = \frac{1}{(m-r)!}\,\Omega^{\mu_1\dots\mu_r}{}_{\nu_1\dots\nu_{m-r}}\left(\theta^{\nu_1}\wedge\dots\wedge\theta^{\nu_{m-r}}\right)\\
+\left.\begin{aligned}
+**&=\mathrm{sgn}(g)\,(-1)^{r(m-r)}\\
+*^{-1}&=\mathrm{sgn}(g)\,(-1)^{r(m-r)}\,*
+\end{aligned}\right\}\ \text{on }\omega\in\Omega^r(M)
+\end{gather*}
+\topicbreak
+\begin{gather*}
+\alpha\wedge*\beta = \left(\frac{1}{r!}\,\alpha_{\mu_1\dots\mu_r}\,\beta^{\mu_1\dots\mu_r}\right)\Omega, \qquad \alpha,\beta\in\Omega^r(M)\\
+\alpha\wedge*\beta=\beta\wedge*\alpha\\
+\langle\alpha,\beta\rangle = \int_M\alpha\wedge*\beta = \langle\beta,\alpha\rangle \qquad\text{(pos.\ def.\ if $g$ pos def)}
+\end{gather*}
+\topicbreak
+\begin{gather*}
+\langle\alpha,d\beta\rangle=\langle d^\dagger\alpha,\beta\rangle\ , \qquad\forall\,\alpha\in\Omega^r(M),\ \beta\in\Omega^{r-1}(M).\\
+d^\dagger\colon\Omega^r(M)\to\Omega^{r-1}(M)\\
+d\colon\Omega^r(M)\to\Omega^{r+1}(M)\\
+d^\dagger = (-1)^r\,*^{-1}d* = \mathrm{sgn}(g)\,(-1)^{mr+m+1}\,*d*\ . \quad\text{(on }\omega\in\Omega^r(M)\text{)}\\
+d^\dagger d^\dagger=0
+\end{gather*}
+% scan p. 12
+Now work out the action of $d^\dagger$ on a 1-form $\alpha\in\Omega^1(M)$.
+(We know $d^\dagger$ annihilates 0-forms).
+$d^\dagger\alpha$ is a scalar, want to find it.
+Write $\alpha=\alpha_\mu\theta^\mu$.
+First compute $*\alpha$:
+\begin{align*}
+*\alpha &= \frac{\alpha_\mu}{(m-1)!}\,\Omega^\mu{}_{\nu_2\dots\nu_m}\left(\theta^{\nu_2}\wedge\dots\wedge\theta^{\nu_m}\right) \sidenote{(Raise $+$ lower $\mu$)}\\
+&= \frac{1}{(m-1)!}\,\alpha^\mu\,\underbrace{\boxed{\Omega_{\mu\nu_2\dots\nu_m}}}_{\hookrightarrow\ \sqrt{|g|}\;\epsilon_{\mu\nu_2\dots\nu_m}.}\left(\theta^{\nu_2}\wedge\dots\wedge\theta^{\nu_m}\right)
+\end{align*}
+\begin{align*}
+d{*\alpha} &= \frac{1}{(m-1)!}\left(\sqrt{|g|}\;\alpha^\mu\right)_{,\sigma}\epsilon_{\mu\nu_2\dots\nu_m}\ \underbrace{\theta^\sigma\wedge\theta^{\nu_2}\wedge\dots\wedge\theta^{\nu_m}}_{\hookrightarrow}\\
+&\hookrightarrow\quad = \epsilon_{\sigma\nu_2\dots\nu_m}\ \underbrace{\theta^1\wedge\dots\wedge\theta^m}_{\hookrightarrow\ \Omega/\sqrt{|g|}\ .}
+\end{align*}
+\[
+d{*\alpha} = \frac{1}{(m-1)!}\frac{1}{\sqrt{|g|}}\left(\sqrt{|g|}\;\alpha^\mu\right)_{,\sigma}(m-1)!\ \mathrm{sgn}\binom{\sigma}{\mu}\ \Omega
+\]
+% UNCLEAR: in the display above a first sgn(sigma,mu) is scribbled out and rewritten above it; one copy is kept
+\emph{Note:} $\mathrm{sgn}\binom{\sigma}{\mu}=\delta^\sigma{}_\mu$.
+More generally,
+\[
+\mathrm{sgn}\binom{\sigma_1\dots\sigma_r}{\mu_1\dots\mu_r} = \begin{vmatrix}
+\delta^{\sigma_1}{}_{\mu_1} & \dots & \delta^{\sigma_1}{}_{\mu_r}\\
+\vdots & & \vdots\\
+\delta^{\sigma_r}{}_{\mu_1} & \dots & \delta^{\sigma_r}{}_{\mu_r}
+\end{vmatrix}
+\]
+\[
+\hookrightarrow\quad = \frac{1}{\sqrt{|g|}}\left(\sqrt{|g|}\;\alpha^\mu\right)_{,\mu}\Omega\ .
+\]
+% scan p. 13
+A digression on a useful theorem.
+Let $X=X^\mu e_\mu$ be a vector field.
+Then
+\[
+\boxed{X^\mu{}_{;\mu} = \frac{1}{\sqrt{|g|}}\left(\sqrt{|g|}\;X^\mu\right)_{,\mu}} \sidenote{useful formula.}
+\]
+We assume \emph{Levi-Civita connection}.
+
+We used this theorem in computing Einstein field eqns.\ from Lagrangian.
+To prove it, expand RHS,
+\[
+\mathrm{RHS} = \frac{1}{\sqrt{|g|}}\left(\sqrt{|g|}\right)_{,\mu}X^\mu + X^\mu{}_{,\mu})
+\]
+But by the formula for the derivative of a determinant,
+\[
+\hookrightarrow\quad = \frac{1}{2}\left(g^{\alpha\beta}g_{\alpha\beta,\mu}\right)X^\mu + X^\mu{}_{,\mu}.
+\]
+Now
+\[
+X^\mu{}_{;\nu} = X^\mu{}_{,\nu} + \Gamma^\mu_{\alpha\nu}X^\alpha,
+\]
+so $\mathrm{LHS}=X^\mu{}_{;\mu} = X^\mu{}_{,\mu} + \Gamma^\mu_{\alpha\mu}X^\alpha$.
+
+Also,
+% UNCLEAR: first and second terms of the next display are corrected in the scan by small letters written below them (nu under mu; nu beta,alpha under a scribble); the corrected readings are used
+\[
+\Gamma^\mu_{\alpha\beta} = \frac{1}{2}g^{\mu\nu}\left(g_{\nu\alpha,\beta} + g_{\nu\beta,\alpha} - g_{\alpha\beta,\nu}\right),
+\]
+so
+\[
+\Gamma^\mu_{\alpha\mu} = \frac{1}{2}g^{\mu\nu}\left(g_{\nu\alpha,\mu} + g_{\nu\mu,\alpha} - g_{\alpha\mu,\nu}\right),
+\]
+(two terms cancel by exchange $\mu\leftrightarrow\nu$ and symmetry)
+\[
+\Gamma^\mu_{\alpha\mu} = \frac{1}{2}g^{\mu\nu}g_{\mu\nu,\alpha}.
+\]
+So
+\[
+\mathrm{LHS} = X^\mu{}_{,\mu} + \frac{1}{2}g^{\mu\nu}g_{\mu\nu,\alpha}X^\alpha = \mathrm{RHS.} \qquad\text{QED}
+\]
+% scan p. 14
+So to go back, we have
+\[
+d{*\alpha} = \frac{1}{\sqrt{|g|}}\left(\sqrt{|g|}\;\alpha^\mu\right)_{,\mu}\Omega = \alpha^\mu{}_{;\mu}\,\Omega
+\]
+Now apply $(-1)^r*^{-1}=-*^{-1}$, note that $\Omega=*1$ so $*^{-1}\Omega=1$, get
+\[
+d^\dagger\alpha = -*^{-1}d{*\alpha} = -\alpha^\mu{}_{;\mu}\ .
+\]
+\[
+\boxed{d^\dagger\alpha=-\alpha^\mu{}_{;\mu}}
+\]
+It is minus the covariant ``divergence'' of $\alpha$ (converted to a vector via $g$).
+% UNCLEAR: the word "minus" is in a bubble with a pointer to "It is"; placed after "It is"
+\topicbreak
+\emph{Note:} in special case $\alpha=df$ \qquad ($f\in\Omega^0(M)$),
+
+we have
+\[
+d^\dagger df = -f^{;\mu}{}_{;\mu}\ .
+\]
+This is (minus) the obvious generalization of the \emph{Laplacian} to curved spaces,
+\[
+-\nabla^2f=-f_{,ii} \qquad\text{on Euclidean }\mathbb{R}^m.
+\]
+\topicbreak
+Another note on this result:
+\[
+\int_Md^mx\sqrt{|g|}\;\alpha^\mu{}_{;\mu} = -\int_M(d^\dagger\alpha)\,\Omega = -\int_Md^\dagger\alpha\wedge*1
+\]
+\[
+= -\langle d^\dagger\alpha,1\rangle = -\langle\alpha,d1\rangle=0.
+\]
+A more straightforward way to see the same thing is to use integration by parts,
+% scan p. 15
+\[
+\int d^mx\sqrt{|g|}\;\alpha^\mu{}_{;\mu} = \int d^mx\left(\sqrt{|g|}\;\alpha^\mu\right)_{,\mu} = 0.
+\]
+You have to convert a covariant deriv.\ to an ordinary deriv.\ if you want to integrate by parts.
+\topicbreak
+Now Hodge $*$ and Maxwell eqns (E+M).
+Already noted,
+\[
+S_{EM} = \langle F,F\rangle = \int F\wedge*F.
+\]
+Maxwell eqns in SR:
+\begin{align*}
+F_{\mu\nu} &= A_{\nu,\mu}-A_{\mu,\nu} & &\text{or }F=dA\ , & F&=\frac{1}{2}F_{\mu\nu}\,dx^\mu\wedge dx^\nu\\
+F_{[\mu\nu,\sigma]} &= 0 & &\text{or }dF=0\\
+F^{\mu\nu}{}_{,\nu} &= J^\mu\\
+J^\mu{}_{,\mu} &= 0
+\end{align*}
+We use the comma goes to semicolon rule to put these into GR.
+For example,
+\[
+F_{[\mu\nu;\sigma]}=0.
+\]
+Question: does this still mean $dF=0$?
+(There are extra terms involving $\Gamma$ from the covariant derivatives).
+Answer: Yes, because in the LC connection, all the $\Gamma$ terms cancel when computing the components of an exterior derivative of any (real-valued, i.e., not Lie algebra-valued) form.
+Thus,
+\begin{gather*}
+F_{[\mu\nu;\sigma]}=0\ \Rightarrow\ F_{[\mu\nu,\sigma]}=0\ \Rightarrow\ dF=0\ \Rightarrow\\
+\Rightarrow\ F=dA\ \text{(Poincar\'e lemma)}\ \Rightarrow\ F_{\mu\nu}=A_{\nu,\mu}-A_{\mu,\nu}\\
+\Rightarrow\ F=A_{\nu;\mu}-A_{\mu;\nu}.
+\end{gather*}
+% scan p. 16
+As for $\overset{\smash{\text{charge conservation}}}{J^\mu{}_{,\mu}=0}$ (in SR) it becomes $J^\mu{}_{;\mu}=0$ (in GR)
+
+Now define
+\[
+J=J_\mu\,dx^\mu \sidenote{(current 1-form),}
+\]
+and charge conservation becomes
+\[
+d^\dagger J=0.
+\]
+Finally, as for $F^{\mu\nu}{}_{,\nu}=J^\mu$ (in SR), it becomes $F^{\mu\nu}{}_{;\nu}=J^\mu$ (in GR).
+It can be shown (exercise for you) that this is equivalent to
+\[
+d^\dagger F=J,
+\]
+which is consistent with charge conservation because $d^\dagger J=d^\dagger d^\dagger F=0$.
+
+Summary of Maxwell eqns:
+\[
+\boxed{\begin{array}{l}
+F=dA\ ,\qquad d^\dagger J=0.\\
+dF=0\\
+d^\dagger F=J
+\end{array}}
+\]
+We can use these eqns to get a wave equ.\ for $A$:
+\[
+d^\dagger F = d^\dagger dA = J.
+\]
+Although $d^\dagger d$ acting on scalars (we saw above) is (minus) the covariant Laplacian (i.e., d'Alembertian in space-time), this is not quite true for forms of higher rank ($r\ge1$).
+For arb.\ forms we define,
+\[
+\Delta = d^\dagger d+dd^\dagger\ .
+\]
+% scan p. 17
+This agrees with the case of scalars since $d^\dagger f=0$ (any scalar $f$), so
+\[
+\Delta f = d^\dagger df.
+\]
+But on a 1-form such as $A$ we have
+\[
+\Delta A = J - dd^\dagger A.
+\]
+The term on the RHS vanishes if we choose Lorentz gauge, $d^\dagger A=0$.
+\[
+\text{[Think: }-\nabla^2\bm{A}=\bm{J}-\nabla(\nabla\cdot\bm{A})\text{ in NR magnetostatics.]}
+\]
+\topicbreak
+Now we explore the properties of the operator $\Delta$.
+\[
+\boxed{\begin{array}{l}\Delta=d^\dagger d+dd^\dagger\\ \ =(d+d^\dagger)^2\end{array}} \sidenote{(defn)}\qquad\text{since }d^2=d^{\dagger2}=0.
+\]
+Actually, to simplify the functional analysis it helps to assume that $M$ is also \emph{compact}.
+
+In the following we assume the \emph{Riemannian case}, so $g$ is \emph{positive def.}
+This means that $\langle\ ,\ \rangle$ is also positive def., so that
+\[
+\langle\alpha,\alpha\rangle\ge0, \quad\text{and}\quad\langle\alpha,\alpha\rangle=0\ \text{iff}\ \alpha=0. \sidenote{(any form $\alpha$).}
+\]
+First note that $\Delta$ is Hermitian,
+\begin{align*}
+\langle\alpha,\Delta\beta\rangle &= \langle\alpha,d^\dagger d\beta\rangle + \langle\alpha,dd^\dagger\beta\rangle\\
+&= \langle d\alpha,d\beta\rangle + \langle d^\dagger\alpha,d^\dagger\beta\rangle\\
+&= \langle d^\dagger d\alpha,\beta\rangle + \langle dd^\dagger\alpha,\beta\rangle\\
+&= \langle\Delta\alpha,\beta\rangle.
+\end{align*}
+(More simply, just use the rules of $\dagger$ on products of operators, as in QM).
+Next note that $\Delta$ is a nonnegative definite operator, i.e.,
+\[
+\langle\alpha,\Delta\alpha\rangle\ge0 \quad\forall\,\alpha.
+\]
+Proof is easy:

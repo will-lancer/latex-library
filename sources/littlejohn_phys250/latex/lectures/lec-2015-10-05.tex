@@ -1,0 +1,290 @@
+\lecture{Monday}{October 5, 2015}
+% scan p. 1
+Recall, a tensor of type $(r,s)$ at a point $p\in M$ is a \emph{multilinear}
+map,
+\[
+T\colon\ \underbrace{T_p^*M\times\cdots\times T_p^*M}_{r\text{ copies}}\times\underbrace{T_pM\times\cdots\times T_pM}_{s\text{ copies}}\to\mathbb{R}.
+\]
+The \emph{components} of $T$ are given by (w.r.t.\ a chart)
+\[
+T^{i_1\ldots i_r}{}_{j_1\ldots j_s} = T\!\left(dx^{i_1},\ldots,dx^{i_r};\ \frac{\partial}{\partial x^{j_1}},\ldots,\frac{\partial}{\partial x^{j_s}}\right).
+\]
+A \emph{tensor field} on $M$ is an assignment of a tensor at each point $p\in M$.
+The components of a tensor field are functions of position.
+
+\topicbreak
+Now we consider the \emph{behavior of fields under maps}.  Let $f\colon M\to N$
+be a map between manifolds, let $p\in M$ and $q\in N$ be points
+such that $q=f(p)$.
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth]
+\draw (0,0) .. controls (-0.4,0.8) and (0.0,2.2) .. (1.2,2.5) .. controls (2.3,2.7) and (3.0,2.0) .. (3.0,1.2) .. controls (3.0,0.2) and (2.3,-0.9) .. (1.2,-0.9) .. controls (0.4,-0.9) and (0.0,-0.6) .. (0,0);
+\node at (1.4,2.0) {$M$}; \fill (1.2,0.75) circle (0.8pt); \node[below] at (1.2,0.7) {$p$};
+\node[below] at (2.0,-1.0) {\scriptsize $\dim M=m$};
+\draw (6.0,1.6) .. controls (6.0,2.4) and (6.8,2.8) .. (7.6,2.5) .. controls (8.5,2.2) and (8.8,1.2) .. (8.4,0.3) .. controls (8.0,-0.7) and (6.8,-0.8) .. (6.4,-0.4) .. controls (5.9,0.1) and (6.0,1.0) .. (6.0,1.6);
+\node at (7.2,2.2) {$N$}; \fill (7.4,1.0) circle (0.8pt); \node[below right] at (7.4,0.95) {$q$};
+\node[below] at (8.3,-0.4) {\scriptsize $\dim N=n$};
+\draw[->] (1.3,0.9) .. controls (2.5,2.3) and (5.0,2.3) .. (7.2,1.1); \node[above] at (4.3,2.2) {$f$};
+\draw[<->] (3.3,0.2) -- (5.7,0.2);
+\node[align=center] at (4.5,-0.4) {\scriptsize\itshape Don't have\\[-2pt]\scriptsize\itshape to have same\\[-2pt]\scriptsize\itshape dimensionality};
+\end{tikzpicture}
+\end{lfigure}
+\emph{Question}:  Given $X\in T_pM$, is there any way to associate it with
+a $Y\in T_qN$?  Yes, use the small displacement interpretation of
+a tangent vector ($p_1$ close to $p$), and define $q_1=f(p_1)$.
+(You map both the base and the tip of the small arrow under $f$,
+% scan p. 2
+to get a new small arrow on $N$.  Both are understood to be
+displacements taking place in some elapsed parameter $\Delta t$.)
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth,scale=1.5]
+\draw (0,0) rectangle (2.0,1.4); \node[above left] at (0.1,1.45) {\scriptsize $T_pM$};
+\draw[->] (0.1,1.45) -- (0.3,1.2);
+\fill (0.8,0.45) circle (0.8pt); \node[below] at (0.7,0.35) {$p$}; \draw[->] (0.8,0.45) -- (1.3,0.95); \node[right] at (1.25,0.85) {$p_1$};
+\draw (5.0,0) rectangle (7.0,1.4); \node[above] at (6.7,1.45) {\scriptsize $T_qN$};
+\draw[->] (6.5,1.45) -- (6.2,1.2);
+\fill (6.2,0.35) circle (0.8pt); \node[right] at (6.3,0.2) {$q$}; \draw[->] (6.2,0.4) -- (6.0,0.85); \node[right] at (6.1,0.9) {$q_1$};
+\draw[->] (0.95,0.9) .. controls (2.5,1.2) and (4.0,1.2) .. (5.7,0.85); \node[above] at (3.4,1.2) {$f$};
+\draw[->] (1.9,0.35) .. controls (3.0,0.1) and (4.3,0.15) .. (5.9,0.38); \node[below] at (3.4,0.1) {$f$};
+\end{tikzpicture}
+\end{lfigure}
+alternatively, in the \emph{equivalence class of curves} interpretation,
+just map the curves themselves:
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth,scale=1.6]
+\fill (0,0) circle (0.8pt); \node[below right] at (0.05,-0.05) {$p$};
+\draw (-0.5,-0.5) -- (0.5,0.5); \draw (-0.4,0.6) .. controls (-0.1,0.2) and (0.1,-0.2) .. (0.3,-0.6); \draw (-0.2,0.8) .. controls (0,0.3) and (0.0,-0.1) .. (-0.1,-0.6);
+\node at (-0.3,0.95) {\scriptsize $c''$}; \node at (0.2,0.85) {\scriptsize $c'$}; \node at (0.75,0.6) {\scriptsize $c$};
+\draw[->] (0.8,-0.4) .. controls (1.5,0.1) and (3.0,0.2) .. (4.0,-0.1); \node[above] at (2.4,0.3) {$f$};
+\begin{scope}[xshift=5.2cm]
+\fill (0.1,0) circle (0.8pt); \node[below right] at (0.2,-0.1) {$q$};
+\draw (-0.5,0.6) .. controls (-0.1,0.2) and (0.2,-0.2) .. (0.6,-0.6); \draw (0.6,0.6) .. controls (0.2,0.2) and (-0.1,-0.2) .. (-0.5,-0.6);
+\node at (-0.9,0.8) {\scriptsize $f\circ c''$}; \node at (0.0,0.8) {\scriptsize $f\circ c$};
+\end{scope}
+\end{tikzpicture}
+\end{lfigure}
+Thus we can say, if $X=[c]$, then $Y=[f\circ c]$.  This defines
+a linear map
+\[
+f_*\colon T_pM\to T_qN
+\]
+where $f_*$ is called the \emph{tangent map}, \emph{derivative map}, or
+\emph{push-forward}.  Note that $f_*$ can be defined succinctly by
+\[
+f_*[c]=[f\circ c].
+\]
+If we impose \emph{coordinates} (charts) on $M$ and $N$ (containing $p$ and $q$),
+we can write $f_*$ in coordinates.  Let $x^i$ be coordinates on $M$ and
+$y^i$ those on $M$.  Let
+\begin{align*}
+X &= \sum_{i=1}^{m}X^i\left.\frac{\partial}{\partial x^i}\right|_p\\
+f_*X = Y &= \sum_{i=1}^{n}Y^i\left.\frac{\partial}{\partial y^i}\right|_q
+\end{align*}
+% scan p. 3
+Then
+\[
+Y^i=\sum_j\frac{\partial y^i}{\partial x^j}\,X^j\,, \sidenote{this is just the chain rule, if you think $X^i=dx^i/dt$, $Y^i=dy^i/dt$.}
+\]
+where $\partial y^i/\partial x^j$ is the coordinate representation of the derivative of $f$.
+
+This is how we map vectors.  For covectors, it works the other way, i.e.,
+given a covector $\alpha\in T_q^*N$, we can associate it with another
+covector $\beta\in T_p^*M$.
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth,scale=1.4]
+\draw (0.2,0.5) .. controls (-0.2,1.5) and (0.2,3.0) .. (1.6,3.2) .. controls (3.0,3.4) and (3.4,2.0) .. (3.2,1.0) .. controls (3.0,-0.2) and (2.0,-0.7) .. (1.0,-0.4) .. controls (0.5,-0.2) and (0.3,0.2) .. (0.2,0.5);
+\node at (1.6,2.8) {$M$};
+\fill (1.6,0.5) circle (0.8pt); \node[below] at (1.6,0.4) {$p$}; \draw[->] (1.6,0.55) -- (2.0,1.0); \node[right] at (2.0,1.05) {$X$};
+\node[anchor=east] at (2.1,1.55) {\scriptsize $\beta$ acts on these};
+\draw[->] (2.15,1.5) -- (2.05,1.15);
+\draw (6.3,2.8) .. controls (6.5,3.5) and (7.5,3.5) .. (8.2,3.0) .. controls (8.8,2.4) and (8.9,0.8) .. (8.3,0.1) .. controls (7.7,-0.5) and (6.6,-0.3) .. (6.3,0.5) .. controls (6.1,1.2) and (6.2,2.2) .. (6.3,2.8);
+\node at (7.6,3.1) {$N$};
+\fill (7.6,0.6) circle (0.8pt); \node[below right] at (7.65,0.55) {$q$}; \draw[->] (7.6,0.65) -- (7.4,1.1); \node[above right] at (7.5,1.05) {$Y$};
+\node[anchor=east] at (8.5,1.9) {\scriptsize $\alpha$ acts on these,};
+\draw[->] (7.9,1.8) -- (7.55,1.25);
+\draw[->] (1.8,0.4) .. controls (3.0,-0.1) and (5.0,-0.1) .. (7.2,0.5); \node[below] at (4.3,-0.1) {$f$};
+\end{tikzpicture}
+\end{lfigure}
+That is, we define a map $f^*\colon T_q^*N\to T_p^*M$ by demanding
+$\beta(X)=\alpha(Y)$ when $Y=f_*X$.  That is, $\beta=f^*\alpha$ is defined by
+\[
+(f^*\alpha)(X)=\alpha(f_*X)\,,\qquad \forall\, X\in T_pM.
+\]
+The covector $f^*\alpha\in T_p^*M$ is said to be the \emph{pull-back} of $\alpha\in T_q^*N$,
+because it works in the opposite direction to $f$.
+
+This is for a covector at a point (two of them, $\alpha$ and $f^*\alpha$).
+If now we let $\alpha$ be a covector field (same symbol, new meaning),
+$\alpha\in\mathfrak{X}^*(N)$, then \ $f^*\alpha\in\mathfrak{X}^*M$, is given by
+% scan p. 4
+\[
+(f^*\alpha)_p(X)=\alpha_{f(p)}(f_*X)\,,\qquad \forall\ p\in M
+\]
+where the subscript indicates the point at which the field is evaluated.
+Thus 1-forms on $N$ get pulled back into 1-forms on $M$.
+
+a simpler example of the pull-back is for scalar fields.  Let $\phi\in\mathcal{F}(N)$,
+$\phi\colon N\to\mathbb{R}$ be a scalar field.  Then we define the pull back $\psi=f^*\phi\in\mathcal{F}(M)$
+by
+\[
+\psi(p)=(f^*\phi)(p)=\phi(f(p))=(\phi\circ f)(p),
+\]
+that is, \ $f^*\phi=\phi\circ f$.
+
+Return to the pull-back of covectors, and put it into coordinate
+% UNCLEAR: this line is smeared by the scan; read as "language. Let x^i, y^j be coordinates on M and N as above"
+language.  Let $x^i$, $y^j$ be coordinates on $M$ and $N$ as above, and let
+$\beta=f^*\alpha$, so that
+\begin{align*}
+\alpha &= \sum_{i=1}^{n}\alpha_i\left.dy^i\right|_q\\
+\beta &= \sum_{i=1}^{m}\beta_i\left.dx^i\right|_p
+\end{align*}
+Then
+\[
+\beta_i=\sum_{j=1}^{n}\frac{\partial y^j}{\partial x^i}\,\alpha_j\,.
+\]
+Notice that $f^{-1}$ need not be defined in order to define $f_*$ and
+$f^*$.  In particular, $M$ and $N$ need not have the same dimensionality.
+But if $f^{-1}$ does exist (then $\dim M=\dim N$), then we can
+``push forward'' covectors from $M$ to $N$ (by $f^{-1\,*}$) and
+\par\hspace*{\fill}( continued page after next)\hspace*{\fill}\par
+% scan p. 5
+
+Behavior of $f^*$, $f_*$ under compositions.  Let $f\colon M\to N$,
+$g\colon N\to P$
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth]
+\draw (0,1.0) .. controls (-0.1,2.0) and (1.0,2.6) .. (1.8,2.3) .. controls (2.7,2.0) and (2.8,0.5) .. (2.0,-0.1) .. controls (1.0,-0.7) and (0.0,-0.2) .. (0,1.0);
+\draw (2.9,1.1) .. controls (2.7,2.0) and (3.5,2.7) .. (4.4,2.5) .. controls (5.6,2.3) and (5.6,0.4) .. (4.6,-0.2) .. controls (3.6,-0.6) and (2.5,-0.2) .. (2.9,1.1);
+\draw (5.6,1.2) .. controls (5.5,2.0) and (6.2,2.5) .. (7.0,2.2) .. controls (7.8,1.9) and (7.9,0.5) .. (7.1,-0.1) .. controls (6.3,-0.6) and (5.7,0.2) .. (5.6,1.2);
+\node at (1.2,2.0) {$M$}; \node at (4.0,2.0) {$N$}; \node at (6.9,1.9) {$P$};
+\draw[->] (1.8,2.1) .. controls (2.3,3.0) and (3.2,3.0) .. (3.7,2.3); \node[above] at (2.8,2.8) {$f$};
+\draw[->] (4.7,2.1) .. controls (5.2,3.0) and (6.2,3.0) .. (6.6,2.1); \node[above] at (5.6,2.8) {$g$};
+\end{tikzpicture}
+\end{lfigure}
+Then
+\[
+g\circ f\colon M\to P,
+\]
+and
+\[
+(g\circ f)_*=g_*\circ f_*\,.
+\]
+This is fairly obvious, you just map the small displacement vector (in $M$)
+under a succession of 2 linear maps, first by $f_*$, then $g_*$, to get
+$(g\circ f)_*$.
+
+as for pull-backs, the rule is
+\[
+(g\circ f)^*=f^*\circ g^* \qquad\text{(in reverse order).}
+\]
+% scan p. 6
+
+``pull-back'' vectors from $N$ to $M$ (by $f_*^{-1}$).
+
+\topicbreak
+Now consider the mapping of one manifold of a certain dimensionality
+into one of higher dimensionality, $f\colon M\to N$, \ $\dim M\le\dim N$.  Then
+$f$ is called an \emph{immersion} if $f_*$ is of maximal rank,
+\[
+\text{rank } f_*\colon T_pM\to T_{f(p)}N \;=\; \dim M.
+\]
+This means that each little piece of $M$, which looks like $\mathbb{R}^m$, gets
+mapped into a subset of $N$ that also looks like $\mathbb{R}^m$.  This means that
+$f_*$ is injective (the image of $M$ under $f$ is locally $\overset{\text{dim }M}{\swarrow}m$-dimensional).
+However, an immersion does not preclude self-intersections:
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth]
+\fill (0,0) circle (1pt); \fill (0.1,1.0) circle (1pt);
+\draw (0,0) .. controls (0.5,0.2) and (0.6,0.8) .. (0.1,1.0);
+\draw[->] (0.9,0.6) -- (2.2,0.6); \node[above] at (1.55,0.6) {$f$};
+\draw (2.5,0.6) .. controls (2.5,1.6) and (3.4,2.2) .. (4.3,2.0) .. controls (5.4,1.7) and (5.5,0.2) .. (4.6,-0.4) .. controls (3.6,-0.9) and (2.5,-0.3) .. (2.5,0.6);
+\node at (3.0,1.2) {$N$};
+\draw (3.4,0.6) -- (3.9,0.7); \fill (3.4,0.6) circle (0.8pt);
+\draw (3.9,0.7) .. controls (4.2,1.1) and (4.6,1.1) .. (4.5,0.8) .. controls (4.4,0.5) and (4.1,0.5) .. (3.9,0.7);
+\draw (3.9,0.7) -- (4.0,0.3); \fill (4.0,0.3) circle (0.8pt);
+\end{tikzpicture}
+\end{lfigure}
+To exclude self-intersections, we can demand that $f$ itself be an
+injection.  Then $f$ is called an \emph{imbedding} (because
+im $f$ ``looks like'' $M$).
+
+\topicbreak
+Now we consider \emph{ordinary differential equations} (ODE's) and \emph{flows}.
+Begin with an intuitive picture of a \emph{vector field}, as a small displacement
+(each understood to be taking place in some elapsed parameter $\Delta t$),
+attached to each point of $M$:
+% scan p. 7
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth]
+\node[align=left,anchor=east] at (-0.6,1.8) {picture of\\ $X\in\mathfrak{X}(M)$};
+\draw (0.2,0.8) .. controls (0.1,2.2) and (1.2,3.6) .. (2.8,3.6) .. controls (4.4,3.6) and (5.0,2.5) .. (4.9,1.6) .. controls (4.8,0.4) and (3.5,-0.2) .. (2.4,-0.1) .. controls (1.0,0.0) and (0.3,0.0) .. (0.2,0.8);
+\node at (1.2,3.0) {$M$}; \draw[->] (1.5,2.95) -- (1.55,3.25);
+\foreach \x/\y/\a in {1.2/2.6/80, 2.2/3.0/55, 3.0/3.0/40, 3.9/2.8/20, 1.5/1.6/70, 2.7/1.9/50, 3.5/1.5/30, 2.0/0.7/60, 2.9/0.6/25, 1.3/0.7/70, 3.7/2.2/20} {\draw[->] (\x,\y) -- ++(\a:0.35);}
+\fill (1.3,0.9) circle (0.8pt); \node[below] at (1.3,0.45) {$x_0$};
+\draw[->] (1.3,0.9) .. controls (1.8,1.6) and (2.4,2.2) .. (2.9,2.7);
+\node[align=left,anchor=west] at (5.4,2.8) {\underline{Idea}: Each point gets up and\\ moves a small amount in time\\ $\Delta t$.};
+\end{tikzpicture}
+\end{lfigure}
+If you just follow these arrows, starting with some initial point $x_0$, you
+trace out a curve called the \emph{integral curve} of $X$.  By following in integral
+curve for time $t$, starting at $x_0$, you get a final point $(x)$ described by
+a function
+\[
+\Phi\colon M\times\mathbb{R}\to M, \sidenote{at least sometimes it has this domain}
+\]
+\[
+x=\Phi(x_0,t),
+\]
+where $\Phi$ is called the \emph{advance map}.
+
+To make this more precise, express the vector field $X$ in some
+chart:
+\[
+X=\sum_i X^i(x)\,\frac{\partial}{\partial x^i} \qquad
+\left[\begin{array}{l}x=\text{a point}\\ x^i=\text{its coordinates}\\ X=\text{a vector}\\ X^i=\text{its components.}\end{array}\right.
+\]
+This is an operator which when acting on scalars $f$
+gives a number interpreted as $df/dt$.  In particular, letting it act
+on the coordinates themselves gives a set of ODEs:
+\[
+\frac{dx^i}{dt}=X^i(x).
+\]
+Thus, a \emph{vector field on a manifold} is a generalization of a system of
+ODE's on $\mathbb{R}^n$.  Standard theorems on ODE's say that the system above has
+a \emph{unique solution} $x^i(t)$ satisfying $x^i(0)=x_0^i$ for $t$ in some interval
+% scan p. 8
+$[0,T]$, if the functions $X^i(x)$ are smooth.  This is the (important)
+\emph{uniqueness theorem} for ODE's (really, existence and uniqueness).
+However, even if the vector field $X^i(x)$ is smooth, the solution
+may not exist for all $t$ (for example, it may run off to infinity in
+finite $t$).  (For an example of this, consider $\dot{x}=x^2$, $x_0=1$ ($x\in\mathbb{R}$),
+for which $x\to\infty$ as $t\to1$.)  \emph{For simplicity}, we will \emph{assume that}
+this does not happen, i.e., that solutions $x^i(t)$ \emph{exist for all time},
+for any $x_0^i$.  Then we can speak of the ``general solution functions''
+$\Phi^i(t,x_0)$ that give $x^i(t)$, assuming $x^i(0)=x_0^i$.  These
+functions satisfy, \quad [we write $x^i(t)=\Phi^i(t,x_0)$, indicating explicitly
+the dependence on i.c.'s]
+\begin{align*}
+1)\quad &\Phi^i(0,x_0)=x_0^i\\
+2)\quad &\frac{\partial\Phi^i}{\partial t}(t,x_0)=X^i\left(\Phi(t,x_0)\right).
+\end{align*}
+These are just the initial conditions and ODE's expressed in terms
+of $\Phi^i$.  [We would normally write them,
+\begin{align*}
+1)\quad &x^i(0)=x_0^i\\
+2)\quad &\frac{dx^i}{dt}=X^i(x(t))\ .\ \ ].
+\end{align*}
+All of the above is in one chart.  By mapping a solution $x^i(t)$
+in the given chart back onto $M$, we get a segment of an
+integral curve.  Just before we run off one chart we can
+switch to another, thereby continuing the integral curve.
+The result is that we define a map $\Phi\colon\mathbb{R}\times M\to M$
+or maps $\Phi_t\colon M\to M$ (a different notation), such that

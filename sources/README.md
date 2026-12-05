@@ -11,6 +11,7 @@ stay consistent across scripts that compare editions.
 | Atiyah and Macdonald | [Original text](unedited/atiyah-macdonald-commutative-algebra/latex/) · [Edited](atiyah-macdonald-commutative-algebra/latex/) |
 | Banks QFT | [Project](banks_qft/README.md) |
 | Grojnowski, *Introduction to Lie Algebras and their Representations* | [Project](grojnowski_lie_algebras/README.md) |
+| Littlejohn, *Geometry and Topology for Physicists* (Physics 250 notes) | [Project](littlejohn_phys250/README.md) |
 | Milnor, *Topology from the Differentiable Viewpoint* | [LaTeX](milnorTopFromDiffView/latex/) |
 | Shrock, *Advanced Statistical Mechanics* (PHY 541 notes) | [Project](shrock_phy541/README.md) |
 | Streater and Wightman | [Project](pct_spin_statistics_all_that/README.md) |

@@ -1,0 +1,445 @@
+\lecture{Monday}{November 30, 2015}
+
+% scan p. 1
+manifold $C$.
+
+Whenever an algebraic equation like (12b) emerges as one of
+the Euler-Lagrange equations, there is a temptation to use it to
+eliminate some of the variables in the Lagrangian, to obtain a
+new variational principle with a smaller number of
+variables.  Then the question arises, is the new (reduced)
+variational principle equivalent to the original one, that is,
+does it give an equivalent system of equations.
+
+The answer is no, not in general, when we do this in
+general we find that the solution set enlarges.  If we
+regard the original variational principle as the ``physical''
+one, then sometimes when we eliminate variables in this
+way we obtain ``nonphysical'' (extra) solutions.
+
+It would take a while to explain this in detail, but
+in any specific example it is easy just to check if the
+reduced system is equivalent to the original one.
+
+For example, let us take the constraint (12b), which is
+$p = \partial L/\partial v$, giving $p$ as a function of $q,v,t$.  Obviously we can
+use this to eliminate from the action (9); if we do so, we
+find a reduced action,
+\[
+\tilde a[q(t),v(t)] = \int_{t_0}^{t_1} L(q,v,t)\,dt + \frac{\partial L}{\partial v}(\dot q - v)\,.
+\tag{30}
+\]
+If we work out the E-L equations from this, we find that
+% scan p. 2
+they are equivalent to (12a) and (12c) (with (12b) understood)
+if the Lagrangian $L$ is regular, i.e. if
+\[
+\frac{\partial^2 L}{\partial v^2} \ne 0.
+\tag{31}
+\]
+On the other hand, if $\partial^2 L/\partial v^2 \ne 0$ (a regular Lagrangian),
+then $p = p(q,v,t)$ can be solved to get $v$ as a function
+of $(q,p,t)$.  Doing this and substituting into (9), we get
+\[
+\tilde a[q(t),p(t)] = \int_{t_0}^{t_1} (p\dot q - H)\,dt\,,
+\tag{32}
+\]
+for which the E-L equations are the usual
+Hamilton's equations,
+\[
+\dot q = \frac{\partial H}{\partial p}\,, \qquad \dot p = -\frac{\partial H}{\partial q}
+\tag{33}
+\]
+In (32) $H$ is now the usual Hamiltonian $H(q,p,t)$.  It
+is the same as (11), except $v$ has been expressed as a function
+of $(q,p,t)$.  The eqns (33) are equivalent to (12) if the
+Lagrangian is regular.
+
+The geometrical meaning of taking the constraint
+equation (12b) and using it to eliminate variables is
+that we are taking the $\theta$ in (18), $\theta \in \Omega^1(qvpt\text{-space})$
+and replacing it by $\theta|_C \in \Omega^1(C)$.  If we eliminate $p$
+% scan p. 3
+using $p = \partial L/\partial v$ it is equivalent to using coordinates $(q,v,t)$
+on $C$.  That is, $C$ is diffeomorphic to $(q,v,t)$-space, which
+otherwise is the time-extended tangent bundle, $TM \times \mathbb{R}$.
+\[
+\theta|_C = L(q,v,t)\,dt + \frac{\partial L}{\partial v}(dq - v\,dt).
+\tag{34}
+\]
+Then the new variational principle is
+\[
+\delta \int_\gamma \theta|_C = 0
+\tag{35}
+\]
+where now $\gamma$ is understood to be confined to $C$.  And, as
+mentioned, this is equivalent to the original one if the
+Lagrangian is regular.
+
+If $X$ is tangent to $\gamma$ (now restricted to $C$), where $\gamma$
+is a solution of (35), then
+\[
+i_X\, d(\theta|_C) = 0,
+\tag{36}
+\]
+by the mathematical logic as before.  But restricting a
+form is the same as pulling it back by the inclusion map,
+so $d(\theta|_C) = (d\theta)|_C = \omega|_C$.  Thus the new version
+of the Euler-Lagrange equations are
+\[
+i_X\, \omega|_C = 0
+\tag{37}
+\]
+
+% scan p. 4
+Similarly, if the Lagrangian is regular, then we can use
+coordinates $(q,p,t)$ on $C$, and
+\[
+C \cong T^*M \times \mathbb{R},
+\tag{38}
+\]
+the time-extended cotangent bundle.  Then in terms of these
+coordinates,
+\[
+\theta|_C = p\,dq - H(q,p,t)\,dt.
+\tag{39}
+\]
+For regular Lagrangians, this is the same as (34), just
+expressed in different coordinates.
+
+Since $C$ is 3-dimensional, the rank of $\omega_{\mu\nu}$ can
+only be 0 or 2.  In fact, in the coordinates $(q,p,t)$,
+we have
+\[
+(\omega|_C)_{\mu\nu} =
+\begin{array}{r@{\;}c}
+ & \begin{array}{ccc} \makebox[3.2em]{$q$} & \makebox[3.2em]{$p$} & \makebox[3.2em]{$t$} \end{array} \\[2pt]
+\begin{array}{c} q \\[1.4em] p \\[1.4em] t \end{array} &
+\left(\begin{array}{ccc}
+\makebox[3.2em]{$0$} & \makebox[3.2em]{$-1$} & \makebox[3.2em]{$-\partial H/\partial q$} \\[4pt]
+1 & 0 & -\partial H/\partial p \\[4pt]
+\dfrac{\partial H}{\partial q} & \dfrac{\partial H}{\partial p} & 0
+\end{array}\right)
+\end{array}
+\tag{40}
+\]
+In this case, $\operatorname{rank}(\omega|_C)_{\mu\nu} = 2$, so $\dim\ker\omega_{\mu\nu} = 1$ everywhere
+on $C = T^*M \times \mathbb{R}$.  From this it follows that if $X$ is tangent
+to a solution curve $\gamma \subset C$, then $X$ is proportional to
+\[
+\begin{pmatrix} +\partial H/\partial p \\ -\partial H/\partial q \\ 1 \end{pmatrix}
+\tag{41}
+\]
+
+% scan p. 5
+which implies Hamilton's equations.
+
+In general, $\ker\omega$ is a vector subspace of each tangent space
+on whatever manifold $\omega$ is defined on.  If the rank of $\omega$
+$(=2n)$ is constant, then $\ker\omega$ is a $k$-dimensional
+\emph{distribution}, where $2n + k = \dim$ of the manifold.  For
+example, (40) specifies a 2-form $\omega = d(p\,dq - H\,dt)$
+which has rank 2 everywhere on $\underset{\substack{\uparrow\\ \text{a 3d space}}}{T^*M \times \mathbb{R}}$, that is,
+$\dim\ker\omega = 1$ everywhere.  This a 1-dimensional
+distribution, and it looks like this:
+
+\begin{lfigure}
+\begin{tikzpicture}[x=0.02cm,y=-0.02cm]
+\draw (205,505) -- (205,615) -- (490,615);
+\draw (205,615) -- (150,688);
+\node[left] at (205,503) {$p$};
+\node[right] at (493,612) {$t$};
+\node at (140,697) {$q$};
+\foreach \x/\y/\w/\s in {
+ 222/543/22/0, 262/540/30/1, 372/545/26/4,
+ 218/570/22/2, 290/572/30/3, 370/573/28/6,
+ 222/598/30/0, 300/597/22/3, 365/598/35/5,
+ 222/655/25/0, 380/636/28/0, 300/662/25/4, 380/669/30/0, 235/676/22/0} {
+ \draw (\x,\y) -- ++(\w,{\s*0.5});
+ \fill (\x+\w/2,{\y+\s/4}) circle (1.2);
+}
+\end{tikzpicture}
+\end{lfigure}
+
+a 1-dimensional distribution on any space is integrable, and
+the integral manifolds are similar to integral curves of a
+vector field.  In fact, if we choose a smooth vector field
+$X$ lying in the distribution, then the integral curves of $X$
+are the integral manifolds of the distribution.  In this example
+on $T^*M \times \mathbb{R}$, the are the classical orbits in the time-
+extended phase space:
+
+% scan p. 6
+\begin{lfigure}
+\begin{tikzpicture}[x=0.02cm,y=-0.02cm]
+\draw (178,45) -- (178,200);
+\draw[-{Stealth[length=2mm]}] (178,200) -- (515,200);
+\draw (178,200) -- (130,300);
+\node[left] at (176,42) {$p$};
+\node[right] at (520,196) {$t$};
+\node at (127,310) {$q$};
+\draw[-{Stealth[length=2mm]}] (235,100) .. controls (320,95) and (380,140) .. (460,125);
+\draw[-{Stealth[length=2mm]}] (235,150) .. controls (300,148) and (370,185) .. (435,170);
+\draw[-{Stealth[length=2mm]}] (215,260) .. controls (290,235) and (350,275) .. (430,262);
+\end{tikzpicture}
+\end{lfigure}
+
+The distribution itself does not give a privileged parametrization
+of the curves; the integral manifolds of a 1-d distribution
+are unparametrized curves.  But $t$ is one of the
+coordinates in $T^*M \times \mathbb{R}$, and if we use $t$ as a
+parameter, we get the orbit $q(t),p(t)$ in the usual sense.
+
+Now we give some generalities about closed 2-forms and
+their kernels.  Let $\omega \in \Omega^2(M)$, $d\omega = 0$, any $M$.
+Let $N = \dim M$, and let $\operatorname{rank}\omega|_x = 2n$, $x \in M$.
+Then $2n \le N$, and $\dim\ker\omega|_x = N - 2n \equiv k$.  Then
+$k$ is in general a function of position within $M$.
+
+Consider a region of $M$ of full dimensionality in which
+$k$ is constant.  Then $\ker\omega|_x$ is a $k$-dimensional
+distribution.  Is this distribution integrable, in the sense
+of Frobenius, i.e., does $M$ foliate locally into
+integrable manifolds?
+
+% scan p. 7
+Let $X,Y \in \mathfrak{X}(M)$, with $X,Y \in \Delta$ (that is, at
+each $x$, $X|_x, Y|_x$ lie in the $k$-dimensional subspace $\ker\omega|_x$
+$\subset T_xM$).  Let $Z \in \mathfrak{X}(M)$ be an arbitrary vector field.
+Then since $d\omega = 0$, we have
+\begin{multline*}
+0 = d\omega(X,Y,Z) = X\omega(Y,Z) - Y\omega(X,Z) + Z\omega(X,Y) \\
+- \omega([X,Y],Z) + \omega([X,Z],Y) - \omega([Y,Z],X)\,. \tag{42}
+\end{multline*}
+But since $X,Y \in \ker\omega$, all terms on the RHS vanish
+except $\omega([X,Y],Z)$.  So we obtain
+\[
+\omega([X,Y],Z) = 0 \quad \forall\, Z
+\tag{43}
+\]
+\[
+\Rightarrow \quad [X,Y] \in \ker\omega.
+\tag{44}
+\]
+So the conditions of the Frobenius theorem are met, and
+$\Delta = \ker\omega$ is integrable.
+
+So a manifold $M$ with $\omega \in \Omega^2(M)$, $d\omega = 0$, and with
+$\operatorname{rank}\omega_{\mu\nu}$ indep. of $x \in M$, is locally foliated into integral
+manifolds of $\ker\omega$.  In nice cases the foliation is global.
+If so, we can divide $M$ by the foliation, that is, set $x \sim x'$
+if $x,x'$ lie on the same leaf of the foliation.  In this
+way we obtain a quotient space $M/\ker\omega$, which has
+dimension $2n$ (where $\operatorname{rank}\omega_{\mu\nu} = 2n$, $\dim\ker\omega_{\mu\nu} = k$,
+% scan p. 8
+and $2n + k = \dim M$).
+
+\begin{lfigure}
+\begin{tikzpicture}[x=0.024cm,y=-0.024cm]
+% three stacked sheets
+\foreach \d in {0,12,24} {
+ \draw (258+\d,250-\d) -- (300+\d,108-\d) -- (408+\d,125-\d) -- (362+\d,262-\d) -- cycle;
+}
+\draw[decorate,decoration={brace,amplitude=8pt,mirror}] (200,100) -- (200,270);
+\node at (125,200) {$M$};
+\node at (125,235) {$\dim M = 2n+k$};
+\draw[decorate,decoration={brace,amplitude=4pt}] (440,112) -- (448,70);
+\node[right,align=left] at (452,92) {leaves of foliation of $M$ by $\ker\omega$\\ $\dim\text{ leaf} = k$};
+\draw[dashed,-{Stealth[length=2mm]}] (262,255) -- (262,420);
+\draw[dashed,-{Stealth[length=2mm]}] (320,255) -- (320,420);
+\draw[dashed,-{Stealth[length=2mm]}] (365,250) -- (365,420);
+\node at (470,300) {$\pi\colon M \to M/\ker\omega$};
+\draw[-{Stealth}] (470,325) -- (470,360);
+\draw (237,425) .. controls (230,385) and (350,370) .. (420,385) .. controls (460,410) and (450,470) .. (370,475) .. controls (290,480) and (240,470) .. (237,425);
+\fill (262,430) circle (1.5);
+\fill (320,432) circle (1.5);
+\fill (370,432) circle (1.5);
+\node[right] at (470,425) {$M/\ker\omega\,$, $\dim = 2n$};
+\end{tikzpicture}
+\end{lfigure}
+
+Each point of $M/\ker\omega$ represents a $k$-dimensional leaf
+of the foliation.
+
+Then it becomes possible to effectively ``project'' the 2-form
+$\omega$ on $M$ onto a new 2-form $\tilde\omega$ on $M/\ker\omega$, which turns
+out to be \emph{symplectic}.
+% UNCLEAR: a boxed sentence ("Let x in M be a point, let x-tilde be its projection x-tilde = pi x, and let X-tilde be a vector tangent to M/ker omega at x-tilde") is struck through by wavy lines; omitted.
+To define $\tilde\omega$, let
+$\tilde x \in M/\ker\omega$,
+and let $x$ be a chosen point on the leaf over $\tilde x$, so that
+$\pi x = \tilde x$.  Then let $\tilde X$ be a vector tangent to $M/\ker\omega$ at $\tilde x$.
+We can intuitively think of $\tilde X$ as connecting two neighboring
+points of $M/\ker\omega$, which correspond to two neighboring leaves
+in $M$.  Then let $X$ be a vector tangent to $M$ at $x$ that
+connects the two neighboring leaves, so that $\pi_*X = \tilde X$.  Here
+% scan p. 9
+is a diagram in which the leaves are sketched as if they were
+one-dimensional:
+
+\begin{lfigure}
+\begin{tikzpicture}[x=0.024cm,y=-0.024cm]
+\draw (330,100) .. controls (430,90) and (540,100) .. (570,140) .. controls (590,200) and (560,260) .. (500,265) .. controls (420,270) and (330,265) .. (295,255) .. controls (280,200) and (290,130) .. (330,100);
+\foreach \a/\b/\c/\d in {320/130/320/265, 365/115/360/265, 405/110/395/265, 450/115/445/265, 490/130/485/265} {\draw (\a,\b) -- (\c,\d);}
+\fill (397,183) circle (2);
+\node[left] at (390,188) {$x$};
+\draw[-{Stealth}] (397,183) -- (440,168);
+\node at (418,160) {$X$};
+\node at (205,185) {$M$};
+\draw[decorate,decoration={brace,amplitude=5pt,mirror}] (265,115) -- (265,250);
+\draw[dashed] (397,275) -- (397,335);
+\draw[dashed] (435,275) -- (435,335);
+\node at (450,300) {$\pi$};
+\draw[-{Stealth}] (397,335) -- (397,345);
+\draw[-{Stealth}] (435,335) -- (435,345);
+\draw (260,400) .. controls (255,380) and (340,350) .. (450,360) .. controls (530,365) and (555,390) .. (520,405) .. controls (450,425) and (340,430) .. (290,420) .. controls (270,415) and (262,410) .. (260,400);
+\fill (392,385) circle (1.5);
+\draw[-{Stealth}] (392,385) -- (435,385);
+\node[right] at (440,385) {$\tilde X$};
+\node[below left] at (392,395) {$\tilde x$};
+\node[right] at (545,385) {$M/\ker\omega$};
+\end{tikzpicture}
+\end{lfigure}
+
+Now we do the same thing for a second vector $\tilde Y$:
+
+\begin{lfigure}
+\begin{tikzpicture}[x=0.024cm,y=-0.024cm]
+\draw (385,540) -- (385,695);
+\draw (430,540) -- (430,695);
+\draw (458,540) -- (458,695);
+\fill (385,578) circle (2);
+\node[left] at (360,585) {$x$};
+\draw[-{Stealth}] (385,578) -- (430,555);
+\node at (405,548) {$X$};
+\draw[-{Stealth}] (385,578) -- (458,576);
+\node at (415,595) {$Y$};
+\node at (590,590) {$M$.};
+\draw[decorate,decoration={brace,amplitude=5pt,mirror}] (540,520) -- (540,640);
+\draw[dashed] (385,695) -- (385,725);
+\draw[dashed] (430,695) -- (430,725);
+\draw[dashed] (458,695) -- (458,725);
+\draw (270,750) .. controls (240,720) and (400,685) .. (500,700) .. controls (555,710) and (555,745) .. (510,760) .. controls (420,785) and (290,785) .. (270,750);
+\fill (385,740) circle (1.5);
+\draw[-{Stealth}] (385,740) -- (430,725);
+\draw[-{Stealth}] (385,740) -- (455,748);
+\node at (410,708) {$\tilde X$};
+\node at (440,765) {$\tilde Y$};
+\node[left] at (360,745) {$\tilde x$};
+\node[right] at (580,740) {$M/\ker\omega$};
+\end{tikzpicture}
+\end{lfigure}
+
+Now we wish to define $\tilde\omega \in \Omega^2(M/\ker\omega)$ by
+\[
+\tilde\omega|_{\tilde x}(\tilde X,\tilde Y) = \omega|_x(X,Y) \quad (?)
+\tag{45}
+\]
+but we put a ? beside it because we have to check that the
+answer is independent of the choice of $x$ on the leaf over $\tilde x$,
+and independent of the choice of $X$ and $Y$ in $T_xM$
+% scan p. 10
+($X$ and $Y$ must connect $x$ to specified nearby leaves, but the
+position of the tip on the leaf can be moved around so $X$ and $Y$
+are not unique).  Here are 2 vectors $X,X' \in T_xM$ that project
+onto the same $\tilde X \in T_{\tilde x}(M/\ker\omega)$:
+
+\begin{lfigure}
+\begin{tikzpicture}[x=0.024cm,y=-0.024cm]
+\draw (325,210) -- (325,375);
+\draw (378,210) -- (378,375);
+\fill (325,285) circle (2);
+\node[left] at (300,290) {$x$};
+\draw[-{Stealth}] (325,285) -- (378,265);
+\draw[-{Stealth}] (325,285) -- (378,320);
+\node at (350,255) {$X'$};
+\node at (352,315) {$X$};
+\draw[dashed] (325,355) -- (325,395);
+\draw[dashed] (378,355) -- (378,395);
+\draw (240,420) .. controls (250,385) and (350,375) .. (440,390) .. controls (470,410) and (460,440) .. (420,450) .. controls (330,460) and (250,460) .. (240,420);
+\fill (325,413) circle (1.5);
+\draw[-{Stealth}] (325,413) -- (378,413);
+\node[left] at (310,418) {$\tilde x$};
+\node at (350,440) {$\tilde X$};
+\node[right] at (500,425) {$M/\ker\omega$};
+\node[right] at (500,270) {$\pi_*X = \pi_*X' = \tilde X$};
+\end{tikzpicture}
+\end{lfigure}
+
+Vectors $X,X'$ differ by a vector $Z \in \ker\omega$,
+\[
+X' = X + Z, \qquad Z \in \ker\omega.
+\tag{46}
+\]
+But
+\[
+\omega|_x(X+Z,Y) = \omega|_x(X,Y),
+\tag{47}
+\]
+so the answer doesn't depend on which vector connects the two
+nearby leaves.  This is because $\ker\omega|_x = \ker\pi_*|_x$.
+
+Next we need to show that the answer doesn't depend
+on the choice of $x$ on the leaf $\pi^{-1}(\tilde x)$.  Let us think
+of the small parallelogram spanned by $X$ and $Y$ at $x \in M$
+as a small 2-chain $c_0$ on $M$.  Then
+\[
+\omega|_x(X,Y) = \int_{c_0} \omega
+\tag{48}
+\]
+Really the parallelogram is the image of the chain.  Now let $Z$
+% scan p. 11
+be a vector field on $M$ that lies in $\ker\omega$, and let $\Phi_t$ be the
+advance map of the $Z$-flow.  Also let $c_t = \Phi_t \circ c_0$.  So $c_t$
+is a small parallelogram based at $\Phi_t x$ which is on the
+same leaf as $x$ since $Z \in \ker\omega$.  And the transported vectors
+$\Phi_{t*}X$, $\Phi_{t*}Y$ connect the same nearby leaves as do $X$ and $Y$.
+Now use our formula,
+\[
+\frac{d}{dt} \int_{c_t} \omega = \int_{c_t} i_Z\,d\omega + \int_{c_t} d\,i_Z\omega.
+\tag{49}
+\]
+The first integral vanishes, because $d\omega = 0$, and the second
+because $i_Z\omega = 0$.  So, the integral $\int_{c_t}\omega$ is independent of $t$,
+and thus $\omega|_x(X,Y)$ is independent of $x$, as long as any
+$x$ on the leaf $\pi^{-1}(\tilde x)$ can be reached from any other
+point by the flow of a vector field.  This will be the case
+if the leaves are connected.
+% UNCLEAR: a line of text ("Actually, it is easy to show that"?) is scribbled out; omitted.
+
+Thus the formula (45) does define a 2-form $\tilde\omega \in \Omega^2(M/\ker\omega)$.
+With some extraeffort we can show that it is closed and
+nondegenerate, that is, $\tilde\omega$ is a symplectic form on $M/\ker\omega$.
+
+{\emergencystretch=2em In summary, this construction requires that $\operatorname{rank}\omega_{\mu\nu}$
+be constant on $M$; that foliation of $M$ by $\ker\omega$ be global; and that
+the leaves be connected.  Under these circumstances, $M/\ker\omega$
+% scan p. 12
+is a symplectic manifold.\par}
+
+For example, on the space $T^*M \times \mathbb{R}$, with coordinates $(q,p,t)$,
+we had the 1-form
+\[
+\theta = p\,dq - H\,dt
+\tag{50}
+\]
+and the presymplectic 2-form,
+\[
+\omega = dp \wedge dq - dH \wedge dt,
+\tag{51}
+\]
+where the orbits are curves in this space whose tangent vectors
+$X$ satisfy $i_X\omega = 0$.  Here $\operatorname{rank}\omega_{\mu\nu} = 2$ and $\dim\ker\omega = 1$,
+so the orbits are the 1-dimensional integral manifolds.  Then
+the quotient space $M/\ker\omega$ is 2d and is symplectic.  It
+is the space in which each point represents an entire
+orbit of the system, from $t = -\infty$ to $t = +\infty$.
+
+Each orbit punctures each $q$-$p$ plane at fixed $t$ at a
+single point, so that point can be taken as a representative
+element of the equivalence class.  In this way, the space
+$M/\ker\omega$ becomes identified with a $q$-$p$ plane at fixed $t$.
+But the choice of $t$ is just a convention for the representative
+elements.  Actually the points of $M/\ker\omega$ represent the ``state''
+of the classical system in the same way that the ``state'' of
+a quantum system is represented in the Heisenberg picture.

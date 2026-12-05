@@ -1,0 +1,785 @@
+\lecture{Monday}{November 23, 2015}
+% scan p. 1
+\begin{align*}
+\langle\alpha,\Delta\alpha\rangle &= \langle\alpha,d^\dagger d\alpha\rangle + \langle\alpha,dd^\dagger\alpha\rangle\\
+&= \langle d\alpha,d\alpha\rangle + \langle d^\dagger\alpha,d^\dagger\alpha\rangle\ \ge0
+\end{align*}
+since both terms are $\ge0$.
+In fact, because $\langle\ ,\ \rangle$ is pos.\ def., we have more:
+\[
+\langle\alpha,\Delta\alpha\rangle=0 \quad\text{iff}\quad d\alpha=0\ \text{and}\ d^\dagger\alpha=0.
+\]
+In fact, there is more than this.
+If $d\alpha=0$ and $d^\dagger\alpha=0$, then $d^\dagger d\alpha=0$ and $dd^\dagger\alpha=0$, so $\Delta\alpha=0$.
+But $\Delta\alpha=0\Rightarrow\langle\alpha,\Delta\alpha\rangle=0\Rightarrow d\alpha=0$ and $d^\dagger\alpha=0$.
+
+So altogether we have
+\[
+\boxed{\langle\alpha,\Delta\alpha\rangle=0\quad\Leftrightarrow\quad\left(\begin{array}{l}d\alpha=0\ \text{and}\\ d^\dagger\alpha=0\end{array}\right)\quad\Leftrightarrow\quad\Delta\alpha=0}
+\]
+\topicbreak
+Now we make some definitions.
+
+A form $\omega\in\Omega^r(M)$ is
+\[
+\boxed{\begin{array}{rll}
+\emph{closed} & \text{if} & d\omega=0\\
+\emph{coclosed} & \text{if} & d^\dagger\omega=0\\
+\emph{exact} & \text{if} & \omega=d\psi,\quad\text{some }\psi\in\Omega^{r-1}(M)\\
+\emph{coexact} & \text{if} & \omega=d^\dagger\psi,\quad\text{some }\psi\in\Omega^{r+1}(M)\\
+\emph{harmonic} & \text{if} & \Delta\omega=0
+\end{array}}
+\]
+Note that by thm.\ above $\omega$ is harmonic if and only if it is both closed and coclosed.
+Actually there there is a interesting set of relationships among the spaces of the different kinds of forms.
+Define:
+% scan p. 2
+\begin{align*}
+C &= \{\text{closed $r$-forms}\} = Z^r(M)\\
+CC &= \{\text{coclosed $r$-forms}\}\\
+E &= \{\text{exact $r$-forms}\} = B^r(M)\subseteq Z^r(M)\\
+CE &= \{\text{coexact $r$-forms}\}\\
+H &= \{\text{harmonic $r$-forms}\} = \mathrm{Harm}^r(M).
+\end{align*}
+\topicbreak
+Then it turns out that $\Omega^r(M)$ can be decomposed into 3 \emph{orthogonal} subspaces:
+\[
+\boxed{\Omega^r(M) = E\oplus CE\oplus H}
+\]
+\emph{Proof:} First show that spaces are orthogonal.
+
+(a) prove $\langle E,CE\rangle=0$.
+Let $\alpha=d\psi$, $\beta=d^\dagger\phi$ \quad($\alpha,\beta\in\Omega^r(M)$).
+\[
+\text{Then}\quad\langle\alpha,\beta\rangle = \langle d\psi,d^\dagger\phi\rangle = \langle\psi,d^\dagger d^\dagger\phi\rangle=0.
+\]
+(b) prove $\langle E,H\rangle=0$.
+Let $\alpha=d\psi$, $\Delta\beta=0$.
+Then
+\[
+\langle\alpha,\beta\rangle = \langle d\psi,\beta\rangle = \langle\psi,d^\dagger\beta\rangle=0 \sidenote{\parbox[c]{1.1in}{since $\Delta\beta=0$ $\Rightarrow d^\dagger\beta=0$.}}
+\]
+(c) prove $\langle CE,H\rangle=0$.
+Let $\alpha=d^\dagger\psi$, $\Delta\beta=0$.
+Then
+\[
+\langle\alpha,\beta\rangle = \langle d^\dagger\psi,\beta\rangle = \langle\psi,d\beta\rangle=0 \sidenote{\parbox[c]{1.1in}{since $\Delta\beta=0\Rightarrow d\beta=0$.}}
+\]
+% scan p. 3
+Next show that $E\oplus CE\oplus H$ is the entire space $\Omega^r(M)$, by showing that if $\omega\in\Omega^r(M)$ is orthogonal to $E$, $CE$, and $H$, then $\omega=0$.
+This is a \emph{completeness} proof.
+Suppose
+\begin{align*}
+\text{(a)}\quad&\langle\omega,\alpha\rangle=0 & \forall\,\alpha\in E,\ &\text{i.e., }\forall\,\alpha\text{ such that }\alpha=d\psi\\
+\text{(b) and}\quad&\langle\omega,\beta\rangle=0 & \forall\,\beta\in CE,\ &\text{i.e., }\forall\,\beta\text{ such that }\beta=d^\dagger\phi\\
+\text{(c) and}\quad&\langle\omega,\gamma\rangle=0 & \forall\,\gamma\in H,\ &\text{i.e., }\forall\,\gamma\text{ such that }\Delta\gamma=0.
+\end{align*}
+\begin{align*}
+\text{(a)}\Rightarrow\quad&\langle\omega,d\psi\rangle=0 \qquad\forall\,\psi\in\Omega^{r-1}(M)\\
+\Rightarrow\quad&\langle d^\dagger\omega,\psi\rangle=0\ \Rightarrow\ d^\dagger\omega=0.\\
+\text{(b)}\Rightarrow\quad&\langle\omega,d^\dagger\phi\rangle=0 \qquad\forall\,\phi\in\Omega^{r+1}(M)\\
+\Rightarrow\quad&\langle d\omega,\phi\rangle=0\ \Rightarrow\ d\omega=0
+\end{align*}
+(c) (a) and (b) $\Rightarrow\Delta\omega=0$, so (c) $\Rightarrow\langle\omega,\omega\rangle=0$ (by $\gamma=\omega$)
+\[
+\Rightarrow\omega=0. \qquad\text{QED.}
+\]
+see drawing next page.
+\topicbreak
+Here are more relations.
+We know that $E\subseteq C$ \quad($B^r(M)\subseteq Z^r(M)$).
+It turns out that $C=E\oplus H$.
+Similarly, $CC=CE\oplus H$
+
+Proof that $C=E\oplus H$.
+Let $\langle\alpha,CE\rangle=0$, i.e., $\langle\alpha,d^\dagger\beta\rangle=0$, $\forall\,\beta\in\Omega^{r+1}(M)$.
+This implies $\langle d\alpha,\beta\rangle=0$, $\forall\,\beta$, $\Rightarrow d\alpha=0$.
+Conversely, $d\alpha=0\Rightarrow\langle d\alpha,\beta\rangle=0$, $\forall\,\beta\Rightarrow\langle\alpha,d^\dagger\beta\rangle=0$, $\forall\,\beta\Rightarrow\langle\alpha,CE\rangle=0$.
+So $\alpha$ is orthogonal to all co-exact forms iff $\alpha$ is closed.
+This means,
+\[
+\boxed{\begin{array}{l}C=E\oplus H\\ CC=CE\oplus H\end{array}} \sidenote{Sim.}
+\]
+% scan p. 4
+The Hilbert space $\Omega^r(M)$:
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.3]
+\draw (0,0) -- (0,1.6);
+\node[above] at (0,1.6) {$CE$};
+\draw (0,0) -- (1.5,0);
+\node[right] at (1.5,0) {$H$};
+\draw (0,0) -- (-1.1,-0.9);
+\node[below] at (-1.1,-0.9) {$E$};
+\end{tikzpicture}
+\end{lfigure}
+\begin{align*}
+C &= \text{``$E$-$H$ plane''}\\
+CC &= \text{``$CE$-$H$ plane''.}
+\end{align*}
+Hence $H=C\cap CC$ as noted above.
+\topicbreak
+From this follows a theorem.
+An arbitrary form $\omega\in\Omega^r(M)$ has a \emph{unique} decomposition,
+\[
+\omega=\alpha+\beta+\gamma
+\]
+where $\alpha=d\psi$, $\beta=d^\dagger\phi$, $\Delta\gamma=0$, \quad i.e.,
+\[
+\omega=d\psi+d^\dagger\phi+\gamma.
+\]
+\topicbreak
+Finally, there are some connections with cohomology theory.
+Recall, an element of $H^r(M)$ is an equivalence class $[\omega]=[\omega+d\psi]$ of closed forms, $d\omega=0$.
+Look at the geometry of the space $Z^r(M)$ $=C$ \emph{before} we put in a metric.
+It's just a vector space, sketch here as 2D, with a subspace of exact forms $E=B^r(M)$, sketch here as a 1D subspace:
+% scan p. 5
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.5]
+\draw (0,0) rectangle (3.3,2.8);
+\draw (1.45,-0.45) -- (1.45,3.25);
+\fill (1.45,1.3) circle (0.04);
+\node[above] at (1.45,3.25) {$E$};
+\draw (2.35,-0.75) -- (2.35,3.1);
+\fill (2.35,2.4) circle (0.04);
+\node[right] at (2.45,2.4) {$\omega$};
+\node[above right] at (2.6,3.25) {$[\omega]$};
+\draw[-{Stealth[length=3pt]}] (2.6,3.25) -- (2.4,3.1);
+\node[below] at (2.35,-0.75) {$[\omega]$};
+\node[anchor=east] at (0.9,3.7) {$C=\text{whole plane}$};
+\draw[-{Stealth[length=3pt]}] (0.55,3.5) .. controls (0.5,3.2) and (0.4,3.0) .. (0.25,2.85);
+\end{tikzpicture}
+\end{lfigure}
+Then an equivalence class is seen geometrically as a plane (line) parallel to $E$, containing representative element $\omega$, see picture.
+
+Now when we add a metric, we can talk about the orthogonal space in $C$, which is $H=\mathrm{Harm}^r(M)$:
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.5]
+\draw (0,0) rectangle (3.3,2.2);
+\draw (1.5,-0.7) -- (1.5,2.9);
+\node[above] at (1.5,2.9) {$E$};
+\draw (2.35,-0.7) -- (2.35,2.7);
+\node[above] at (2.7,2.7) {$[\omega]$};
+\draw (-0.6,0.9) -- (3.5,0.9);
+\node[right] at (3.5,0.9) {$H$};
+\fill (1.5,0.9) circle (0.04);
+\fill (2.35,0.9) circle (0.04);
+\node[above right] at (2.35,0.9) {$\omega$};
+\end{tikzpicture}
+\end{lfigure}
+and there appears a privileged choice for a representative element of a cohomology class, namely, a harmonic form:
+\[
+\boxed{\begin{array}{l}
+\text{Every cohomology class $\in H^r(M)$ contains a \emph{unique}}\\
+\text{Harmonic form $\omega$.\ \ This is the form in the cohomology class}\\
+\text{that minimizes $\langle\omega,\omega\rangle$.}
+\end{array}}
+\]
+% scan p. 6
+An immediate corollary is that $\mathrm{Harm}^r(M)$ is isomorphic to $H^r(M)$,
+\[
+\boxed{\mathrm{Harm}^r(M)\cong H^r(M)}
+\]
+Every harmonic form corresponds to a unique cohomology class, and vice-versa.
+
+The space of harmonic forms is otherwise the space of eigen-forms of $\Delta$ with eigenvalue 0.
+Thus, the Betti number satisfies
+\[
+b_r=\dim H^r(M) = \text{degeneracy of eigenvalue 0 of }\Delta\ \text{acting on }\Omega^r(M).
+\]
+\topicbreak
+\emph{Examples.}\ For a zero form, $\Delta f=0\ \Rightarrow\ df=0\ \Rightarrow f=\text{const}$, and conversely.
+Thus (assuming $M$ is connected), $\mathrm{Harm}^0(M)$ is spanned by $f=1$, it is one-dimensional, and $b_0(M)=1$, which we knew already.
+
+For case $r=1$, take some sample spaces.
+\begin{align*}
+S^1=\text{ Circle,}\quad&\Delta\omega=0\ \Rightarrow\ \omega=d\theta. & b_1&=1\\
+T^2\ \text{ Torus,}\quad&\Delta\omega=0\ \Rightarrow\ \omega=d\theta_1,d\theta_2 & b_1&=2\\
+S^2=\text{ sphere}\quad&\Delta\omega=0\ \Rightarrow\ \omega=0. & b_1&=0.
+\end{align*}
+% scan p. 7
+Now we take up the Frobenius theorem, a basic result in differential geometry.
+On any manifold $M$, we define an \emph{$r$-distribution} $\Delta$ as a smooth assignment of $r$-dimensional subspaces $(0\le r\le\dim M)$ in each tangent space $T_xM$.
+% scan p. 8
+For example, consider $M\subseteq\mathbb{R}^3$, a region in which a nonzero magnetic field $\bm{B}$ is defined.
+The field has field lines (the integral curves of $\bm{B}$).
+At each point of this region we consider the planes (or small pieces of planes) $\perp$ to $\bm{B}$.
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.4]
+\foreach \x in {0,1.2,2.4}{
+  \draw (\x,0) .. controls (\x+0.1,1.2) and (\x+0.1,2.2) .. (\x+0.7,3.2);
+}
+\foreach \x in {0,1.2,2.4}{
+  \foreach \y/\dx in {0.9/0.1,1.55/0.15,2.2/0.3}{
+    \begin{scope}[shift={(\x+\dx,\y)},rotate=-12]
+      \draw (-0.18,-0.18) rectangle (0.18,0.18);
+      \fill (0,0) circle (0.02);
+    \end{scope}
+  }
+}
+\draw[-{Stealth[length=4pt]}] (0.55,2.95) -- (0.8,3.3);
+\node[right] at (0.8,3.35) {$\bm{B}$};
+\end{tikzpicture}
+\end{lfigure}
+The planes really live in the tangent spaces.
+A natural question is whether these little pieces of planes can be glued together smoothly to form surfaces (actually, a family of surfaces).
+If so, $\bm{B}$ is everywhere $\perp$ to the surfaces.
+\begin{lfigure}
+\begin{tikzpicture}[scale=1.5]
+\draw (-1.6,0.6) .. controls (-0.5,0.95) and (0.9,0.95) .. (2.0,0.5) -- (2.1,-0.35) .. controls (0.9,0.1) and (-0.5,0.1) .. (-1.6,-0.25) -- cycle;
+\draw (-1.0,-0.1) -- (-1.0,-0.7) .. controls (0.0,-0.4) and (1.1,-0.5) .. (2.3,-0.9) -- (2.2,-0.1);
+\draw (-0.6,-0.45) -- (-0.6,-1.0) .. controls (0.3,-0.75) and (1.2,-0.85) .. (2.4,-1.25) -- (2.3,-0.9);
+\foreach \x in {-0.5,0.4,1.3}{
+  \draw (\x-0.1,-1.5) -- (\x-0.05,-0.55);
+  \draw (\x-0.05,0.0) .. controls (\x,0.5) and (\x+0.15,0.9) .. (\x+0.35,1.35);
+  \draw[-{Stealth[length=4pt]}] (\x-0.05,0.1) -- (\x,0.55);
+  \draw (\x-0.2,0.1) -- (\x-0.2,-0.05) -- (\x,-0.05);
+}
+\node at (-0.85,0.5) {$\bm{B}$};
+\node[right] at (2.6,-0.3) {$S(\bm{x})=\text{const.}$};
+\draw[-{Stealth[length=3pt]}] (2.6,-0.5) -- (2.3,-0.65);
+\end{tikzpicture}
+\end{lfigure}
+% scan p. 9
+By assigning values to these surfaces (const on each surface), we can regard the surfaces as level sets of a scalar $s(\bm{x})$.
+Then since $\bm{B}\perp$ surfaces, we have
+\[
+\bm{B}=\mu\nabla s
+\]
+where $\mu$ is some scalar (it can depend on $\bm{x}$).
+But this implies
+\begin{align*}
+\nabla\times\bm{B} &= \nabla\mu\times\nabla s,\\
+\bm{B}\cdot(\nabla\times\bm{B}) &= 0.
+\end{align*}
+So such surfaces exist only if $\bm{B}\cdot\nabla\times\bm{B}=0$.
+In fact, it is iff, $\bm{B}\cdot\nabla\times\bm{B}=0$ is the integrability condition for the existence of scalars $\mu$ and $s$ in $\bm{B}=\mu\nabla s$, given $\bm{B}$.
+We see that in general, 2D surfaces orthogonal to a vector field in 3D do not exist.
+
+We say that an $r$-distribution $\Delta$ on $M$ is \emph{integrable} if there exists (locally) a foliation of $M$ into $r$-dimensional submanifolds such that at each $x$ (in some local region of $M$) $\Delta_x$ is tangent to the manifold passing through $x$.
+
+We say that a vector field $X\in\mathfrak{X}(M)$ lies in a destribution $\Delta$ if $X|_x\in\Delta|_x$ at each $x$.
+If $\Delta$ is integrable, then any integral curves of $X\in\Delta$ must lie in one of the submanifolds to which $\Delta$ is tangent (a fairly obvious geometrical fact).
+Thus, by following integral curves of vector fields lying in an integrable distribution $\Delta$, we can explore the corresponding submanifolds.
+Such vector fields need not commute, but if the distribution is
+% scan p. 10
+integrable, then $[X,Y]$ should lie in $\Delta$.
+(Another fairly intuitive fact.)
+These ideas make plausible the following theorem:
+\[
+\boxed{\begin{array}{l}
+\underline{\text{Thm.}}\ \text{ A distribution $\Delta$ is integrable iff $X,Y\subset\Delta$ ($X,Y$}\\
+\text{vector fields on $M$) implies}\\
+\qquad\qquad[X,Y]\subset\Delta.
+\end{array}}
+\]
+This is the \emph{Frobenius theorem}.
+It has several versions.
+If we specify an $r$-distribution by $r$ linearly indep.\ vector fields $X_1,\dots,X_r$, then $\Delta$ is integrable iff
+\[
+[X_i,X_j]=c^k_{ij}\,X_k,
+\]
+where the $c^k_{ij}$ are allowed to be functions of position.
+(Thus, the $\{X_i\}$ do not usually form a Lie algebra.)
+\topicbreak
+To return to connections, we can say that a connection on a P.F.B.\ is an $m$-dimensional distribution on $P$ ($m=\dim M$), invariant under the group action and transverse to the fibers.
+In general, this distribution which defines a connection is not integrable.
+One can show that it is integrable iff the curvature tensor (on $M$) vanishes.
+% scan p. 11
+Some notes on the geometry of variational principles.
+First consider Lagrangian mechanics.
+To set up the variational principle, we start with two points in the $q$-$t$ plane,
+\begin{lfigure}
+\begin{tikzpicture}[scale=1]
+\draw (0,0) -- (0,2.1);
+\node[above left] at (0,2.0) {$q$};
+\draw (-0.1,0.05) -- (4.4,0.05);
+\node[below] at (4.5,0.05) {$t$};
+\coordinate (a) at (1.0,0.55);
+\coordinate (b) at (3.2,1.7);
+\draw (a) .. controls (1.3,1.2) and (2.0,1.5) .. (b);
+\draw[-{Stealth[length=3pt]}] (2.2,1.5) -- (2.5,1.58);
+\fill (a) circle (0.04);
+\fill (b) circle (0.04);
+\node[below] at (a) {$(q_0,t_0)$};
+\node[right] at (b) {$(q_1,t_1)$};
+\node[above] at (2.3,1.55) {$q(t)$};
+\end{tikzpicture}
+\end{lfigure}
+and paths $q(t)$ that connect them.
+We define a path space,
+\[
+\mathcal{P}=\left\{\text{smooth }q(t)\ \middle|\ q(t_0)=q_0,\ q(t_1)=q_1\right\}
+\]
+The the \emph{action} is a map,
+\[
+A\colon\mathcal{P}\to\mathbb{R}\colon q(t)\mapsto\int_{t_0}^{t_1}L\left(q(t),\dot q(t),t\right)\,dt \tag{1}
+\]
+where $L(q,\dot q,t)$ is the Lagrangian.
+The paths $q(t)$ that we plug into (1) need not be physical paths, which are defined as solutions of the classical equations of motion; in general we will call them ``test functions''.
+
+But \emph{Hamilton's principle} states that $q(t)$ is physical iff
+\[
+\frac{\delta A}{\delta q(t)}=0 \tag{2}
+\]
+or $\delta A=0$ to first order in $\delta q(t)$.
+Since the domain of $A$ is $\mathcal{P}$, both a path $q(t)$ and a nearby path $q(t)+\delta q(t)$
+% scan p. 12
+must belong to $\mathcal{P}$; this means $\delta q(t_0)=\delta q(t_1)=0$.
+\begin{lfigure}
+\begin{tikzpicture}[scale=1]
+\draw (0,0) -- (0,2.3);
+\node[above left] at (0,2.2) {$q$};
+\draw (-0.1,0.05) -- (4.4,0.05);
+\node[below] at (4.5,0.05) {$t$};
+\coordinate (a) at (1.0,0.55);
+\coordinate (b) at (3.2,1.9);
+\draw (a) .. controls (1.2,1.3) and (2.0,1.6) .. (b);
+\draw (a) .. controls (1.9,0.55) and (2.5,1.1) .. (b);
+\draw[-{Stealth[length=3pt]}] (2.0,1.5) -- (2.2,1.58);
+\draw[-{Stealth[length=3pt]}] (2.2,0.95) -- (2.4,1.05);
+\fill (a) circle (0.04);
+\fill (b) circle (0.04);
+\node[below] at (a) {$(q_0,t_0)$};
+\node[right] at (b) {$(q_1,t_1)$};
+\node[above left] at (1.9,1.5) {$q(t)+\delta q(t)$};
+\node[below right] at (2.4,1.0) {$q(t)$};
+\end{tikzpicture}
+\end{lfigure}
+Then $\delta A=A\left[q(t)+\delta q(t)\right]-A\left[q(t)\right]$,
+\[
+\text{or}\quad\delta A=\int_{t_0}^{t_1}\left(\frac{\partial L}{\partial q}\,\delta q+\frac{\partial L}{\partial\dot q}\,\delta\dot q\right)dt
+\]
+\[
+=\int_{t_0}^{t_1}\left(\frac{\partial L}{\partial q}-\frac{d}{dt}\left(\frac{\partial L}{\partial\dot q}\right)\right)\delta q\ +\ \left.\frac{\partial L}{\partial\dot q}\,\delta q\right|_{t_0}^{t_1}, \tag{3}
+\]
+where the last term vanishes because of the end point conditions on $\delta q$.
+Then demanding that $\delta A=0$ for all $\delta q$ gives the \emph{Euler-Lagrange} equations,
+\[
+\frac{d}{dt}\left(\frac{\partial L}{\partial\dot q}\right)=\frac{\partial L}{\partial q}\ . \tag{4}
+\]
+This has been done for one degree of freedom (a single $q$), but the results are easily generalized.
+More generally the $q$-axis in the diagrams becomes \emph{configuration space}, call it $M$, with coordinates $q^i$, and the ``$q$-$t$ plane'' becomes $M\times\mathbb{R}$,
+% scan p. 13
+where $\mathbb{R}$ refers to time.
+We can call $M\times\mathbb{R}$ ``the time-extended configuration space.''
+
+In most mechanical problems, the Euler-Lagrange equations (4) can be solved for the accelerations, giving equations of the form
+\[
+\ddot q=F(q,\dot q,t) \tag{5}
+\]
+for some function $F$.
+This is not a vector field on $M$, which would mean a system of 1st order differential equations.
+
+But we can make the equations first order if we write $\dot q=v$, and replace (5) by the system
+\[
+\left.\begin{aligned}
+\dot q&=v\\
+\dot v&=F(q,v,t)
+\end{aligned}\right\} \tag{6}
+\]
+The solutions $q(t),v(t)$ of these equations can be visualized in $qvt$-space (geometrically, $TM\times\mathbb{R}$), as shown:
+\begin{lfigure}
+\begin{tikzpicture}[x=0.0130cm,y=-0.0130cm]
+\draw (358,180) -- (358,535);
+\node at (358,135) {$v$};
+\draw (358,535) -- (1055,535);
+\node at (1130,535) {$t$};
+\draw (358,535) -- (190,730);
+\node at (130,765) {$q$};
+\draw (530,215) -- (535,650);
+\draw (745,240) -- (770,745);
+\coordinate (A) at (540,650);
+\coordinate (B) at (770,745);
+\draw (A) .. controls (600,700) and (700,740) .. (B);
+\draw (A) .. controls (570,735) and (640,765) .. (B);
+\draw[-{Stealth[length=3pt]}] (650,712) -- (690,730);
+\draw[-{Stealth[length=3pt]}] (610,755) -- (655,757);
+\fill (A) circle (0.035);
+\fill (B) circle (0.035);
+\node at (420,660) {$(q_0,t_0)$};
+\node at (670,682) {$q(t)$};
+\node at (665,805) {$q(t)+\delta q(t)$};
+\node at (905,712) {$(q_1,t_1)$};
+\node at (625,493) {$t_0$};
+\node at (880,488) {$t_1$};
+\draw[dotted] (600,540) -- (545,645);
+\draw[dotted] (855,545) -- (775,740);
+\coordinate (C) at (535,358);
+\coordinate (D) at (745,376);
+\draw (C) .. controls (600,335) and (650,380) .. (D);
+\draw[-{Stealth[length=3pt]}] (640,358) -- (685,375);
+\fill (C) circle (0.035);
+\fill (D) circle (0.035);
+\node at (655,405) {$q(t),v(t)$};
+\draw (532,318) .. controls (600,305) and (650,345) .. (745,340);
+\draw[-{Stealth[length=3pt]}] (640,322) -- (680,335);
+\node at (650,288) {$q+\delta q,v+\delta v$};
+\end{tikzpicture}
+\end{lfigure}
+% scan p. 14
+The $q$-$t$ plane in this picture is the same as before, but now there is a $v$-axis.
+
+Given a path $q(t)$ in the $qt$-plane, we can differentiate to get $v(t)=\dot q(t)$, and plot the curve $q(t),v(t)$ in $qvt$-space.
+The latter is called the \emph{lift} of the curve $q(t)$.
+In the picture are shown curves $q(t)$ and $q(t)+\delta q(t)$ in the $q$-$t$ plane, and then lifts, $q(t),v(t)$ and $q+\delta q,v+\delta v$, where $\delta v=\delta\dot q$.
+Although $q(t)$ and $q(t)+\delta q(t)$ coincide at the endpoints, the lifted curves do not, since $\delta v$ is not required to vanish at the endpoints.
+
+If we draw an arbitrary curve $q(t),v(t)$ in $qvt$-space, it is not necessarily the lift of a curve $q(t)$ in $qt$-space.
+It will be so if it satisfies the \emph{lift-condition} $\dot q(t)=v(t)$.
+Of course one of the equations of motion (6) is precisely the lift condition.
+
+The lift condition can also be stated in terms of differential forms.
+Consider the form,
+\[
+dq-v\,dt\in\Omega^1(qvt\text{-space}). \tag{7}
+\]
+This is defined everywhere on $qvt$-space.
+Then a curve $\gamma$ in $qvt$-space is a lift iff $(dq-v\,dt)(X)=0$, for any $X$ tangent to $\gamma$.
+In other words, regarding $\gamma$ as a 1d submanifold of $qvt$-space, we have
+$\left.(dq-v\,dt)\right|_\gamma=0$.
+% scan p. 15
+Can the lifted equations of motion (6) be expressed in variational form?
+Yes, if we enforce the lift condition by means of a Lagrange multiplier.
+Along side the original action,
+\[
+A[q(t)]=\int_{t_0}^{t_1}L(q,\dot q,t)\,dt \tag{8}
+\]
+let us put down a \emph{lifted action}
+\[
+\bar A[q(t),v(t),p(t)]=\int_{t_0}^{t_1}L(q,v,t)\,dt+p(\dot q-v)\,dt \tag{9}
+\]
+where the bar on $\bar A$ means ``lifted'' and where $p(t)$ is the Lagrange multiplier.
+We can write the integrand of (9) as $\bar L\,dt$, where $\bar L$, the \emph{lifted Lagrangian}, is
+\begin{align*}
+\bar L(q,v,p;\dot q,\dot v,\dot p;t) &= L(q,v,t)+p\dot q-pv\\
+&= p\dot q-H(q,v,p,t), \tag{10}
+\end{align*}
+where $H$ is defined by
+\[
+H(q,v,p,t)=pv-L(q,v,t). \tag{11}
+\]
+This is the usual definition of the Hamiltonian, except it depends on $v$ (as an independent variable) instead of just $(q,p,t)$ as in the usual Hamiltonian mechanics.
+
+We can think of $\bar L$ in (10) as a function of $\dot q,\dot v,\dot p$, as indicated, except that it happens that $\dot v$ and $\dot p$ don't
+% scan p. 16
+appear.
+Thus, the \emph{Euler-Lagrange} equations are
+\begin{align*}
+\frac{d}{dt}\frac{\partial\bar L}{\partial\dot q}&=\frac{\partial\bar L}{\partial q} & &\text{or}\quad \dot p=\frac{\partial L}{\partial q}\ . & &\tag{12a}\\
+\frac{d}{dt}\frac{\partial\bar L}{\partial\dot v}&=\frac{\partial\bar L}{\partial v} & &\text{or}\quad p=\frac{\partial L}{\partial v} & &\tag{12b}\\
+\frac{d}{dt}\frac{\partial\bar L}{\partial\dot p}&=\frac{\partial\bar L}{\partial p} & &\text{or}\quad \dot q=v & &\tag{12c}
+\end{align*}
+of course (12c) is the lift condition; we set up $\bar L$ to make that come out.
+And (12b) shows that $p$ is the momentum conjugate to $q$, according to the usual definition and as suggested by the notation.
+For regular Lagrangians (12b) gives $p$ as an invertible function of $v$, which is the Legendre transformation.
+Notice that it is an algebraic equation, not a differential equation.
+
+To represent the lifted variational principle geometrically, we need a space in which both $p$ and $v$ are coordinates, in addition to $q$ and $t$.
+This
+\begin{lfigure}
+\begin{tikzpicture}[x=0.0150cm,y=-0.0150cm]
+\draw[-{Stealth[length=4pt]}] (468,368) -- (408,92);
+\node at (395,62) {$p$};
+\draw[-{Stealth[length=4pt]}] (468,368) -- (522,88);
+\node at (512,60) {$v$};
+\draw (468,368) -- (985,368);
+\node at (1012,370) {$t$};
+\draw (468,368) -- (340,545);
+\node at (330,582) {$q$};
+\draw (632,115) -- (628,470);
+\draw (797,120) -- (802,520);
+\coordinate (A) at (628,460);
+\coordinate (B) at (802,520);
+\draw (A) .. controls (680,470) and (740,510) .. (B);
+\draw (A) .. controls (650,510) and (730,525) .. (B);
+\draw[-{Stealth[length=3pt]}] (715,485) -- (748,500);
+\draw[-{Stealth[length=3pt]}] (700,517) -- (735,521);
+\fill (A) circle (0.035);
+\fill (B) circle (0.035);
+\node at (555,462) {$(q_0,t_0)$};
+\node at (748,478) {$q(t)$};
+\node at (700,540) {$q(t)+\delta q(t)$};
+\node at (868,548) {$(q_1,t_1)$};
+\node at (682,337) {$t_0$};
+\node at (872,337) {$t_1$};
+\draw[dotted] (680,372) -- (632,452);
+\draw[dotted] (870,375) -- (805,512);
+\fill (632,175) circle (0.03);
+\draw (632,175) .. controls (690,160) and (740,180) .. (800,182);
+\draw[-{Stealth[length=3pt]}] (715,168) -- (752,175);
+\fill (635,212) circle (0.03);
+\fill (800,222) circle (0.03);
+\draw (635,212) .. controls (690,205) and (740,225) .. (800,222);
+\draw[-{Stealth[length=3pt]}] (710,213) -- (748,218);
+\node at (715,243) {$q(t),v(t),p(t)$};
+\node at (800,80) {$q+\delta q,\ v+\delta v,\ p+\delta v$};
+\draw[-{Stealth[length=3pt]}] (748,113) -- (748,148);
+\end{tikzpicture}
+\end{lfigure}
+space is $B\times\mathbb{R}$, where $\mathbb{R}$ represents time and $B$ is a bundle over
+% scan p. 17
+configuration space $M$ in which the fiber over $x\in M$ is $T_xM\times T_x^*M$.
+Coordinates on one fiber are $(v,p)$, where
+\[
+v=v^i\left.\frac{\partial}{\partial x^i}\right|_x \quad\text{and}\quad p=p_i\,dx^i|_x\,.
+\]
+At this point there arises a danger of confusing $q,v,p$ as coordinates on $qvpt$-space ($B\times\mathbb{R}$), and the test functions $q(t),v(t),p(t)$ that are plugged into the lifted action $\bar A$ of Eq.\ (9).
+Therefore let us henceforth write $\bar q(t),\bar v(t),\bar p(t)$ for the test functions, so the lifted action becomes
+\begin{align*}
+\bar A[\bar q(t),\bar v(t),\bar p(t)] &= \int_{t_0}^{t_1}L(\bar q,\bar v,t)\,dt+\bar p(\dot{\bar q}-\bar v)\,dt\\
+&= \int_{t_0}^{t_1}\bar L(\bar q,\bar v,\bar p,\dot{\bar q},t)\,dt \tag{13}
+\end{align*}
+Let us denote the curve $\bar q(t),\bar v(t),\bar p(t)$ in $qvpt$-space by $\gamma$, and likewise denote the curve $\bar q+\delta\bar q$, $\bar v+\delta\bar v$, $\bar p+\delta\bar p$ by $\gamma+\delta\gamma$, as shown.
+\begin{lfigure}
+\begin{tikzpicture}[x=0.0165cm,y=-0.0165cm]
+\draw[-{Stealth[length=4pt]}] (380,935) -- (352,728);
+\node at (352,700) {$p$};
+\draw[-{Stealth[length=4pt]}] (380,935) -- (428,712);
+\node at (428,688) {$v$};
+\draw (380,935) -- (715,935);
+\node at (742,935) {$t$};
+\draw (380,935) -- (272,1028);
+\node at (262,1052) {$q$};
+\draw (470,765) -- (470,985);
+\draw (590,765) -- (592,1040);
+\draw (470,792) .. controls (510,780) and (550,800) .. (590,805);
+\draw[-{Stealth[length=3pt]}] (520,790) -- (545,797);
+\draw (470,826) .. controls (510,818) and (550,835) .. (590,838);
+\draw[-{Stealth[length=3pt]}] (520,826) -- (545,832);
+\node at (525,768) {$\gamma+\delta\gamma$};
+\node at (528,872) {$\gamma$};
+\node[anchor=west] at (610,810) {$\leftarrow\bar q+\delta\bar q,\bar v+\delta\bar v,\bar p+\delta\bar p$};
+\node[anchor=west] at (610,848) {$\leftarrow\bar q,\bar v,\bar p$};
+\coordinate (A) at (472,985);
+\coordinate (B) at (592,1040);
+\draw (A) .. controls (510,1000) and (555,1030) .. (B);
+\draw (A) .. controls (495,1030) and (550,1045) .. (B);
+\draw[-{Stealth[length=3pt]}] (535,1012) -- (555,1022);
+\draw[-{Stealth[length=3pt]}] (530,1038) -- (552,1040);
+\fill (A) circle (0.035);
+\fill (B) circle (0.035);
+\node at (425,1000) {$(q_0,t_0)$};
+\node at (565,998) {$\bar q(t)$};
+\node at (505,1065) {$\bar q+\delta\bar q$};
+\node at (642,1050) {$(q_1,t_1)$};
+\node at (525,908) {$t_0$};
+\node at (650,908) {$t_1$};
+\draw[dotted] (527,935) -- (476,980);
+\draw[dotted] (650,935) -- (594,1035);
+\end{tikzpicture}
+\end{lfigure}
+% scan p. 18
+On the curve $\gamma$, we have
+\[
+\left.\begin{aligned}
+q&=\bar q(t)\\
+p&=\bar p(t)\\
+v&=\bar v(t)\,.
+\end{aligned}\right\} \tag{14}
+\]
+We also have
+\[
+dq=\dot{\bar q}\,dt \tag{15}
+\]
+on $\gamma$, which looks obvious but which means the following: $dq$ and $dt$ are 1-forms defined everywhere on $qvpt$-space, and $\gamma$ can be regarded as a 1-dimensional submanifold of this space.
+At a point on $\gamma$, $\dot{\bar q}$ is defined, and if the differential forms $dq$ and $dt$ are restricted to $\gamma$ then (15) holds at any such point.
+That is, if $x\in\gamma\subset B\times\mathbb{R}$, and $X$ is a tangent vector at $x$, tangent to $\gamma$, then
+\[
+\left(dq-\dot{\bar q}\,dt\right)(X)=0. \tag{16}
+\]
+The integrand of the lifted action (13) is a 1-form on the time-axis (a one-dimensional manifold), but in view of the relations (14) and (15) the integral can be reformulated as an integral along $\gamma$ in $qvpt$-space:
+\[
+\bar A[\bar q(t),\bar v(t),\bar p(t)]=\int_\gamma L(q,v,t)\,dt+p\,dq-pv\,dt. \tag{17}
+\]
+% scan p. 19
+Notice that now the overbars are removed from the integrand, which is a 1-form defined everywhere in $qvpt$-space,
+\begin{align*}
+\theta &= L(q,v,t)\,dt+p\,dq-pv\,dt \tag{18}\\
+&\in\Omega^1(qvpt\text{-space})=\Omega^1(B\times\mathbb{R}).
+\end{align*}
+The test functions $\bar q(t),\bar v(t),\bar p(t)$ now appear in $\gamma$, the path of integration.
+Thus we may also write the action as $\bar A[\gamma]$.
+
+One can regard the transformation of the integral (13) into (16) as one of pulling back the integrand from the time axis into $B\times\mathbb{R}$, via $\pi^*$, where
+\begin{align*}
+\pi\colon B\times\mathbb{R}&\to\mathbb{R}\\
+\colon(qvpt)&\mapsto t
+\end{align*}
+is the projection map.
+
+The 1-form $\theta$ can also be written
+\[
+\theta=p\,dq-H(q,v,p,t)\,dt \tag{19}
+\]
+where $H$ is given by (11) (and note the remark below (11)).
+So far we have
+\[
+\bar A[\gamma]=\int_\gamma\theta\,. \tag{20}
+\]
+Now Hamilton's principle can be put into an interesting form.
+Let
+% scan p. 20
+$\gamma$ and $\gamma+\delta\gamma$ be two nearby paths, such that $\delta\bar q=0$ at $t_0$ and $t_1$, as in the diagrams above.
+Then Hamilton's principle says that $\gamma$ is a physical path iff
+\[
+\delta\bar A=\bar A[\gamma+\delta\gamma]-\bar A[\gamma]=0 \tag{21}
+\]
+vanishes for all $\delta\gamma$ satisfying the endpoint conditions.
+This difference is the integral along $\gamma+\delta\gamma$ of $\theta$ in a forward direction, plus that along $\gamma$ in a backward direction.
+\begin{lfigure}
+\begin{tikzpicture}[x=0.0160cm,y=-0.0160cm]
+\draw (578,318) -- (578,478);
+\draw (728,318) -- (728,478);
+\draw (578,355) .. controls (630,340) and (680,372) .. (728,372);
+\draw[-{Stealth[length=3pt]}] (640,350) -- (668,362);
+\draw (578,395) .. controls (630,382) and (680,405) .. (728,402);
+\draw[-{Stealth[length=3pt]}] (690,402) -- (660,398);
+\draw[-{Stealth[length=3pt]}] (578,392) -- (578,362);
+\draw[-{Stealth[length=3pt]}] (728,375) -- (728,400);
+\node at (668,322) {$\gamma+\delta\gamma$};
+\node at (630,438) {$\gamma$};
+\node at (618,285) {strip};
+\draw[-{Stealth[length=3pt]}] (640,300) .. controls (610,320) and (610,350) .. (640,372);
+\end{tikzpicture}
+\end{lfigure}
+But the integral of $\theta$ along the vertical segments is zero, on since $dq=dt=0$ on these segments.
+Thus, $\gamma(t)$ is physical if
+\[
+\delta\bar A=\int_{\partial(\text{strip})}\theta=\int_{\text{strip}}\omega=0 \sidenote{by Stokes' theorem}
+\]
+for all $\delta\gamma$ satisfying the endpoint conditions, where
+\begin{align*}
+\omega=d\theta &= dp\wedge dq-dH\wedge dt\\
+&= dp\wedge dq-\left(\frac{\partial H}{\partial q}\,dq+\frac{\partial H}{\partial v}\,dv+\frac{\partial H}{\partial p}\,dp\right)\wedge dt\ , \tag{22}
+\end{align*}
+and where the ``strip'' is shown in the diagram.
+Here $\omega$ is an exact (hence closed) 2-form,
+\[
+\omega\in\Omega^2(qvpt\text{-space})=\Omega^2(B\times\mathbb{R}). \tag{23}
+\]
+% scan p. 21
+This argument is intuitive rather than rigorous because we are using reasoning based on infinitesimals, but the conclusions we draw are correct.
+The integral of any 2-form over a 2-dimensional surface can be regarded as the limit of a Riemann sum, in which the surface is broken up into small parallelograms and the 2-form is evaluated on the small vectors spanning each parallelogram.
+The integral is the limit of the sum of such terms.
+
+In the present case, the 2-dim'l area is a strip of infinitesimal width.
+Let $Y$ be a vector field defined on $\gamma$, such that the base and the tip of $Y$ connect $\gamma$ and the nearby path $\gamma+\delta\gamma$.
+\begin{lfigure}
+\begin{tikzpicture}[x=0.0085cm,y=-0.0085cm]
+\draw (895,30) -- (895,250);
+\draw (1455,30) -- (1455,250);
+\draw (905,205) .. controls (960,195) and (1000,165) .. (1050,172) .. controls (1150,185) and (1250,190) .. (1350,190) .. controls (1400,190) and (1430,170) .. (1455,160);
+\draw (895,112) .. controls (960,92) and (1050,90) .. (1120,100) .. controls (1250,110) and (1350,85) .. (1455,60);
+\fill (905,205) circle (0.03);
+\fill (895,112) circle (0.03);
+\foreach \x/\ya/\yb in {960/185/95, 1100/178/105, 1230/188/110, 1300/190/108, 1370/190/100, 1410/178/85}{
+  \draw[-{Stealth[length=3pt]}] (\x,\ya) -- (\x+15,\yb);
+}
+\draw[-{Stealth[length=3pt]}] (1030,172) -- (1085,100);
+\draw[-{Stealth[length=3pt]}] (940,200) -- (1000,172);
+\draw[-{Stealth[length=3pt]}] (1120,182) -- (1210,188);
+\draw[-{Stealth[length=3pt]}] (1310,190) -- (1340,190);
+\node at (1215,60) {$\gamma+\delta\gamma$};
+\node at (1115,135) {$Y$};
+\node at (985,215) {$X$};
+\node at (1155,220) {$X$};
+\node at (1320,235) {$\gamma$};
+\end{tikzpicture}
+\end{lfigure}
+Also, let $\lambda$ be a parameter of curve $\gamma$, say, $0\le\lambda\le1$, so $Y$ is a function of $\lambda$.
+Also let $X=d/d\lambda$ be a vector tangent to $\gamma$.
+Here
+\[
+X=\frac{d\bar q}{d\lambda}\frac{\partial}{\partial q}+\frac{d\bar v}{d\lambda}\frac{\partial}{\partial v}+\frac{d\bar p}{d\lambda}\frac{\partial}{\partial p}+\frac{dt}{d\lambda}\frac{\partial}{\partial t}\ . \tag{24}
+\]
+(we may prefer to write $d\bar t/d\lambda$ instead of $dt/d\lambda$, since $t$ is understood to be a function of $\lambda$ along the curve.)
+Then
+\[
+\int_{\text{strip}}\omega=\int_0^1\omega(X,Y)\,d\lambda\ . \tag{25}
+\]
+If $\gamma$ is physical, then this integral must vanish for all $\delta\gamma$, that
+% scan p. 22
+is, all vectors $Y(\lambda)$.
+This can only be true if
+\[
+\boxed{i_X\omega=0} \tag{26}
+\]
+This is the condition that the tangent vector $X$ to a physical path $\gamma$ must satisfy.
+It is equivalent to the Euler-Lagrange equations, and gives them a geometrical interpretation.
+
+It is straightforward to put (26) into components w.r.t.\ the coordinates $qvpt$ on $B\times\mathbb{R}$, and to check that it is equivalent to the EL equations (12).
+This will be left as an exercise.
+
+Instead, we make some general remarks about eqns.\ (26).
+Let $x\in B\times\mathbb{R}$, so that $\omega|_x$ can be regarded as a map from $T_x(B\times\mathbb{R})$ to $T_x^*(B\times\mathbb{R})$.
+Eqn.\ (26) says that the tangent vector to a physical path $\gamma(t)$ must lie in $\ker\omega|_x$, the kernel of this linear map.
+But $\ker\omega|_x$ is trivial (it consists only of the 0 vector) unless $\det\omega_{\mu\nu}=0$, that is, $\mathrm{rank}\,\omega_{\mu\nu}<\dim(B\times\mathbb{R})$.
+Recall that a symplectic 2-form is one that satisfies $d\omega=0$ and $\det\omega_{\mu\nu}\ne0$; therefore, in this context, we do not want $\omega$ to be symplectic, because if it were then there are no solutions for $X$ apart from $X=0$.
+However, we do have $d\omega=0$.
+Sometimes a form with $d\omega=0$ but $\det\omega_{\mu\nu}=0$ is called \emph{presymplectic}.
+In the present context, we need presymplectic forms.
+% scan p. 23
+The component matrix $\omega_{\mu\nu}$ is antisymmetric, and the rank of an antisymmetric matrix is always even, call it $2n$.
+Then to have a nontrivial solution $X$ to (26), we require $2n<N$, where $N=\dim(B\times\mathbb{R})$,.
+
+Let us drop the focus on $\omega$ for a moment and return to the Euler-Lagrange equations (12).
+Only (12a) and (12c) are differential equations; (12b) is purely algebraic.
+Whenever a purely algebraic equation emerges as one of the Euler-Lagrange equations, it specifies a \emph{constraint}, that is, a submanifold of the nominal phase space on which the motion lies.
+In the language of Dirac constraint theory, a constraint emerging from the Euler Lagrange equations is called a \emph{primary constraint}.
+
+In our example, the constraint (12b) is the submanifold $C$ of $B\times\mathbb{R}$ upon which $p=\partial L/\partial v$.
+Thus $C$ is the graph of the Legendre transformation.
+We can visualize it as a 3D surface in $B\times\mathbb{R}=qvpt$-space.
+\begin{lfigure}
+\begin{tikzpicture}[x=0.0095cm,y=-0.0095cm]
+\draw[-{Stealth[length=4pt]}] (280,462) -- (222,125);
+\node at (200,85) {$v$};
+\draw[-{Stealth[length=4pt]}] (280,462) -- (355,120);
+\node at (340,80) {$p$};
+\draw[-{Stealth[length=4pt]}] (280,462) -- (875,485);
+\node at (915,488) {$t$};
+\draw[-{Stealth[length=4pt]}] (280,462) -- (85,620);
+\node at (60,655) {$q$};
+\draw (460,157) .. controls (540,135) and (600,100) .. (668,60);
+\draw (668,60) .. controls (720,200) and (700,350) .. (618,440);
+\draw (618,440) .. controls (540,415) and (440,390) .. (362,430);
+\draw (362,430) .. controls (440,330) and (462,250) .. (460,157);
+\node at (645,112) {$C$};
+\end{tikzpicture}
+\end{lfigure}
+It is only on $C$ that the motion takes place, that is, all physical paths $\gamma$ are confined to $C$.
+
+In our example, the constraint emerged cleanly as one of the Euler-Lagrange equations.
+But in other examples,
+% scan p. 24
+the primary constraints (the algebraic relations among the coordinates) may be tangled up with the differential equations and hard to recognize.
+Therefore we need a geometrical condition for the primary constraint surface.
+
+This condition is simply
+\[
+\mathrm{rank}\,\omega_{\mu\nu}<\dim(B\times\mathbb{R}). \sidenote{equation of $C$.} \tag{27}
+\]
+The rank of $\omega_{\mu\nu}$ is in general a function of position, and in any case must be an even integer.
+In our example, where $B\times\mathbb{R}$ is $qvpt$-space and $q,v,p$ are 1-dimensional, $\dim(B\times\mathbb{R})=4$.
+Therefore $\mathrm{rank}\,\omega_{\mu\nu}$ can be either 4, 2 or 0.
+Working out the component matrix $\omega_{\mu\nu}$ in the coordinates $(qvpt)$ and using (22), we have
+\[
+\omega_{\mu\nu}=\begin{array}{c}
+\begin{array}{cccc}q\quad\ & v\quad & p\quad & t\end{array}\\[-2pt]
+\begin{array}{c}q\\ v\\ p\\ t\end{array}\left(\begin{array}{cccc}
+0 & 0 & -1 & \partial L/\partial q\\[3pt]
+0 & 0 & 0 & \dfrac{\partial L}{\partial v}-p\\[6pt]
++1 & 0 & 0 & -v\\[3pt]
+-\dfrac{\partial L}{\partial q} & -\left(\dfrac{\partial L}{\partial v}-p\right) & v & 0
+\end{array}\right)
+\end{array}\tag{28}
+\]
+Actually here we have used
+\[
+\theta=p\,dq-\left(pv-L(q,v,t)\right)dt,
+\]
+and
+\[
+\omega=d\theta=dp\wedge dq+\frac{\partial L}{\partial q}\,dq\wedge dt+\left(\frac{\partial L}{\partial v}-p\right)dv\wedge dt-v\,dp\wedge dt. \tag{29}
+\]
+It is straightforward to show that $\mathrm{rank}\,\omega_{\mu\nu}=4$ unless $p=\partial L/\partial v$, that is, the condition (27) specifies the constraint

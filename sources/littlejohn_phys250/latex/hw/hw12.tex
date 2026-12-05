@@ -1,0 +1,100 @@
+\homework{Homework 12}{Due Friday, November 20, 2015}
+
+% scan p. 1
+\runin{Reading Assignment:} Lecture notes for Monday, Nov. 9 and Friday, Nov. 13.  The topics covered in lecture this week were connection, torsion and curvature.  I tried to cover these from three standpoints: First, the intuitive one, based on infinitesimals and coordinate-based calculations; second, the rigorous approach based on the covariant derivative operator $\nabla$; and third, the one based on Cartan's method of converting everything possible into the language of differential forms, and introducing the idea of tensor-valued differential forms and the covariant exterior derivative $D$.
+
+As I have explained, my approach to this topic is to introduce the connection first, and cover the topics that depend only on a connection, before introducing a metric.  Nakahara, on the other hand, kind of mixes the subjects together.  So to follow the flow of logic in the lectures it is necessary to skip around a bit in the book.
+
+With this in mind, please read Nakahara, pp.\ 247--253 and 255--260, that is, everything about connections but skipping the parts that pertain to a metric.  Also, in lecture I presented Cartan's approach to torsion and curvature, which is covered by Nakahara in pp.\ 283--286.  Nakahara introduces non-coordinate bases late in the discussion, and when he does, they are orthonormal bases.  But an orthonormal basis is only meaningful if you have a metric, and all of Cartan's formalism for torsion and curvature is independent of a metric (and thus works in arbitrary bases, coordinate or non-coordinate).  I have introduced non-coordinate bases at the beginning because it is much too restrictive and counter to the geometrial philosophy to be chained to coordinate bases, and because the covariant exterior derivative is such a powerful tool.
+
+We will take up metrics this week.
+
+\problem{1} (DTB) Let $\{e_\mu\}$ be an arbitrary basis of vector fields (not necessarily a coordinate basis) and let $\{\theta^\mu\}$ be the dual basis of 1-forms.  Define the connection 1-form (really a matrix of 1-forms),
+\begin{equation}\tag{12.1}
+\omega^\mu{}_\nu=\Gamma^\mu{}_{\alpha\nu}\theta^\alpha,
+\end{equation}
+the torsion 2-form (a vector-valued 2-form),
+\begin{equation}\tag{12.2}
+T^\mu=d\theta^\mu+\omega^\mu{}_\nu\wedge\theta^\nu,
+\end{equation}
+and the curvature 2-form (tensor-valued 2-form),
+\begin{equation}\tag{12.3}
+R^\mu{}_\nu=d\omega^\mu{}_\nu+\omega^\mu{}_\sigma\wedge\omega^\sigma{}_\nu.
+\end{equation}
+
+Although we loosely talk about $T^\mu$ as the torsion tensor, really for fixed value of $\mu$ this is a 2-form whose value on a pair of vectors is one component of the vector into which those two vectors
+% scan p. 2
+are mapped.  The torsion tensor itself can be written,
+\begin{equation}\tag{12.4}
+T=e_\mu\otimes T^\mu,
+\end{equation}
+and similarly the curvature is
+\begin{equation}\tag{12.5}
+R=e_\mu\otimes\theta^\nu\otimes R^\mu{}_\nu.
+\end{equation}
+
+The expression (12.4) gives the torsion in terms of its components with respect to the given basis.  To believe that the definition has a geometrical meaning, independent of basis, we should show that the answer does not change when we change basis.
+
+Let $M^\mu{}_\nu(x)$ be a field of nonsingular matrices, that map one basis into another according to
+\begin{equation}\tag{12.6}
+e'_\mu=e_\nu M^\nu{}_\mu.
+\end{equation}
+It follows from this that the dual basis transforms according to
+\begin{equation}\tag{12.7}
+\theta'^\mu=(M^{-1})^\mu{}_\nu\theta^\nu.
+\end{equation}
+Like the fields of frames (primed and unprimed), the field of matrices $M^\mu{}_\nu$ is in general only defined locally.
+
+\hwpart{a} Find $\omega'^\mu{}_\nu$ in terms of $M^\mu{}_\nu$ and $\omega^\mu{}_\nu$, that is, find the transformation law for the connection 1-forms under a change of basis.
+
+\runin{Comments and Hint:} In class we derived the transformation law for the connection coefficients under a change of coordinates,
+\begin{equation}\tag{12.8}
+\Gamma'^\sigma_{\mu\nu}=\frac{\partial x'^\sigma}{\partial x^\gamma}\left(\frac{\partial^2x^\gamma}{\partial x'^\mu\partial x'^\nu}+\frac{\partial x^\beta}{\partial x'^\nu}\frac{\partial x^\alpha}{\partial x'^\mu}\Gamma^\gamma_{\alpha\beta}\right),
+\end{equation}
+but I recommend that you do not try to use this in finding the transformation law of $\omega^\mu{}_\nu$.  The reason is that (12.8) gives the transformation law of $\Gamma$ under a coordinate transformation, while in this problem we are interested in more general, non-coordinate bases.  However, once you have your answer, you should be able to check that (12.8) is a special case.
+
+I suggest you approach this problem by starting with the definition of the connection coefficients,
+\begin{equation}\tag{12.9}
+\nabla_\alpha e_\beta=\Gamma^\gamma_{\alpha\beta}e_\gamma,\qquad\nabla'_\mu e'_\nu=\Gamma'^\sigma_{\mu\nu}e'_\sigma,
+\end{equation}
+where $\nabla_\alpha=\nabla_{e_\alpha}$ and $\nabla'_\mu=\nabla_{e'_\mu}$.  Then, in terms of the connection 1-forms,
+\begin{equation}\tag{12.10}
+\nabla e_\alpha=e_\beta\otimes\omega^\beta{}_\alpha,\qquad\nabla e'_\mu=e'_\nu\otimes\omega'^\nu{}_\mu.
+\end{equation}
+and then use (12.6) and (12.7) to solve for $\omega'^\mu{}_\nu$.  Use the notation
+\begin{equation}\tag{12.11}
+e_\mu(f)=f_{,\mu},
+\end{equation}
+and note that
+\begin{equation}\tag{12.12}
+df=f_{,\mu}\,\theta^\mu.
+\end{equation}
+% scan p. 3
+
+\hwpart{b} Now show that (12.4) is independent of the basis.  It is part of the definition of the $D$ operator (covariant exterior derivative) that when it acts on a tensor it produces another tensor.
+
+\problem{2} (DTB) The most important results that follow from the definitions (12.4) and (12.5) are
+\begin{equation}\tag{12.13}
+(DT)^\mu=dT^\mu+\omega^\mu{}_\nu\wedge T^\nu=R^\mu{}_\nu\wedge\theta^\nu,
+\end{equation}
+and
+\begin{equation}\tag{12.14}
+(DR)^\mu{}_\nu=dR^\mu{}_\nu+\omega^\mu{}_\sigma\wedge R^\sigma{}_\nu-\omega^\sigma{}_\nu\wedge R^\mu{}_\sigma=0.
+\end{equation}
+These were proven in class, and in the notes.  These are the Cartan versions of the first and second Bianchi identities.
+
+The usual statement of the first Bianchi identity is this: If the torsion vanishes, then
+\begin{equation}\tag{12.15}
+R^\mu{}_{[\nu\alpha\beta]}=0,
+\end{equation}
+where the square brackets [\ldots] mean to completely antisymmetrize in the enclosed indices.  This was shown in class.
+
+The usual statement of the second Bianchi identity is this: If the torsion vanishes, then
+\begin{equation}\tag{12.16}
+R^\mu{}_{\nu[\alpha\beta;\sigma]}=0.
+\end{equation}
+Here the semicolon is the usual notation in the GR literature for the components of the covariant derivative, that is,
+\begin{equation}\tag{12.17}
+R^\mu{}_{\nu\alpha\beta;\sigma}=(\nabla_\sigma R)^\mu{}_{\nu\alpha\beta}.
+\end{equation}
+Starting from (12.14) (which notice is true whether or not the torsion vanishes), show that (12.16) holds when the torsion vanishes.

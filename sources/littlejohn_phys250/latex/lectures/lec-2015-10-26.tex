@@ -1,0 +1,134 @@
+\lecture{Monday}{October 26, 2015}
+% scan p. 1
+Last topic is the \emph{adjoint representation} (confusingly called the ``adjoint map'' by Nakahara).  This is a linear action of $G$ on its own Lie algebra, $g\mapsto \mathrm{Ad}_g$, where $\mathrm{Ad}_g\colon \mathfrak{g}\to\mathfrak{g}$.  The definition is simply
+\[
+\mathrm{Ad}_a = I_{a*}|_e \qquad \text{eval.\ at $e$,}
+\]
+where $I_a = L_a R_{a^{-1}}$ (the inner automorphism).  Thus, $I_{a*} = L_{a*} R_{a^{-1}*} = R_{a^{-1}*} L_{a*}$ (since left and right translations commute).  When $I_{a*}$ acts on a vector $V\in T_eG=\mathfrak{g}$, first $L_{a*}$ maps it to a vector in $T_aG$, then $R_{a^{-1}*}$ maps it back to $\mathfrak{g}$.  So, $I_{a*}$ maps $\mathfrak{g}\to\mathfrak{g}$.  It also satisfies $I_{a*}I_{b*}=(I_aI_b)_*=I_{ab*}$, since $a\mapsto I_a$ is an action.  Thus, (changing notation),
+\[
+\mathrm{Ad}_a\mathrm{Ad}_b = \mathrm{Ad}_{ab}.
+\]
+
+For a matrix group, a vector $V\in\mathfrak{g}$ is represented by a matrix $V$, group element $a$ is rep'd by a matrix $A$, and $\mathrm{Ad}_aV$ is rep'd by the matrix $AVA^{-1}$.  This is the adjoint rep.\ for matrix groups.
+
+(Go to \hspace{5em} for notes on integrating $m$-forms over an $m$-dimensional manifold.)
+
+% scan p. 2
+Now we consider how things like the Lie algebra, one-parameter subgroups, etc., are expressed in terms of matrices in the case that we have a matrix group.  Consider a real matrix group, for simplicity.  As explained previously, such a group can be thought of as a submanifold of ``matrix space'' $\mathrm{MS}=\mathbb{R}^{n^2}$, where our group consists of real, $n\times n$ matrices.
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth,scale=1.3]
+\node at (0,2.6) {$\mathrm{MS}=\mathbb{R}^{n^2}$};
+\draw (-0.13,2.35) -- (0,0);
+\draw (0,0) -- (2.57,0);
+\draw (0,0) -- (-1.42,-1.34);
+\draw (2.13,2.75) .. controls (1.6,2.2) and (1.2,1.7) .. (0.99,1.35) .. controls (1.5,1.0) and (2.1,0.7) .. (2.23,0.13) .. controls (2.8,0.3) and (3.3,0.5) .. (3.58,0.78) .. controls (3.65,1.6) and (3.2,2.5) .. (2.13,2.75);
+\node at (2.48,2.4) {$G$};
+\draw (2.0,1.9) rectangle (3.27,1.16);
+\fill (2.38,1.44) circle (0.8pt); \draw[->] (2.38,1.44) -- (2.72,1.76);
+\node at (2.25,1.75) {\scriptsize $V$}; \node at (2.95,1.55) {$e$};
+\end{tikzpicture}
+\end{lfigure}
+Then every point of $G$ is also a matrix, and matrix multiplication and inversion correspond to group multiplication and inversion.  (and $e=I$)
+
+We will not attempt to put coordinates on $G$, but coordinates on MS may be taken to be the components of a matrix.  That is, if $M\in\mathrm{MS}$, let us write
+\[
+M = \begin{pmatrix} x_{11} & \cdots & x_{1n}\\ \vdots & & \vdots \\ x_{n1} & \cdots & x_{nn}\end{pmatrix}
+\]
+so that $\{x_{ij}\}$ are the coordinates on MS.
+
+A vector at a point to $G$ can also be intepreted as a vector at the same point to MS, and thus can be expanded as a linear combination of the basis vectors $\partial/\partial x_{ij}$.  For example, if $V\in\mathfrak{g}$, then we can write
+\[
+V = \sum_{ij} V_{ij}\frac{\partial}{\partial x_{ij}} ,
+\]
+where $V_{ij}$ is a matrix.  This is the usual matrix belonging to the Lie
+% scan p. 3
+algebra of a matrix group.  For example, if $G=\mathrm{SO}(3)$, $\mathrm{MS}=\mathbb{R}^9$, then the Lie algebra consists of antisymmetric matrices.  Then, $V_{ij}=-V_{ji}$.
+
+\begingroup\emergencystretch=2em
+Then it also happens that the one-parameter subgroups $\exp(tV)$ defined in the differential-geometric setting coincide with matrix exponentiation $\exp(tV)$ (same notation).  It also happens that the $[\,,]$ bracket on the Lie algebra becomes the ordinary matrix commutator.  Other objects (left and right translations, left-invariant vector fields, etc) can also be translated into matrix language.\par\endgroup
+
+\topicbreak
+
+Return to the differential geometry of Lie groups.  Let $\{V_\mu,\ \mu=1,\ldots,n\}$ ($n=\dim V$) be a basis in $\mathfrak{g}$.  Let $X_\mu = X_{V_\mu}$ be the corresponding LIVF's.  Now the bracket $[V_\mu,V_\nu]$ is also a vector in $\mathfrak{g}$, so it can be expanded in terms of the $\{V_\mu\}$,
+\[
+[V_\mu,V_\nu] = C_{\mu\nu}{}^{\sigma}\, V_\sigma ,
+\]
+where $C_{\mu\nu}{}^{\sigma}$ are the expansion coefficients.  These numbers are called the \emph{structure constants} of the Lie algebra, although they are not really constant, instead they are the components of a type $(1,2)$ tensor at $e\in G$.  (They depend on the basis.)  If we left-translate the above, we get
+\[
+[X_\mu,X_\nu] = C_{\mu\nu}{}^{\sigma}\, X_\sigma ,
+\]
+with the same $C_{\mu\nu}{}^{\sigma}$ (which do not depend on position).
+
+A different point of view results from shifting attention from \emph{vector fields} to \emph{forms} (the dual point of view).  Let $\mathfrak{g}^* = T_e^*G$ be the dual of $\mathfrak{g}$ (the Lie algebra).  Let $\{\beta^\mu,\ \mu=1,\ldots,n\}$ be the basis in $\mathfrak{g}^*$ dual to $\{V_\mu,\ \mu=1,\ldots,n\}$, the (some) given basis in $\mathfrak{g}$.
+% scan p. 4
+That is, $\beta^\mu\in\mathfrak{g}^*$,
+\[
+\beta^\mu(V_\nu)=\delta^\mu{}_\nu .
+\]
+Then define a 1-form $\theta^\mu\in\mathfrak{X}^*(G)$ by
+\[
+\theta^\mu|_a = L^*_{a^{-1}}\beta^\mu .
+\]
+(The difference betw.\ $\beta^\mu$ and $\theta^\mu$ is that $\beta^\mu$ is a covector at one point $e\in G$, whereas $\theta^\mu$ is a covector field, i.e., a 1-form.  It is like the difference between $V_\mu\in\mathfrak{g}$ and $X_\mu\in\mathfrak{X}(G)$.)  The forms $\theta^\mu$ are \emph{left-invariant 1-forms} on $G$.  The set $\{\theta^\mu\}$ is dual to $\{X_\mu\}$ at each point $a\in G$, as we see by using the definitions,
+\begin{align*}
+\left.\theta^\mu(X_\nu)\right|_a &= \theta^\mu|_a\left(X_\nu|_a\right) = \left(L^*_{a^{-1}}\beta^\mu\right)\left(L_{a*}V_\nu\right)\\
+&= \beta^\mu\left(L_{a^{-1}*}L_{a*}V_\nu\right) = \beta^\mu(V_\nu) = \delta^\mu{}_\nu .
+\end{align*}
+Thus we have bases $\{X_\mu\}$ and $\{\theta^\mu\}$ of vectors and 1-forms at each point of $G$.  These are generally non-coordinate bases (see HW).  It is of interest to compute the components of $d\theta^\mu$ in this bases.
+% UNCLEAR: first bracket below reads [X_?, X_sigma] with a stray subscript; probably X_nu
+\begin{align*}
+(d\theta^\mu)(X_\nu,X_\sigma) &= \underbrace{X_\nu\,\theta^\mu(X_\sigma)}_{\substack{=\,X_\nu\delta^\mu{}_\sigma\,=\,0}} - \underbrace{X_\sigma\,\theta^\mu(X_\nu)}_{\text{also}\,=\,0} - \theta^\mu([X_\nu,X_\sigma])\\
+&= -\theta^\mu\!\left(C_{\nu\sigma}{}^{\tau}X_\tau\right) = -C_{\nu\sigma}{}^{\mu} .
+\end{align*}
+So the structure constants (with a $-$ sign) are the components of $d\theta^\mu$ in the basis of LIVF's $\{X_\mu\}$.  The 2-form $d\theta^\mu$ (in the abstract,
+% scan p. 5
+for a fixed value of $\mu$) is
+\[
+\boxed{d\theta^\mu = -\frac{1}{2}\,C_{\nu\sigma}{}^{\mu}\,\theta^\nu\wedge\theta^\sigma .}
+\sidenote{Maurer--Cartan structure equations.}
+\]
+To put things in completely coordinate independent language, we write
+\[
+\theta = V_\mu\otimes\theta^\mu .
+\]
+$\theta$ is an example of a \emph{Lie-algebra valued 1-form}.  So far we have only seen real-valued 1-forms, but Lie-alg.\ valued 1-forms are important in gauge theories (gauge potentials are such things).  $\theta$ is a map, (at a point $a\in G$)
+\[
+\theta|_a\colon T_aG\to\mathfrak{g} .
+\]
+It is easy to see abstractly what $\theta$ does: it uses left translation to map a vector in $T_aG$ to one in $T_eG=\mathfrak{g}$.
+
+\begin{lfigure}
+\begin{tikzpicture}[>=Stealth,scale=0.95]
+\draw[smooth cycle] plot coordinates {(0,3.5) (0.3,2.7) (0.1,1.4) (1.3,0.35) (3.1,0.1) (4.5,1.2) (4.8,2.6) (3.8,4.2) (2.2,4.9) (0.6,4.5)};
+\node at (2.1,4.3) {$G$};
+\fill (1.4,3.25) circle (1.2pt); \node[left] at (1.3,3.3) {$a$};
+\draw[->] (1.4,3.25) -- (1.9,3.63);
+\draw[dashed,->] (1.9,3.63) -- (3.4,2.4);
+\draw[->] (1.4,3.25) -- (2.9,2.0);
+\fill (2.9,2.0) circle (1.2pt);
+\draw[->] (2.9,2.0) -- (3.4,2.4); 
+\node at (1.3,2.45) {\scriptsize $L_{a^{-1}}$};
+\node[right] at (3.2,1.9) {$e$};
+\end{tikzpicture}
+\end{lfigure}
+$\theta$ is called the \emph{Maurer--Cartan form}.  One might say that every Lie group carries on itself a gauge potential.  The MC form can be written in fully coordinate-free notation if we define
+\[
+d\theta = d(V_\mu\otimes\theta^\mu) = V_\mu\otimes d\theta^\mu ,
+\]
+logical since the $V_\mu$ are constant.  This makes $d\theta$ a Lie-algebra-valued
+% scan p. 6
+2-form.  Also define
+\[
+[\theta,\theta] = [V_\mu,V_\nu]\otimes\theta^\mu\wedge\theta^\nu ,
+\]
+another $\mathfrak{g}$-valued 2-form.  Then the MC structure equations can be written,
+\[
+\boxed{d\theta + \frac{1}{2}[\theta,\theta]=0 .}
+\]
+% UNCLEAR: the word before "the basis" in "an index of the basis" is scribbled over; read as "of"
+Note, in QCD you get Lie-algebra valued 1-forms, this is the gauge potential, $A^a_\mu$ where $\mu=0,\ldots,3$ is a space-time index and $a=1,\ldots,8$ is an index of the basis in the $\mathrm{SU}(3)$ Lie algebra, e.g., the index of the Gell-Mann matrices.  Call these $V_a$.  Then
+\[
+V_a A^a_\mu\, dx^\mu
+\]
+is a $\mathfrak{g}$-valued 1-form on space-time.  (And, $F=(1/2) V_a F^a_{\mu\nu}\,dx^\mu\wedge dx^\nu$ is the Yang-Mills field tensor.)

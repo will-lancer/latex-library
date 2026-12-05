@@ -1,0 +1,48 @@
+\homework{Homework and Notes 2}{Due Friday, September 11, 2015}
+
+% scan p. 1
+\runin{Reading Assignment:} Lecture notes for 8/31/15 and 9/4/15, Nakahara, Chapter 2.
+
+\problem{1} (DTB) A common way to obtain equivalence classes is through a group action.  Let $G$ be a group and $M$ a space.  A \emph{group action} is an association between elements $g\in G$ and bijections $\Phi_g\colon M\to M$, such that $\Phi_g\Phi_h=\Phi_{gh}$.  Properly speaking, the action itself is the mapping $\colon g\mapsto\Phi_g$.
+
+Note that the space of bijections of $M$ onto itself is itself a group, with composition being the multiplication law.  Thus, a group action can be regarded as a group homomorphism between $G$ and this space of bijections.  In many physical applications, $M$ is a differentiable manifold and the maps $\Phi_g$ are diffeomorphisms (terminology to be explained later).  The maps $\Phi_g$ are then transformations of $M$ onto itself (rotations, Lorentz transformations, canonical tranformations, etc).
+
+\hwpart{a} Given a group action on a space $M$, we may consider two points $x,y\in M$ as equivalent if $y=\Phi_gx$ for some $g\in G$.  Show that this is an equivalence relation.  The equivalence class $[x]$ is called the \emph{orbit} of $x$ under the group action; for example, think of the spheres ($S^2$) which result by applying rotations $SO(3)$ to a point of $\mathbb{R}^3$.  Thus, the space $M$ is broken up into disjoint subsets, the orbits of the group action.
+
+\hwpart{b} Given a group $G$ and a subgroup $H$, the \emph{left cosets} of $H$ are the sets $[g]=\{gh|h\in H\}$, where $g$ is the representative element of the coset.  Similarly, the \emph{right coset} of $H$ containing $g$ is the set $\{hg|h\in H\}$.  Show that the left and right cosets are orbits of (two different) group actions of $H$ on $G$ (identify the respective group actions).  (Left and right cosets are sometimes denoted $gH$ and $Hg$, respectively.)
+
+\hwpart{c} In Nakahara's exercises 2.6 and 2.7, he wants you to show that the relation defined is an equivalence relation by appealing to the definition of an equivalence relation.  Do these problems instead by showing that equivalent points lie on the orbit of some group action.  In problem 2.6, $G=SL(2,\mathbb{Z})$ and $M=H$, and in problem 2.7, $G$ is any group that acts on itself ($M=G$) by conjugation.
+
+Here is a confusing point regarding the terminology of group actions.  The group action defined above is sometimes called a ``left action.''  In this course, all group actions will be left actions, so we'll omit the ``left''.  But for reference, here is the definition of a ``right action.''  A right action of a group $G$ on a space $M$ is an association between elements $g\in G$ and bijections $\Phi_g$ of $M$ onto itself such that $\Phi_g\Phi_h=\Phi_{hg}$ for all $g,h\in G$ (the $\Phi$ products are in the reverse order from a left action).
+% scan p. 2
+Any right action is closely associated with a left action (this is why we will only use left actions in this course).  To see this, suppose we have a right action $\colon g\mapsto\Phi_g$.  Then define a different mapping between the group and the same set of bijections $\Phi_g$ of $M$ onto itself by $\Psi_g=\Phi_{g^{-1}}$.  Then
+\begin{equation}\tag{1}
+\Psi_g\Psi_h=\Phi_{g^{-1}}\Phi_{h^{-1}}=\Phi_{h^{-1}g^{-1}}=\Phi_{(gh)^{-1}}=\Psi_{gh}.
+\end{equation}
+Thus, the map $\colon g\mapsto\Psi_g$ is a left action.
+
+\problem{2} Let $SO(3)$ be the usual group of proper rotations, with the usual action on $\mathbb{R}^3$.  Let $SO(2)$ be the subgroup of rotations about the $z$-axis.  Let $R\in SO(3)$ and write $R$ in Euler angle form,
+\begin{equation}\tag{2}
+R=R_z(\alpha)R_y(\beta)R_z(\gamma).
+\end{equation}
+Consider the left cosets of $SO(2)$ within $SO(3)$.  If two rotations belong to the same left coset, what can you say about their Euler angles?  What about right cosets?
+
+Find the topology of the quotient space, $SO(3)/SO(2)$ (use left cosets).  Hint: Don't try to do this in Euler angles, they are ugly.  Instead, consider the action of an arbitrary rotation in $SO(3)$ on the $z$-axis, and use it to characterize the cosets.
+
+\problem{3} (DTB) On p. 77 Nakahara talks about the orthogonal complement to the kernel of $f$.  The objection to this, as discussed in class, is that you can't define an orthogonal complement without a metric, which you may not have (and which Nakahara has not yet introduced at that point in the text).  Another problem with Nakahara's remark is that the space spanned by the vectors $h_i$ (his notation) is not unique, because the $h_i$ are not (in general) unique.
+
+Let $V$ be a vector space and $U$ a vector subspace.  Let $v_1\sim v_2$ if $v_1-v_2\in U$.  Geometrically, this means that $v_1$ and $v_2$ lie in a ``plane'' parallel to $U$.  Show that $\sim$ is an equivalence relation.  Let $V/\!\sim$ be denoted $V/U$.  Show that $V/U$ can be given the structure of a vector space (one can define addition of equivalence classes and their multiplication by scalars).
+
+If we now let $f\colon V\to W$ be a linear map and identify $U$ with $\ker f$, there is an obvious way to define a mapping
+\begin{equation}\tag{3}
+\hat{f}\colon\frac{V}{\ker f}\to\mathrm{im}\,f.
+\end{equation}
+Do this, and show that the mapping is a vector space isomorphism.  In an appropriate basis, $\hat{f}$ is represented by a square, invertible matrix, even though $f$ originally may well have been represented by a noninvertible matrix, even a rectangular matrix.  It is in this sense that all matrices have an inverse, even rectangular ones.  But note that the domain of $\hat{f}$ is not a \emph{subspace} of $V$, it is a \emph{quotient space}.
+
+If a metric is introduced into $V$, so that orthogonality is defined, then show how the subspace of $V$ which is orthogonal to $\ker f$ can be identified with the quotient space $V/\ker f$.
+
+\problem{4} In class we used the 2-torus $T^2$ on which to draw examples of 1-cycles that are or are not homologous.  You may have noticed in these examples that homologous 1-cycles can be continously
+% scan p. 3
+deformed into one another, and 1-cycles that are boundaries can be continuously contracted to a point.  These are special features of a torus that make it a bad example, because homology does not have anything to do with continous deformations or contractions.  The latter belong rather to \emph{homotopy} theory.
+
+Find (that is draw) a 2-dimensional compact manifold with a cycle on it that is a boundary but is not contractible to a point.  Find one with two homologous 1-cycles that cannot be continuously deformed into one another.
