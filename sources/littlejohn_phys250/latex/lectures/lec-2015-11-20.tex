@@ -276,7 +276,7 @@ r+(m-r+1)(r-1)\equiv mr+m+1\pmod 2,
 \]
 we have
 \[
-\boxed{d^\dagger = \mathrm{sgn}(g)\,(-1)^{mr+m+1}\,*d*} \sidenote{\parbox[c]{1.4in}{\raggedright alternative expression, acting on $r$-forms.}}
+\boxed{d^\dagger = \mathrm{sgn}(g)\,(-1)^{mr+m+1}\,*d*} \sidenote{alternative expression, acting on $r$-forms.}
 \]
 % scan p. 10
 We note the identity,
@@ -285,7 +285,7 @@ We note the identity,
 \]
 which is easily proved,
 \[
-d^\dagger d^\dagger = *d**d* = \overset{\text{sign of }**.}{\pm}\ *dd* = 0\ .
+d^\dagger d^\dagger = *d**d* = \overset{\mathclap{\text{sign of }**.}}{\pm}\ *dd* = 0\ .
 \]
 \topicbreak
 Note that $d^\dagger$ annihilates any 0-form,
@@ -298,35 +298,43 @@ because there are no $(-1)$-forms.
 
 \noindent\emph{Summary:}
 \topicbreak
-\begin{align*}
+\begin{center}
+$\begin{aligned}
 \Omega &= \sqrt{|g|}\;\theta^1\wedge\dots\wedge\theta^m = \frac{\sqrt{|g|}}{m!}\,\epsilon_{\mu_1\dots\mu_m}\,\theta^{\mu_1}\wedge\dots\wedge\theta^{\mu_m}\\
 \Omega_{\mu_1\dots\mu_m} &= \sqrt{|g|}\;\epsilon_{\mu_1\dots\mu_m}\\
 \Omega^{\mu_1\dots\mu_m} &= \frac{\mathrm{sgn}(g)}{\sqrt{|g|}}\,\epsilon_{\mu_1\dots\mu_m}\\
 \Omega &= *1
-\end{align*}
+\end{aligned}$
+\end{center}
 \topicbreak
-\begin{gather*}
+\begin{center}
+$\begin{gathered}
 *\colon\Omega^r(M)\to\Omega^{m-r}(M)\\
 *\left(\theta^{\mu_1}\wedge\dots\wedge\theta^{\mu_r}\right) = \frac{1}{(m-r)!}\,\Omega^{\mu_1\dots\mu_r}{}_{\nu_1\dots\nu_{m-r}}\left(\theta^{\nu_1}\wedge\dots\wedge\theta^{\nu_{m-r}}\right)\\
 \left.\begin{aligned}
 **&=\mathrm{sgn}(g)\,(-1)^{r(m-r)}\\
 *^{-1}&=\mathrm{sgn}(g)\,(-1)^{r(m-r)}\,*
 \end{aligned}\right\}\ \text{on }\omega\in\Omega^r(M)
-\end{gather*}
+\end{gathered}$
+\end{center}
 \topicbreak
-\begin{gather*}
+\begin{center}
+$\begin{gathered}
 \alpha\wedge*\beta = \left(\frac{1}{r!}\,\alpha_{\mu_1\dots\mu_r}\,\beta^{\mu_1\dots\mu_r}\right)\Omega, \qquad \alpha,\beta\in\Omega^r(M)\\
 \alpha\wedge*\beta=\beta\wedge*\alpha\\
 \langle\alpha,\beta\rangle = \int_M\alpha\wedge*\beta = \langle\beta,\alpha\rangle \qquad\text{(pos.\ def.\ if $g$ pos def)}
-\end{gather*}
+\end{gathered}$
+\end{center}
 \topicbreak
-\begin{gather*}
+\begin{center}
+$\begin{gathered}
 \langle\alpha,d\beta\rangle=\langle d^\dagger\alpha,\beta\rangle\ , \qquad\forall\,\alpha\in\Omega^r(M),\ \beta\in\Omega^{r-1}(M).\\
 d^\dagger\colon\Omega^r(M)\to\Omega^{r-1}(M)\\
 d\colon\Omega^r(M)\to\Omega^{r+1}(M)\\
 d^\dagger = (-1)^r\,*^{-1}d* = \mathrm{sgn}(g)\,(-1)^{mr+m+1}\,*d*\ . \quad\text{(on }\omega\in\Omega^r(M)\text{)}\\
 d^\dagger d^\dagger=0
-\end{gather*}
+\end{gathered}$
+\end{center}
 % scan p. 12
 Now work out the action of $d^\dagger$ on a 1-form $\alpha\in\Omega^1(M)$.
 (We know $d^\dagger$ annihilates 0-forms).
@@ -413,8 +421,7 @@ d^\dagger\alpha = -*^{-1}d{*\alpha} = -\alpha^\mu{}_{;\mu}\ .
 It is minus the covariant ``divergence'' of $\alpha$ (converted to a vector via $g$).
 % UNCLEAR: the word "minus" is in a bubble with a pointer to "It is"; placed after "It is"
 \topicbreak
-\emph{Note:} in special case $\alpha=df$ \qquad ($f\in\Omega^0(M)$),
-
+\emph{Note:} in special case $\alpha=df$ ($f\in\Omega^0(M)$),
 we have
 \[
 d^\dagger df = -f^{;\mu}{}_{;\mu}\ .
@@ -465,7 +472,11 @@ F_{[\mu\nu;\sigma]}=0\ \Rightarrow\ F_{[\mu\nu,\sigma]}=0\ \Rightarrow\ dF=0\ \R
 \Rightarrow\ F=A_{\nu;\mu}-A_{\mu;\nu}.
 \end{gather*}
 % scan p. 16
-As for $\overset{\smash{\text{charge conservation}}}{J^\mu{}_{,\mu}=0}$ (in SR) it becomes $J^\mu{}_{;\mu}=0$ (in GR)
+As for
+\[
+\overset{\text{charge conservation}}{J^\mu{}_{,\mu}=0}
+\]
+(in SR) it becomes $J^\mu{}_{;\mu}=0$ (in GR)
 
 Now define
 \[
@@ -515,7 +526,7 @@ The term on the RHS vanishes if we choose Lorentz gauge, $d^\dagger A=0$.
 \topicbreak
 Now we explore the properties of the operator $\Delta$.
 \[
-\boxed{\begin{array}{l}\Delta=d^\dagger d+dd^\dagger\\ \ =(d+d^\dagger)^2\end{array}} \sidenote{(defn)}\qquad\text{since }d^2=d^{\dagger2}=0.
+\boxed{\begin{aligned}\Delta&=d^\dagger d+dd^\dagger\\ &=(d+d^\dagger)^2\end{aligned}} \sidenote{(defn)}\qquad\text{since }d^2=d^{\dagger2}=0.
 \]
 Actually, to simplify the functional analysis it helps to assume that $M$ is also \emph{compact}.
 

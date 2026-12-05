@@ -73,5 +73,5 @@ full-size fractions in displays. Sized delimiters use `\left` and `\right`.
 | `latex/notes/notes1.tex`, `notes2.tex` | The typed handouts |
 | `latex/hw/hw01.tex` to `hw14.tex` | The homework sets |
 | `SOURCE_MAP.md` | Source PDF for each file |
-| `TRANSCRIPTION_BRIEF.md`, `PROOFREAD_BRIEF.md` | Rules the transcription followed |
+| `TRANSCRIPTION_BRIEF.md`, `PROOFREAD_BRIEF.md`, `FORMATTING_BRIEF.md` | Rules the transcription, proofreading and layout passes followed |
 | `check_rules.py` | House-rule checker |

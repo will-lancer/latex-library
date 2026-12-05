@@ -5,17 +5,16 @@ This is discussed in the book in connection with a metric, but the main results 
 
 To summarize, there are 3 approaches to connection, torsion and curvature:
 
-\medskip
-\noindent\hspace{1.5em}1.\ Intuitive and/or coordinate point of view.
+1.\ Intuitive and/or coordinate point of view.
 Useful for getting an intuitive idea of what these objects mean geometrically.
 
-\noindent\hspace{1.5em}2.\ Approach based on $\nabla$ operator, in general a map
+2.\ Approach based on $\nabla$ operator, in general a map
 \[
 \nabla\colon \mathfrak{X}(M)\times\left(\substack{\text{tensor field}\\ \text{any type}}\right)\to\left(\substack{\text{same type}\\ \text{tensor field}}\right)
 \]
 with certain properties that allow its definition to be given for any type of tensor.
 
-\noindent\hspace{1.5em}3.\ Cartan approach using differential forms.
+3.\ Cartan approach using differential forms.
 
 We take up \#3.\ now.
 
@@ -57,10 +56,11 @@ Y'^\mu = \left(\delta^\mu{}_\nu - \epsilon(\Gamma_X)^\mu{}_{\cdot\nu}\right)Y^\n
 \]
 % scan p. 3
 So we get a Lie algebra $\mathfrak{gl}(n,\mathbb{R})$-valued 1-form if we write
-\[
-\omega^\mu{}_{\cdot\nu} = \Gamma^\mu_{\alpha\nu}\,\theta^\alpha
-\sidenote{\parbox[c]{2in}{\raggedright or we can just think of it as a matrix-valued 1-form, equivalent to the definition of a connection.}}
-\]
+\begin{gather*}
+\omega^\mu{}_{\cdot\nu} = \Gamma^\mu_{\alpha\nu}\,\theta^\alpha\\
+\text{or we can just think of it as a matrix-valued 1-form,}\\
+\text{equivalent to the definition of a connection.}
+\end{gather*}
 so that
 \[
 \omega^\mu{}_{\cdot\nu}(X) = (\Gamma_X)^\mu{}_{\cdot\nu}.
@@ -90,9 +90,9 @@ Thus,
 \[
 T^\mu{}_{\alpha\nu} = \Gamma^\mu_{\alpha\nu} - \Gamma^\mu_{\nu\alpha} - c^\mu{}_{\alpha\nu}.
 \]
-This agrees with the components of $\overset{\text{= torsion}}{T}$ defined by
+This agrees with the components of $T$ defined by
 \begin{align*}
-T\colon \mathfrak{X}(M)\times\mathfrak{X}(M) &\to \mathfrak{X}(M)\\
+T\colon \mathfrak{X}(M)\times\mathfrak{X}(M) &\to \mathfrak{X}(M) \sidenote{(= torsion)}\\
 \colon (X,Y) &\mapsto \nabla_X Y - \nabla_Y X - [X,Y]
 \end{align*}
 which implies
@@ -254,10 +254,10 @@ Thus we derive
 \boxed{DR^\mu{}_{\cdot\nu} = 0}
 \]
 \topicbreak
-{\emergencystretch=2em\emph{Summary.}\ An \emph{tensor-valued $r$-form} has components that are real-valued $r$-forms.
+\emph{Summary.} An \emph{ten\-sor-val\-ued $r$-form} has components that are re\-al-val\-ued $r$-forms.
 These include scalar, vector, and higher rank tensors.
-A scalar-valued $r$-form is an ordinary $r$-form (it has no indices).
-A tensor-valued 0-form is an ordinary tensor.\par}
+A scal\-ar-val\-ued $r$-form is an ordinary $r$-form (it has no indices).
+A ten\-sor-val\-ued 0-form is an ordinary tensor.
 
 The exterior covariant derivative $D$ is a generalization of the ordinary exterior derivative $d$.
 $D$ maps a tensor valued $r$-form into a tensor-valued $(r+1)$-form, the same type of tensor.
@@ -314,7 +314,7 @@ Then
 \]
 or, since $\theta^\alpha\wedge\theta^\beta\wedge\theta^\nu$ is completely anti-symmetric in the 3 indices,
 \[
-\boxed{R^\mu{}_{\cdot[\nu\alpha\beta]} = 0} \sidenote{\parbox[c]{1in}{\raggedright 1st Bianchi; when $T=0$}}
+\boxed{R^\mu{}_{\cdot[\nu\alpha\beta]} = 0} \sidenote{1st Bianchi; when $T=0$}
 \]
 For the second Bianchi identity, it can be shown that
 \[
@@ -322,5 +322,5 @@ For the second Bianchi identity, it can be shown that
 \]
 So, if $T^\mu=0$, this implies
 \[
-\boxed{R^\mu{}_{\cdot\nu[\alpha\beta;\sigma]} = 0.} \sidenote{\parbox[c]{1.2in}{\raggedright 2nd Bianchi; when $T=0$}}
+\boxed{R^\mu{}_{\cdot\nu[\alpha\beta;\sigma]} = 0.} \sidenote{2nd Bianchi; when $T=0$}
 \]

@@ -9,20 +9,20 @@ Are there any other, independent ones, that is, 1-cycles that are not boundaries
 \node[anchor=east] at (-0.2,0.5) {We might try};
 \draw (0,0) rectangle (3.4,0.9);
 \draw[-{Stealth}] (0,0) -- (1.9,0.45); \draw (1.9,0.45) -- (3.4,0.9);
-\node[font=\scriptsize,above left] at (0,0.9) {$p_0$}; \node[font=\scriptsize,above right] at (3.4,0.9) {$p_1$};
-\node[font=\scriptsize,below left] at (0,0) {$p_1$}; \node[font=\scriptsize,below right] at (3.4,0) {$p_0$};
+\node[above left] at (0,0.9) {$p_0$}; \node[above right] at (3.4,0.9) {$p_1$};
+\node[below left] at (0,0) {$p_1$}; \node[below right] at (3.4,0) {$p_0$};
 \node at (4.3,0.45) {or};
 \begin{scope}[xshift=5.0cm]
 \draw (0,0) rectangle (3.4,0.9);
 \draw[line width=1.6pt] (0,0) -- (0,0.9) -- (3.4,0.9);
 \draw[-{Stealth}] (1.5,0.9) -- (1.9,0.9); \draw[-{Stealth}] (0,0.3) -- (0,0.6);
-\node[font=\scriptsize,above left] at (0,0.9) {$p_0$}; \node[font=\scriptsize,above right] at (3.4,0.9) {$p_1$};
-\node[font=\scriptsize,below] at (0,0) {$p_1$}; \node[font=\scriptsize,below right] at (3.4,0) {$p_0$};
-\node[font=\scriptsize] at (1.7,0.4) {call it $z'$};
+\node[above left] at (0,0.9) {$p_0$}; \node[above right] at (3.4,0.9) {$p_1$};
+\node[below] at (0,0) {$p_1$}; \node[below right] at (3.4,0) {$p_0$};
+\node at (1.7,0.4) {call it $z'$};
 \end{scope}
 \end{tikzpicture}
 \end{lfigure}
-But $z'$ can be deformed into $z$, so $z$ and $z'$ should be homologous.
+\noindent But $z'$ can be deformed into $z$, so $z$ and $z'$ should be homologous.
 Indeed, if we calculate we find
 \[
 z-z'=\partial\,(\text{M\"o})
@@ -37,21 +37,21 @@ H_1(K)=\{n[z]\mid n\in\mathbb{Z}\}=\mathbb{Z}.
 \draw (0,0) circle (0.7);
 \draw (0.4,0.57) -- (-0.4,-0.57);
 \fill (0.4,0.57) circle (1pt); \fill (-0.4,-0.57) circle (1pt);
-\draw[-{Stealth}] (1.8,0.75) -- (0.5,0.63); \node[font=\scriptsize,anchor=west] at (1.8,0.75) {same point.};
+\draw[-{Stealth}] (1.8,0.75) -- (0.5,0.63); \node[anchor=west] at (1.8,0.75) {same point.};
 \draw[-{Stealth}] (1.7,0.5) to[out=-120,in=0] (0.8,-0.5) to[out=180,in=-40] (-0.35,-0.75);
 \end{tikzpicture}
 \end{lfigure}
-First we have to triangulate.
+\noindent First we have to triangulate.
 A square won't work:
 \begin{lfigure}
 \begin{tikzpicture}
 \draw (0,0) rectangle (2.6,1.7);
 \draw (0,0) -- (2.6,1.7); \draw (0,1.7) -- (2.6,0);
 \fill (1.3,0.85) circle (1.2pt);
-\node[font=\scriptsize,above left] at (0,1.7) {$p_1$}; \node[font=\scriptsize,above right] at (2.6,1.7) {$p_0$};
-\node[font=\scriptsize,below left] at (0,0) {$p_0$}; \node[font=\scriptsize,below right] at (2.6,0) {$p_1$};
-\node[font=\scriptsize] at (1.3,0.65) {$p_2$};
-\node[font=\scriptsize] at (0.55,0.85) {$a$}; \node[font=\scriptsize] at (1.3,1.2) {$b$};
+\node[above left] at (0,1.7) {$p_1$}; \node[above right] at (2.6,1.7) {$p_0$};
+\node[below left] at (0,0) {$p_0$}; \node[below right] at (2.6,0) {$p_1$};
+\node at (1.3,0.65) {$p_2$};
+\node at (0.55,0.85) {$a$}; \node at (1.3,1.2) {$b$};
 \node[anchor=west,align=left] at (3.2,0.85) {because triangles $a$, $b$ are identical in $K$.};
 \end{tikzpicture}
 \end{lfigure}
@@ -72,9 +72,9 @@ So try a hexagon:
 \node[align=left,anchor=west] at (3.6,0.3) {Won't work,\\ again because triangles $a$, $b$\\ are identical.};
 \end{tikzpicture}
 \end{lfigure}
-So use one internal triangle,
+\noindent So use one internal triangle,
 \begin{lfigure}
-\begin{tikzpicture}[scale=1.35]
+\begin{tikzpicture}[scale=1.1]
 \foreach \k in {0,...,5} \coordinate (H\k) at ({90-60*\k}:1.6);
 \coordinate (va) at (90:0.65); \coordinate (vb) at (210:0.65); \coordinate (vc) at (330:0.65);
 \draw (H0)--(H1)--(H2)--(H3)--(H4)--(H5)--cycle;
@@ -82,18 +82,18 @@ So use one internal triangle,
 \draw (va)--(H0); \draw (va)--(H1); \draw (va)--(H5);
 \draw (vb)--(H4); \draw (vb)--(H5); \draw (vb)--(H3);
 \draw (vc)--(H2); \draw (vc)--(H1); \draw (vc)--(H3);
-\node[font=\scriptsize,above] at (H0) {$p_1$}; \node[font=\scriptsize,right] at (H1) {$p_0$}; \node[font=\scriptsize,right] at (H2) {$p_2$};
-\node[font=\scriptsize,below] at (H3) {$p_1$}; \node[font=\scriptsize,left] at (H4) {$p_0$}; \node[font=\scriptsize,left] at (H5) {$p_2$};
+\node[above] at (H0) {$p_1$}; \node[right] at (H1) {$p_0$}; \node[right] at (H2) {$p_2$};
+\node[below] at (H3) {$p_1$}; \node[left] at (H4) {$p_0$}; \node[left] at (H5) {$p_2$};
 \foreach \x/\y in {0/0, 0.462/1.017, -0.462/1.017, 0.65/0.375, -0.65/0.375, -1.112/-0.108, 1.112/-0.108, -0.65/-0.908, 0.65/-0.908, 0/-0.75}
   \draw[-{Stealth}] (\x,\y+0.13) arc (90:380:0.13);
-\node[anchor=west,font=\scriptsize] at (2.3,1.7) {$\swarrow$ this works.};
+\node[anchor=west] at (2.3,1.7) {$\swarrow$ this works.};
 \node[align=left,anchor=west] at (2.6,0.7) {and orient the triangles as\\ shown.};
 \node[align=left,anchor=west] at (2.6,-0.5) {10 triangles (faces)\\ 15 edges\\ 6 vertices.};
 \node[align=left,anchor=west] at (2.6,-1.6) {$C_2(K)\cong\mathbb{Z}^{10}$\\ $C_1(K)\cong\mathbb{Z}^{15}$\\ $C_0(K)\cong\mathbb{Z}^{6}$};
 \node[anchor=west,align=left] at (4.7,-1.6) {$\left.\begin{array}{c}\\ \\ \\ \end{array}\right\}$ pretty large\\ dimensions};
 \end{tikzpicture}
 \end{lfigure}
-$r=0$ trivial, $H_0(K)=\mathbb{Z}$.
+\noindent $r=0$ trivial, $H_0(K)=\mathbb{Z}$.
 
 $r=2$: As always, $H_n(K)=Z_n(K)$ (here $n=2$).
 Are there any 2-cycles (closed surfaces)?
@@ -118,11 +118,11 @@ An obvious choice is
 \begin{tikzpicture}
 \draw (0,0) circle (0.7);
 \draw[-{Stealth}] (0.1,0.7) -- (-0.05,-0.1); \draw (-0.05,-0.1) -- (-0.1,-0.7);
-\node[font=\scriptsize,above] at (0.1,0.7) {$p_0$}; \node[font=\scriptsize,below] at (-0.1,-0.7) {$p_0$};
-\draw[-{Stealth}] (2.4,0.1) -- (0.15,0.1); \node[font=\scriptsize,anchor=west] at (2.4,0.1) {call it $z$};
+\node[above] at (0.1,0.7) {$p_0$}; \node[below] at (-0.1,-0.7) {$p_0$};
+\draw[-{Stealth}] (2.4,0.1) -- (0.15,0.1); \node[anchor=west] at (2.4,0.1) {call it $z$};
 \end{tikzpicture}
 \end{lfigure}
-which can be distorted to run along the triangulation, in fact, we can identify $z$ with $(p_0p_1)+(p_1p_2)+(p_2p_0)$.
+\noindent which can be distorted to run along the triangulation, in fact, we can identify $z$ with $(p_0p_1)+(p_1p_2)+(p_2p_0)$.
 This is not a boundary (use same logic as on M\"obius strip).
 
 Unlike the case of the M\"obius strip however, $2z=\partial\,(\mathbb{R}P^2)$ is a boundary!
@@ -147,11 +147,11 @@ As an illustration, consider the 1-cycle $z$ in $\mathbb{R}P^2$,
 \begin{tikzpicture}
 \draw (0,0) circle (0.7);
 \fill (-0.7,0) circle (1pt); \fill (0.7,0) circle (1pt);
-\node[font=\scriptsize,left] at (-0.75,0) {$p$}; \node[font=\scriptsize,right] at (0.75,0) {$p$};
-\draw[line width=1.1pt,-{Stealth}] (180:0.7) arc (180:50:0.7); \node[font=\scriptsize] at (0.3,0.98) {$z$};
+\node[left] at (-0.75,0) {$p$}; \node[right] at (0.75,0) {$p$};
+\draw[line width=1.1pt,-{Stealth}] (180:0.7) arc (180:50:0.7); \node at (0.3,0.98) {$z$};
 \end{tikzpicture}
 \end{lfigure}
-Under $\mathbb{Z}$ coefficients, $z$ is not a boundary, but $2z=\partial\,(\mathbb{R}P^2)$ is.
+\noindent Under $\mathbb{Z}$ coefficients, $z$ is not a boundary, but $2z=\partial\,(\mathbb{R}P^2)$ is.
 This $[z]$ generates the \emph{torsion subgroup} $\mathbb{Z}_2$ of $H_1(K,\mathbb{Z})$.
 But if we allow real coefficients, then $z$ \emph{is} a boundary, i.e., of the 2-chain $(1/2)(\mathbb{R}P^2)$.
 So with $\mathbb{R}$ coefficients, there are no 1-cycles that are not boundaries, and
@@ -172,31 +172,31 @@ That is,
 
 % scan p. 5
 \begin{lfigure}
-\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\begin{tikzpicture}[x=1cm,y=0.88cm]
 \node at (4.0,6.3) {A table.};
 \draw (3.1,6.0) -- (3.1,-5.2);
 \node at (0.8,5.4) {$K$}; \node at (4.0,5.4) {$H_0(K)$}; \node at (5.8,5.4) {$H_1(K)$}; \node at (7.6,5.4) {$H_2(K)$};
 \draw (-1.0,5.0) -- (8.6,5.0);
-\node at (-0.6,4.3) {1.}; \fill (0.5,4.3) circle (1.3pt); \node[right] at (0.55,4.3) {\scriptsize $p_0$};
+\node at (-0.6,4.3) {1.}; \fill (0.5,4.3) circle (1.3pt); \node[right] at (0.55,4.3) {$p_0$};
 \node at (4.0,4.3) {$\mathbb{Z}$};
-\node at (-0.6,3.4) {2.}; \fill (0.4,3.3) circle (1pt); \node[below right=-2pt] at (0.4,3.3) {\scriptsize $p_0$}; \fill (0.9,3.55) circle (1pt); \node[right] at (0.9,3.55) {\scriptsize $p_1$};
+\node at (-0.6,3.4) {2.}; \fill (0.4,3.3) circle (1pt); \node[below right=-2pt] at (0.4,3.3) {$p_0$}; \fill (0.9,3.55) circle (1pt); \node[right] at (0.9,3.55) {$p_1$};
 \node at (4.0,3.4) {$\mathbb{Z}^2$};
 \node at (-0.6,2.4) {3.}; \draw (0.4,2.1) -- (0.9,2.6); \fill (0.4,2.1) circle (1pt); \fill (0.9,2.6) circle (1pt);
-\node[font=\scriptsize,below] at (0.4,2.1) {$p_0$}; \node[font=\scriptsize,right] at (0.9,2.6) {$p_1$};
+\node[left] at (0.4,2.1) {$p_0$}; \node[right] at (0.9,2.6) {$p_1$};
 \node at (4.0,2.4) {$\mathbb{Z}$}; \node at (5.8,2.4) {$\{0\}$};
-\node[font=\scriptsize,anchor=west] at (5.4,3.0) {$\swarrow$ no 1-cycles};
+\node[anchor=west] at (5.4,3.0) {$\swarrow$ no 1-cycles};
 \node at (-0.6,1.3) {4.}; \draw (0.3,1.0) -- (0.9,1.0) -- (0.6,1.5) -- cycle;
-\node[font=\scriptsize,below left] at (0.3,1.0) {$p_0$}; \node[font=\scriptsize,right] at (0.9,1.0) {$p_1$}; \node[font=\scriptsize,above] at (0.6,1.5) {$p_2$};
+\node[left] at (0.3,1.0) {$p_0$}; \node[right] at (0.9,1.0) {$p_1$}; \node[above=-1pt] at (0.6,1.5) {$p_2$};
 \node at (1.9,1.2) {$\cong S^1$};
 \node at (4.0,1.3) {$\mathbb{Z}$}; \node at (5.8,1.3) {$\mathbb{Z}.$};
 \node at (-0.6,0.0) {5.}; \draw (0.3,-0.3) -- (0.9,-0.3) -- (0.6,0.2) -- cycle;
 \draw (0.5,-0.3) -- (0.55,0.0); \draw (0.6,-0.3) -- (0.6,0.05); \draw (0.7,-0.3) -- (0.65,0.0);
-\node[font=\scriptsize,below left] at (0.3,-0.3) {$p_0$}; \node[font=\scriptsize,right] at (0.9,-0.3) {$p_1$}; \node[font=\scriptsize,above] at (0.6,0.2) {$p_2$};
+\node[left] at (0.3,-0.3) {$p_0$}; \node[right] at (0.9,-0.3) {$p_1$}; \node[above=-1pt] at (0.6,0.2) {$p_2$};
 \node at (4.0,-0.1) {$\mathbb{Z}$}; \node at (5.8,-0.1) {$\{0\}$}; \node at (7.6,-0.1) {$\{0\}$};
-\node[font=\scriptsize,anchor=west] at (7.2,0.7) {$\swarrow$ no 2-cycles};
+\node[anchor=west] at (7.2,0.7) {$\swarrow$ no 2-cycles};
 \node[anchor=east] at (-0.1,-1.2) {$5\,1/2$.}; \node[anchor=west] at (0.0,-1.2) {Tetrahedron $\simeq S^2$};
 \node at (4.0,-1.2) {$\mathbb{Z}$}; \node at (5.8,-1.2) {$\{0\}$}; \node at (7.6,-1.2) {$\mathbb{Z}$};
-\node[font=\scriptsize,align=left,anchor=west] at (8.0,-1.0) {$\swarrow$ $\exists$ one 2-cycle,\\ the surface $S^2$ itself.};
+\node[align=left,anchor=west] at (8.0,-1.0) {$\swarrow$ $\exists$ one 2-cycle,\\ the surface $S^2$ itself.};
 \node at (-0.6,-2.0) {6.}; \node[anchor=west] at (0.0,-2.0) {M\"obius};
 \node at (4.0,-2.0) {$\mathbb{Z}$}; \node at (5.8,-2.0) {$\mathbb{Z}$}; \node at (7.6,-2.0) {$\{0\}$};
 \node at (-0.6,-3.0) {7.}; \node[anchor=west] at (0.0,-3.0) {$\mathbb{R}P^2$};
@@ -208,7 +208,7 @@ That is,
 \draw (-1.0,-5.3) -- (8.6,-5.3);
 \end{tikzpicture}
 \end{lfigure}
-The example $H_1(K)$ for the Klein bottle shows the general form of homology groups,
+\noindent The example $H_1(K)$ for the Klein bottle shows the general form of homology groups,
 \[
 H_r(K)\cong\underbrace{\mathbb{Z}\times\dots\times\mathbb{Z}}_{f\text{ factors}}\times\underbrace{\mathbb{Z}_{k_1}\times\dots\times\mathbb{Z}_{k_p}}_{\text{this part called the \emph{torsion group}.}}
 \]
@@ -284,44 +284,44 @@ Assume $\bm{S}$ lies in the plane.
 \begin{tikzpicture}
 \draw (0,-1.2) -- (0,1.5) node[above,pos=0.98] {$y$};
 \draw (-0.5,0) -- (2.2,0) node[right] {$x$};
-\draw[-{Stealth}] (0.9,0.9) -- (1.2,1.1); \node[font=\scriptsize,anchor=south west] at (1.2,1.1) {$\bm{S}(\bm{x})$};
+\draw[-{Stealth}] (0.9,0.9) -- (1.2,1.1); \node[anchor=south west] at (1.2,1.1) {$\bm{S}(\bm{x})$};
 \draw[-{Stealth}] (1.0,0.5) -- (1.4,0.5);
 \draw[-{Stealth}] (1.0,-0.7) -- (1.4,-0.7);
 \end{tikzpicture}
 \end{lfigure}
-Can regard the spin field as a map $f\colon X\to S^1$, where $X$ is the region of the plane occupied by the ferromagnet.
+\noindent Can regard the spin field as a map $f\colon X\to S^1$, where $X$ is the region of the plane occupied by the ferromagnet.
 (maybe $X=$ all of $\mathbb{R}^2$, depends on the model).
 The range is $S^1$ (the circle) because only the direction of $\bm{S}$ can vary, not the magnitude.
 \begin{lfigure}
 \begin{tikzpicture}
-\draw (-1.5,0) -- (1.7,0) node[right,font=\scriptsize] {$S_x$}; \draw (0,-1.5) -- (0,1.7) node[above left,font=\scriptsize] {$S_y$};
+\draw (-1.5,0) -- (1.7,0) node[right] {$S_x$}; \draw (0,-1.5) -- (0,1.7) node[above left] {$S_y$};
 \draw (0,0) circle (1.2);
-\draw[-{Stealth}] (0,0) -- (0.75,0.9); \node[font=\scriptsize,anchor=south west] at (0.1,1.3) {$\bm{S}(\bm{x})$};
-\node[font=\scriptsize,align=left,anchor=south west] at (1.1,1.4) {``spin\\ space''};
-\draw[-{Stealth}] (-0.75,-1.7) -- (-0.95,-1.2); \node[font=\scriptsize,anchor=west] at (-0.7,-1.75) {circle $S^1$};
+\draw[-{Stealth}] (0,0) -- (0.75,0.9); \node[anchor=south west] at (0.1,1.3) {$\bm{S}(\bm{x})$};
+\node[align=left,anchor=south west] at (1.1,1.4) {``spin\\ space''};
+\draw[-{Stealth}] (-0.75,-1.7) -- (-0.95,-1.2); \node[anchor=west] at (-0.7,-1.75) {circle $S^1$};
 \end{tikzpicture}
 \end{lfigure}
-The same picture would apply to any 2D vector field in the plane (or some region of it), as long as the vector field did not vanish, (that is, you could look at the direction of the vector field).
+\noindent The same picture would apply to any 2D vector field in the plane (or some region of it), as long as the vector field did not vanish, (that is, you could look at the direction of the vector field).
 
 Now consider a closed loop in the plane.
 As we go around the loop, the vector $\bm{S}(\bm{x})$ goes around its circle, returning to where it started.
 \begin{lfigure}
 \begin{tikzpicture}
-\draw (0,-1.0) -- (0,1.7) node[above,font=\scriptsize,pos=0.98] {$y$};
-\draw (-0.5,0) -- (2.6,0) node[right,font=\scriptsize] {$x$};
+\draw (0,-1.0) -- (0,1.7) node[above,pos=0.98] {$y$};
+\draw (-0.5,0) -- (2.6,0) node[right] {$x$};
 \draw plot[smooth cycle] coordinates {(0.7,0.7) (1.0,1.3) (1.7,1.35) (2.0,0.8) (1.5,0.4) (1.1,0.2)};
-\node[font=\scriptsize] at (1.4,0.85) {loop};
+\node at (1.4,0.85) {loop};
 \draw[-{Stealth}] (1.0,1.3) -- (0.8,1.6); \draw[-{Stealth}] (1.6,1.35) -- (1.9,1.65);
-\draw[-{Stealth}] (2.0,0.8) -- (2.4,0.95); \node[font=\scriptsize,anchor=west] at (2.4,0.95) {$\bm{S}(\bm{x})$};
+\draw[-{Stealth}] (2.0,0.8) -- (2.4,0.95); \node[anchor=west] at (2.4,0.95) {$\bm{S}(\bm{x})$};
 \draw[-{Stealth}] (1.3,0.3) -- (1.2,-0.1); \draw[-{Stealth}] (0.75,0.7) -- (0.35,0.65);
 \begin{scope}[xshift=5.6cm,yshift=0.4cm]
-\draw (-0.9,0) -- (1.0,0) node[right,font=\scriptsize] {$S_x$}; \draw (0,-0.9) -- (0,1.0) node[above,font=\scriptsize] {$S_y$};
+\draw (-0.9,0) -- (1.0,0) node[right] {$S_x$}; \draw (0,-0.9) -- (0,1.0) node[above] {$S_y$};
 \draw (0,0) circle (0.7);
-\draw[-{Stealth}] (0,0) -- (0.5,0.55); \node[font=\scriptsize,anchor=south west] at (0.5,0.55) {$\bm{S}(\bm{x})$};
+\draw[-{Stealth}] (0,0) -- (0.5,0.55); \node[anchor=south west] at (0.5,0.55) {$\bm{S}(\bm{x})$};
 \end{scope}
 \end{tikzpicture}
 \end{lfigure}
-The number of times $\bm{S}(\bm{x})$ goes around its circle as $\bm{x}$ goes around its loop is the \emph{winding number} of the field around the loop.
+\noindent The number of times $\bm{S}(\bm{x})$ goes around its circle as $\bm{x}$ goes around its loop is the \emph{winding number} of the field around the loop.
 
 % scan p. 9
 Note that if $\bm{S}(\bm{x})=$ const (indep.\ of $\bm{x}$) then the winding \# is $0$.
@@ -345,7 +345,7 @@ Another problem with the same order parameter space is superfluid $^4$He, where 
 \[
 \Psi(\bm{x})=Ae^{i\varphi}
 \]
-($\Psi$ is an expectation value of a quantum field, thus it is a $\overset{\substack{\text{c-number}\\ \swarrow}}{\text{classical}}$, complex field on $\mathbb{R}^3$ or some domain $X\subset\mathbb{R}^3$).
+($\Psi$ is an expectation value of a quantum field, thus it is a classical (c-number), complex field on $\mathbb{R}^3$ or some domain $X\subset\mathbb{R}^3$).
 
 % scan p. 10
 The amplitude $A$ is related to the superfluid density which normally is nonzero throughout the volume.
@@ -359,13 +359,13 @@ It is a \emph{line defect}, in this case, called a \emph{vortex}.
 \begin{lfigure}
 \begin{tikzpicture}
 \draw (0.0,2.0) .. controls (-0.7,1.2) and (-0.7,-0.3) .. (-0.4,-1.7);
-\node[font=\scriptsize,anchor=west] at (0.1,1.9) {vortex};
+\node[anchor=west] at (0.1,1.9) {vortex};
 \draw (-0.55,0.1) ellipse (0.45 and 0.3);
-\draw[-{Stealth}] (-0.1,0.1) -- (0.15,0.1); \node[font=\scriptsize,anchor=west] at (0.2,0.0) {loop};
+\draw[-{Stealth}] (-0.1,0.1) -- (0.15,0.1); \node[anchor=west] at (0.2,0.0) {loop};
 \node[anchor=west] at (3.0,0.0) {$f\colon\text{loop}\to S^1$ \ has winding number};
 \end{tikzpicture}
 \end{lfigure}
-A similar situation occurs in superconductors, when the Cooper-paired spins are in the singlet state (hence $\Psi$ describes a spin 0 boson, like $^4$He).
+\noindent A similar situation occurs in superconductors, when the Cooper-paired spins are in the singlet state (hence $\Psi$ describes a spin 0 boson, like $^4$He).
 
 A different type of order parameter space occurs with \emph{nematic liquids}.
 These are liquids with long molecules that behave like rigid rods, which tend to align with their neighbors.
@@ -380,12 +380,12 @@ It turns out that nematics also support point defects that are studied by surrou
 \draw (0,0) circle (0.8);
 \draw[dashed] (-0.8,0) arc (180:0:0.8 and 0.2); \draw (-0.8,0) arc (180:360:0.8 and 0.2);
 \fill (-0.05,0.3) circle (1pt); \draw[-{Stealth}] (-0.25,0.6) -- (-0.08,0.33);
-\node[font=\scriptsize,align=center] at (-1.5,0.5) {point\\ defect};
+\node[align=center] at (-1.5,0.5) {point\\ defect};
 \draw (-1.1,0.35) .. controls (-1.0,0.0) .. (-0.6,0.15);
-\draw[-{Stealth}] (1.0,1.0) -- (0.55,0.65); \node[font=\scriptsize,anchor=west] at (1.0,1.0) {$S^2$};
+\draw[-{Stealth}] (1.0,1.0) -- (0.55,0.65); \node[anchor=west] at (1.0,1.0) {$S^2$};
 \end{tikzpicture}
 \end{lfigure}
-There are other kinds of order parameter spaces.
+\noindent There are other kinds of order parameter spaces.
 For spins in 3D, the spin vector is identified with a point on $S^2$.
 % UNCLEAR: the next sentence is badly garbled in the scan (compressed); read as given
 There are no line defects, but point defects are possible and lead us to study maps: $S^2\to S^2$.
@@ -403,7 +403,6 @@ to order parameter space ($S^1$, $\mathbb{R}P^2$, $S^2$, $SO(3)$, \dots).
 A map from $S^3$ to order parameter space occurs when we want to study \emph{singularity-free} field configurations in $\mathbb{R}^3$ that satisfy the constraint of having a fixed asymptotic value as $r\to\infty$.
 We just ``compactify'' $\mathbb{R}^3$ into $S^3$ by introducing the ``point at $\infty$'' (where the field has a fixed value), and study maps $f\colon S^3\to$ O.P.S.\ such that $f($pt.\ at $\infty)=$ given value.
 For example, the constant map
-
 % scan p. 12
 is one such field configuration, but (depending on the O.P.S.) there may be others which cannot be reached by continuous deformation from the constant case.
 Again we are interested in properties of maps $f\colon S^n\to M$ (some manifold $=$ O.P.S.) that are invariant under contin.\ deformations.
@@ -419,30 +418,30 @@ A \emph{path} is a map $f\colon I\to X=$ some topological space
 
 A \emph{loop} is a path such that $f(0)=f(1)=x_0=$ ``\emph{base point}''
 \begin{lfigure}
-\begin{tikzpicture}[scale=1.6]
+\begin{tikzpicture}[scale=1.1]
 \draw plot[smooth cycle] coordinates {(0,0.2) (0.4,1.2) (1.5,1.5) (2.2,0.8) (2.0,-0.2) (1.0,-0.7) (0.2,-0.5)};
 \node at (1.5,1.15) {$X$};
 \draw plot[smooth cycle] coordinates {(1.0,0.6) (1.3,0.85) (1.65,0.7) (1.55,0.45) (1.2,0.4)};
-\fill (1.05,0.5) circle (0.8pt); \node[font=\tiny,left] at (1.05,0.45) {$x_0$};
+\fill (1.05,0.5) circle (0.8pt); \node[left] at (1.05,0.45) {$x_0$};
 \draw[-{Stealth}] (1.0,-0.05) -- (1.7,0.2); \fill (1.0,-0.05) circle (0.8pt);
-\node[font=\tiny,below] at (1.0,-0.05) {$x_0$}; \node[font=\tiny,right] at (1.7,0.2) {$x_1$};
+\node[below] at (1.0,-0.05) {$x_0$}; \node[right] at (1.7,0.2) {$x_1$};
 \end{tikzpicture}
 \end{lfigure}
-Note, path can self-intersect, or even be just a point (the constant path).
+\noindent Note, path can self-intersect, or even be just a point (the constant path).
 
 Now, basic properties of paths and loops.
 First, we can \emph{multiply} paths if the endpoints match.
 This is just \emph{catenation}.
 \begin{lfigure}
-\begin{tikzpicture}[scale=1.6]
+\begin{tikzpicture}[scale=1.1]
 \draw (0,0) to[out=60,in=200] (1.0,0.4); \draw (1.0,0.4) to[out=60,in=180] (1.6,0.9) to[out=0,in=130] (2.2,0.45);
 \fill (0,0) circle (1pt); \fill (1.0,0.4) circle (1pt);
-\draw[-{Stealth}] (0.4,0.22) -- (0.5,0.28); \node[font=\scriptsize] at (0.45,-0.15) {$\alpha$};
-\node[font=\scriptsize] at (2.1,0.95) {$\beta$};
+\draw[-{Stealth}] (0.4,0.22) -- (0.5,0.28); \node at (0.45,-0.15) {$\alpha$};
+\node at (2.1,0.95) {$\beta$};
 \node[anchor=west] at (2.8,0.4) {$=\ \alpha*\beta.$};
 \end{tikzpicture}
 \end{lfigure}
-Let \quad $\alpha,\beta\colon[0,1]\to X$, let $\alpha(1)=\beta(0)$.
+\noindent Let \quad $\alpha,\beta\colon[0,1]\to X$, let $\alpha(1)=\beta(0)$.
 \quad Define:
 \[
 (\alpha*\beta)(s)=\left\{\begin{array}{ll}\alpha(2s),&0\le s\le 1/2\\[2pt] \beta(2s-1),&1/2\le s\le 1\end{array}\right\}.\qquad
@@ -450,12 +449,12 @@ Let \quad $\alpha,\beta\colon[0,1]\to X$, let $\alpha(1)=\beta(0)$.
 \]
 Note that loops based at a common point can always be multiplied.
 \begin{lfigure}
-\begin{tikzpicture}[scale=1.6]
-\fill (0,0) circle (1pt); \node[font=\scriptsize,left] at (-0.05,0) {$x_0$};
+\begin{tikzpicture}[scale=1.1]
+\fill (0,0) circle (1pt); \node[left] at (-0.05,0) {$x_0$};
 \draw (0,0) .. controls (0.1,0.7) and (0.7,0.7) .. (0.7,0.3) .. controls (0.7,0.0) and (0.3,-0.1) .. (0,0);
-\draw[-{Stealth}] (0.55,0.62) -- (0.65,0.5); \node[font=\scriptsize] at (0.95,0.65) {$\alpha$};
+\draw[-{Stealth}] (0.55,0.62) -- (0.65,0.5); \node at (0.95,0.65) {$\alpha$};
 \draw (0,0) .. controls (0.1,-0.5) and (0.9,-0.9) .. (0.8,-0.5) .. controls (0.7,-0.2) and (0.3,-0.2) .. (0,0);
-\node[font=\scriptsize] at (0.8,-1.0) {$\beta$};
+\node at (0.8,-1.0) {$\beta$};
 \node[anchor=west] at (2.2,0.0) {$\alpha*\beta$ meaningful.};
 \end{tikzpicture}
 \end{lfigure}
@@ -471,23 +470,21 @@ The inverse path just traverses the original path in the reverse order.
 Now we define \emph{homotopic equivalence}, specializing to the case of loops based at a point.
 Idea:
 \begin{lfigure}
-\begin{tikzpicture}[scale=1.6]
+\begin{tikzpicture}[scale=1.1]
 \draw (0,0) .. controls (-0.9,0.4) and (-1.1,1.8) .. (0,2.0) .. controls (1.1,2.2) and (1.5,1.2) .. (0.7,0.6) .. controls (0.5,0.4) and (0.2,0.2) .. (0,0);
-\node[font=\scriptsize] at (1.35,1.7) {$\gamma$};
-\draw (0,1.35) circle (0.4); \foreach \x in {-0.2,0,0.2} \draw (\x-0.05,1.15) -- (\x+0.05,1.25);
-\node[font=\scriptsize] at (0,1.42) {hole};
+\node at (1.35,1.7) {$\gamma$};
+\draw (0,1.35) circle (0.48); \foreach \x in {-0.2,0,0.2} \draw (\x-0.05,1.05) -- (\x+0.05,1.15);
+\node at (0,1.45) {hole};
 \draw (0,0) .. controls (0.3,0.3) and (0.9,0.5) .. (0.8,0.2) .. controls (0.7,-0.05) and (0.3,0.0) .. (0,0);
-\node[font=\scriptsize] at (1.05,0.55) {$\alpha$};
+\node at (1.05,0.55) {$\alpha$};
 \draw (0,0) -- (0.05,-0.4) .. controls (0.1,-0.8) and (0.6,-0.9) .. (0.5,-0.55) .. controls (0.4,-0.3) and (0.1,-0.3) .. (0.05,-0.4);
-\node[font=\scriptsize] at (0.75,-0.9) {$\beta$};
-\fill (0,0) circle (1pt); \node[font=\scriptsize,left] at (-0.05,-0.1) {$x_0$};
+\node at (0.75,-0.9) {$\beta$};
+\fill (0,0) circle (1pt); \node[left] at (-0.05,-0.1) {$x_0$};
 \end{tikzpicture}
 \end{lfigure}
-$\alpha$ is homotopically equivalent to $\beta$, but not to $\gamma$ (they cannot be continuously deformed into one another).
+\noindent $\alpha$ is homotopically equivalent to $\beta$, but not to $\gamma$ (they cannot be continuously deformed into one another).
 
-\hspace{1.7em}$\swarrow=I$
-
-Let $\alpha,\beta\colon[0,1]\to X$ be loops based at $x_0=\alpha(0)=\alpha(1)=\beta(0)=\beta(1)$.
+Let $\alpha,\beta\colon[0,1]\to X$ \,($=I$) be loops based at $x_0=\alpha(0)=\alpha(1)=\beta(0)=\beta(1)$.
 Then $\alpha$ is said to be \emph{homotopic} to $\beta$ if $\exists$ a continuous function
 \[
 F\colon I\times I\to X\qquad\text{(think, }F(s,t),\ s=\text{parameter of path, }t=\text{deformation param.)}

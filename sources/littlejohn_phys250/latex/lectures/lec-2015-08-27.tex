@@ -23,7 +23,7 @@ Sometimes one writes
 f\colon X\to Y\colon x\mapsto y
 \qquad\begin{array}{l}\text{(gives info about domain, range,}\\ \text{and names elements }x\in X,\ y\in Y\\ \text{such that }y=f(x).\text{)}\end{array}
 \]
-Although $f$ is defined for all $\overset{\substack{\text{(the domain)}\\ \downarrow}}{x\in X}$, the $y$ values obtainable as $y=f(x)$ for $x\in X$ do not have to fill up $Y$ (the range).
+Although $f$ is defined for all $x\in X$ (the domain), the $y$ values obtainable as $y=f(x)$ for $x\in X$ do not have to fill up $Y$ (the range).
 
 Define \emph{image of $f$} $=$ $\operatorname{im} f\subseteq Y$ by
 \[
@@ -44,7 +44,7 @@ Define \emph{image of $f$} $=$ $\operatorname{im} f\subseteq Y$ by
 \draw[-{Stealth}] (5.3,0.95) -- (4.35,0.3);
 \end{tikzpicture}
 \end{lfigure}
-In general, $\operatorname{im} f$ is a (proper) subset of $Y$.
+\noindent In general, $\operatorname{im} f$ is a (proper) subset of $Y$.
 
 % scan p. 2
 \topic{Classification of maps.}
@@ -77,7 +77,7 @@ In general, $\operatorname{im} f$ is a (proper) subset of $Y$.
 \end{scope}
 \end{tikzpicture}
 \end{lfigure}
-\emph{Injective}: \quad If $x\ne x'$, then $f(x)\ne f(x')$.
+\noindent\emph{Injective}: \quad If $x\ne x'$, then $f(x)\ne f(x')$.
 
 \emph{Surjective} or \emph{onto} means that $\operatorname{im} f=Y$ \qquad ($f$ fills up $Y$).
 
@@ -116,24 +116,26 @@ Notice that a \emph{bijection} between two spaces places the points of those spa
 \node[align=left,anchor=west] at (3.9,-0.3) {(Note order\\ of factors.)};
 \node[align=left,anchor=west] at (5.9,-0.2) {(associative:\\ $(h\circ g)\circ f=$\\ $h\circ(g\circ f)$)};
 \end{tikzpicture}
+\par\nopagebreak\vspace{10pt}
+{\normalsize $g\circ f\colon X\to Z\colon x\mapsto g(f(x))$\par}
 \end{lfigure}
-\[
-g\circ f\colon X\to Z\colon x\mapsto g(f(x))
-\]
-In the special case of a bijection,
+\noindent In the special case of a bijection,
 \begin{lfigure}
 \begin{tikzpicture}
 \node at (0,0) {$X$}; \node at (2,0) {$Y$};
 \draw[-{Stealth}] (0.3,0) -- node[above=1pt] {$f$} (1.7,0);
 \draw[-{Stealth}] (1.7,-0.25) to[bend left=25] node[below=1pt] {$f^{-1}$} (0.3,-0.25);
 \end{tikzpicture}
-\end{lfigure}
-\begin{align*}
+\par\nopagebreak\vspace{10pt}
+{\normalsize $\begin{aligned}
 f\circ f^{-1}&=\operatorname{id}_Y\\
 f^{-1}\circ f&=\operatorname{id}_X
-\end{align*}
-$\operatorname{id}=$ identity map. \qquad
-$\begin{aligned}\operatorname{id}_X&\colon X\to X\\ \operatorname{id}_Y&\colon Y\to Y\end{aligned}$
+\end{aligned}$\par}
+\end{lfigure}
+\[
+\operatorname{id}=\text{identity map.} \qquad
+\begin{aligned}\operatorname{id}_X&\colon X\to X\\ \operatorname{id}_Y&\colon Y\to Y\end{aligned}
+\]
 
 \emph{Inclusion Map}: \ If $A\subseteq X$, define
 \[
@@ -184,7 +186,7 @@ a field because you cannot always divide by integers.
 For example, $3/2$ exists but is not an integer.
 Therefore you can't use $\mathbb{Z}$ to make a vector space.
 The rationals $\mathbb{Q}$, however, do form a field.
-The quaternions $\overset{\substack{\text{more later}\\ \swarrow}}{\mathbb{H}}$ do not form a field because the multiplication is not commutative.
+The quaternions $\mathbb{H}$ (more later) do not form a field because the multiplication is not commutative.
 
 The elements of the field $K$ are called \emph{scalars}.
 We call vector spaces over $\mathbb{R}$ or $\mathbb{C}$ real or complex vector spaces.
@@ -229,7 +231,10 @@ and we write $x\,R\,y$ if $(x,y)\in R$.
 
 The idea is that the relation is true if $(x,y)\in R$.
 
-\emph{Example}: \quad Let $X=\underset{\substack{\uparrow\\ \text{real numbers}}}{\mathbb{R}}$, \qquad $R=\ \underset{\substack{\uparrow\\ \text{the relation}}}{<}$ \quad (don't confuse them).
+\emph{Example}: \quad Let
+\[
+X=\underset{\substack{\uparrow\\ \text{real numbers}}}{\mathbb{R}}, \qquad R=\ \underset{\substack{\uparrow\\ \text{the relation}}}{<} \qquad \text{(don't confuse them).}
+\]
 
 Then $X\times X=\mathbb{R}\times\mathbb{R}=\mathbb{R}^2=$ the plane,
 
@@ -246,7 +251,7 @@ Then $X\times X=\mathbb{R}\times\mathbb{R}=\mathbb{R}^2=$ the plane,
 \draw (0.45,1.3) -- ++(0.35,-0.25);
 \end{tikzpicture}
 \end{lfigure}
-$x<y$ if $(x,y)$ lies above the diagonal line.
+\noindent $x<y$ if $(x,y)$ lies above the diagonal line.
 Illustration of a standard trick in geometry: view something in a higher dimensional space.
 
 Another point.
@@ -256,7 +261,10 @@ Another point of view is to define a relation as a map,
 \[
 R\colon X\times X\to\{\text{True},\text{False}\}.
 \]
-Then Nakahara's $\underset{\substack{\uparrow\\ \text{Nakahara's}}}{R}$ is $\underset{\substack{\uparrow\\ \text{this } R}}{R^{-1}(\text{True}).}$
+Then Nakahara's
+\[
+\underset{\substack{\uparrow\\ \text{Nakahara's}}}{R}\ \text{ is }\ \underset{\substack{\uparrow\\ \text{this } R}}{R^{-1}(\text{True}).}
+\]
 
 % scan p. 8
 Now, an \emph{equivalence relation} is a relation that has all the formal properties of $=$.
@@ -309,17 +317,17 @@ In other words, each point of the quotient space corresponds to a whole equivale
 Then $x\sim y$ if $x$ and $y$ are same distance from origin, i.e.\ they lie on a sphere of a given radius.
 In fact, the equivalence classes are spheres.
 \begin{lfigure}
-\begin{tikzpicture}[scale=1.4]
+\begin{tikzpicture}[scale=1.1]
 \draw (0,0) circle (0.3); \draw (0,0) circle (0.65); \draw (0,0) circle (1.05);
 \fill (0,0) circle (1pt);
 \coordinate (x) at (0.45,1.0); \coordinate (y) at (1.0,-0.3);
 \draw (0,0) -- (x); \draw (0,0) -- (y);
 \fill (x) circle (1pt); \fill (y) circle (1pt);
 \node[above] at (x) {$x$}; \node[right] at (y) {$y$};
-\node[anchor=west] at (2.4,0.9) {$[x]=[y]=$ a sphere};
+\node[anchor=west] at (1.4,0.9) {$[x]=[y]=$ a sphere};
 \end{tikzpicture}
 \end{lfigure}
-Obviously the spheres (plus the point at the origin) partition $\mathbb{R}^3$ into disjoint subsets.
+\noindent Obviously the spheres (plus the point at the origin) partition $\mathbb{R}^3$ into disjoint subsets.
 Since each sphere is characterized by its radius $(r\ge0)$, the quotient space is the radial $1/2$-line,
 \begin{lfigure}
 \begin{tikzpicture}
@@ -328,16 +336,16 @@ Since each sphere is characterized by its radius $(r\ge0)$, the quotient space i
 \node[below] at (0,-0.05) {$r=0$};
 \end{tikzpicture}
 \end{lfigure}
-Each point of this space corresponds to a single equiv.\ class.
+\noindent Each point of this space corresponds to a single equiv.\ class.
 
 % scan p. 10
-Notice that the quotient space is \emph{not} a $\overset{\substack{\text{subset}\\ \downarrow}}{\text{subspace}}$ of the original space $X$, it is a new space.
+Notice that the quotient space is \emph{not} a subspace (subset) of the original space $X$, it is a new space.
 
 On the other hand, it is possible to identify the quotient space with a subset of $X$, just not in a unique way.
 In the sphere example, consider a line that comes out from the origin and goes to $\infty$.
 It need not be straight.
 \begin{lfigure}
-\begin{tikzpicture}[scale=1.5]
+\begin{tikzpicture}[scale=1.05]
 \draw (0,0) circle (0.35); \draw (0,0) circle (0.75); \draw (0,0) circle (1.2);
 \draw[-{Stealth}] (0,0) .. controls (0.1,0.15) and (0.25,-0.1) .. (0.35,0)
   .. controls (0.5,0.1) and (0.6,-0.2) .. (0.75,-0.05)
@@ -346,7 +354,7 @@ It need not be straight.
 \fill (0,0) circle (1pt); \fill (0.35,0) circle (1pt); \fill (0.75,-0.05) circle (1pt); \fill (1.2,-0.05) circle (1pt);
 \end{tikzpicture}
 \end{lfigure}
-This line intersects each equivalence class (sphere) in one point, which can be taken as a representative element for that equiv.\ class.
+\noindent This line intersects each equivalence class (sphere) in one point, which can be taken as a representative element for that equiv.\ class.
 So the points of the line are placed in one-to-one correspondence with the equivalence classes, and the line itself can be identified as the quotient space.
 
 The construction is not unique, however.
@@ -401,7 +409,7 @@ The addition table is
 \draw (-0.6,0.6) -- (1.8,0.6);
 \end{tikzpicture}
 \end{lfigure}
-It is otherwise addition modulo 2.
+\noindent It is otherwise addition modulo 2.
 
 \emph{Ex.\ 3}. \quad Like \emph{Ex 2} but we work with reals.
 Let $X=\mathbb{R}$ and let $x\sim y$ if $x-y=2\pi n$, $n\in\mathbb{Z}$.
@@ -418,7 +426,7 @@ Let $X=\mathbb{R}$ and let $x\sim y$ if $x-y=2\pi n$, $n\in\mathbb{Z}$.
 \node at (2.6,-0.95) {$x$};
 \end{tikzpicture}
 \end{lfigure}
-Then if $x$ is a number, then $[x]$ is the set $\{x+2\pi n\mid n\in\mathbb{Z}\}$.
+\noindent Then if $x$ is a number, then $[x]$ is the set $\{x+2\pi n\mid n\in\mathbb{Z}\}$.
 
 % scan p. 13
 Then as $x$ ranges over $0\le x<2\pi$, the equivalence classes cover all of $\mathbb{R}$, so the quotient space can be identified with the $1/2$-open interval $[0,2\pi)$.
@@ -445,7 +453,7 @@ But the equivalence classes $[\epsilon]$ and $[2\pi-\epsilon]$ \emph{are} close 
 \node[anchor=west] at (6.1,-0.7) {$[2\pi-\epsilon]$};
 \end{tikzpicture}
 \end{lfigure}
-So in the quotient space $[0,2\pi)$, as we approach $2\pi$, we are actually approaching $0$.
+\noindent So in the quotient space $[0,2\pi)$, as we approach $2\pi$, we are actually approaching $0$.
 Thus the $1/2$-open interval should be closed to form a \emph{circle}:
 
 % scan p. 14
@@ -505,7 +513,7 @@ Since $|\bm{k}|=\omega/c$, the magnitude of $\bm{k}$ is known as well as its dir
 \draw (0,0) -- (-1.0,-0.95) node[below left] {$x$};
 \end{tikzpicture}
 \end{lfigure}
-The most general plane wave solution of the vacuum Maxwell eqns with these constraints is
+\noindent The most general plane wave solution of the vacuum Maxwell eqns with these constraints is
 \[
 \bm{E}(\bm{x},t)=\operatorname{Re}\left[\bm{a}\,e^{i(kz-\omega t)}\right]
 \]
@@ -549,7 +557,7 @@ in $\mathbb{C}^2-\{0\}$ or $\mathbb{R}^4-\{0\}$, for example, in $\mathbb{R}^2-\
 }
 \end{tikzpicture}
 \end{lfigure}
-In $\mathbb{R}^n-\{0\}$ we obviously get one point (representative element) per ray if we intersect each ray with the sphere $S^{n-1}$
+\noindent In $\mathbb{R}^n-\{0\}$ we obviously get one point (representative element) per ray if we intersect each ray with the sphere $S^{n-1}$
 \begin{lfigure}
 \begin{tikzpicture}
 \draw (0,0) circle (0.75);
@@ -561,7 +569,7 @@ In $\mathbb{R}^n-\{0\}$ we obviously get one point (representative element) per 
 }
 \end{tikzpicture}
 \end{lfigure}
-so the quotient space can be identified with such a sphere, in our case $(n=4)$,
+\noindent so the quotient space can be identified with such a sphere, in our case $(n=4)$,
 \[
 \frac{\mathbb{C}^2-\{0\}}{\sim}=\frac{\mathbb{R}^4-\{0\}}{\sim}=S^3.
 \]
@@ -628,7 +636,7 @@ In optics, the sphere (called the Poincar\'e sphere) looks like this:
 \draw[-{Stealth}] (-2.0,-0.3) to[bend right=40] (-1.0,-0.65);
 \end{tikzpicture}
 \end{lfigure}
-This is the space of polarization states.
+\noindent This is the space of polarization states.
 
 The mathematics of this light-wave-polarization example is the same as modding out by the normalization and phase of a 2-component spinor in QM.
 Call the spinor $|\chi\rangle$.

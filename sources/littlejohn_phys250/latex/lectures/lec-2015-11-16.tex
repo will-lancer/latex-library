@@ -39,9 +39,9 @@ We just define
 \draw[thick] plot[smooth cycle] coordinates {(0,0) (0.3,0.55) (1.0,0.7) (1.4,0.3) (1.2,-0.35) (0.5,-0.45)};
 \node at (1.0,0.52) {$M$};
 \draw plot[smooth cycle] coordinates {(0.3,-0.05) (0.45,0.32) (1.0,0.34) (1.2,0.02) (0.9,-0.28) (0.45,-0.25)};
-\node at (0.95,0.1) {$\scriptstyle S$};
+\node at (0.95,0.1) {$S$};
 \fill (0.55,0.02) circle (0.02);
-\node at (0.7,-0.05) {$\scriptstyle x$};
+\node at (0.7,-0.05) {$x$};
 \end{tikzpicture}
 \end{lfigure}
 \[
@@ -54,7 +54,7 @@ But if $M$ is pseudo-Riemannian, then $g|_S$ is not necessarily nonsingular ever
 
 \emph{Example:} Let $M=\mathbb{R}^4$ with Minkowski metric, let $S=$ unit hyperbola (or mass shell):
 \begin{lfigure}
-\begin{tikzpicture}[scale=1.2]
+\begin{tikzpicture}[scale=0.9]
 \draw[-] (0,0) -- (0,2.3) node[above] {$t$};
 \draw[-] (0,0) -- (2.2,-0.25) node[right] {$y$};
 \draw[-] (0,0) -- (-0.8,-0.9) node[below] {$x$};
@@ -65,7 +65,7 @@ But if $M$ is pseudo-Riemannian, then $g|_S$ is not necessarily nonsingular ever
 \end{tikzpicture}
 \end{lfigure}
 % scan p. 3
-Metric on $M$:
+\noindent Metric on $M$:
 \[
 -dt^2 + dx^2 + dy^2 + dz^2
 \]
@@ -101,7 +101,7 @@ Let $Y,Z\in T_xM$ be two vectors parallel transported along $\epsilon X$ to a ne
 \node[below] at (1.1,-0.05) {$\epsilon X$};
 \end{tikzpicture}
 \end{lfigure}
-Then $g(Y,Z)=g(Y',Z')$, if you use a metric connection.
+\noindent Then $g(Y,Z)=g(Y',Z')$, if you use a metric connection.
 Similarly, if $Y(s),Z(s)$ are the parallel transports of $Y_0,Z_0\in T_{x_0}M$ along a curve,
 \begin{lfigure}
 \begin{tikzpicture}[scale=1.5]
@@ -118,7 +118,7 @@ Similarly, if $Y(s),Z(s)$ are the parallel transports of $Y_0,Z_0\in T_{x_0}M$ a
 \node[below] at (xs) {$x(s)$};
 \end{tikzpicture}
 \end{lfigure}
-then
+\noindent then
 \[
 \frac{d}{ds}\left[Y(s)_\mu\,Z(s)^\mu\right]=0.
 \]
@@ -151,11 +151,11 @@ g_{\alpha\mu,\nu} &= \frac{1}{2}\left(S_{\mu\nu\alpha} + S_{\alpha\nu\mu} + T_{\
 \end{align*}
 Solve for $S_{\alpha\mu\nu}=S_{\alpha\nu\mu}$
 \[
-g_{\alpha\mu,\nu} + g_{\nu\alpha,\mu} - g_{\mu\nu,\alpha} = \underbrace{S_{\alpha\mu\nu}}_{\substack{\downarrow\\ 2\Gamma_{\alpha\mu\nu}-T_{\alpha\mu\nu}}} + T_{\mu\nu\alpha} + T_{\nu\mu\alpha},
+g_{\alpha\mu,\nu} + g_{\nu\alpha,\mu} - g_{\mu\nu,\alpha} = {\underbrace{S_{\alpha\mu\nu}}_{\mathclap{\substack{\downarrow\\ 2\Gamma_{\alpha\mu\nu}-T_{\alpha\mu\nu}}}}} + T_{\mu\nu\alpha} + T_{\nu\mu\alpha},
 \]
 So,
 \[
-\Gamma^\beta_{\mu\nu} = \underbrace{\frac{1}{2}\,g^{\alpha\beta}\left(g_{\alpha\mu,\nu} + g_{\nu\alpha,\mu} - g_{\mu\nu,\alpha}\right)}_{\text{denoted }\genfrac{\{}{\}}{0pt}{}{\beta}{\mu\nu}\,=\,\emph{Christoffel symbols.}} + \frac{1}{2}\left(T^\beta{}_{\cdot\mu\nu} + T_\mu{}^\beta{}_{\cdot\nu} + T_\nu{}^\beta{}_{\cdot\mu}\right)
+\Gamma^\beta_{\mu\nu} = {\underbrace{\frac{1}{2}\,g^{\alpha\beta}\left(g_{\alpha\mu,\nu} + g_{\nu\alpha,\mu} - g_{\mu\nu,\alpha}\right)}_{\text{denoted }\genfrac{\{}{\}}{0pt}{}{\beta}{\mu\nu}\,=\,\emph{Christoffel symbols.}}} + \frac{1}{2}\left(T^\beta{}_{\cdot\mu\nu} + T_\mu{}^\beta{}_{\cdot\nu} + T_\nu{}^\beta{}_{\cdot\mu}\right)
 \]
 % scan p. 6
 As claimed, we have $\Gamma$ in terms of $g$ and the torsion, for a metric connection.
@@ -234,9 +234,9 @@ By contracting the \emph{Riemann tensor}, we get the \emph{Ricci tensor}, which 
 The 2nd Bianchi identity implies a differential equation satisfied by these:
 \begin{align*}
 R^\mu{}_{\cdot\nu\alpha\beta;\gamma} + R^\mu{}_{\cdot\nu\gamma\alpha;\beta} + R^\mu{}_{\cdot\nu\beta\gamma;\alpha} &= 0 \sidenote{(contract $\mu,\alpha$)}\\
-R_{\nu\beta;\gamma} + \underbrace{R^\mu{}_{\nu\gamma\mu;\beta}}_{\substack{\hookrightarrow\;= -R^\mu{}_{\nu\mu\gamma;\beta}\\ \phantom{\hookrightarrow}\;= -R_{\nu\gamma;\beta}}} + R^\mu{}_{\cdot\nu\beta\gamma;\mu} &= 0\\
+R_{\nu\beta;\gamma} + {\underbrace{R^\mu{}_{\nu\gamma\mu;\beta}}_{\mathclap{\substack{\hookrightarrow\;= -R^\mu{}_{\nu\mu\gamma;\beta}\\ \phantom{\hookrightarrow}\;= -R_{\nu\gamma;\beta}}}}} + R^\mu{}_{\cdot\nu\beta\gamma;\mu} &= 0\\
 R_{\nu\beta;\gamma} - R_{\nu\gamma;\beta} + R^\mu{}_{\cdot\nu\beta\gamma;\mu} &= 0. \sidenote{(contract $\nu,\beta$)}\\
-R_{;\gamma} - R^\nu{}_{\gamma;\nu} + \underbrace{R^{\mu\nu}{}_{\nu\gamma;\mu}}_{\substack{\hookrightarrow\;= -R^{\nu\mu}{}_{\nu\gamma;\mu}\;=\;-R^\mu{}_{\gamma;\mu}.}} &= 0
+R_{;\gamma} - R^\nu{}_{\gamma;\nu} + \underbrace{R^{\mu\nu}{}_{\nu\gamma;\mu}}_{\mathclap{\hookrightarrow\;= -R^{\nu\mu}{}_{\nu\gamma;\mu}\;=\;-R^\mu{}_{\gamma;\mu}.}} &= 0
 \end{align*}
 % UNCLEAR: the minus sign between the first two terms of the third line is overwritten by a scribble; read as minus
 \[
@@ -248,7 +248,11 @@ shows appearance of Einstein tensor,
 \[
 G_{\mu\nu} = R_{\mu\nu} - \frac{1}{2}\,g_{\mu\nu}R
 \]
-satisfies $G^\mu{}_{\nu;\mu}=0$, necessary for field equations $G_{\mu\nu}=8\pi\,\overset{\smash{\substack{\text{stress-energy,}\\ \text{not torsion}\\ \downarrow}}}{T_{\mu\nu}}$ since $T^\mu{}_{\nu;\mu}=0$ (local energy-momentum conservation).
+satisfies $G^\mu{}_{\nu;\mu}=0$, necessary for field equations
+\[
+G_{\mu\nu}=8\pi\,\overset{\mathclap{\substack{\text{stress-energy,}\\ \text{not torsion}\\ \downarrow}}}{T_{\mu\nu}}
+\]
+since $T^\mu{}_{\nu;\mu}=0$ (local energy-momentum conservation).
 \topicbreak
 Now we consider \emph{Riemann normal coordinates}.
 These are coordinates that simplify the expressions for tensors and covariant derivatives as much as possible in a neighborhood of a given point.
@@ -263,12 +267,12 @@ Can those coordinates somehow be extended to make coordinates on $M$ itself?
 \draw plot[smooth cycle] coordinates {(0,0) (0.6,0.9) (1.5,1.0) (2.1,0.4) (1.9,-0.5) (1.0,-0.9) (0.2,-0.6)};
 \draw (0.75,-0.3) rectangle (1.35,0.3);
 \fill (1.05,0) circle (0.025);
-\node[below] at (1.05,0) {$\scriptstyle x_0$};
+\node[below] at (1.05,0) {$x_0$};
 \end{tikzpicture}
 \end{lfigure}
-Let $V\in T_{x_0}M$ be a vector in the ``initial'' tangent space (at $x_0$), and consider the geodesic $x(s)$ that satisfies
+\noindent Let $V\in T_{x_0}M$ be a vector in the ``initial'' tangent space (at $x_0$), and consider the geodesic $x(s)$ that satisfies
 \begin{lfigure}
-\begin{tikzpicture}[scale=1.2]
+\begin{tikzpicture}
 \draw plot[smooth cycle] coordinates {(0,0) (0.4,1.3) (1.5,1.8) (2.7,1.3) (3.1,0) (2.5,-1.2) (1.3,-1.5) (0.3,-1.0)};
 \node at (2.1,1.1) {$M$};
 \draw (0.6,-0.5) rectangle (1.6,0.4);
@@ -289,7 +293,7 @@ Let the point reached after elapsed parameter $s$ be $p(V,s)$.
 The equation of the geodesic is
 % scan p. 10
 \[
-\frac{d^2x^\mu}{ds^2} + \Gamma^\mu_{\alpha\beta}(x)\,\frac{dx^\alpha}{ds}\frac{dx^\beta}{ds} = 0. \sidenote{\parbox[c]{1.6in}{\raggedright Here $x^\mu=$ any coordinates in a neighborhood of $x_0$.}}
+\frac{d^2x^\mu}{ds^2} + \Gamma^\mu_{\alpha\beta}(x)\,\frac{dx^\alpha}{ds}\frac{dx^\beta}{ds} = 0. \sidenote{Here $x^\mu=$ any coordinates in a neighborhood of $x_0$.}
 \]
 This equation is homogeneous in $s$, so if $x^\mu(s)$ is a solution, then so is $x^\mu(ks)$ for $k\in\mathbb{R}$.
 But they satisfy different initial conditions,
@@ -314,7 +318,7 @@ Then use $\exp$ to map these coordinates on $T_{x_0}M$ onto $M$ itself.
 But change the symbol to $W^\mu$, to avoid confusion with coords $V^\mu$ on $T_{x_0}M$.
 Then the geodesics are just \emph{radial lines} in the $W^\mu$-coordinates,
 \[
-W^\mu(t) = t\,\xi^\mu \sidenote{\parbox[c]{1.2in}{\raggedright (eqn.\ of geodesic in $W^\mu$ coords).}}
+W^\mu(t) = t\,\xi^\mu \sidenote{(eqn.\ of geodesic in $W^\mu$ coords).}
 \]
 The coordinates $W^\mu$ are called \emph{Riemann normal coordinates}.
 % scan p. 11
@@ -370,7 +374,7 @@ Let $y=f(x)$, some $x\in M$, and let $X_1,X_2\in T_xM$.
 \node[below] at (y) {$y=f(x)$};
 \end{tikzpicture}
 \end{lfigure}
-We compare the scalar products $g|_x(X_1,X_2)$ and $g|_{f(x)}(f_*X_1,f_*X_2)$.
+\noindent We compare the scalar products $g|_x(X_1,X_2)$ and $g|_{f(x)}(f_*X_1,f_*X_2)$.
 If these are proportional by some positive scale factor, written $e^{2\sigma(x)}$ where $\sigma\colon M\to\mathbb{R}$ is a scalar field, i.e., if $\exists\,\sigma$ such that
 \[
 g|_{f(x)}(f_*X_1,f_*X_2) = e^{2\sigma(x)}\,g|_x(X_1,X_2)
@@ -378,7 +382,7 @@ g|_{f(x)}(f_*X_1,f_*X_2) = e^{2\sigma(x)}\,g|_x(X_1,X_2)
 for all $X_1,X_2\in T_xM$, and all $x\in M$, then we say $f\colon M\to M$ is a \emph{conformal transformation}.
 The condition can be written more compactly as
 \[
-\boxed{\begin{array}{@{}l@{}}\text{pull back, superscript }*\\[-1pt] \hspace{0.8em}\downarrow\\[-3pt] f^*g = e^{2\sigma}g.\end{array}} \sidenote{(Defn of conformal transf.\ $f$).}
+\boxed{\overset{\substack{\mathrlap{\text{pull back,}}\\ \mathrlap{\text{superscript }*}\\ \downarrow}}{f^*}g = e^{2\sigma}g.} \sidenote{(Defn of conformal transf.\ $f$).}
 \]
 If this equation holds for $\sigma=0$, i.e., if
 \[
@@ -530,7 +534,7 @@ Can also talk about \emph{conformal Killing vectors}.
 % scan p. 18
 New subject.
 Now we put the basic equations of metrical geometry into a \emph{noncoordinate basis}, and also introduce the formalism of Cartan.
-In 4 dimensions, a noncoordinate basis is sometimes called a \emph{tetrad} or \emph{vierbein} (German for ``four legs''), because a frame is a set of lin.\ indep.\ vectors $\underset{\text{a ``dreibein''}}{\uparrow}$.
+In 4 dimensions, a noncoordinate basis is sometimes called a \emph{tetrad} or \emph{vierbein} (German for ``four legs''), because a frame is a set of lin.\ indep.\ vectors ($\uparrow$ a ``dreibein'').
 In many dimensions, we may refer to the frame as a \emph{vielbein} (many legs).
 
 Nakahara distinguishes components w.r.t.\ to a vielbein from those w.r.t.\ a coordinate basis by using $\alpha,\beta,\gamma\dots$ for the vielbein and $\mu,\nu,\lambda,\dots$ for the coordinate basis.
@@ -555,7 +559,7 @@ d\theta^\mu = -\frac{1}{2}\,c^\mu_{\alpha\beta}\,\theta^\alpha\wedge\theta^\beta
 (derived previously).
 (Here's how:
 \begin{align*}
-d\theta^\mu(e_\alpha,e_\beta) &= e_\alpha\left[\underbrace{\theta^\mu(e_\beta)}_{\delta^\mu_\beta}\right] - e_\beta\left[\underbrace{\theta^\mu(e_\alpha)}_{\delta^\mu_\alpha}\right] - \theta^\mu([e_\alpha,e_\beta])\\
+d\theta^\mu(e_\alpha,e_\beta) &= e_\alpha\left[\smash[b]{\underbrace{\theta^\mu(e_\beta)}_{\delta^\mu_\beta}}\vphantom{\theta^\mu(e_\beta)}\right] - e_\beta\left[\smash[b]{\underbrace{\theta^\mu(e_\alpha)}_{\delta^\mu_\alpha}}\vphantom{\theta^\mu(e_\alpha)}\right] - \theta^\mu([e_\alpha,e_\beta])\\[2.5ex]
 &= 0 - 0 - c^\sigma_{\alpha\beta}\,\theta^\mu(e_\sigma) = -c^\mu_{\alpha\beta}.)
 \end{align*}
 % scan p. 19
@@ -638,7 +642,7 @@ Now take
 \begin{align*}
 d\theta^\mu &= -\frac{1}{2}\,c^\mu_{\alpha\beta}\,\theta^\alpha\wedge\theta^\beta & &\text{use components of $T$, elim.}\\
 & & &\text{$c^\mu_{\alpha\beta}$ in favor of $T,\Gamma$,}\\
-&= +\frac{1}{2}\left(T^\mu_{\alpha\beta}\underbrace{-\,\Gamma^\mu_{\alpha\beta}+\Gamma^\mu_{\beta\alpha}}_{\text{equal}}\right)\theta^\alpha\wedge\theta^\beta\\
+&= +\frac{1}{2}\left(T^\mu_{\alpha\beta}\smash[b]{\underbrace{-\,\Gamma^\mu_{\alpha\beta}+\Gamma^\mu_{\beta\alpha}}_{\text{equal}}}\vphantom{\Gamma^\mu_{\alpha\beta}}\right)\theta^\alpha\wedge\theta^\beta\\[2ex]
 &= T^\mu - \omega^\mu{}_{\cdot\beta}\wedge\theta^\beta,
 \end{align*}
 or
@@ -673,7 +677,7 @@ dT^\mu &= 0 + \left(R^\mu{}_{\cdot\alpha} - \omega^\mu{}_{\cdot\sigma}\wedge\ome
 &\quad - \omega^\mu{}_{\cdot\alpha}\wedge\underbrace{d\theta^\alpha}_{\to\;T^\alpha-\omega^\alpha{}_{\cdot\beta}\wedge\theta^\beta}
 \end{align*}
 \[
-\boxed{dT^\mu + \omega^\mu{}_{\cdot\alpha}\wedge T^\alpha = R^\mu{}_{\cdot\alpha}\wedge\theta^\alpha} \sidenote{\parbox[c]{1.4in}{\raggedright 1st Bianchi identity, generalized to case $T\ne0$.}}
+\boxed{dT^\mu + \omega^\mu{}_{\cdot\alpha}\wedge T^\alpha = R^\mu{}_{\cdot\alpha}\wedge\theta^\alpha} \sidenote{1st Bianchi identity, generalized to case $T\ne0$.}
 \]
 \topicbreak
 Finally, take 2nd Cartan structure, apply $d$:
@@ -715,7 +719,11 @@ First, $\nabla g=0$ implies
 0 = g_{\mu\nu,\alpha} - \Gamma^\beta_{\alpha\mu}\,g_{\beta\nu} - \Gamma^\beta_{\alpha\nu}\,g_{\mu\beta}.
 \]
 Define $\Gamma_{\alpha\mu\nu}=g_{\alpha\beta}\,\Gamma^\beta_{\mu\nu}$.
-Note, this $\overset{\uparrow}{\Gamma_{\alpha\mu\nu}}$ is the 1-form index.
+Note, this
+\[
+\Gamma_{\underset{\scriptstyle\uparrow}{\alpha}\mu\nu}
+\]
+is the 1-form index.
 Also, in an orthonormal vielbein, $g_{\mu\nu}=\eta_{\mu\nu}$ so $g_{\mu\nu,\alpha}=0$.
 Thus,
 \[

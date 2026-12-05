@@ -23,12 +23,12 @@ R(\hat{n},\pi)=R(-\hat{n},\pi) \qquad
 \coordinate (base) at (0,0);
 \draw[->] (-0.5,-0.5) -- (0.55,0.5); \node[above right] at (0.55,0.5) {$\hat{n}$};
 \draw[->] (0.05,0.05) -- (-0.5,-0.5); \node[below left] at (-0.5,-0.5) {$-\hat{n}$};
-\node at (-0.25,0.2) {\scriptsize $\pi$}; \node at (0.55,0.0) {\scriptsize $\pi$};
+\node at (-0.25,0.2) {$\pi$}; \node at (0.55,0.0) {$\pi$};
 \draw[->] (0.05,0.15) arc (90:-50:0.2);
 \draw[->] (-0.1,-0.1) arc (-90:90:-0.15 and 0.1);
 \end{tikzpicture}}
+\qquad\text{(same rotn)}
 \]
-\hfill (same rotn)\hspace{2.5em}
 
 So if we write $\bm{\theta}=\hat{n}\theta$, so that $\bm{\theta}\in\mathbb{R}^3$, then SO(3) is
 identified with a sphere (the 3D, solid interior of a sphere in
@@ -81,7 +81,7 @@ with a single element \quad $R\in\text{SO(3)}=\mathbb{R}P^3$.
 \node[align=left,anchor=west] at (1.5,0.7) {surface supposed to represent\\ $S^3$ in $\mathbb{R}^4$};
 \end{tikzpicture}
 \end{lfigure}
-SO(3) can be thought of as the ``northern hemisphere'' with
+\noindent SO(3) can be thought of as the ``northern hemisphere'' with
 antipodal points on the ``equator'' ($S^2$) identified.  This
 is the solid ball picture of SO(3) \quad (in $\bm{\theta}$ coordinates).
 % scan p. 3
@@ -126,24 +126,24 @@ $\tilde{\alpha}(t)$ means $U(t)$, satisfying $\tilde{\alpha}(0)=1$, $\alpha(0)=I
 the group manifolds,
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth,scale=1.8]
+\begin{tikzpicture}[>=Stealth,scale=1.1]
 \draw (0,0) .. controls (-0.5,0.3) and (-0.4,1.0) .. (0.4,1.1) .. controls (1.1,1.2) and (1.6,0.9) .. (1.5,0.3) .. controls (1.4,-0.3) and (0.9,-0.5) .. (0.4,-0.4) .. controls (-0.1,-0.3) and (0.1,-0.1) .. (0,0);
 \fill (0.3,0.3) circle (0.8pt); \node[below left] at (0.3,0.3) {$1$};
 \draw[->] (0.5,0.2) .. controls (0.9,0.4) and (0.9,0.8) .. (0.7,0.95);
-\node[above right] at (0.5,0.95) {\scriptsize $\tilde{\alpha}(T)$};
+\node[above right] at (0.5,0.95) {$\tilde{\alpha}(T)$};
 \node[right] at (1.7,0.95) {SU(2)};
 \end{tikzpicture}
 \end{lfigure}
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth,scale=1.8]
+\begin{tikzpicture}[>=Stealth,scale=1.1]
 \draw (0,0) .. controls (-0.5,0.3) and (-0.4,1.0) .. (0.4,1.1) .. controls (1.1,1.2) and (1.6,0.9) .. (1.5,0.3) .. controls (1.4,-0.3) and (0.9,-0.5) .. (0.4,-0.4) .. controls (-0.1,-0.3) and (0.1,-0.1) .. (0,0);
 \fill (0.3,0.3) circle (0.8pt); \node[below left] at (0.3,0.3) {$I$};
 \draw[->] (0.5,0.2) .. controls (0.9,0.4) and (0.9,0.8) .. (0.7,0.95);
-\fill (0.7,0.95) circle (0.8pt); \node[above left] at (0.7,0.95) {\scriptsize $\alpha(T)$};
+\fill (0.7,0.95) circle (0.8pt); \node[above left] at (0.7,0.95) {$\alpha(T)$};
 \node[right] at (1.7,0.95) {SO(3)};
 \end{tikzpicture}
 \end{lfigure}
-Consider the stmt:  ``If you rotate a neutron by $360^\circ$, it doesn't return
+\noindent Consider the stmt:  ``If you rotate a neutron by $360^\circ$, it doesn't return
 to its original self but rather undergoes a phase change of $-1$.  You have
 to rotate it by $720^\circ$ to make it return to itself.''  Actually it is not the
 final value of the classical rotation $R(t)$ (or $\tilde{\alpha}(t)$) that determines
@@ -240,7 +240,7 @@ aspects.
 \draw[->] (1.0,1.8) -- (2.8,1.8); \node[right] at (2.8,1.8) {$U(t)$};
 \draw[dotted] (0.95,2.8) -- (0.95,1.95);
 \draw[dotted] (0.85,1.7) -- (0.85,1.2); \draw[dotted] (0.85,1.2) -- (0.85,0.9);
-\node[right] at (0.9,1.2) {\scriptsize $p$};
+\node[right] at (0.9,1.2) {$p$};
 \draw[->] (0.85,1.0) -- (0.85,0.75);
 \node at (0.45,0.5) {$I$}; \fill (0.85,0.5) circle (0.5pt);
 \draw[->] (0.95,0.5) -- (2.6,0.5); \node[right] at (2.6,0.5) {$R(t)$};
@@ -248,7 +248,7 @@ aspects.
 \node[align=left,anchor=east] at (-0.6,2.0) {\itshape Not a very $\longrightarrow$\\ \itshape realistic representation\\ \itshape of the relation betw.\\ \itshape SU(2) and SO(3) $\longrightarrow$};
 \end{tikzpicture}
 \end{lfigure}
-Let $R(t)$ be a contin. path in SO(3) starting at $R(0)=I$.  We wish to find
+\noindent Let $R(t)$ be a contin. path in SO(3) starting at $R(0)=I$.  We wish to find
 a path $U(t)$ in SU(2) such that $p\colon U(t)\mapsto R(t)$.  Since $p^{-1}$ is
 contin double-valued, there is no unique answer.  But if we
 require that $U(0)=1$ and that $U(t)$ be continuous, then the
@@ -273,7 +273,10 @@ classical rotation has returned to the identity.
 If $R(t)$ is contractable (trivial), we wish to show that $U(T)=+1$.
 Suppose not, i.e.\ suppose $U(T)=-1$.  Then the lift of the loop $R(t)$ is
 an open path $U(t)$ in SU(2) that ends at $U(T)=-1$.  Now as we
-contract $R(t)$ down to the constant loop $c\colon\underset{\substack{\uparrow\\ [0,T]}}{I}\to\text{SO(3)}\colon t\mapsto\mathrm{Id}$,
+contract $R(t)$ down to the constant loop
+\[
+c\colon\underset{\substack{\uparrow\\ [0,T]}}{I}\to\text{SO(3)}\colon t\mapsto\mathrm{Id},
+\]
 the lift of the contracting loop is a path $U(t)$ that must end
 on either $+1$ or $-1$, since $R(T)=I$.  At the beginning of the
 contraction, $U(T)=-1$ (we are supposing), while at the end we
@@ -298,14 +301,13 @@ $p\colon\tilde{M}\to M$ such that
 
 \noindent\hfill$\left(\begin{array}{l}M=\text{``original'' or ``base'' space}\\ \tilde{M}=\text{``covering'' space}\end{array}\right)$\par
 
-\begingroup\setlength\parindent{0pt}\setlength\leftskip{3.5em}
-\hspace*{-2.2em}(1)\quad $p$ is surjective
-
-\hspace*{-2.2em}(2)\quad for each $x\in M$ $\exists$ a connected open neighborhood $V\subset M$
+\begin{enumerate}
+\item[(1)] $p$ is surjective
+\item[(2)] for each $x\in M$ $\exists$ a connected open neighborhood $V\subset M$
 containing $x$ such that $p^{-1}(V)$ is a disjoint union
 of open sets $\{V_\alpha\}$ in $\tilde{M}$, each mapped homeomorphically
-onto $V$ by $p$, \ $p(V_\alpha)=V$, \ $\forall\,\alpha$.\par
-\endgroup
+onto $V$ by $p$, \ $p(V_\alpha)=V$, \ $\forall\,\alpha$.
+\end{enumerate}
 
 Then $\tilde{M}$ is a \emph{covering space} of $M$.  If $\tilde{M}$ is simply connected,
 then it is the \emph{universal covering space}.
@@ -326,7 +328,7 @@ $M$ separately:
 \end{scope}
 \end{tikzpicture}
 \end{lfigure}
-And we require $\tilde{M}$ to be connected, because otherwise $M$
+\noindent And we require $\tilde{M}$ to be connected, because otherwise $M$
 can be thought of, as having more than one cover, each of
 which can be treated separately:
 
@@ -335,8 +337,8 @@ which can be treated separately:
 \draw (0,2.5) ellipse (1.0 and 0.35); \node[right] at (1.0,2.5) {$\tilde{M}_2$};
 \draw (0,1.35) ellipse (1.0 and 0.35); \node[right] at (1.0,1.35) {$\tilde{M}_1$};
 \draw (0,0) ellipse (1.0 and 0.35); \node[right] at (1.0,0.0) {$M$};
-\fill (-0.4,2.5) circle (0.6pt); \draw[->] (-0.4,2.5) -- (-0.4,-0.1); \node[left] at (-0.4,1.9) {\scriptsize $p_2$};
-\fill (0.25,1.4) circle (0.6pt); \draw[->] (0.25,1.4) -- (0.25,-0.1); \node[right] at (0.25,1.0) {\scriptsize $p_1$};
+\fill (-0.4,2.5) circle (0.6pt); \draw[->] (-0.4,2.5) -- (-0.4,-0.1); \node[left] at (-0.4,1.9) {$p_2$};
+\fill (0.25,1.4) circle (0.6pt); \draw[->] (0.25,1.4) -- (0.25,-0.1); \node[right] at (0.25,1.0) {$p_1$};
 \end{tikzpicture}
 \end{lfigure}
 % scan p. 10
@@ -353,11 +355,11 @@ of it:
 \draw (-1.0,0) .. controls (-0.4,-0.35) and (0.4,-0.35) .. (1.0,0);
 \fill (0.55,0.7) circle (0.6pt); \node[right] at (0.65,0.65) {$R$};
 \draw (0.35,0.75) arc (160:-20:0.2);
-\draw[->] (0.45,1.15) -- (0.52,0.85); \node[above] at (0.4,1.15) {\scriptsize $V$};
+\draw[->] (0.45,1.15) -- (0.52,0.85); \node[above] at (0.4,1.15) {$V$};
 \node at (-2.0,0.6) {$\mathbb{R}P^3$}; \draw[->] (-1.6,0.6) -- (-1.1,0.6);
 \end{tikzpicture}
 \end{lfigure}
-Then look at $p^{-1}(V)$ on SU(2), represented as the whole of $S^3$:
+\noindent Then look at $p^{-1}(V)$ on SU(2), represented as the whole of $S^3$:
 
 \begin{lfigure}
 \begin{tikzpicture}[>=Stealth,scale=1.5]
@@ -367,14 +369,14 @@ Then look at $p^{-1}(V)$ on SU(2), represented as the whole of $S^3$:
 \draw[<->] (-0.6,-0.8) -- (0.6,0.8);
 \fill (0,0) circle (0.6pt);
 \draw (0.4,0.75) arc (150:-30:0.25); \draw (-0.45,-0.7) arc (-30:150:0.25);
-\node[above] at (0.6,0.85) {\scriptsize $u$}; \node[left] at (-0.55,-0.85) {\scriptsize $-u$};
+\node[above] at (0.6,0.85) {$u$}; \node[left] at (-0.55,-0.85) {$-u$};
 \draw[<-] (0.95,0.85) -- (1.2,0.9); \node[right] at (1.2,0.9) {$V_1$};
 \draw[<-] (-0.15,-0.95) -- (0.1,-1.2); \node[right] at (0.1,-1.2) {$V_2$};
 \node at (-1.8,0.4) {$S^3$}; \draw[->] (-1.5,0.4) -- (-1.1,0.4);
 \node[align=left] at (3.2,0.2) {$p^{-1}(V)=V_1\cup V_2$\\[4pt] $V_1\cap V_2=\emptyset$};
 \end{tikzpicture}
 \end{lfigure}
-It means that in the neighborhood of each pre-image
+\noindent It means that in the neighborhood of each pre-image
 of $p^{-1}(R)$, SU(2) ``looks like'' SO(3), topologically
 speaking.  The fact that $V_1\cap V_2=\emptyset$ means that the
 preimages $(u,-u)$ are well separated from each other, and remain
@@ -405,7 +407,7 @@ I identify $S^1$ with the unit circle in the complex plane:
 \begin{tikzpicture}[>=Stealth,scale=1.6]
 \draw (0,0) circle (0.9);
 \draw[<->] (-1.1,0) -- (1.1,0); \draw (0,-1.1) -- (0,1.1);
-\node[above left] at (0,1.1) {\scriptsize Im}; \node[right] at (1.1,0.0) {\scriptsize Re};
+\node[above left] at (0,1.1) {Im}; \node[right] at (1.1,0.0) {Re};
 \node at (-1.2,0.9) {$S^1$}; \draw[->] (-1.0,0.8) -- (-0.7,0.6);
 \fill (0.64,0.64) circle (1pt); \draw[<-] (0.72,0.74) -- (1.2,1.0);
 \node[right] at (1.2,1.0) {$e^{ix}\ ,\ x\in\mathbb{R}.$};
@@ -413,7 +415,7 @@ I identify $S^1$ with the unit circle in the complex plane:
 \node[right] at (3.0,-0.2) {$1=e^{i0}$};
 \end{tikzpicture}
 \end{lfigure}
-Introduce map $p\colon\mathbb{R}\to S^1\colon x\mapsto e^{ix}$.  $p^{-1}$ has an infinite
+\noindent Introduce map $p\colon\mathbb{R}\to S^1\colon x\mapsto e^{ix}$.  $p^{-1}$ has an infinite
 number of branches, e.g.\ $p^{-1}(1)=\{\ldots,-2\pi,0,2\pi,4\pi,\ldots\}$.
 $\mathbb{R}$ is a covering space of $S^1$.  Wrap $\mathbb{R}$ around in a helix that
 sits over $S^1$ to make the projection more geometrical.  Notice
@@ -424,9 +426,9 @@ Each local part of the circle ``looks like'' the local part of $\mathbb{R}$
 in a neighborhood of each preimage.
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth,x=1.2cm,y=1.05cm]
+\begin{tikzpicture}[>=Stealth,x=1.1cm,y=0.8cm]
 \draw (0,-1.0) -- (0,5.2); \node[above] at (0,5.2) {$\mathbb{R}$};
-\foreach \y/\l in {4.6/{6\pi},3.4/{4\pi},2.2/{2\pi},1.0/{0},-0.2/{-2\pi}} {\draw (-0.1,\y) -- (0.1,\y); \node[left] at (-0.1,\y) {\scriptsize $\l$};}
+\foreach \y/\l in {4.6/{6\pi},3.4/{4\pi},2.2/{2\pi},1.0/{0},-0.2/{-2\pi}} {\draw (-0.1,\y) -- (0.1,\y); \node[left] at (-0.1,\y) {$\l$};}
 \foreach \y in {4.6,3.4,2.2,1.0} {
   \draw (1.5,\y) .. controls (1.5,\y+0.7) and (3.3,\y+0.85) .. (3.4,\y+0.2) .. controls (3.5,\y-0.3) and (1.2,\y-0.5) .. (1.5,\y);
   \draw (3.4,\y+0.2) .. controls (3.7,\y+0.6) and (3.7,\y+0.6) .. (3.5,\y+0.65);
@@ -435,16 +437,16 @@ in a neighborhood of each preimage.
 }
 \draw (0.0,-0.2) -- (1.5,-0.2) .. controls (1.8,-0.2) and (2.4,-0.3) .. (2.5,-0.2);
 \draw[dotted] (2.3,5.2) -- (2.3,-0.4);
-\node[anchor=west] at (3.9,4.1) {\scriptsize $V_2$}; \node[anchor=west] at (3.9,2.9) {\scriptsize $V_1$}; \node[anchor=west] at (3.9,1.7) {\scriptsize $V_0$}; \node[anchor=west] at (3.9,0.5) {\scriptsize $V_{-1}$};
+\node[anchor=west] at (3.9,4.1) {$V_2$}; \node[anchor=west] at (3.9,2.9) {$V_1$}; \node[anchor=west] at (3.9,1.7) {$V_0$}; \node[anchor=west] at (3.9,0.5) {$V_{-1}$};
 \foreach \y in {4.1,2.9,1.7,0.5} \draw[<-] (2.45,\y-0.05) -- (3.85,\y);
-\draw[->] (2.3,-0.4) -- (2.3,-0.9); \node[right] at (2.4,-0.65) {\scriptsize $p$};
+\draw[->] (2.3,-0.4) -- (2.3,-0.9); \node[right] at (2.4,-0.65) {$p$};
 \draw (2.3,-2.2) ellipse (1.4 and 0.5); \node[right] at (3.9,-2.2) {$S^1$};
-\fill (2.3,-2.7) circle (1pt); \node[above] at (2.3,-2.55) {\scriptsize $V$};
+\fill (2.3,-2.7) circle (1pt); \node[above] at (2.3,-2.55) {$V$};
 \node[below] at (2.3,-2.85) {$1=e^{i0}$};
 \node[align=left,anchor=east,text width=1.3in] at (-1.0,2.6) {Thus, $\mathbb{R}$ is a covering space of $S^1$, in fact it is the universal cover since $\pi_1(\mathbb{R})=\{e\}$ (since $\mathbb{R}$ is contractable).};
 \end{tikzpicture}
 \end{lfigure}
-Now let $\alpha\colon I\to S^1$ be
+\noindent Now let $\alpha\colon I\to S^1$ be
 a \emph{loop} on $S^1$ based at
 1, so
 \[
@@ -463,7 +465,6 @@ that deforms $\alpha$ into $\alpha'$.  Lift each curve of the deformation; this
 will create a homotopy deforming $\tilde{\alpha}$ into $\tilde{\alpha}'$.  But the endpoint
 of $\tilde{\alpha}$ or $\tilde{\alpha}'$ cannot change discontinuously, and so cannot
 % scan p. 13
-
 change at all.  Thus $n=n'$.  Conversely, suppose $n=n'$,
 so the lifted curves $\tilde{\alpha},\tilde{\alpha}'$ start and end at the same points.
 Since $\mathbb{R}$ is simply connected, any two curves connecting the
@@ -493,13 +494,13 @@ and the center line CC, which is also a circle.
 \node[left] at (-0.05,1.0) {B}; \node[left] at (-0.05,0.5) {C}; \node[left] at (-0.05,0.0) {A};
 \node[right] at (4.65,1.0) {A}; \node[right] at (4.65,0.5) {C}; \node[right] at (4.65,0.0) {B};
 \draw[->] (-0.2,0.35) -- (-0.2,0.5);
-\draw[->] (1.4,0.9) -- (1.4,0.55); \node[left] at (1.3,0.75) {\scriptsize $p$};
-\draw[->] (3.0,0.9) -- (3.0,0.55); \node[left] at (2.9,0.75) {\scriptsize $p$};
-\draw[->] (2.1,0.1) -- (2.1,0.45); \node[left] at (2.0,0.25) {\scriptsize $p$};
-\draw[->] (3.9,0.1) -- (3.9,0.45); \node[left] at (3.8,0.25) {\scriptsize $p$};
+\draw[->] (1.4,0.9) -- (1.4,0.55); \node[left] at (1.3,0.75) {$p$};
+\draw[->] (3.0,0.9) -- (3.0,0.55); \node[left] at (2.9,0.75) {$p$};
+\draw[->] (2.1,0.1) -- (2.1,0.45); \node[left] at (2.0,0.25) {$p$};
+\draw[->] (3.9,0.1) -- (3.9,0.45); \node[left] at (3.8,0.25) {$p$};
 \end{tikzpicture}
 \end{lfigure}
-Define $p\colon$ ABA $\to$ CC, and ABA becomes a covering space of
+\noindent Define $p\colon$ ABA $\to$ CC, and ABA becomes a covering space of
 CC.  One circle covers another (twice).
 % scan p. 14
 
@@ -530,7 +531,6 @@ relation.  Define $\tilde{M}$ as the space of all equivalence classes,
 \tilde{M} = \left\{\,[(x,\gamma)]\ \middle|\ x\in M,\ \gamma \text{ a path } x_0\to x\right\}.
 \]
 % scan p. 15
-
 also, define $p\colon\tilde{M}\to M\colon [(x,\gamma)]\mapsto x$.
 
 \begin{lfigure}
@@ -571,7 +571,6 @@ a point $x\in M$ plus a choice from a discrete set. (i.e.\ $G$).
 To label the homotopic equivalence classes of paths $\gamma$ taking
 $x_0\to x$, let $\Gamma$ be a \emph{standard} (fixed) path from $x_0$ to $x$ and
 % scan p. 16
-
 let $\gamma$ be any path $x_0\to x$:
 
 \begin{lfigure}
@@ -591,7 +590,7 @@ let $\gamma$ be any path $x_0\to x$:
 \node[below] at (3.0,-0.25) {$\Gamma=$ std.\ path};
 \end{tikzpicture}
 \end{lfigure}
-Then associate paths $\gamma$ $(x_0\to x)$ with loops $\alpha$ (based at $x_0$) by
+\noindent Then associate paths $\gamma$ $(x_0\to x)$ with loops $\alpha$ (based at $x_0$) by
 \[
 \alpha=\gamma*\Gamma^{-1}.
 \]
@@ -615,7 +614,6 @@ of $p^{-1}(x)$ by elements of $G$ in a continuous manner over any
 simply connected region of $M$.  Let $V$ be such a region
 ($x_0$ need not be in $V$), let $x_1$ be a chosen point in $V$, and
 % scan p. 17
-
 let $\Gamma$ be a
 standard
 path going
@@ -632,11 +630,11 @@ from $x_0$ to $x_1$.
 \draw (3.1,1.7) -- (3.2,1.4);
 \draw (3.2,0.7) .. controls (3.1,1.8) and (3.4,2.1) .. (4.1,2.2) .. controls (5.0,2.2) and (5.4,1.4) .. (5.1,0.7) .. controls (4.8,-0.1) and (3.9,-0.4) .. (3.4,0.0) .. controls (3.2,0.2) and (3.1,0.5) .. (3.2,0.7);
 \node at (4.5,1.9) {$V$}; \node at (3.5,1.2) {$x$};
-\draw (3.4,1.1) -- (4.1,0.55); \node[above] at (3.85,0.75) {\scriptsize $\tau_x$};
+\draw (3.4,1.1) -- (4.1,0.55); \node[above] at (3.85,0.75) {$\tau_x$};
 \draw[<-] (5.2,0.8) -- (5.6,0.8); \node[anchor=west] at (5.65,0.8) {\itshape simply connected};
 \end{tikzpicture}
 \end{lfigure}
-Now let $x$ be any point in $V$ and let $\tau_x$ be a path \raisebox{0.4em}{\scriptsize\fbox{inside $V$}}
+\noindent Now let $x$ be any point in $V$ and let $\tau_x$ be a path inside $V$
 from $x_1$ to $x$.
 We wish to use this to label points of $p^{-1}(x)$, i.e.\ equiv.\ classes
 of curves $\gamma$ $(x_0\to x)$.  again associate a path $\gamma$ $(x_0\to x)$
@@ -666,15 +664,16 @@ language, we would say that the fiber bundle is nontrivial.
 Here are some exercises if you want to understand
 this construction better.
 
-\hspace*{1.5em}1.\ \ Show that the branches (points) of $p^{-1}(x)$ can be
+\begin{enumerate}
+\item[1.] Show that the branches (points) of $p^{-1}(x)$ can be
 labelled continuously by elements of $G$ as $x$ moves along
 a path starting at $x_0$, as long as the path does
 not cross itself.  What happens if the path does cross itself
 (what happens to the labelling)?  In particular, suppose the path
 returns to $x_0$, making a loop?
-
-\hspace*{1.5em}2.\ \ Show that $\tilde{M}$ is simply connected, hence the universal
+\item[2.] Show that $\tilde{M}$ is simply connected, hence the universal
 covering space.
+\end{enumerate}
 
 One more remark.  If $M$ is a \emph{group manifold}, then $\tilde{M}$ (the
 \emph{universal covering group}) can be given the structure of a group, and

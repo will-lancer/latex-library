@@ -16,7 +16,7 @@ for some $(r-1)$-form $\psi$, then we say $\psi$ is a \emph{potential} for $\ome
 
 The identity $dd=0$ means that exact $\Rightarrow$ closed.  But closed $\not\Rightarrow$ exact, as we see from the monopole example.  at least, this is true in a global sense on most manifolds.  But it turns out that closed always $\Rightarrow$ exact \emph{locally}.  This is called the \emph{Poincar\'e lemma} by Nakahara.  This comes in several versions that we will explore.
 
-\underline{First version}.  Let $\omega\in Z^r(M)$, $d\omega=0$.  Then for every $p\in M$ there exists a neighborhood of $p$ such that $\exists$ an $(r-1)$-form $\psi$ such that $\omega=d\psi$ on this neighborhood.  (Continued after a long digression.)
+\emph{First version}.  Let $\omega\in Z^r(M)$, $d\omega=0$.  Then for every $p\in M$ there exists a neighborhood of $p$ such that $\exists$ an $(r-1)$-form $\psi$ such that $\omega=d\psi$ on this neighborhood.  (Continued after a long digression.)
 % scan p. 2
 
 A note on differential forms and \emph{moving chains}.
@@ -24,20 +24,20 @@ A note on differential forms and \emph{moving chains}.
 If $X\in\mathfrak{X}(M)$ is a vector field and $\Phi_t=e^{tX}$ the corresponding flow, then we can use the flow to carry along a surface (or submanifold) of $M$:
 
 \begin{lfigure}
-\begin{tikzpicture}
+\begin{tikzpicture}[scale=0.75]
 \draw plot[smooth cycle] coordinates {(-3.2,0.4) (-2.6,1.8) (-1.2,2.3) (1.0,2.1) (2.6,1.6) (3.3,0.2) (2.4,-1.3) (0.6,-1.8) (-1.6,-1.6) (-2.8,-0.9)};
-\node at (0.3,1.5) {\small $M$};
+\node at (0.3,1.5) {$M$};
 \draw plot[smooth cycle] coordinates {(-1.9,0.0) (-1.7,0.7) (-1.2,1.0) (-0.9,0.5) (-0.95,-0.4) (-1.3,-0.8) (-1.75,-0.6)};
-\node at (-1.45,0.15) {\small $S_0$};
+\node at (-1.45,0.15) {$S_0$};
 \draw plot[smooth cycle] coordinates {(0.2,0.0) (0.3,0.7) (0.8,1.0) (1.3,0.6) (1.35,-0.3) (1.0,-0.8) (0.4,-0.6)};
-\node at (0.85,0.15) {\small $S_t$};
+\node at (0.85,0.15) {$S_t$};
 \draw (-1.2,1.0) .. controls (-0.5,1.15) .. (0.8,1.0);
 \draw (-1.3,-0.8) .. controls (-0.4,-0.65) .. (1.0,-0.8);
-\foreach \y in {0.6,0.2,-0.2,-0.55} \draw[-{Stealth[length=3pt]}] (-0.95,\y) -- (0.25,\y);
-\node[anchor=west] at (3.5,0.2) {\small $S_t=\Phi_tS_0$};
+\foreach \y in {0.6,0.2,-0.2,-0.55} \draw[-Stealth] (-0.95,\y) -- (0.25,\y);
+\node[anchor=west] at (3.6,0.2) {$S_t=\Phi_tS_0$};
 \end{tikzpicture}
 \end{lfigure}
-$S_0$ is the surface at $t=0$, $S_t$ its image at a later time.  There are many applications of this idea.
+\noindent $S_0$ is the surface at $t=0$, $S_t$ its image at a later time.  There are many applications of this idea.
 
 In integration theory we have \emph{chains}, which are linear combinations of ``singular'' maps:
 \[
@@ -177,20 +177,20 @@ Let $\alpha$ be a covector attached to point $x\in M$, so that $\alpha$ can be w
 where $x^i$ are coordinates on $M$.  Coordinates on $TM$ are $(x^i,\alpha_i)$.  Sometimes we'll write $(x,\alpha)$ instead of just $\alpha$, to indicate a point of $T^*M$:
 
 \begin{lfigure}
-\begin{tikzpicture}
+\begin{tikzpicture}[scale=0.65]
 \draw plot[smooth cycle] coordinates {(-3.2,0.0) (-2.8,0.5) (-1.2,0.7) (1.0,0.65) (2.6,0.5) (3.1,0.0) (2.6,-0.5) (1.0,-0.7) (-1.2,-0.7) (-2.8,-0.5)};
-\node at (1.9,-0.1) {\small $M$};
+\node at (1.9,-0.1) {$M$};
 \foreach \x in {-2.0,-0.9,0.2,1.3} \draw (\x,-0.15) -- (\x,2.4);
 \foreach \x/\y in {-2.0/-0.35,-0.9/-0.5,0.2/-0.35,1.3/-0.45} \fill (\x,\y) circle (1pt);
 \fill (0.2,1.0) circle (1.4pt);
-\node at (0.45,1.0) {\small $\alpha$};
-\node at (0.6,2.7) {\small $T_x^*M$};
-\node at (0.2,-0.95) {\small $x$};
-\draw[decorate,decoration={brace,amplitude=6pt}] (3.5,2.4) -- (3.5,-0.6);
-\node[anchor=west] at (4.0,0.9) {\small $T^*M$};
+\node[right] at (0.2,1.0) {$\alpha$};
+\node[above] at (0.2,2.4) {$T_x^*M$};
+\node at (0.2,-0.95) {$x$};
+\draw[decorate,decoration={brace,amplitude=5pt}] (3.4,2.4) -- (3.5,-0.6);
+\node[anchor=west] at (3.8,0.9) {$T^*M$};
 \end{tikzpicture}
 \end{lfigure}
-The projection map is $\pi\colon T^*M\to M\colon(x,\alpha)\mapsto x$.
+\noindent The projection map is $\pi\colon T^*M\to M\colon(x,\alpha)\mapsto x$.
 
 The geometry of the cotangent bundle allows us to define a 1-form $\theta\in\Omega^1(T^*M)$.  Notice that this is not $\Omega^1(M)$, which would be a field of 1-forms over $M$, that is, a section of $T^*M$.  Our $\theta$ will be a field of
 % scan p. 11
@@ -244,7 +244,7 @@ Closely associated with $\theta\in\Omega^1(T^*M)$ is
 \]
 This is a closed 2-form on $T^*M$, since $d\omega=dd\theta=0$.
 
-It is also \underline{nondegenerate}, which means the following.  Let $z^\mu$ be coordinates on $T^*M$, for example $z^\mu=(x^i,\alpha_i)$, $i=1,\ldots,n=\dim M$, $\mu=1,\ldots,2n=\dim T^*M$.  Then the components of $\omega$ w.r.t.\ these coordinates are
+It is also \emph{nondegenerate}, which means the following.  Let $z^\mu$ be coordinates on $T^*M$, for example $z^\mu=(x^i,\alpha_i)$, $i=1,\ldots,n=\dim M$, $\mu=1,\ldots,2n=\dim T^*M$.  Then the components of $\omega$ w.r.t.\ these coordinates are
 \[
 \omega_{\mu\nu} = \omega\left(\frac{\partial}{\partial z^\mu},\frac{\partial}{\partial z^\nu}\right).
 \]
@@ -310,7 +310,7 @@ This can be written in coordinate-free form.  Start with
 \[
 X_H = \frac{\partial H}{\partial p_i}\frac{\partial}{\partial x^i} - \frac{\partial H}{\partial x^i}\frac{\partial}{\partial p_i} \tag{G}
 \]
-and \qquad $\omega=dp_i\wedge dx^i$, and compute $i_{X_H}\omega$.  First
+and $\omega=dp_i\wedge dx^i$, and compute $i_{X_H}\omega$.  First
 \[
 i_{\partial/\partial x^i}(dp_j\wedge dx^j) = \left(i_{\partial/\partial x^i}dp_j\right)dx^j - dp_j\left(i_{\partial/\partial x^i}dx^j\right)
 \]
@@ -375,6 +375,7 @@ a_1,a_2,b_1,b_2\in\mathbb{R}, \qquad A,B,A_1,B_1,A_2,B_2\in\mathcal{F}(P).
 \[
 \{A,\{B,C\}\}+\{B,\{C,A\}\}+\{C,\{A,B\}\}=0.
 \]
+
 4. \ Leibnitz,
 \[
 \{AB,C\} = A\{B,C\}+\{A,C\}B.
@@ -393,23 +394,23 @@ Now an application to the \emph{integral invariants} of Poincar\'e.
 Let $c_0\in C_2(P)$ (a 2-chain on phase space).  You can think of this as a piece of a 2D submanifold of $P$.  In the case $n=1$ (one degree of freedom), this is a region of the $x$-$p$ plane (assuming $M=\mathbb{R}$, for a particle in 1D).
 
 \begin{lfigure}
-\begin{tikzpicture}
+\begin{tikzpicture}[>=Stealth,scale=0.8]
 \draw (0,0) -- (0,2.6);
 \draw (-0.2,0.0) -- (4.6,0.0);
-\node at (-0.3,2.4) {\small $p$};
-\node at (4.4,-0.3) {\small $x$};
+\node at (-0.3,2.4) {$p$};
+\node at (4.4,-0.3) {$x$};
 \draw plot[smooth cycle] coordinates {(0.3,1.1) (0.7,1.55) (1.3,1.55) (1.7,1.1) (1.3,0.65) (0.7,0.65)};
-\node at (1.0,1.1) {\small $c_0$};
+\node at (1.0,1.1) {$c_0$};
 \draw plot[smooth cycle] coordinates {(3.1,2.0) (3.0,1.5) (3.4,1.0) (3.9,1.1) (4.0,1.6) (3.8,2.1)};
-\node at (3.5,1.5) {\small $c_t$};
+\node at (3.5,1.5) {$c_t$};
 \draw (1.2,1.55) .. controls (2.0,2.0) and (2.6,2.1) .. (3.3,2.1);
 \draw (1.2,0.65) .. controls (2.0,0.5) and (2.6,0.9) .. (3.3,1.0);
 \draw (1.7,1.1) -- (3.0,1.5);
-\draw[-{Stealth[length=3pt]}] (3.3,2.1) -- (3.7,2.0);
-\draw[-{Stealth[length=3pt]}] (4.0,1.6) -- (4.3,1.5);
+\draw[-Stealth] (3.3,2.1) -- (3.7,2.0);
+\draw[-Stealth] (4.0,1.6) -- (4.3,1.5);
 \end{tikzpicture}
 \end{lfigure}
-Now let each point of $c_0$ flow under the Hamiltonian advance map $\Phi_t$, to produce a new chain $c_t=\Phi_t\circ c_0$.  Then
+\noindent Now let each point of $c_0$ flow under the Hamiltonian advance map $\Phi_t$, to produce a new chain $c_t=\Phi_t\circ c_0$.  Then
 \[
 \int_{c_t}\omega = \int_{c_0}\omega\ .
 \]
@@ -417,9 +418,9 @@ This is called an \emph{integral invariant}.  To prove we use our formula for mo
 \[
 \frac{d}{dt}\int_{c_t}\omega = \int_{c_t}i_Xd\omega + \int_{c_t}di_X\omega .
 \]
-But $d\omega=0$ so the first term vanishes.  and in the second term, $i_X\omega=-dH$ (this is Hamilton's equations) so $di_X\omega=-ddH=0$.  So $\displaystyle\int_{c_t}\omega$ is independent of $t$.
+But $d\omega=0$ so the first term vanishes.  and in the second term, $i_X\omega=-dH$ (this is Hamilton's equations) so $di_X\omega=-ddH=0$.  So $\int_{c_t}\omega$ is independent of $t$.
 
-If $n=1$, then $\displaystyle\int_{c_0}\omega$ is the area of the region $c_0$.  So
+If $n=1$, then $\int_{c_0}\omega$ is the area of the region $c_0$.  So
 % scan p. 21
 the theorem states that phase space area is preserved under the flow.  This is \emph{Liouville's theorem} for $n=1$.
 

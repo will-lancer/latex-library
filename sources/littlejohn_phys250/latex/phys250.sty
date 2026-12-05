@@ -38,7 +38,9 @@
 \setlength\parskip{0pt plus 1pt}
 \pdfpagewidth=\paperwidth
 \pdfpageheight=\paperheight
-\flushbottom
+% Figures sit in place (no floats), so pages are not stretched to full
+% height: stretching opened large gaps between paragraphs.
+\raggedbottom
 
 % ---------------------------------------------------------------- sizes
 % Notes text: cmr10 magnified by 1.095 (\magstephalf); scripts cmr7, cmr5
@@ -200,9 +202,11 @@
 \newcommand\runin[1]{\par\addvspace{6.6pt plus 2pt}\noindent\textbf{#1}\ \ignorespaces}
 % \topicbreak: the horizontal rule Littlejohn draws across the page between
 % topics in the handwritten notes.
+% The rule is set as vertical leaders, which are glue: at a page break it is
+% discarded, so it never appears alone at the top of a page.
 \newcommand\topicbreak{%
   \par\addvspace{10pt plus 3pt minus 3pt}%
-  \noindent\hfil\rule[2.5pt]{1.5in}{0.4pt}\hfil\par
+  \leaders\hbox to\hsize{\hfil\vrule width 1.5in height 0.4pt\hfil}\vskip0.4pt
   \addvspace{10pt plus 3pt minus 3pt}%
   \phys@afterheading}
 
@@ -227,7 +231,10 @@
   \par\addvspace{12pt plus 4pt minus 4pt}%
   \begingroup\centering\figfont
   \tikzset{every picture/.append style={font=\figfont}}}{%
-  \par\endgroup\addvspace{9.3pt plus 4pt minus 3pt}\phys@afterfigure}
+  \par\endgroup\addvspace{9.3pt plus 4pt minus 3pt}}
+% The no-indent setting must come after the environment's own group closes,
+% or it is undone; hence the hook rather than the end code.
+\AddToHook{env/lfigure/after}{\phys@afterfigure}
 \newcommand\lcaption[1]{%
   \par\vskip 16pt\relax
   \refstepcounter{figure}%

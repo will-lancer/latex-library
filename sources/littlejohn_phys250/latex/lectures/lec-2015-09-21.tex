@@ -22,7 +22,7 @@ I will just prove (c), which is the hardest.  A picture gives the idea:
 \draw[<->] (2.7,0.45) -- (4.6,0.25); \node at (3.5,0.65) {$F_2$};
 \end{tikzpicture}
 \end{lfigure}
-Let
+\noindent Let
 \[
 F(s,t) = \begin{cases}
 F_1(s,2t)\,, & 0\le t\le 1/2\\
@@ -55,7 +55,7 @@ that $\alpha'*\beta' \sim \alpha*\beta$.  Draw a picture, makes it obvious:
 \draw[->] (2.2,0.45) -- (2.55,0.4);
 \end{tikzpicture}
 \end{lfigure}
-[Here picture drawn for arbitrary paths, but you get loops if
+\noindent [Here picture drawn for arbitrary paths, but you get loops if
 endpoints are same point.].  Picture shows what to do:
 % scan p. 2
 \[
@@ -92,7 +92,7 @@ makes it obvious, and also shows how to construct the formal proof:
 \node at (0.2,0.85) {$\alpha$}; \node at (2.25,0.4) {$\beta$}; \node at (3.8,1.0) {$\gamma$};
 \end{tikzpicture}
 \end{lfigure}
-\noindent
+\begin{center}
 \begin{minipage}[b]{0.52\textwidth}
 \begin{gather*}
 (\alpha*\beta)(s) = \begin{cases}\alpha(2s)\,, & 0\le s\le 1/2\\ \beta(2s-1)\,, & 1/2\le s\le 1\end{cases}\\[6pt]
@@ -115,8 +115,8 @@ makes it obvious, and also shows how to construct the formal proof:
 \node[below left] at (0,-0.05) {$o$};
 \end{tikzpicture}
 \end{minipage}
+\end{center}
 % scan p. 3
-\par
 Thus, the set of equivalence classes of loops based at a point $x_0$
 constitutes a \emph{group}, denoted
 \[
@@ -130,7 +130,7 @@ connected space} (which for us is just a connected space), in which
 a path $\eta\colon [0,1]\to X$, $\eta(0)=x_0$, $\eta(1)=x_1$ always exists.
 
 \begin{lfigure}
-\begin{tikzpicture}[scale=1.4,>=Stealth]
+\begin{tikzpicture}[scale=1.1,>=Stealth]
 \draw[smooth cycle,tension=0.8] plot coordinates {(0,0.1) (-0.55,0.7) (-0.2,1.4) (0.5,1.5) (0.95,1.0) (0.9,0.55)};
 \draw[->] (0.9,0.6) -- (0.9,0.9); \node[right] at (0.95,0.95) {$\alpha$};
 \fill (0,0) circle (1.5pt); \node[left] at (-0.1,-0.1) {$x_0$};
@@ -142,7 +142,7 @@ a path $\eta\colon [0,1]\to X$, $\eta(0)=x_0$, $\eta(1)=x_1$ always exists.
 \node[right] at (0.85,-0.2) {$\eta^{-1}$}; \node[below left] at (0.45,-0.55) {$\eta$};
 \end{tikzpicture}
 \end{lfigure}
-Given $\alpha$ based at $x_0$, can create an $\alpha'$ based at $x_1$ by writing,
+\noindent Given $\alpha$ based at $x_0$, can create an $\alpha'$ based at $x_1$ by writing,
 \[
 \alpha' = \eta^{-1}*\alpha*\eta.
 \]
@@ -182,7 +182,7 @@ not a \emph{natural} isomorphism, because it depends on the choice
 of $\eta$ connecting $x_0$ and $x_1$.
 
 \begin{lfigure}
-\begin{tikzpicture}[scale=1.5,>=Stealth]
+\begin{tikzpicture}[scale=1.1,>=Stealth]
 \draw[smooth cycle,tension=0.8] plot coordinates {(0,0) (-0.1,0.9) (0.6,1.7) (1.7,1.8) (2.4,1.2) (2.2,0.4) (1.9,-0.3) (1.1,-0.35)};
 \draw[->] (0,0) -- (0.9,-0.3);
 \fill (0,0) circle (1.5pt); \fill (1.9,-0.3) circle (1.5pt);
@@ -190,10 +190,10 @@ of $\eta$ connecting $x_0$ and $x_1$.
 \node[below] at (1.0,-0.4) {$\eta$}; \node at (2.7,1.25) {$\eta'$};
 \draw[->] (2.3,1.0) -- (2.15,0.6);
 \draw[pattern=north east lines,pattern color=black] (1.15,0.9) circle (0.45);
-\draw[fill=white] (1.15,0.9) ellipse (0.36 and 0.2); \node at (1.15,0.9) {\scriptsize\itshape hole};
+\draw[fill=white] (1.15,0.9) ellipse (0.36 and 0.2); \node at (1.15,0.9) {hole};
 \end{tikzpicture}
 \end{lfigure}
-$P_\eta \ne P_{\eta'}$ in this picture.
+\noindent $P_\eta \ne P_{\eta'}$ in this picture.
 % scan p. 5
 \emph{Review}:  We are thinking of maps $f\colon S^1\to M$ of the circle onto a
 given space $M$, in order to understand the topology of $M$ and for other
@@ -206,10 +206,10 @@ deformed into one another.  The map that does the deformation is called
 the \emph{homotopy}.
 
 \begin{lfigure}
-\begin{tikzpicture}[scale=1.4,>=Stealth]
+\begin{tikzpicture}[scale=1.1,>=Stealth]
 \draw[smooth cycle,tension=0.8] plot coordinates {(0,0) (-0.5,0.2) (-1.0,0.7) (-0.9,1.3) (-0.4,1.6) (0.4,1.5) (0.8,1.0)};
 \draw[pattern=north east lines,pattern color=black] (-0.45,0.9) circle (0.35);
-\draw[fill=white] (-0.45,0.9) ellipse (0.33 and 0.18); \node at (-0.45,0.9) {\scriptsize\itshape hole};
+\draw[fill=white] (-0.45,0.9) ellipse (0.33 and 0.18); \node at (-0.45,0.9) {hole};
 \fill (0,0) circle (1.5pt); \node[below] at (0,-0.1) {$x_0$};
 \draw[->] (0,0) -- (1.4,0.55); \node[above right] at (1.3,0.5) {$\alpha$};
 \draw (0,0) .. controls (1.0,0.2) and (2.2,0.2) .. (2.4,-0.3) .. controls (2.4,-0.6) and (1.0,-0.4) .. (0,0);
@@ -218,7 +218,7 @@ the \emph{homotopy}.
 \node at (2.6,-0.35) {$\beta$}; \node at (0.7,1.4) {$\gamma$};
 \end{tikzpicture}
 \end{lfigure}
-In the picture, $\alpha\sim\beta$ but $\alpha\not\sim\gamma$ (all loops based at $x_0$).
+\noindent In the picture, $\alpha\sim\beta$ but $\alpha\not\sim\gamma$ (all loops based at $x_0$).
 The set of equivalence classes of loops based at a point $x_0$ can be given
 a group structure, in which the multiplication is just catenation.  The
 group is denoted $\pi_1(M,x_0)$, the \emph{first homotopy group based at $x_0$}.
@@ -253,11 +253,11 @@ $f(x)=y_0$, $\forall x\in X$.  Let $g\colon Y\to X$ map $y_0$ onto a certain poi
 \draw[->] (0.2,0.4) -- (3.5,0.05); \node[above] at (2.2,0.28) {$f$};
 \draw[<-] (0.2,-0.3) -- (3.5,-0.05); \node[below] at (2.2,-0.4) {$g$};
 \draw[->] (-1.55,1.05) -- (-1.25,0.7);
-\node[align=center] at (-0.5,-1.55) {\scriptsize Center of disk.};
+\node[align=center] at (-0.5,-1.55) {Center of disk.};
 \draw[->] (-0.5,-1.3) -- (-0.5,-0.45);
 \end{tikzpicture}
 \end{lfigure}
-Not homeomorphic, because $f$ not invertible.  Are $X,Y$ of same
+\noindent Not homeomorphic, because $f$ not invertible.  Are $X,Y$ of same
 homotopy type?  Well, $f\circ g\colon Y\to Y\colon y_0\mapsto y_0$ is just the identity
 map $\mathrm{id}_Y$ (has to be, since $Y$ only has one point.).  Next $g\circ f\colon X\to X\colon$
 $x$ (any $x$) $\mapsto x_0$, it is the constant map.  So is $g\circ f\sim\mathrm{id}_X$?  Yes,
@@ -293,7 +293,7 @@ a loop at $x_0$.  Let $\beta$ be the image of $\alpha$ under $f$,
 \node[below] at (3.0,-0.5) {$f$};
 \end{tikzpicture}
 \end{lfigure}
-that is, $\beta=f\circ\alpha$, $\beta\colon I\to Y$ is a loop based at $y_0$.  Thus,
+\noindent that is, $\beta=f\circ\alpha$, $\beta\colon I\to Y$ is a loop based at $y_0$.  Thus,
 $f$ maps loops based at $x_0$ into loops based at $y_0$.
 
 What does $f$ do to equivalence classes of loops?  Let
@@ -322,7 +322,7 @@ homotopic).  Also let $\beta=f\circ\alpha$, $\beta'=f\circ\alpha'$.  Are $\beta,
 \end{tikzpicture}
 \end{lfigure}
 % scan p. 8
-Yes, because the continuous deformation of $\alpha$ to $\alpha'$ produces a
+\noindent Yes, because the continuous deformation of $\alpha$ to $\alpha'$ produces a
 family of curves $\alpha_t$,  $\alpha_0=\alpha$, $\alpha_1=\alpha'$, and $f\circ\alpha_t\equiv\beta_t$
 is a deformation of $\beta$ into $\beta'$!  That is, the composition of
 two continuous maps is continuous:  Here we compose
@@ -385,7 +385,7 @@ z = g(y_0) = (g\circ f)(x_0).
 \node[below] at (1.8,-0.65) {$f$};
 \end{tikzpicture}
 \end{lfigure}
-We know that $\pi_1(X,z)$ and $\pi_1(X,x_0)$ are isomorphic
+\noindent We know that $\pi_1(X,z)$ and $\pi_1(X,x_0)$ are isomorphic
 if we can find a curve connecting $z$ to $x_0$.  In fact, we
 can, since we know that $g\circ f\sim\mathrm{id}_X$.  Thus there exists
 a smooth family of maps $M_t\colon X\to X$, $t\in[0,1]$, such that
@@ -396,7 +396,7 @@ by $\eta(t)=M_t x_0$.  Then $\eta(0)=z$, $\eta(1)=x_0$:
 \medskip\noindent
 \begin{minipage}[t]{0.42\textwidth}
 \centering
-\begin{tikzpicture}[scale=1.25,>=Stealth]
+\begin{tikzpicture}[scale=1.0,>=Stealth,baseline=(current bounding box.north)]
 \fill (0,3.0) circle (1.2pt); \node[right] at (0.05,2.8) {$z$};
 \draw (0,3.0) .. controls (-0.9,3.6) and (-0.7,4.4) .. (0,4.4) .. controls (0.7,4.4) and (0.9,3.6) .. (0,3.0);
 \draw (0,3.0) .. controls (-0.4,3.3) and (-0.3,3.7) .. (0,3.7) .. controls (0.3,3.7) and (0.4,3.3) .. (0,3.0);
@@ -475,10 +475,10 @@ imbedding space), we talk about deforming \emph{maps}.
 Other examples of same homotopy type spaces:
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth,scale=1.5]
+\begin{tikzpicture}[>=Stealth,scale=1.1]
 \node at (0.0,1.55) {$X$}; \node at (1.7,1.55) {$Y$};
 \draw (-0.5,1.3) -- (2.5,1.3);
-\node at (0.0,1.05) {$\mathbb{R}^n$}; \node[align=center] at (1.7,0.95) {\scriptsize $\{$one point$\}$};
+\node at (0.0,1.05) {$\mathbb{R}^n$}; \node[align=center] at (1.7,0.95) {$\{$one point$\}$};
 \draw[<-] (2.8,1.1) -- (3.1,1.1);
 \node[align=left,anchor=west] at (3.1,1.1) {These examples show that\\ being of ``same homotopy type''\\ allows dimensions of spaces\\ $X,Y$ to be different, no\\ invertible map};
 \draw (0,-0.4) circle (0.5); \draw[pattern=north east lines] (0,-0.4) circle (0.15);
@@ -486,7 +486,7 @@ Other examples of same homotopy type spaces:
 \node at (0,-1.2) {annulus}; \node at (1.9,-1.2) {circle $S^1$};
 \end{tikzpicture}
 \end{lfigure}
-If sets are homeomorphic, then they are of same homotopy type,
+\noindent If sets are homeomorphic, then they are of same homotopy type,
 (but not the converse).
 
 \emph{Fact}:  ``Same homotopy type'' is an equivalence relation.
@@ -506,11 +506,13 @@ $t\in[0,1]$ which is the identity at $t=0$, which maps $X$ onto $Y$ when $t=1$, 
 which leaves points of $Y$ alone for all $t$.
 % scan p. 13
 
-Picture, example:\qquad $X=$ annulus\\
-\hspace*{9.5em} $Y=$ circle (dotted)
+\noindent\begin{tabular}{@{}l@{\qquad}l@{}}
+Picture, example: & $X=$ annulus\\
+& $Y=$ circle (dotted)
+\end{tabular}
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth,scale=1.5]
+\begin{tikzpicture}[>=Stealth,scale=1.1]
 \draw (0,0) circle (1.1 and 0.95);
 \draw (0,0) circle (0.28);
 \draw[dashed] (0,0) circle (0.7 and 0.62);
@@ -523,7 +525,7 @@ Picture, example:\qquad $X=$ annulus\\
 \draw[->] (1.1,-0.25) -- (0.72,-0.04);
 \end{tikzpicture}
 \end{lfigure}
-shown are paths of a point $x\in X$ under the map, as deformation parameter
+\noindent shown are paths of a point $x\in X$ under the map, as deformation parameter
 goes from 0 to 1.
 
 \emph{official definition}:  Let $X,Y$ be topological spaces, $Y\subset X$.
@@ -556,14 +558,14 @@ contractible (the space is simply connected).  This is obvious by
 drawing pictures,
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth,scale=1.5]
+\begin{tikzpicture}[>=Stealth,scale=1.1]
 \draw (0,0) .. controls (-0.5,0.5) and (0.0,0.95) .. (0.5,0.95) .. controls (1.2,0.95) and (1.4,0.4) .. (0.9,0.05) .. controls (0.5,-0.2) and (0.1,-0.1) .. (0,0);
 \draw (0,0) .. controls (0.1,0.3) and (0.3,0.5) .. (0.7,0.5) .. controls (1.0,0.5) and (1.0,0.2) .. (0.8,0.12);
 \draw[->] (0.6,0.1) -- (0.95,0.18);
 \fill (0,0) circle (1.2pt); \node[below] at (0,-0.1) {$x_0$};
 \end{tikzpicture}
 \end{lfigure}
-(1a)  Note the special case $n=0$, $\mathbb{R}^0=$ one point$=\{0\}$,
+\noindent (1a)  Note the special case $n=0$, $\mathbb{R}^0=$ one point$=\{0\}$,
 $\pi_1(\text{one point space})=\{e\}$.
 
 (2)  Next, $\pi_1(S^1)=\mathbb{Z}$, where the integer $n\in\mathbb{Z}$ is the ``winding
@@ -575,22 +577,22 @@ argument below.
 $S^2$ (any closed loop on $S^2$ can be contracted to a point):
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth,scale=1.5]
+\begin{tikzpicture}[>=Stealth,scale=1.1]
 \draw (0,0) circle (0.85);
 \draw[dashed] (-0.82,-0.2) .. controls (-0.3,-0.4) and (0.3,-0.4) .. (0.82,-0.2);
 \draw (-0.82,-0.2) .. controls (-0.3,-0.65) and (0.3,-0.65) .. (0.82,-0.2);
 \draw (-0.2,0.35) circle (0.13); \fill (-0.2,0.35) circle (0.05);
 \draw[->] (0.15,0.95) -- (-0.1,0.5);
-\node[above right] at (0.1,0.85) {\scriptsize loop}; \node[right] at (0.5,0.5) {$S^2$};
+\node[above right] at (0.1,0.85) {loop}; \node[right] at (0.5,0.5) {$S^2$};
 \end{tikzpicture}
 \end{lfigure}
-and a similar logic works for $S^n$ for higher $n$.
+\noindent and a similar logic works for $S^n$ for higher $n$.
 
 (4)  Next, $\pi_1(T^2)=\mathbb{Z}^2$ (the 2-torus), as is intuitively clear
 by drawing pictures,
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth,scale=1.5]
+\begin{tikzpicture}[>=Stealth,scale=1.1]
 \draw (0,0) ellipse (1.3 and 0.95);
 \draw (-0.65,0.1) .. controls (-0.3,-0.3) and (0.3,-0.3) .. (0.65,0.1);
 \draw (-0.5,-0.05) .. controls (-0.3,0.3) and (0.3,0.3) .. (0.5,-0.05);
@@ -602,7 +604,7 @@ by drawing pictures,
 \fill (-0.2,-0.9) circle (1.2pt); \node[below] at (-0.2,-0.95) {$x_0$};
 \end{tikzpicture}
 \end{lfigure}
-The homotopy class is determined by the two ``winding numbers''.
+\noindent The homotopy class is determined by the two ``winding numbers''.
 % scan p. 15
 This can be proved from the case $\pi_1(S^1)=\mathbb{Z}$ by using the theorem
 that the fundamental group of the Cartesian product of two arcwise
@@ -612,7 +614,7 @@ connected spaces is the Cartesian products of the groups,
 \]
 The same thing shows that $\pi_1(T^n)=\mathbb{Z}^n$ \quad ($n$ winding numbers
 on an $n$-torus), since $T^n=S^1\times\cdots\times S^1$ ($n$ times).
-\hspace*{6em}(also mention cylinder $=\mathbb{R}\times S^1$).
+\hfill(also mention cylinder $=\mathbb{R}\times S^1$).
 
 (5)  Take the case of $\mathbb{R}P^2$, disk with opposite bdry points identified.
 
@@ -620,7 +622,7 @@ on an $n$-torus), since $T^n=S^1\times\cdots\times S^1$ ($n$ times).
 \begin{tikzpicture}[>=Stealth]
 \draw (0,0) circle (1.0);
 \draw[<->] (0.42,0.9) -- (-0.42,-0.9);
-\node[draw,ellipse,inner sep=1pt,fill=white,align=center] at (-0.4,0.0) {\scriptsize\itshape same\\[-3pt]\scriptsize\itshape point};
+\node[draw,ellipse,inner sep=0pt,fill=white,align=center] at (-0.25,0.05) {same\\ point};
 \node[anchor=west,align=left] at (1.6,0.2) {Easy to find contractible loops:};
 \end{tikzpicture}
 \end{lfigure}
@@ -642,7 +644,7 @@ on an $n$-torus), since $T^n=S^1\times\cdots\times S^1$ ($n$ times).
 \end{scope}
 \end{tikzpicture}
 \end{lfigure}
-Here is a loop that is not contractible:
+\noindent Here is a loop that is not contractible:
 
 \begin{lfigure}
 \begin{tikzpicture}[>=Stealth]
@@ -654,7 +656,7 @@ Here is a loop that is not contractible:
 \node[anchor=west,align=left,text width=2.3in] at (1.7,0) {Because you can't bring the two attachment points together (they stay on opposite sides of the bdry under any contin. deformation).};
 \end{tikzpicture}
 \end{lfigure}
-So $[\alpha]$ is a nontrivial element of $\pi_1(\mathbb{R}P^2,x_0)$.  Now look at $[\alpha]*[\alpha]$,
+\noindent So $[\alpha]$ is a nontrivial element of $\pi_1(\mathbb{R}P^2,x_0)$.  Now look at $[\alpha]*[\alpha]$,
 equiv. class of loops that are homotopic to traversing $\alpha$ twice.
 Label the 2 traversals 1,2 to indicate order, and bow them out slightly
 to separate them:
@@ -670,7 +672,7 @@ to separate them:
 \end{tikzpicture}
 \end{lfigure}
 % scan p. 16
-This path starts at $x_0$, passes through $x_0$ a 2nd time, then comes
+\noindent This path starts at $x_0$, passes through $x_0$ a 2nd time, then comes
 back to $x_0$ a 3rd time.  Pull the path away from $x_0$ on the second
 encounter, like this:
 
@@ -692,10 +694,10 @@ encounter, like this:
 \draw[->] (-0.3,0.4) -- (-0.45,0.3); \draw[->] (0.3,0.4) -- (0.45,0.3);
 \draw[->] (-0.8,-0.65) -- (-0.6,-0.55); \draw[->] (0.6,-0.6) -- (0.85,-0.65);
 \end{scope}
-\node[align=center] at (7.5,0.1) {\scriptsize\itshape still\\[-2pt]\scriptsize\itshape (leaves a loop\\[-2pt]\scriptsize\itshape based at $x_0$)};
+\node[align=left,anchor=west] at (7.0,0.0) {still\\ (leaves a loop\\ based at $x_0$)};
 \end{tikzpicture}
 \end{lfigure}
-which on $\mathbb{R}P^2$ looks like this:
+\noindent which on $\mathbb{R}P^2$ looks like this:
 
 \medskip\noindent
 \begin{minipage}[c]{0.4\textwidth}
@@ -705,7 +707,7 @@ which on $\mathbb{R}P^2$ looks like this:
 \draw (0.2,0.98) .. controls (-0.2,0.2) and (-0.2,-0.2) .. (-0.25,-0.97);
 \draw (0.4,0.92) .. controls (0.5,0.2) and (0.2,-0.2) .. (0.1,-0.99);
 \draw[->] (-0.12,0.1) -- (-0.14,-0.1); \draw[->] (0.3,0.1) -- (0.27,-0.1);
-\node at (-0.45,0.05) {\scriptsize 1}; \node at (0.6,0.05) {\scriptsize 2};
+\node at (-0.45,0.05) {1}; \node at (0.6,0.05) {2};
 \node at (0.0,1.2) {$x_0$}; \node at (0.5,1.2) {$x_1$};
 \node at (-0.35,-1.2) {$x_1$}; \node at (0.2,-1.2) {$x_0$};
 \end{tikzpicture}
@@ -724,7 +726,7 @@ Then deform further by moving $x_1$\\ around to meet $x_0$:
 \draw (0,-1.0) .. controls (-0.1,-0.7) and (-0.05,-0.45) .. (0.2,-0.4) .. controls (0.5,-0.4) and (0.7,-0.5) .. (0.75,-0.66);
 \draw[->] (0.1,-0.45) -- (-0.05,-0.6);
 \node at (-1.0,0.9) {$x_1$}; \node at (0.0,1.25) {$x_0$};
-\node at (-0.3,0.2) {\scriptsize 1}; \node at (0.1,-0.2) {\scriptsize 2};
+\node at (-0.3,0.2) {1}; \node at (0.1,-0.2) {2};
 \node at (1.05,-0.8) {$x_1$}; \node at (0.0,-1.25) {$x_0$};
 \node at (1.9,0.0) {$\Rightarrow$};
 \begin{scope}[xshift=4.8cm]
@@ -735,7 +737,7 @@ Then deform further by moving $x_1$\\ around to meet $x_0$:
 \draw (0.0,-1.1) .. controls (-0.7,-0.6) and (-0.2,-0.2) .. (0.2,-0.35) .. controls (0.45,-0.5) and (0.25,-0.85) .. (0.0,-1.1);
 \draw[->] (0.3,-0.5) -- (0.35,-0.6);
 \node at (0.0,1.35) {$x_0$}; \node at (0.0,-1.35) {$x_0$};
-\node[right] at (0.35,0.45) {\scriptsize 1}; \node[right] at (0.3,-0.65) {\scriptsize 2};
+\node[right] at (0.35,0.45) {1}; \node[right] at (0.3,-0.65) {2};
 \end{scope}
 \node[anchor=west] at (7.0,0.0) {(contract 2 loop)};
 \end{tikzpicture}
@@ -745,8 +747,8 @@ Then deform further by moving $x_1$\\ around to meet $x_0$:
 \node at (-2.3,0) {$\Rightarrow$};
 \draw (0,0) circle (1.1);
 \draw (0.0,1.08) .. controls (-0.4,0.5) and (0.4,0.5) .. (0.0,1.08);
-\node at (0.0,1.3) {$x_0$}; \node[right] at (0.2,0.65) {\scriptsize 1};
-\node[align=center] at (2.45,0.8) {\scriptsize\itshape (contract\\[-2pt]\scriptsize\itshape 1 loop)};
+\node at (0.0,1.3) {$x_0$}; \node[right] at (0.2,0.65) {1};
+\node[align=center] at (2.45,0.8) {(contract\\[-2pt]1 loop)};
 \node at (2.4,0.0) {$\Rightarrow$};
 \begin{scope}[xshift=5.0cm]
 \draw (0,0) circle (1.1);
@@ -791,7 +793,7 @@ which is a line segment with endpoints identified:
 \draw (4.6,0) ellipse (0.3 and 0.25); \node at (5.4,0) {$= S^1$};
 \end{tikzpicture}
 \end{lfigure}
-You might say the final circle is 1/2 as big as the first one.
+\noindent You might say the final circle is 1/2 as big as the first one.
 
 \topicbreak
 Now is a good time to comment on the relationship between classical

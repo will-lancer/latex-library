@@ -17,12 +17,12 @@ Given a chart, it becomes possible to talk about the smoothness of a scalar fiel
 \begin{lfigure}
 \begin{tikzpicture}[x=0.0125in,y=-0.0125in,line width=0.4pt]
 \draw[thick] plot[smooth cycle] coordinates {(242,136)(262,128)(290,132)(315,152)(327,180)(315,210)(285,228)(258,222)(240,200)(248,175)(240,152)};
-\draw (277,173) circle (12);
-\node at (270,143) {$M$};\node at (279,163) {$U$};
-\draw[-{Stealth[length=1.6mm,width=1mm]}] (290,176) -- (385,255);
-\node at (350,203) {$\phi$};
-\draw[thick] (393,251) circle (20);
-\node at (384,237) {$V$};
+\draw[thick] plot[smooth cycle] coordinates {(265,165)(278,159)(290,166)(288,182)(276,188)(264,182)};
+\node at (270,143) {$M$};\node at (277,166) {$U$};
+\draw[-{Stealth[length=2mm,width=1.2mm]}] (283,175) to[out=10,in=125] (392,257);
+\node at (362,200) {$\phi$};
+\draw[thick] plot[smooth cycle] coordinates {(380,250)(392,236)(406,240)(410,256)(398,268)(383,264)};
+\node at (399,245) {$V$};
 \draw (355,232) -- (355,272) -- (403,272);\draw (355,272) -- (325,297);
 \node at (337,255) {$\mathbb{R}^m$};
 \end{tikzpicture}
@@ -58,8 +58,8 @@ Then by mapping coordinates to points and back to coordinates again we can defin
 \draw[thick] plot[smooth cycle] coordinates {(250,60)(290,32)(340,45)(400,70)(445,110)(455,160)(430,205)(370,240)(300,252)(255,225)(250,180)(270,140)(255,100)(240,75)};
 \draw[thick] (338,118) circle (48);\draw[thick] (390,118) circle (48);
 \node at (287,52) {$M$};\node at (315,100) {$U_i$};\node at (361,103) {$p$};\fill (361,117) circle (1.2);\node at (411,108) {$U_j$};
-\draw[-{Stealth[length=1.6mm,width=1mm]}] (328,150) .. controls (270,170) and (230,215) .. (190,255);
-\draw[-{Stealth[length=1.6mm,width=1mm]}] (400,148) .. controls (450,185) and (480,225) .. (503,255);
+\draw[-{Stealth[length=1.6mm,width=1mm]}] (320,155) .. controls (270,175) and (230,215) .. (192,255);
+\draw[-{Stealth[length=1.6mm,width=1mm]}] (400,152) -- (503,255);
 \node at (207,198) {$\phi_i$};\node at (481,201) {$\phi_j$};
 \draw[thick] (178,289) circle (55);\draw[thick] (505,305) circle (55);
 \draw[thick] (207,243) .. controls (180,262) and (180,318) .. (207,336);
@@ -158,12 +158,12 @@ smooth, the image of $c$, that is, the curve itself as a subset of $M$, may have
 \begin{tikzpicture}[x=0.00625in,y=-0.00625in,line width=0.4pt]
 \draw[thick] plot[smooth cycle] coordinates {(275,50)(300,28)(340,22)(390,28)(430,60)(458,105)(450,150)(420,185)(380,205)(340,205)(305,190)(285,165)(298,130)(300,105)(278,75)};
 \node at (337,42) {$M$};
-\draw (60,158) -- (152,158);\fill (60,158) circle (1.3);\fill (152,158) circle (1.3);
+\draw[thick] (60,158) -- (152,158);\fill (60,158) circle (2);\fill (152,158) circle (2);
 \node at (60,175) {$a$};\node at (152,176) {$b$};
 \draw[-{Stealth[length=1.6mm,width=1mm]}] (142,145) .. controls (180,118) and (260,105) .. (335,115);
 \node at (225,98) {$c$};
 \draw (355,148) .. controls (385,130) and (410,105) .. (398,95) .. controls (385,88) and (365,110) .. (385,125) .. controls (395,133) and (405,138) .. (411,143);
-\fill (355,148) circle (1.3);\fill (411,143) circle (1.3);
+\fill (355,148) circle (2);\fill (411,143) circle (2);
 \node at (348,164) {$c(a)$};\node at (405,162) {$c(b)$};
 \end{tikzpicture}
 \lcaption{A parameterized curve on a manifold $M$ is a map $c\colon I\to M$, where $I=[a,b]\in\mathbb{R}$ is an interval.}
@@ -192,7 +192,7 @@ The word ``vector'' has many different meanings.  The original meaning of the wo
 \draw[-{Stealth[length=1.6mm,width=1mm]}] (332,214) .. controls (326,180) and (334,160) .. (339,141);
 \node at (332,231) {$p$};\node at (357,132) {$p_1$};
 \end{tikzpicture}
-\end{minipage}\hspace{0.25in}\begin{minipage}[t]{2.85in}
+\end{minipage}\hfill\begin{minipage}[t]{2.85in}
 \centering
 \begin{tikzpicture}[x=0.00625in,y=-0.00625in,line width=0.4pt]
 \draw (738,154) circle (119);
@@ -207,7 +207,7 @@ The word ``vector'' has many different meanings.  The original meaning of the wo
 \vskip 8pt
 \begin{minipage}[t]{2.85in}
 {\captionfont\noindent\textbf{Fig.~5a.}\ On $\mathbb{R}^n$, it makes sense to regard a displacement along a straight line from point $p$ to a point $p_1$ as a ``vector,'' since such displacements can be added and multiplied by scalars.  On a manifold such as the sphere $S^2$, however, there may not be any simple meaning to ``straight,'' nor can the addition of such displacements be defined in any useful manner.\par}
-\end{minipage}\hspace{0.25in}\begin{minipage}[t]{2.85in}
+\end{minipage}\hfill\begin{minipage}[t]{2.85in}
 {\captionfont\noindent\textbf{Fig.~5b.}\ (Continning with the thought from Fig.~5a.)  Small displacements on a manifold do, however, form something like a vector space, because they lie approximately in the plane tangent to the manifold, if the latter is thought of as imbedded in some higher dimensional space $\mathbb{R}^n$.\par}
 \end{minipage}
 \addtocounter{figure}{1}
@@ -237,11 +237,11 @@ Here we are being careful to indicate the convective derivative of a scalar fiel
 \begin{tikzpicture}[x=0.00625in,y=-0.00625in,line width=0.4pt]
 \draw[thick] plot[smooth cycle] coordinates {(92,50)(110,28)(150,22)(200,40)(250,75)(272,125)(265,160)(230,185)(170,202)(130,190)(100,165)(100,145)(112,125)(95,95)(88,70)};
 \node at (130,40) {$M$};
-\draw (130,135) .. controls (155,128) and (185,112) .. (215,97);
-\draw (148,158) .. controls (165,135) and (185,105) .. (198,62);
+\draw (125,148) to[out=15,in=225] (172,119) to[out=45,in=195] (222,100);
+\draw (150,170) to[out=75,in=225] (172,119) to[out=45,in=255] (196,66);
 \draw[-{Stealth[length=1.6mm,width=1mm]}] (172,119) -- (213,78);
 \fill (172,119) circle (1.3);
-\node at (197,63) {$c'$};\node at (231,68) {$X$};\node at (231,95) {$c$};\node at (184,133) {$p$};
+\node at (190,56) {$c'$};\node at (226,70) {$X$};\node at (236,100) {$c$};\node at (184,133) {$p$};
 \end{tikzpicture}
 \lcaption{A vector $X$ tangent to a manifold $M$ at the point $p$ may be defined as an equivalence class of curves $[c]$ passing through $p$ at $t=0$, where two curves are equivalent if the specify the same operator $d/dt$ when acting on scalars $f\colon M\to\mathbb{R}$.  In the figure, $c\sim c'$.}
 \end{lfigure}
@@ -285,20 +285,20 @@ X'^i=Xx'^i=\frac{dx'^i}{dt}(0)=\sum_j\frac{\partial x'^i}{\partial x^j}\frac{dx^
 where the partial derivatives are evaluated at the point $p$.  This is what would be called the transformation law for \emph{contravariant vectors} in old-fashioned tensor analysis.  In this sense, contravariant vectors are tangent vectors.
 
 \begin{lfigure}
-\begin{tikzpicture}[x=0.00625in,y=-0.00625in,line width=0.4pt]
-\draw plot[smooth] coordinates {(62,282)(110,215)(150,165)(205,118)(320,50)};
-\draw plot[smooth] coordinates {(100,328)(150,265)(190,210)(232,170)(357,95)};
-\draw plot[smooth] coordinates {(137,380)(200,300)(260,235)(310,190)(388,140)};
-\draw plot[smooth] coordinates {(190,400)(255,330)(310,270)(350,230)(412,192)};
-\draw plot[smooth] coordinates {(45,157)(110,195)(170,255)(215,320)(237,397)};
-\draw plot[smooth] coordinates {(84,110)(150,165)(190,210)(260,285)(335,355)};
-\draw plot[smooth] coordinates {(130,70)(200,130)(250,190)(320,250)(378,315)};
-\draw plot[smooth] coordinates {(180,35)(250,95)(300,160)(338,225)};
-\draw[thick,-{Stealth[length=1.6mm,width=1mm]}] (190,210) -- (150,165);\draw[thick,-{Stealth[length=1.6mm,width=1mm]}] (190,210) -- (232,170);
-\fill (190,210) circle (1.3);
-\node at (190,238) {$p$};
-\node at (150,206) {$\partial/\partial x^2$};\node at (228,207) {$\partial/\partial x^1$};
-\node at (82,76) {$x^2$};\node at (397,100) {$x^1$};
+\begin{tikzpicture}[x=0.00667in,y=-0.00667in,line width=0.4pt]
+\draw plot[smooth] coordinates {(220,259)(236,238)(253,217)(271,197)(290,177)(309,159)(329,141)(350,124)(371,108)(393,93)(416,79)(439,65)(464,52)};
+\draw plot[smooth] coordinates {(261,303)(277,281)(294,260)(312,240)(331,220)(350,202)(370,184)(390,167)(412,151)(434,136)(457,122)(480,108)(504,95)};
+\draw plot[smooth] coordinates {(297,349)(314,328)(331,307)(349,287)(367,267)(387,249)(407,231)(427,214)(449,198)(471,183)(493,169)(517,155)(541,142)};
+\draw plot[smooth] coordinates {(330,400)(347,378)(364,357)(382,337)(400,318)(419,300)(439,282)(460,265)(481,249)(503,234)(526,219)(550,206)(574,193)};
+\draw plot[smooth] coordinates {(411,400)(399,374)(386,350)(372,326)(357,304)(341,282)(325,260)(308,240)(290,220)(271,201)(252,183)(231,165)(210,148)};
+\draw plot[smooth] coordinates {(453,358)(441,332)(428,308)(414,284)(399,262)(383,240)(367,218)(350,198)(332,178)(313,159)(294,141)(273,123)(252,106)};
+\draw plot[smooth] coordinates {(498,320)(486,294)(473,270)(459,246)(444,224)(429,202)(413,180)(396,160)(378,140)(359,121)(339,103)(319,85)(298,68)};
+\draw plot[smooth] coordinates {(547,286)(535,260)(522,236)(508,212)(493,190)(478,168)(462,146)(445,126)(427,106)(408,87)(388,69)(368,51)(347,34)};
+\draw[thick,-{Stealth[length=1.6mm,width=1mm]}] (352,200) -- (322,167);\draw[thick,-{Stealth[length=1.6mm,width=1mm]}] (352,200) -- (386,171);
+\fill (352,200) circle (1.5);
+\node at (350,226) {$p$};
+\node[anchor=east] at (345,197) {$\partial/\partial x^2$};\node[anchor=west] at (359,197) {$\partial/\partial x^1$};
+\node at (227,110) {$x^2$};\node at (508,77) {$x^1$};
 \end{tikzpicture}
 \lcaption{The basis vectors $\partial/\partial x^i$ associated with a coordinate system $x^i$ at a point $p$ can be interpreted as equivalence classes of curves passing through $p$.  One of the curves in the equivalence class for $\partial/\partial x^i$ is the coordinate curve formed by holding all the coordinates fixed except $x^i$, which itself is the parameter along the curve.}
 \end{lfigure}

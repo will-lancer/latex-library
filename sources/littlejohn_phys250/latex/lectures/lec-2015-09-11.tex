@@ -32,35 +32,35 @@ About the non-uniqueness of the generators.
 Take the case $r=2$ for illustration.
 Represent the generators $x_1,x_2$ as unit vectors in the plane, and the group as the lattice.
 \begin{lfigure}
-\begin{tikzpicture}[scale=1.6]
-\draw (-1.7,0) -- (1.7,0); \draw (0,-1.5) -- (0,1.5);
-\foreach \x in {-2,-1,0,1,2,3} \foreach \y in {-2,-1,0,1} \fill (0.35*\x,0.35*\y) circle (0.8pt);
-\draw[-{Stealth}] (0,0) -- (0.35,0); \draw[-{Stealth}] (0,0) -- (0,0.35);
-\node[font=\scriptsize] at (0.25,0.5) {$x_2$}; \node[font=\scriptsize] at (0.55,-0.15) {$x_1$};
+\begin{tikzpicture}
+\draw (-1.4,0) -- (1.9,0); \draw (0,-1.1) -- (0,1.5);
+\foreach \x in {-2,-1,0,1,2,3} \foreach \y in {-2,-1,0,1,2} \fill (0.45*\x,0.45*\y) circle (0.9pt);
+\draw[-{Stealth}] (0,0) -- (0.45,0); \draw[-{Stealth}] (0,0) -- (0,0.45);
+\node[above right=-1pt] at (0,0.4) {$x_2$}; \node[above right=-1pt] at (0.42,0) {$x_1$};
 \end{tikzpicture}
 \end{lfigure}
-The ``basis'' $(x_1,x_2)$ spans the lattice, but it is not unique.
+\noindent The ``basis'' $(x_1,x_2)$ spans the lattice, but it is not unique.
 We could use
 \begin{lfigure}
 \begin{tikzpicture}
-\node[anchor=east] at (0,1.2) {$\begin{aligned}y_1&=2x_1-x_2\\ y_2&=-x_1+x_2\end{aligned}$};
-\node[anchor=east] at (-0.3,0) {or};
-\node[anchor=west] at (-0.2,0) {$\begin{pmatrix}y_1\\ y_2\end{pmatrix}=\begin{pmatrix}2&-1\\ -1&1\end{pmatrix}\begin{pmatrix}x_1\\ x_2\end{pmatrix}$};
+\node[anchor=east,font=\normalsize] at (0,1.2) {$\begin{aligned}y_1&=2x_1-x_2\\ y_2&=-x_1+x_2\end{aligned}$};
+\node[anchor=east,font=\normalsize] at (-0.3,0) {or};
+\node[anchor=west,font=\normalsize] at (-0.2,0) {$\begin{pmatrix}y_1\\ y_2\end{pmatrix}=\begin{pmatrix}2&-1\\ -1&1\end{pmatrix}\begin{pmatrix}x_1\\ x_2\end{pmatrix}$};
 \node at (1.7,-0.9) {$\uparrow$ note $\det=+1$.};
-\begin{scope}[xshift=5.4cm,yshift=0.2cm,scale=1.4]
-\draw (-0.5,0) -- (1.9,0); \draw (0,-1.0) -- (0,1.5);
-\foreach \x in {-1,0,1,2,3,4} \foreach \y in {-2,-1,0,1,2,3} \fill (0.35*\x,0.35*\y) circle (0.8pt);
-\draw[-{Stealth}] (0,0) -- (0.7,-0.35); \node[font=\scriptsize] at (0.9,-0.5) {$y_1$};
-\draw[-{Stealth}] (0,0) -- (-0.35,0.35); \node[font=\scriptsize] at (-0.1,0.55) {$y_2$};
+\begin{scope}[xshift=5.6cm,yshift=0.3cm]
+\draw (-1.0,0) -- (2.1,0); \draw (0,-1.1) -- (0,1.1);
+\foreach \x in {-2,-1,0,1,2,3,4} \foreach \y in {-2,-1,0,1,2} \fill (0.45*\x,0.45*\y) circle (0.9pt);
+\draw[-{Stealth}] (0,0) -- (0.9,-0.45); \node[below] at (0.9,-0.47) {$y_1$};
+\draw[-{Stealth}] (0,0) -- (-0.45,0.45); \node[above left=-2pt] at (-0.45,0.45) {$y_2$};
 \end{scope}
 \end{tikzpicture}
 \end{lfigure}
-But not any linear combination will work.
+\noindent But not any linear combination will work.
 The new basis $(y_1,y_2)$ must span a cell that does contain any points inside or on the boundary, except at the 4 corners (= avg.\ of one point per cell, since each corner is shared among 4 cells).
 
 % scan p. 3
 \begin{lfigure}
-\begin{tikzpicture}[scale=1.0]
+\begin{tikzpicture}[scale=0.7]
 \begin{scope}
 \draw (-0.5,0) -- (3.2,0); \draw (0,-0.3) -- (0,2.3);
 \foreach \x in {0,1,2,3} \foreach \y in {0,1,2} \fill (0.7*\x,0.7*\y) circle (1pt);
@@ -89,7 +89,7 @@ The new basis $(y_1,y_2)$ must span a cell that does contain any points inside o
 \end{scope}
 \end{tikzpicture}
 \end{lfigure}
-The requirement for a valid change of basis is that the $r\times r$ matrix $M$,
+\noindent The requirement for a valid change of basis is that the $r\times r$ matrix $M$,
 \[
 \begin{pmatrix}y_1\\ \vdots\\ y_r\end{pmatrix}=M\begin{pmatrix}x_1\\ \vdots\\ x_r\end{pmatrix}
 \]
@@ -127,15 +127,15 @@ But suppose for example, that $2x=0$.
 \draw[-{Stealth}] (-0.3,0) -- (6.2,0);
 \foreach \x/\l in {0.4/{-2}, 1.3/{-1}, 2.2/{0}, 3.1/{1}, 4.0/{2}, 4.9/{3}, 5.8/{4}} {
   \fill (\x,0) circle (1.1pt);
-  \node[font=\scriptsize] at (\x,-0.4) {$\l$};
+  \node at (\x,-0.4) {$\l$};
 }
-\draw (0.4,0.7) -- (6.2,0.7) node[right,font=\scriptsize] {$\ker f$};
+\draw (0.4,0.7) -- (6.2,0.7) node[right] {$\ker f$};
 \foreach \x in {0.4,2.2,4.0,5.8} \draw[-{Stealth}] (\x,0.7) -- (\x,0.15);
 \draw[-{Stealth}] (2.2,-0.8) -- (4.0,-0.8); \draw[-{Stealth}] (3.5,0) -- (3.9,0);
-\node[font=\scriptsize,anchor=west] at (4.1,-0.8) {basis vector of sublattice for $\ker f$.};
+\node[anchor=west] at (4.1,-0.8) {basis vector of sublattice for $\ker f$.};
 \end{tikzpicture}
 \end{lfigure}
-Then $\ker f$ is the set $(\dots,-2,0,2,4,\dots)$, the sublattice spanned by $(2)$.
+\noindent Then $\ker f$ is the set $(\dots,-2,0,2,4,\dots)$, the sublattice spanned by $(2)$.
 Call this subgroup $2\mathbb{Z}$.
 \quad $\llcorner\!\!\to$ also sublattice.
 
@@ -146,7 +146,7 @@ Then \quad $G=\mathbb{Z}/2\mathbb{Z}\cong\mathbb{Z}_2=\{0,1\}$, \quad integers m
 % scan p. 5
 More generally,
 \[
-\frac{\mathbb{Z}}{k\mathbb{Z}}\cong\mathbb{Z}_k=\{0,1,\dots,k-1\}=\ \underset{\text{modulo }k.}{\text{integers}}
+\frac{\mathbb{Z}}{k\mathbb{Z}}\cong\mathbb{Z}_k=\{0,1,\dots,k-1\}=\ \text{integers modulo }k.
 \]
 We see that a cyclic group either contains an $\infty$ number of elements, in which case it is isomorphic to $\mathbb{Z}$, or else it contains a finite number $k\ge1$ elements, in which case it is isomorphic to $\mathbb{Z}_k$.
 
@@ -182,32 +182,28 @@ Now we turn to the machinery needed to formalize the idea of a polyhedron.
 Coefficients $\{c_i\}$ are \emph{barycentric coordinates}.
 The \emph{order} of the points in $\langle p_0\dots p_r\rangle$ is \emph{unimportant} (any permutation represents the same simplex.)
 
-\emph{Examples}: \qquad $\sigma_0=\langle p_0\rangle=$ a point
-\begin{lfigure}
-\begin{tikzpicture}
-\fill (0,0) circle (1.2pt);
-\end{tikzpicture}
-\end{lfigure}
-\hspace{3.4em}$\sigma_1=\langle p_0p_1\rangle=$ an edge
-\begin{lfigure}
-\begin{tikzpicture}
-\draw (0,0) -- (1.3,0.6);
-\fill (0,0) circle (1.2pt); \fill (1.3,0.6) circle (1.2pt);
-\node[font=\scriptsize,below] at (0,0) {$p_0$}; \node[font=\scriptsize,right] at (1.3,0.6) {$p_1$};
-\node[align=left,anchor=west,font=\scriptsize] at (2.6,0.1) {$x=c_0p_0+c_1p_1$\\ $\phantom{x}=c_0p_0+(1-c_0)p_1$\\ \phantom{x=}$0\le c_0\le1.$};
-\end{tikzpicture}
-\end{lfigure}
-\hspace{3.4em}$\sigma_2=\langle p_0p_1p_2\rangle=$ a face (triangle)
-\begin{lfigure}
-\begin{tikzpicture}
+\begin{flushleft}
+\begin{tabular}{@{}l@{\quad}l@{\qquad}c@{}}
+\emph{Examples}: & $\sigma_0=\langle p_0\rangle=$ a point &
+\tikz[baseline=-0.5ex]{\fill (0,0) circle (1.2pt);}\\[10pt]
+& $\sigma_1=\langle p_0p_1\rangle=$ an edge &
+\begin{tikzpicture}[baseline={([yshift=-0.5ex]current bounding box.center)}]
+\draw (0,0) -- (1.3,0.5);
+\fill (0,0) circle (1.2pt); \fill (1.3,0.5) circle (1.2pt);
+\node[below] at (0,0) {$p_0$}; \node[above] at (1.3,0.5) {$p_1$};
+\node[anchor=west] at (1.7,0.2) {$\begin{aligned}x&=c_0p_0+c_1p_1\\ &=c_0p_0+(1-c_0)p_1\\ &\phantom{{}={}}0\le c_0\le1.\end{aligned}$};
+\end{tikzpicture}\\[14pt]
+& $\sigma_2=\langle p_0p_1p_2\rangle=$ a face (triangle) &
+\begin{tikzpicture}[baseline={([yshift=-0.5ex]current bounding box.center)}]
 \coordinate (p0) at (0,0.5); \coordinate (p1) at (0.4,-0.4); \coordinate (p2) at (1.4,0.1);
 \draw (p0) -- (p1) -- (p2) -- cycle;
 \foreach \i in {0.2,0.5,0.8} \draw ($(p0)!\i!(p1)$) -- ($(p0)!\i!(p2)$);
-\node[font=\scriptsize,above left] at (p0) {$p_0$}; \node[font=\scriptsize,below] at (p1) {$p_1$}; \node[font=\scriptsize,right] at (p2) {$p_2$};
-\node[draw,rounded corners=8pt,align=center,font=\scriptsize,text width=4.6cm] at (4.6,0.1) {Here, ``geometrically independent'' means $p_0p_1p_2$ do not lie on a line: the triangle has positive area.};
+\node[above left] at (p0) {$p_0$}; \node[below] at (p1) {$p_1$}; \node[right] at (p2) {$p_2$};
+\node[draw,rounded corners=6pt,align=center,text width=3.9cm,anchor=west] at (1.8,0.0) {Here, ``geometrically independent'' means $p_0p_1p_2$ do not lie on a line: the triangle has positive area.};
 \end{tikzpicture}
-\end{lfigure}
-\emph{Def}. \ Let $\sigma_r=\langle p_0\dots p_r\rangle=$ a simplex
+\end{tabular}
+\end{flushleft}
+\noindent\emph{Def}. \ Let $\sigma_r=\langle p_0\dots p_r\rangle=$ a simplex
 \[
 \sigma_q=\langle p_{i_0}\dots p_{i_q}\rangle=\text{ a $q$-face of }\sigma_r,\qquad(q\le r)
 \]
@@ -222,7 +218,7 @@ Denote $\sigma_q\le\sigma_r$.
 \draw (a) -- (c) -- (b) -- cycle; \draw (c) -- (d) -- (b); \draw (a) -- (d);
 \node[align=left,anchor=west] at (2.8,0.9) {$\sigma_3=$ tetrahedron $=$ 3-simplex};
 \node[align=left,anchor=west] at (2.8,0.0) {4 \ \ 2-faces\\ 6 \ \ 1-faces\\ 4 \ \ 0-faces};
-\node at (0.5,-1.1) {$\#\ q\text{-faces}=\dbinom{r+1}{q+1}$};
+\node at (0.5,-1.1) {\normalsize $\#\ q\text{-faces}=\dbinom{r+1}{q+1}$};
 \end{tikzpicture}
 \end{lfigure}
 
@@ -236,29 +232,30 @@ Property 2 means that simplicial complexes are ``nicely fitted together''
 \begin{lfigure}
 \begin{tikzpicture}
 \begin{scope}
-\draw (0,0.5) -- (0.5,0) -- (1.2,0.5) -- (0.5,1.1) -- cycle; \draw (0.5,0) -- (0.5,1.1);
-\foreach \i in {0.2,0.5,0.8} \draw (0.5,0.1+0.9*\i) -- (1.2-0.1,0.5);
-\node at (0.6,-0.5) {ok};
+\draw (0,0.1) -- (0.55,0.75) -- (0.65,0) -- cycle; \draw (0.55,0.75) -- (1.15,0.2) -- (0.65,0);
+\foreach \i in {0.3,0.5,0.7} \draw ($(0.55,0.75)!\i!(0.65,0)+(0.08,0)$) -- ++(0.15,0.1);
+\node at (0.6,-0.45) {ok};
 \end{scope}
-\begin{scope}[xshift=2.6cm]
-\draw (0,0) -- (0.5,0.8) -- (0.9,0) -- cycle; \draw (1.0,0) -- (1.5,0.8) -- (1.9,0) -- cycle;
-\node at (0.95,-0.5) {ok};
+\begin{scope}[xshift=2.2cm]
+\draw (0,0) -- (0.3,0.45) -- (0.5,0) -- cycle; \draw (0.75,0) -- (1.0,0.5) -- (1.25,0) -- cycle;
+\node at (0.62,-0.45) {ok};
 \end{scope}
-\begin{scope}[xshift=5.5cm]
-\draw (0,0) -- (0.6,0.7) -- (0.9,-0.1) -- cycle; \draw (0.5,0.5) -- (0.9,0.8);
-\node at (0.5,-0.5) {ok};
+\begin{scope}[xshift=4.2cm]
+\draw (0,0.05) -- (0.1,0.5) -- (0.5,0.05) -- cycle; \draw (0.1,0.5) -- (0.6,0.55);
+\node at (0.3,-0.45) {ok};
 \end{scope}
-\begin{scope}[xshift=7.4cm]
-\draw (0,0.1) -- (1.0,0.8) -- (1.0,-0.1) -- cycle; \draw (0.1,0.8) -- (1.1,0.0);
-\node at (0.5,-0.5) {not ok};
+\begin{scope}[xshift=5.9cm]
+\draw (0,0.05) -- (0.3,0.5) -- (0.6,0.05) -- cycle; \draw (0.28,0.12) -- (0.68,0.55);
+\fill (0.28,0.12) circle (1pt); \fill (0.68,0.55) circle (1pt);
+\node at (0.35,-0.45) {not ok};
 \end{scope}
 \end{tikzpicture}
 \end{lfigure}
-\emph{Def}. \ A \emph{polyhedron} $|K|$ is the set
+\noindent \emph{Def}. \ A \emph{polyhedron} $|K|$ is the set
 \[
 |K|=\bigcup_{\sigma_i\in K}\sigma_i\ .
 \]
-\emph{Def}. \ A topological $\overset{\substack{\\ X\longrightarrow}}{\text{space}}$ is \emph{triangulable} if $\exists$ a polyhedron $|K|$ and homeomorphism $f\colon|K|\to X$.
+\emph{Def}. \ A topological space $X$ is \emph{triangulable} if $\exists$ a polyhedron $|K|$ and homeomorphism $f\colon|K|\to X$.
 
 \emph{Example}: \ A cylinder (square with 2 sides identified, $\boxed{\uparrow\ \uparrow}$).
 \begin{lfigure}
@@ -266,8 +263,8 @@ Property 2 means that simplicial complexes are ``nicely fitted together''
 \draw (0,0) rectangle (3.0,1.2);
 \draw (0,0) -- (1.5,1.2); \draw (1.5,0) -- (1.5,1.2); \draw (1.5,0) -- (3.0,1.2);
 \draw[-{Stealth}] (0,0.4) -- (0,0.7); \draw[-{Stealth}] (3.0,0.4) -- (3.0,0.7);
-\node[font=\scriptsize,above left] at (0,1.2) {$p_1$}; \node[font=\scriptsize,above] at (1.5,1.2) {$p_2$}; \node[font=\scriptsize,above right] at (3.0,1.2) {$p_1$};
-\node[font=\scriptsize,below left] at (0,0) {$p_0$}; \node[font=\scriptsize,below] at (1.5,0) {$p_3$}; \node[font=\scriptsize,below right] at (3.0,0) {$p_0$};
+\node[above left] at (0,1.2) {$p_1$}; \node[above] at (1.5,1.2) {$p_2$}; \node[above right] at (3.0,1.2) {$p_1$};
+\node[below left] at (0,0) {$p_0$}; \node[below] at (1.5,0) {$p_3$}; \node[below right] at (3.0,0) {$p_0$};
 \node[align=left,anchor=west] at (3.6,0.6) {doesn't work, because $|K|$ is not homeomorphic\\ to the cylinder ( it is two rectangles\\ superimposed, i.e., one rectangle).};
 \node[anchor=east] at (-0.4,1.0) {This};
 \end{tikzpicture}
@@ -277,8 +274,8 @@ Property 2 means that simplicial complexes are ``nicely fitted together''
 \draw (0,0) rectangle (4.5,1.2);
 \draw (0,0) -- (1.5,1.2); \draw (1.5,0) -- (3.0,1.2); \draw (3.0,0) -- (4.5,1.2); \draw (1.5,0) -- (1.5,1.2); \draw (3.0,0) -- (3.0,1.2);
 \draw[-{Stealth}] (0,0.4) -- (0,0.7); \draw[-{Stealth}] (4.5,0.4) -- (4.5,0.7);
-\node[font=\scriptsize,above left] at (0,1.2) {$p_1$}; \node[font=\scriptsize,above] at (1.5,1.2) {$p_2$}; \node[font=\scriptsize,above] at (3.0,1.2) {$p_4$}; \node[font=\scriptsize,above right] at (4.5,1.2) {$p_1$};
-\node[font=\scriptsize,below left] at (0,0) {$p_0$}; \node[font=\scriptsize,below] at (1.5,0) {$p_3$}; \node[font=\scriptsize,below] at (3.0,0) {$p_5$}; \node[font=\scriptsize,below right] at (4.5,0) {$p_0$};
+\node[above left] at (0,1.2) {$p_1$}; \node[above] at (1.5,1.2) {$p_2$}; \node[above] at (3.0,1.2) {$p_4$}; \node[above right] at (4.5,1.2) {$p_1$};
+\node[below left] at (0,0) {$p_0$}; \node[below] at (1.5,0) {$p_3$}; \node[below] at (3.0,0) {$p_5$}; \node[below right] at (4.5,0) {$p_0$};
 \node[anchor=east] at (-0.4,1.0) {Instead, use};
 \node[anchor=west] at (5.2,0.6) {6 triangles.};
 \node[align=left,anchor=west] at (5.2,-0.6) {\underline{Note}: the triangulation is\\ \underline{not unique}, because we\\ can always \underline{refine} it\\ (add more simplexes).};

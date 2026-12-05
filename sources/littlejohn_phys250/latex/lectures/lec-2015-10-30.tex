@@ -4,12 +4,12 @@ Then
 \[
 f\circ g_i\colon I^2\to M
 \]
-is the $i$-th face, a \emph{singular 2-cube}.  This defines $\partial\colon C_r(M)\to C_{r-1}(M)$ \ (or $\partial_r$, more precisely).  Then we define, as in homology theory,
-\begin{align*}
-Z_r(M) &= \{c\in C_r(M)\mid \partial c=0\} \quad = \ r\text{-th cycle group} \ = \ker\partial_r\\
-B_r(M) &= \{c\in C_r(M)\mid c=\partial b,\ \text{some } b\in C_{r+1}\} \ = \ r\text{-th boundary group.}\\
-&\qquad\qquad\qquad\qquad\qquad\quad\ \ = \mathrm{im}\,\partial_{r+1}.
-\end{align*}
+is the $i$-th face, a \emph{singular 2-cube}.  This defines $\partial\colon C_r(M)\to C_{r-1}(M)$ (or $\partial_r$, more precisely).  Then we define, as in homology theory,
+\begin{alignat*}{2}
+Z_r(M) &= \{c\in C_r(M)\mid \partial c=0\} &\quad &= r\text{-th cycle group} = \ker\partial_r\\
+B_r(M) &= \{c\in C_r(M)\mid c=\partial b,\ \text{some } b\in C_{r+1}\} &&= r\text{-th boundary group.}\\
+&&&= \mathrm{im}\,\partial_{r+1}.
+\end{alignat*}
 and we have $\partial^2=0$, as before, so $B_r(M)\subset Z_r(M)$.  And we define
 \[
 H_r(M) = \frac{Z_r(M)}{B_r(M)} . \qquad r\text{-th homology group.}
@@ -19,16 +19,15 @@ This is same group as before.
 \topicbreak
 
 The properties of $\partial$ on chains is mirrored in the properties of $d$ acting on forms.  The terminology reflects this:
-\[
-d\colon\Omega^r(M)\to\Omega^{r+1}(M) \qquad (\text{or } d_r)
-\]
-\[
+\begin{gather*}
+d\colon\Omega^r(M)\to\Omega^{r+1}(M) \qquad (\text{or } d_r)\\
 \Omega^r(M) = \{r\text{-forms on }M\}
-\]
+\end{gather*}
 \begin{align*}
-\text{closed forms}\ \to\ Z^r(M) &= \{\omega\in\Omega^r(M)\mid d\omega=0\}, \qquad r\text{-th \underline{cocycle group}.} \quad (=\ker d_r)\\
+\text{closed forms}\ \to\ Z^r(M) &= \{\omega\in\Omega^r(M)\mid d\omega=0\},\\
+&\qquad r\text{-th \emph{cocycle group}.} \quad (=\ker d_r)\\
 \text{exact forms}\ \to\ B^r(M) &= \{\omega\in\Omega^r(M)\mid \omega=d\beta,\ \text{some }\beta\in\Omega^{r-1}(M)\}. \quad (=\mathrm{im}\,d_{r-1})\\
-&\qquad\qquad\qquad\qquad\qquad\qquad\qquad\qquad\ r\text{-th \underline{coboundary group}}
+&\qquad r\text{-th \emph{coboundary group}}
 \end{align*}
 And because $d^2=0$, we have $B^r(M)\subset Z^r(M)$.  And we define
 \[
@@ -46,29 +45,29 @@ To prove this it suffices to consider a \emph{single} \emph{singular $r$-cube}, 
 \draw (0,0.2) rectangle (1.1,1.4);
 \draw (-0.3,0.2) -- (1.3,0.2);
 \draw (0,-0.1) -- (0,1.5);
-\node at (0,1.7) {\small $v$};
-\node at (1.5,0.2) {\small $u$};
-\draw[-{Stealth[length=3pt]}] (0.9,1.4) .. controls (1.5,2.2) and (2.4,2.2) .. (3.0,1.6);
-\node at (1.9,2.2) {\small $g_i$};
-\node at (3.1,2.2) {\small $z$};
+\node at (0,1.7) {$v$};
+\node at (1.5,0.2) {$u$};
+\draw[-Stealth] (0.9,1.4) .. controls (1.5,2.2) and (2.4,2.2) .. (3.0,1.6);
+\node at (1.9,2.2) {$g_i$};
+\node at (3.1,2.2) {$z$};
 \draw (2.5,0.2) rectangle (3.6,1.3);
 \draw (3.1,0.6) rectangle (4.2,1.7);
 \draw (2.5,0.2) -- (3.1,0.6);
 \draw (3.6,0.2) -- (4.2,0.6);
 \draw (2.5,1.3) -- (3.1,1.7);
 \draw (3.6,1.3) -- (4.2,1.7);
-\draw[-{Stealth[length=3pt]}] (3.4,1.55) -- (3.4,2.0);
-\node at (3.6,1.95) {\small $n$};
-\node at (4.6,0.55) {\small $y$};
-\node at (2.0,-0.4) {\small $x$};
-\draw[-{Stealth[length=3pt]}] (4.0,1.8) .. controls (4.6,2.4) and (5.4,2.4) .. (6.1,1.6);
-\node at (5.0,2.4) {\small $f$};
+\draw[-Stealth] (3.4,1.55) -- (3.4,2.0);
+\node at (3.6,1.95) {$n$};
+\node at (4.6,0.55) {$y$};
+\node at (2.0,-0.4) {$x$};
+\draw[-Stealth] (4.0,1.8) .. controls (4.6,2.4) and (5.4,2.4) .. (6.1,1.6);
+\node at (5.0,2.4) {$f$};
 \draw plot[smooth cycle] coordinates {(5.9,1.3) (6.0,2.2) (6.9,2.5) (7.6,1.8) (7.5,0.8) (6.6,0.4) (6.0,0.7)};
-\node at (6.8,2.15) {\small $M$};
-\node at (4.8,-0.5) {\small $c=\text{chain}\ \ (f\colon I^3\to M).$};
+\node at (6.8,2.15) {$M$};
+\node at (4.8,-0.5) {$c=\text{chain}\ \ (f\colon I^3\to M).$};
 \end{tikzpicture}
 \end{lfigure}
-Let $\alpha=f^*\omega$, \ $\alpha\in\Omega^2(\mathbb{R}^3)$.  This means $\alpha$ has 3 nonzero components,
+\noindent Let $\alpha=f^*\omega$, $\alpha\in\Omega^2(\mathbb{R}^3)$.  This means $\alpha$ has 3 nonzero components,
 \[
 \alpha = \alpha_x\,dy\wedge dz + \alpha_y\,dz\wedge dx + \alpha_z\,dx\wedge dy ,
 \]
@@ -82,10 +81,13 @@ So,
 \[
 \int_c d\omega = \int_{I^3} d\alpha = \int_0^1\!dx\int_0^1\!dy\int_0^1\!dz\ (\qquad) \ = \ 3\text{ terms.}
 \]
-Look at $z$-term, \ $=\displaystyle\int_0^1\!dx\int_0^1\!dy\ \left[\alpha_z(x,y,1)-\alpha_z(x,y,0)\right].$
+Look at $z$-term,
+\[
+=\int_0^1\!dx\int_0^1\!dy\ \left[\alpha_z(x,y,1)-\alpha_z(x,y,0)\right].
+\]
 % scan p. 3
 
-We get 6 terms altogether for $\displaystyle\int_c d\omega$.  Now consider $\displaystyle\int_{\partial c}\omega$.
+We get 6 terms altogether for $\int_c d\omega$.  Now consider $\int_{\partial c}\omega$.
 
 Look at the top face of the cube: \quad Let $g_i\colon I^2\to$ top face of $I^3$.
 \begin{align*}
@@ -93,7 +95,7 @@ x &= u\\
 y &= v\\
 z &= 1
 \end{align*}
-Then $(f\circ g_i)^*\omega = g_i^*f^*\omega = g_i^*\alpha$.  \ But
+Then $(f\circ g_i)^*\omega = g_i^*f^*\omega = g_i^*\alpha$.  But
 \[
 g_i^*\alpha = \alpha_z(x,y)\,dx\wedge dy = \alpha_z(u,v)\,du\wedge dv ,
 \]
@@ -101,28 +103,19 @@ since $dz=0$ on top face.  Thus,
 \[
 \int_{I^2}(f\circ g_i)^*\omega = \int_{I^2} g_i^*\alpha = \int_0^1du\int_0^1dv\ \alpha_z(u,v,1).
 \]
-This is one of the 6 terms from the integral $\displaystyle\int_c d\omega$.  The other 5 add up to make $\displaystyle\int_c d\omega$.
+This is one of the 6 terms from the integral $\int_c d\omega$.  The other 5 add up to make $\int_c d\omega$.
 
 \topicbreak
 
 \begin{lfigure}
-\begin{tikzpicture}
-\node at (1.2,2.6) {\emph{Table:}};
-\node at (-0.2,2.0) {\emph{homology}};
-\node at (2.8,2.0) {\emph{cohomology}};
-\draw (-1.6,1.7) -- (1.2,1.7);
-\draw (1.5,1.7) -- (4.2,1.7);
-\draw (1.2,2.1) -- (1.2,-1.6);
-\node[anchor=west] at (-0.6,1.2) {$C_r(M)$};
-\node[anchor=west] at (2.3,1.2) {$\Omega^r(M)$};
-\node[anchor=west] at (-0.6,0.4) {$Z_r(M)$};
-\node[anchor=west] at (2.3,0.4) {$Z^r(M)$};
-\node[anchor=west] at (-0.6,-0.4) {$B_r(M)$};
-\node[anchor=west] at (2.3,-0.4) {$B^r(M)$};
-\draw (-1.6,-0.8) -- (4.2,-0.8);
-\node[anchor=west] at (-0.6,-1.2) {$H_r(M)$};
-\node[anchor=west] at (2.3,-1.2) {$H^r(M).$};
-\end{tikzpicture}
+\emph{Table:}\par\smallskip
+$\begin{array}{l@{\qquad}|@{\qquad}l}
+\text{\emph{homology}} & \text{\emph{cohomology}}\\[2pt] \hline
+\rule{0pt}{16pt}C_r(M) & \Omega^r(M)\\[6pt]
+Z_r(M) & Z^r(M)\\[6pt]
+B_r(M) & B^r(M)\\[4pt] \hline
+\rule{0pt}{16pt}H_r(M) & H^r(M).
+\end{array}$
 \end{lfigure}
 % scan p. 4
 
@@ -142,13 +135,13 @@ In an earlier HW problem, had vector space $V$, its dual $V^*$, a subspace $U\su
 \]
 So if $U$ is big (high dimensionality), $X^*$ is small and vice versa.  (You can specify a vector subspace $U\subset V$ either by vectors that span it, or by forms that annihilate it.)
 
-So what are the forms in $\Omega^r(M)$ that annihilate $Z_r(M)\subset C_r(M)$?  (note if they annihilate $Z_r$, they annihilate $B_r$, too).  Answer: $B^r(M)$ (coboundaries, or exact forms).  How to see: \ Let $\beta\in B^r(M)$, $z\in Z_r(M)$ [$\beta=$ exact, $z=$ a cycle].  Then \quad ($\beta=d\gamma$, some $\gamma\in\Omega^{r-1}(M)$).
+So what are the forms in $\Omega^r(M)$ that annihilate $Z_r(M)\subset C_r(M)$?  (note if they annihilate $Z_r$, they annihilate $B_r$, too).  Answer: $B^r(M)$ (coboundaries, or exact forms).  How to see: Let $\beta\in B^r(M)$, $z\in Z_r(M)$ [$\beta=$ exact, $z=$ a cycle].  Then \quad ($\beta=d\gamma$, some $\gamma\in\Omega^{r-1}(M)$).
 \[
 \int_z\beta = \int_z d\gamma = \int_{\partial z}\gamma = 0 .
 \]
 % scan p. 5
 
-And what are the forms that annihilate $B_r(M)\subset Z_r(M)\subset C_r(M)$?  Ans: \ $Z^r(M)$ (cocycles, or closed forms).  How to see: \ Let $b\in B_r(M)$ (a boundary, so $b=\partial c$, some $c\in C^{r+1}(M)$), and let $\xi\in Z^r(M)$, (a closed form, $d\xi=0$).  Then
+And what are the forms that annihilate $B_r(M)\subset Z_r(M)\subset C_r(M)$?  Ans: $Z^r(M)$ (cocycles, or closed forms).  How to see: Let $b\in B_r(M)$ (a boundary, so $b=\partial c$, some $c\in C^{r+1}(M)$), and let $\xi\in Z^r(M)$, (a closed form, $d\xi=0$).  Then
 \[
 \int_b\xi = \int_{\partial c}\xi = \int_c d\xi = 0 .
 \]
@@ -156,7 +149,7 @@ Conversely, interpreting $C_r(M)$ as the operators and $\Omega^r(M)$ as the oper
 
 \topicbreak
 
-What is the space dual to $H_r(M)$ \ (homology group)?  An element of $H_r(M)$ is $[z]$ where $z\in Z_r(M)$ is a cycle and $[z]=[z+b]$ where $b\in B_r(M)$ is a boundary.  So, an operator acting on $H_r(M)$ would be one that acts on $Z_r(M)$ but annihilates boundaries, so the answer does not depend on which cycle $z$ in $[z]$ is chosen.  This means it should be a cocycle, because if $\xi\in Z^r(M)$, then
+What is the space dual to $H_r(M)$ (homology group)?  An element of $H_r(M)$ is $[z]$ where $z\in Z_r(M)$ is a cycle and $[z]=[z+b]$ where $b\in B_r(M)$ is a boundary.  So, an operator acting on $H_r(M)$ would be one that acts on $Z_r(M)$ but annihilates boundaries, so the answer does not depend on which cycle $z$ in $[z]$ is chosen.  This means it should be a cocycle, because if $\xi\in Z^r(M)$, then
 \[
 (\xi,z+b) = (\xi,z) + \overset{0}{(\xi,b)} .
 \]
@@ -178,7 +171,7 @@ $H^r(M)$ is properly called the \emph{$r$-th de Rham cohomology group}.
 
 \topicbreak
 
-\underline{Remark}: \ In Stokes thm,
+\emph{Remark}: In Stokes thm,
 \[
 (\omega,\partial c) = (d\omega,c)
 \]
@@ -198,22 +191,22 @@ An \emph{example} that will illustrate how topological information is contained 
 Magnetic fields are closely associated with 2-forms, because you integrate $\bm{B}$ over 2D surfaces to get fluxes.  Let $d\bm{a}$ be an area element subtending solid angle $d\Omega$ at the origin,
 
 \begin{lfigure}
-\begin{tikzpicture}
-\draw (0,0) -- (0,2.6);
-\draw (0,0) -- (2.6,2.5);
-\draw (0,0) -- (-1.2,-1.2);
-\draw (0,0) -- (1.2,1.5);
-\draw (0,0) -- (1.9,1.0);
-\draw[rotate=40] (1.8,0.0) ellipse (0.35 and 0.2);
-\draw[-{Stealth[length=3pt]}] (0,0) -- (0.9,0.9);
-\draw[-{Stealth[length=3pt]}] (1.7,1.55) -- (2.5,1.6);
-\node at (0.55,1.35) {\small $\bm{r}$};
-\node at (2.8,1.65) {\small $d\bm{a}$};
-\node at (0.9,0.35) {\small $d\Omega.$};
-\node[align=left] at (5.0,1.4) {Then by geometry,\\[3pt] $\hat{\bm{r}}\cdot d\bm{a} = r^2d\Omega,$};
+\begin{tikzpicture}[>=Stealth]
+\draw (0,0) -- (0,1.7);
+\draw (0,0) -- (2.0,0);
+\draw (0,0) -- (-1.2,-0.9);
+\draw (0,0) -- (1.02,1.5);
+\draw (0,0) -- (1.28,1.32);
+\draw[rotate around={-45:(1.15,1.41)}] (1.15,1.41) ellipse (0.19 and 0.09);
+\draw[->] (0.12,0.25) -- (0.95,1.3);
+\draw[->] (1.3,1.48) -- (1.9,1.62);
+\node at (0.42,1.05) {$\bm{r}$};
+\node[right] at (1.9,1.62) {$d\bm{a}$};
+\node at (1.25,0.85) {$d\Omega.$};
+\node[align=left,right] at (3.0,1.0) {Then by geometry,\\ $\hat{\bm{r}}\cdot d\bm{a} = r^2d\Omega,$};
 \end{tikzpicture}
 \end{lfigure}
-hence $\bm{B}\cdot d\bm{a}=g\,d\Omega$.  To put this in the language of diff.\ forms, write $\beta$ instead of $\bm{B}\cdot d\bm{a}$, and write $d\Omega$ in spherical coordinates:
+\noindent hence $\bm{B}\cdot d\bm{a}=g\,d\Omega$.  To put this in the language of diff.\ forms, write $\beta$ instead of $\bm{B}\cdot d\bm{a}$, and write $d\Omega$ in spherical coordinates:
 \[
 \beta = g\,\sin\theta\,d\theta\wedge d\phi .
 \]
@@ -228,20 +221,20 @@ M = \mathbb{R}^3-\{0\}.
 Then $\beta\in\Omega^2(M)$.  In fact, $d\beta=0$, so $\beta\in Z^2(M)$.
 % scan p. 8
 
-(You can compute $d\beta$ directly.)  Since $d\beta=0$, $[\beta]$ is an element of $H^2(M)$.  It is a nontrivial element (nonzero) of $H^2(M)$, because $\beta$ is not \underline{exact}.  To see this, consider the integral of $\beta$ over the sphere $S^2$ surrounding the origin:
+(You can compute $d\beta$ directly.)  Since $d\beta=0$, $[\beta]$ is an element of $H^2(M)$.  It is a nontrivial element (nonzero) of $H^2(M)$, because $\beta$ is not \emph{exact}.  To see this, consider the integral of $\beta$ over the sphere $S^2$ surrounding the origin:
 
 \begin{lfigure}
 \begin{tikzpicture}
-\draw (0,0) circle (0.55);
-\draw (-0.55,0) arc (180:360:0.55 and 0.18);
-\draw[dashed] (-0.55,0) arc (180:0:0.55 and 0.18);
+\draw (0,0) circle (0.5);
 \fill (0,0) circle (1pt);
-\draw (-0.3,-0.3) -- (0.3,0.3);
-\node at (0.95,0.65) {\small $S^2$};
-\node at (3.2,0) {$\displaystyle\int_{S^2}\beta = 4\pi g,$};
+\draw (0,0) -- (0,0.72);
+\draw (0,0) -- (1.0,0);
+\draw (0,0) -- (-0.7,-0.55);
+\node at (0.75,0.62) {$S^2$};
+\node at (3.0,0) {$\displaystyle\int_{S^2}\beta = 4\pi g,$};
 \end{tikzpicture}
 \end{lfigure}
-as follows since $\beta=g\,d\Omega$.  But if $\beta$ were exact, $\beta=d\alpha$, then
+\noindent as follows since $\beta=g\,d\Omega$.  But if $\beta$ were exact, $\beta=d\alpha$, then
 \[
 \int_{S^2}\beta = \int_{S^2}d\alpha = \int_{\partial S^2}\alpha = 0
 \]
@@ -268,23 +261,23 @@ H^0(M) = \frac{Z^0(M)}{B^0(M)} .
 \[
 H^0(M) = Z^0(M).
 \]
-A closed 0-form is one satisfying $df=0$.  This means $f=$ const.\ on each connected component of $M$.  If $M$ has $\nu$ connected components, then a closed 0-form on $M$ is specified by its const.\ values on each component.\ \ ($df=0$)
+A closed 0-form is one satisfying $df=0$.  This means $f=$ const.\ on each connected component of $M$.  If $M$ has $\nu$ connected components, then a closed 0-form on $M$ is specified by its const.\ values on each component.  ($df=0$)
 
 \begin{lfigure}
 \begin{tikzpicture}
 \draw (0,0) ellipse (0.8 and 0.5);
-\node at (0,0) {\small $f=c_1$};
+\node at (0,0) {$f=c_1$};
 \draw (2.0,0) ellipse (0.8 and 0.5);
-\node at (2.0,0) {\small $f=c_2$};
+\node at (2.0,0) {$f=c_2$};
 \node at (3.4,-0.1) {$\cdots$};
 \draw (4.8,0) ellipse (0.8 and 0.5);
-\node at (4.8,0) {\small $f=c_\nu$};
+\node at (4.8,0) {$f=c_\nu$};
 \draw[decorate,decoration={brace,amplitude=6pt,mirror}] (-0.8,-0.9) -- (5.6,-0.9);
 \node at (2.4,-1.7) {$M$};
-\node[align=left] at (7.0,0.4) {\small $\nu=\#$ connec.\\[-2pt] \small components.};
+\node[align=left,right] at (5.8,0.4) {$\nu=\#$ connec.\\ components.};
 \end{tikzpicture}
 \end{lfigure}
-Thus, $H^0(M)=Z^0(M)\cong\mathbb{R}^\nu$.  This is the same conclusion reached earlier with homology groups, giving us an instance of de Rham's theorem.
+\noindent Thus, $H^0(M)=Z^0(M)\cong\mathbb{R}^\nu$.  This is the same conclusion reached earlier with homology groups, giving us an instance of de Rham's theorem.
 
 \topicbreak
 % scan p. 10
@@ -322,9 +315,9 @@ Then the coefficients $a_i$ in the expansion of $\omega$ above can be computed b
 \end{align*}
 This leads to a \emph{theorem}:
 
-A closed form $\omega\in Z^r(M)$ is exact iff \ $(\omega,e_i)=\displaystyle\int_{e_i}\omega=0$ for all $\{e_i\}$ in a basis in $H_r(M)$.
+A closed form $\omega\in Z^r(M)$ is exact iff $(\omega,e_i)=\int_{e_i}\omega=0$ for all $\{e_i\}$ in a basis in $H_r(M)$.
 
-\underline{Example of basis}: \ In monopole example above, let's take $S^2$ to be the basis 2-cycle, $e_1=S^2$.  Then $\theta_1$ can be taken to be $\beta/4\pi g$, so that $(\theta_1,e_1)=1$.
+\emph{Example of basis}: In monopole example above, let's take $S^2$ to be the basis 2-cycle, $e_1=S^2$.  Then $\theta_1$ can be taken to be $\beta/4\pi g$, so that $(\theta_1,e_1)=1$.
 
 \topicbreak
 
@@ -339,7 +332,7 @@ over surfaces (that requires a single rank), but such formal linear combinations
 
 Similarly we can define the \emph{cohomology ring},
 \[
-H^*(M) = H^0(M)\oplus\cdots\oplus H^m(M). \ = \text{cohomology ring}
+H^*(M) = H^0(M)\oplus\cdots\oplus H^m(M). \quad = \text{cohomology ring}
 \]
 Here the multiplication law is again $\wedge$, but now defined on equivalence classes of closed forms (we have to make this definition).  The obvious definition is (for $\omega\in Z^r(M)$, $\phi\in Z^s(M)$):
 \[
@@ -380,12 +373,12 @@ Now let's study behavior of cohomology groups and rings under maps.  Let $f\colo
 \draw plot[smooth cycle] coordinates {(2.5,0.3) (2.8,1.0) (3.6,1.2) (4.4,0.9) (4.5,0.0) (3.8,-0.6) (2.9,-0.5)};
 \node at (3.4,0.9) {$N$};
 \node at (3.9,0.2) {$\omega$};
-\draw[-{Stealth[length=3pt]}] (-0.2,0.5) .. controls (0.8,0.9) and (1.8,0.9) .. (2.9,0.55);
+\draw[-Stealth] (-0.2,0.5) .. controls (0.8,0.9) and (1.8,0.9) .. (2.9,0.55);
 \node at (-0.3,-1.2) {$f^*\omega\in\Omega^r(M).$};
 \node at (3.7,-1.2) {$\omega\in\Omega^r(N)$};
 \end{tikzpicture}
 \end{lfigure}
-What about cohomology group elements?  Can we pull them back?  Now Let $\omega\in Z^r(M)$, $d\omega=0$, and let's try to define $f^*[\omega]$ by
+\noindent What about cohomology group elements?  Can we pull them back?  Now Let $\omega\in Z^r(M)$, $d\omega=0$, and let's try to define $f^*[\omega]$ by
 \[
 \boxed{f^*[\omega] = [f^*\omega]}
 \]
@@ -398,8 +391,8 @@ f^*[\omega'] &= [f^*(\omega+d\psi)] = [f^*\omega+f^*d\psi] = [f^*\omega+d(f^*\ps
 
 So the result is indep.\ of the rep.\ element chosen in $[\omega]$, and the definition works.  We have defined a new meaning to $f^*$:
 \begin{align*}
-f^*\colon\Omega^r(N)&\to\Omega^r(M) &&\text{(old meaning)}\\
-f^*\colon H^r(N)&\to H^r(M) &&\text{(new meaning).}
+f^*\colon\Omega^r(N)&\to\Omega^r(M) \qquad\text{(old meaning)}\\
+f^*\colon H^r(N)&\to H^r(M) \qquad\text{(new meaning).}
 \end{align*}
 $f^*$ is a linear map of cohomology groups.
 
@@ -419,18 +412,18 @@ Will need the following result concerning the behavior of integrals under maps i
 \begin{lfigure}
 \begin{tikzpicture}
 \draw plot[smooth cycle] coordinates {(-1.6,0.3) (-1.3,1.3) (-0.2,1.6) (0.9,1.3) (1.1,0.2) (0.5,-0.7) (-0.8,-0.8)};
-\node at (-0.7,1.35) {$M$};
+\node at (-0.9,1.0) {$M$};
 \node at (-0.4,-0.1) {$(c)$};
 \draw (-0.4,-0.1) circle (0.4);
 \draw plot[smooth cycle] coordinates {(2.8,0.3) (3.1,1.3) (4.2,1.6) (5.3,1.3) (5.5,0.2) (4.9,-0.7) (3.6,-0.8)};
-\node at (3.7,1.35) {$N$};
+\node at (3.9,1.2) {$N$};
 \draw (4.9,0.85) circle (0.28);
-\node at (4.9,0.85) {\scriptsize $\omega$};
+\node at (4.9,0.85) {$\omega$};
 \draw (3.7,-0.1) circle (0.45);
-\node at (3.7,-0.1) {\scriptsize $f\circ c$};
-\draw[-{Stealth[length=3pt]}] (0.4,1.0) .. controls (1.5,1.6) and (2.5,1.6) .. (3.3,1.0);
+\node at (3.7,-0.1) {$f\circ c$};
+\draw[-Stealth] (0.4,1.0) .. controls (1.5,1.6) and (2.3,1.6) .. (3.0,1.25);
 \node at (1.5,1.7) {$f$};
-\draw[-{Stealth[length=3pt]}] (0.0,-0.1) -- (3.3,-0.1);
+\draw[-Stealth] (0.0,-0.1) -- (3.3,-0.1);
 \end{tikzpicture}
 \end{lfigure}
-The map $f$ can be used to push $c$ forward to $N$, where it becomes
+\noindent The map $f$ can be used to push $c$ forward to $N$, where it becomes

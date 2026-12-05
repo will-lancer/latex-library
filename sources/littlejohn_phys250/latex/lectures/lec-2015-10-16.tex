@@ -58,12 +58,12 @@ r=0,\quad f\in\mathcal{F}(M).\\
 df(X)=Xf.\\
 r=1,\quad \alpha\in\Omega^1(M)\\
 d\alpha(X,Y)=X\alpha(Y)-Y\alpha(X)-\alpha([X,Y])\\
-r=2,\quad \beta\in\Omega^2(M)
+r=2,\quad \beta\in\Omega^2(M)\\
+\begin{aligned}
+d\beta(X,Y,Z)={}&X\beta(Y,Z)-Y\beta(X,Z)+Z\beta(X,Y)\\
+&-\beta([X,Y],Z)+\beta([X,Z],Y)-\beta([Y,Z],X).
+\end{aligned}
 \end{gather*}
-\begin{multline*}
-d\beta(X,Y,Z)=X\beta(Y,Z)-Y\beta(X,Z)+Z\beta(X,Y)\\
--\beta([X,Y],Z)+\beta([X,Z],Y)-\beta([Y,Z],X).
-\end{multline*}
 % scan p. 3
 (4)  Another property of $d$.  Let $f\colon M\to N$ be a map (not nec. a
 diffeo.).  Let $\alpha\in\Omega^r(N)$, so $f^*\alpha\in\Omega^r(M)$.  Then
@@ -90,23 +90,22 @@ the interior product is an operator $i_X\colon\Omega^r(M)\to\Omega^{r-1}(M)$, de
 This is a purely algebraic operation (just insert $X$ into 1st slot of $\alpha$),
 no differentiation required.  Notice that $i_X$ lowers the rank of $\alpha$,
 while $d$ raises it.  Properties of $i_X$:
-
-(1)  $i_X(\alpha\wedge\beta)=(i_X\alpha)\wedge\beta+(-1)^r\,\alpha\wedge(i_X\beta)$,\qquad $\alpha\in\Omega^r(M)$
-
-(2)  $i_X^{\,2}=0$
-
-(3)  $\boxed{\mathcal{L}_X=i_X d+d\,i_X}$\qquad (Acting on forms).
+\begin{enumerate}
+\item[(1)] $i_X(\alpha\wedge\beta)=(i_X\alpha)\wedge\beta+(-1)^r\,\alpha\wedge(i_X\beta)$,\qquad $\alpha\in\Omega^r(M)$
+\item[(2)] $i_X^{\,2}=0$
+\item[(3)] $\boxed{\mathcal{L}_X=i_X d+d\,i_X}$\qquad (Acting on forms).
+\end{enumerate}
 
 Property (3) is the Cartan formula.  The geometrical meaning
 of this formula must wait until we cover Stokes' theorem.
 A proof is given in the book.  The proof I prefer runs along
 % scan p. 4
 these lines:
-
-\textcircled{1}  Show that the Cartan formula works for $r=0$ and $r=1$.
-
-\textcircled{2}  Show that $i_Xd+d\,i_X$ is a \emph{derivation}  (obeys Leibnitz)
+\begin{enumerate}
+\item[\textcircled{1}] Show that the Cartan formula works for $r=0$ and $r=1$.
+\item[\textcircled{2}] Show that $i_Xd+d\,i_X$ is a \emph{derivation}  (obeys Leibnitz)
 when acting on $\wedge$ products.
+\end{enumerate}
 
 These steps are straightforward.  They prove the Cartan formula because
 an arbitrary form can be represented as a linear combination of

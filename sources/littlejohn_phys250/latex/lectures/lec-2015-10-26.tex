@@ -17,19 +17,22 @@ For a matrix group, a vector $V\in\mathfrak{g}$ is represented by a matrix $V$, 
 Now we consider how things like the Lie algebra, one-parameter subgroups, etc., are expressed in terms of matrices in the case that we have a matrix group.  Consider a real matrix group, for simplicity.  As explained previously, such a group can be thought of as a submanifold of ``matrix space'' $\mathrm{MS}=\mathbb{R}^{n^2}$, where our group consists of real, $n\times n$ matrices.
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth,scale=1.3]
-\node at (0,2.6) {$\mathrm{MS}=\mathbb{R}^{n^2}$};
-\draw (-0.13,2.35) -- (0,0);
-\draw (0,0) -- (2.57,0);
-\draw (0,0) -- (-1.42,-1.34);
-\draw (2.13,2.75) .. controls (1.6,2.2) and (1.2,1.7) .. (0.99,1.35) .. controls (1.5,1.0) and (2.1,0.7) .. (2.23,0.13) .. controls (2.8,0.3) and (3.3,0.5) .. (3.58,0.78) .. controls (3.65,1.6) and (3.2,2.5) .. (2.13,2.75);
-\node at (2.48,2.4) {$G$};
-\draw (2.0,1.9) rectangle (3.27,1.16);
-\fill (2.38,1.44) circle (0.8pt); \draw[->] (2.38,1.44) -- (2.72,1.76);
-\node at (2.25,1.75) {\scriptsize $V$}; \node at (2.95,1.55) {$e$};
+\begin{tikzpicture}[>=Stealth,scale=1.6]
+\draw (0,0) -- (-0.05,1.5) node[above] {$\mathrm{MS}=\mathbb{R}^{n^2}$};
+\draw (0,0) -- (0.9,0);
+\draw (0,0) -- (-0.5,-0.55);
+\draw (1.25,1.6) .. controls (1.0,1.2) and (0.85,0.95) .. (0.65,0.85)
+  .. controls (0.95,0.65) and (1.2,0.4) .. (1.3,0.12)
+  .. controls (1.6,0.3) and (1.9,0.45) .. (2.15,0.55)
+  .. controls (2.2,0.95) and (2.15,1.35) .. (2.0,1.72)
+  .. controls (1.75,1.75) and (1.5,1.7) .. cycle;
+\node at (1.55,1.45) {$G$};
+\draw (1.25,0.75) rectangle (1.98,1.22);
+\fill (1.42,0.93) circle (0.8pt); \draw[->] (1.42,0.93) -- (1.62,1.08);
+\node at (1.37,1.09) {$V$}; \node at (1.76,0.9) {$e$};
 \end{tikzpicture}
 \end{lfigure}
-Then every point of $G$ is also a matrix, and matrix multiplication and inversion correspond to group multiplication and inversion.  (and $e=I$)
+\noindent Then every point of $G$ is also a matrix, and matrix multiplication and inversion correspond to group multiplication and inversion.  (and $e=I$)
 
 We will not attempt to put coordinates on $G$, but coordinates on MS may be taken to be the components of a matrix.  That is, if $M\in\mathrm{MS}$, let us write
 \[
@@ -45,8 +48,7 @@ where $V_{ij}$ is a matrix.  This is the usual matrix belonging to the Lie
 % scan p. 3
 algebra of a matrix group.  For example, if $G=\mathrm{SO}(3)$, $\mathrm{MS}=\mathbb{R}^9$, then the Lie algebra consists of antisymmetric matrices.  Then, $V_{ij}=-V_{ji}$.
 
-\begingroup\emergencystretch=2em
-Then it also happens that the one-parameter subgroups $\exp(tV)$ defined in the differential-geometric setting coincide with matrix exponentiation $\exp(tV)$ (same notation).  It also happens that the $[\,,]$ bracket on the Lie algebra becomes the ordinary matrix commutator.  Other objects (left and right translations, left-invariant vector fields, etc) can also be translated into matrix language.\par\endgroup
+Then it also happens that the one-parameter subgroups $\exp(tV)$ defined in the dif\-fer\-en\-tial-geo\-met\-ric setting coincide with matrix exponentiation $\exp(tV)$ (same notation).  It also happens that the $[\,,]$ bracket on the Lie algebra becomes the ordinary matrix commutator.  Other objects (left and right translations, left-invariant vector fields, etc) can also be translated into matrix language.
 
 \topicbreak
 
@@ -99,7 +101,7 @@ $\theta$ is an example of a \emph{Lie-algebra valued 1-form}.  So far we have on
 It is easy to see abstractly what $\theta$ does: it uses left translation to map a vector in $T_aG$ to one in $T_eG=\mathfrak{g}$.
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth,scale=0.95]
+\begin{tikzpicture}[>=Stealth,scale=0.7]
 \draw[smooth cycle] plot coordinates {(0,3.5) (0.3,2.7) (0.1,1.4) (1.3,0.35) (3.1,0.1) (4.5,1.2) (4.8,2.6) (3.8,4.2) (2.2,4.9) (0.6,4.5)};
 \node at (2.1,4.3) {$G$};
 \fill (1.4,3.25) circle (1.2pt); \node[left] at (1.3,3.3) {$a$};
@@ -108,11 +110,11 @@ It is easy to see abstractly what $\theta$ does: it uses left translation to map
 \draw[->] (1.4,3.25) -- (2.9,2.0);
 \fill (2.9,2.0) circle (1.2pt);
 \draw[->] (2.9,2.0) -- (3.4,2.4); 
-\node at (1.3,2.45) {\scriptsize $L_{a^{-1}}$};
+\node at (1.55,2.35) {$L_{a^{-1}}$};
 \node[right] at (3.2,1.9) {$e$};
 \end{tikzpicture}
 \end{lfigure}
-$\theta$ is called the \emph{Maurer--Cartan form}.  One might say that every Lie group carries on itself a gauge potential.  The MC form can be written in fully coordinate-free notation if we define
+\noindent $\theta$ is called the \emph{Maurer--Cartan form}.  One might say that every Lie group carries on itself a gauge potential.  The MC form can be written in fully coordinate-free notation if we define
 \[
 d\theta = d(V_\mu\otimes\theta^\mu) = V_\mu\otimes d\theta^\mu ,
 \]

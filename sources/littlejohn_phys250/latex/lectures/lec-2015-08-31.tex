@@ -24,7 +24,7 @@ Thus now the equivalence classes are 2 sided rays in $\mathbb{R}^{n+1}$, e.g.\ f
 \node[anchor=west] at (2.0,0.8) {2-sided ray.};
 \end{tikzpicture}
 \end{lfigure}
-So if we draw a sphere $S^n$ in $\mathbb{R}^{n+1}$, it intersects each ray in 2 points, antipodal points.
+\noindent So if we draw a sphere $S^n$ in $\mathbb{R}^{n+1}$, it intersects each ray in 2 points, antipodal points.
 Thus,
 \[
 \frac{\mathbb{R}^{n+1}-\{0\}}{\sim}\ \underset{\substack{\uparrow\\ \text{this is defn}\\ \text{of }\mathbb{R}P^n}}{=}\ \mathbb{R}P^n\ =\ \frac{S^n}{\sim\text{(antipodal)}}\ .
@@ -37,16 +37,16 @@ For example, with $n=1$, $\mathbb{R}P^1$ is $S^1$ with antipodal points identifi
 \draw (0,0) circle (0.7);
 \fill (0.5,0.5) circle (1.3pt); \fill (-0.5,-0.5) circle (1.3pt);
 \draw[Stealth-Stealth] (0.5,0.5) -- (-0.5,-0.5);
-\node[font=\scriptsize,align=center] at (-0.2,0.15) {``same\\ pt.''};
+\node[align=center] at (-0.2,0.15) {``same\\ pt.''};
 \end{tikzpicture}
 \end{lfigure}
-We can eliminate most of the double point pairs by cutting the circle in half.
+\noindent We can eliminate most of the double point pairs by cutting the circle in half.
 \begin{lfigure}
 \begin{tikzpicture}[scale=1.4]
 \draw (-0.7,0) arc (180:0:0.7);
 \draw (-0.7,0) -- (0.7,0);
 \draw[Stealth-Stealth] (-0.7,-0.12) -- (0.7,-0.12);
-\node[font=\scriptsize] at (0,-0.3) {ident};
+\node at (0,-0.3) {ident};
 \draw[-{Stealth}] (1.4,0) -- (2.1,0);
 \draw (2.6,0.2) arc (200:-20:0.45);
 \fill (2.65,0.0) circle (1.3pt); \fill (3.35,0.0) circle (1.3pt);
@@ -54,7 +54,7 @@ We can eliminate most of the double point pairs by cutting the circle in half.
 \draw (4.9,0) circle (0.35);
 \end{tikzpicture}
 \end{lfigure}
-Then along the upper arc, each point corresponds to a single equiv.\ class (2-sided ray) in $\mathbb{R}^2$.
+\noindent Then along the upper arc, each point corresponds to a single equiv.\ class (2-sided ray) in $\mathbb{R}^2$.
 At the endpoints, however, there is still one equivalence class represented by 2 points.
 But we can bring these points together to make them into one point, whereupon we obtain a circle again, but only $1/2$ as big as the first one.
 So,
@@ -71,7 +71,7 @@ By cutting $S^2$ at the equator and throwing away the southern hemisphere, we ge
 \draw[Stealth-Stealth] (-0.3,-0.15) -- (0.3,-0.1);
 \end{tikzpicture}
 \end{lfigure}
-antipodal points on the equator are identified.
+\noindent antipodal points on the equator are identified.
 Sim.\ for $\mathbb{R}P^3$ etc.
 
 % scan p. 3
@@ -85,8 +85,8 @@ Here are some equivalence relations that are not produced by group actions.
 \draw (0,0) rectangle (1.6,1.5);
 \draw[-{Stealth[length=5pt]}] (0,0.5) -- (0,0.9);
 \draw[-{Stealth[length=5pt]}] (1.6,0.5) -- (1.6,0.9);
-\node[above left] at (0,1.5) {\scriptsize $B$}; \node[above right] at (1.6,1.5) {\scriptsize $B$};
-\node[below left] at (0,0) {\scriptsize $A$}; \node[below right] at (1.6,0) {\scriptsize $A$};
+\node[above left] at (0,1.5) {$B$}; \node[above right] at (1.6,1.5) {$B$};
+\node[below left] at (0,0) {$A$}; \node[below right] at (1.6,0) {$A$};
 \node at (2.4,0.75) {$=$};
 \node at (3.2,0.75) {$X/{\sim}$};
 \node at (4.0,0.75) {$=$};
@@ -96,17 +96,17 @@ Here are some equivalence relations that are not produced by group actions.
 \node[align=center,anchor=west] at (5.6,0.75) {segment of\\ cylinder.};
 \end{tikzpicture}
 \end{lfigure}
-(Each point $x\in X$ is in an equivalence class by itself, except for points on the right and left sides, which are identified in pairs.)
+\noindent (Each point $x\in X$ is in an equivalence class by itself, except for points on the right and left sides, which are identified in pairs.)
 Variations on this:
 \begin{lfigure}
 \begin{tikzpicture}[scale=1.4]
 \draw (0,0) rectangle (1.6,1.5);
 \draw[-{Stealth[length=5pt]}] (0,0.5) -- (0,0.9);
 \draw[-{Stealth[length=5pt]}] (1.6,0.9) -- (1.6,0.5);
-\node[above left] at (0,1.5) {\scriptsize $B$}; \node[above right] at (1.6,1.5) {\scriptsize $A$};
-\node[below left] at (0,0) {\scriptsize $A$}; \node[below right] at (1.6,0) {\scriptsize $B$};
+\node[above left] at (0,1.5) {$B$}; \node[above right] at (1.6,1.5) {$A$};
+\node[below left] at (0,0) {$A$}; \node[below right] at (1.6,0) {$B$};
 \node[align=left,anchor=west] at (2.0,0.75) {$=$ M\"obius\\ \phantom{$=$ }strip};
-\node at (5.0,1.1) {\scriptsize thick};
+\node at (5.0,1.1) {thick};
 \draw (4.2,0.4) rectangle (5.9,0.9);
 \draw[-{Stealth[length=5pt]}] (4.2,0.5) -- (4.2,0.75);
 \draw[-{Stealth[length=5pt]}] (5.9,0.75) -- (5.9,0.5);
@@ -122,8 +122,8 @@ Variations on this:
 \draw[-{Stealth[length=5pt]}] (0,0.5) -- (0,0.9);
 \draw[-{Stealth[length=5pt]}] (1.6,0.5) -- (1.6,0.9);
 \foreach \x/\y in {0/1.5,1.6/1.5,0/0,1.6/0} {\fill (\x,\y) circle (1pt);}
-\node[above left] at (0,1.5) {\scriptsize $A$}; \node[above right] at (1.6,1.5) {\scriptsize $A$};
-\node[below left] at (0,0) {\scriptsize $A$}; \node[below right] at (1.6,0) {\scriptsize $A$};
+\node[above left] at (0,1.5) {$A$}; \node[above right] at (1.6,1.5) {$A$};
+\node[below left] at (0,0) {$A$}; \node[below right] at (1.6,0) {$A$};
 \node at (2.2,0.75) {$=$};
 % torus
 \begin{scope}[xshift=4.2cm,yshift=0.75cm]
@@ -134,7 +134,7 @@ Variations on this:
 \node[anchor=west] at (5.5,0.75) {$=$ 2-torus, $T^2$};
 \end{tikzpicture}
 \end{lfigure}
-$\leftarrow$ points on corners are in a 4-point equiv.\ class.
+\noindent $\leftarrow$ points on corners are in a 4-point equiv.\ class.
 Other points on sides are in 2-point equiv.\ classes.
 Other (interior) points are in 1-point equiv.\ classes.
 
@@ -148,8 +148,8 @@ Other (interior) points are in 1-point equiv.\ classes.
 \draw[-{Stealth[length=5pt]}] (0.8,0) -- (1.1,0);
 \draw[-{Stealth[length=5pt]}] (0,0.5) -- (0,0.9);
 \draw[-{Stealth[length=5pt]}] (1.6,0.9) -- (1.6,0.5);
-\node[above left] at (0,1.5) {\scriptsize $A$}; \node[above right] at (1.6,1.5) {\scriptsize $A$};
-\node[below left] at (0,0) {\scriptsize $A$}; \node[below right] at (1.6,0) {\scriptsize $A$};
+\node[above left] at (0,1.5) {$A$}; \node[above right] at (1.6,1.5) {$A$};
+\node[below left] at (0,0) {$A$}; \node[below right] at (1.6,0) {$A$};
 \node at (2.3,0.75) {$=$};
 \node[anchor=west] at (2.6,0.75) {Klein bottle.};
 \node[align=left,anchor=west] at (5.0,0.9) {a 2-dim.\ surface that\\ cannot be imbedded in $\mathbb{R}^3$\\ without self-intersections.};
@@ -167,12 +167,12 @@ Other (interior) points are in 1-point equiv.\ classes.
 \node at (2.3,0.75) {$=$};
 \draw (3.4,0.75) circle (0.75);
 \draw[Stealth-Stealth] (2.95,0.25) -- (3.85,1.25);
-\node[align=left,anchor=north] at (3.4,-0.1) {\scriptsize disk with opposite\\ \scriptsize points on boundary\\ \scriptsize identified};
+\node[align=left,anchor=north] at (3.4,-0.1) {disk with opposite\\ points on boundary\\ identified};
 \node at (4.9,0.75) {$=$};
 \node[anchor=west] at (5.2,0.75) {$\mathbb{R}P^2$};
 \end{tikzpicture}
 \end{lfigure}
-\emph{Note}: the 2-disk $D^2$ is the set $x^2+y^2\le1$ in the $\overset{\text{\fbox{$x$-$y$}}}{\text{plane}}$, i.e.\ it is the interior of a circle \emph{plus} the boundary.
+\noindent \emph{Note}: the 2-disk $D^2$ is the set $x^2+y^2\le1$ in the $x$-$y$ plane, i.e.\ it is the interior of a circle \emph{plus} the boundary.
 
 \noindent(8) \quad A different identification for the disk $D^2$.
 Let interior points be in equivalence classes, let all boundary points be in a single equiv.\ class.
@@ -213,8 +213,8 @@ But since equiv.\ classes are disjoint, $G$ gets divided up like this:
 \begin{tikzpicture}[scale=1.3]
 \draw plot[smooth cycle] coordinates {(-1.6,0) (-1.0,0.85) (0,1.15) (1.1,0.9) (1.7,0) (1.1,-0.9) (0,-1.15) (-1.0,-0.85)};
 \draw (0,0) circle (0.55);
-\node at (0,-0.3) {$\bullet e$}; \node at (0,0.2) {\scriptsize $H$};
-\node at (0,1.35) {\scriptsize $G$};
+\node at (0,-0.3) {$\bullet e$}; \node at (0,0.2) {$H$};
+\node at (0,1.35) {$G$};
 \draw (0.4,0.38) -- (0.7,1.05);
 \draw (-0.4,0.38) -- (-0.6,1.0);
 \draw (-0.55,0) -- (-1.55,0.05);
@@ -222,12 +222,12 @@ But since equiv.\ classes are disjoint, $G$ gets divided up like this:
 \draw (-0.4,-0.38) -- (-0.7,-0.95);
 \draw (0.3,-0.45) -- (0.5,-1.1);
 \draw (0.5,0.1) -- (0.95,0.55);
-\node[anchor=west] at (0.75,0.35) {\scriptsize $\bullet g$};
-\node[anchor=west] at (0.75,-0.05) {\scriptsize $\bullet g'$};
+\node[anchor=west] at (0.75,0.35) {$\bullet g$};
+\node[anchor=west] at (0.75,-0.05) {$\bullet g'$};
 \node[anchor=west] at (2.2,0.25) {$\swarrow$ here $g'\sim g$};
 \end{tikzpicture}
 \end{lfigure}
-Consider $[g]$ for any element $g\in G$.
+\noindent Consider $[g]$ for any element $g\in G$.
 This is the set
 \[
 [g]=\{gh\mid h\in H\}=gH
@@ -276,7 +276,11 @@ But this implies
 $b^{-1}Hb=H$ (with the set theoretic interpretation of multiplying a group element times $H$).
 This leads to a definition:
 
-\noindent\fbox{\parbox{0.94\textwidth}{\emph{Def}. A subgroup $H\subset G$ is said to be \emph{normal} if $b^{-1}Hb=H$, $\forall\ b\in G$.}}
+\begin{center}
+\fbox{\begin{minipage}{0.9\textwidth}
+\emph{Def}. A subgroup $H\subset G$ is said to be \emph{normal} if $b^{-1}Hb=H$, $\forall\ b\in G$.
+\end{minipage}}
+\end{center}
 
 This does not mean that each individual element of $H$ is invariant under conjugation by $b\in G$, just that if you conjugate all the elements of $H$ by $b$, you get the same list all over again, perhaps in a different order.
 As we say, $H$ is an invariant subgroup under conjugation by any element of $G$.
@@ -343,18 +347,18 @@ Picture:
 \draw (0,0) circle (2.5);
 \node at (-0.94,2.33) {$V$}; \draw[-{Stealth}] (-0.75,2.3) to[bend left=30] (-0.47,1.9);
 \draw plot[smooth cycle] coordinates {(-0.85,-0.1) (-0.5,0.8) (0.3,1.1) (1.1,0.6) (1.2,-0.4) (0.5,-1.1) (-0.5,-0.9)};
-\fill (0.26,-0.1) circle (1pt); \node[right=-1pt] at (0.26,-0.1) {\scriptsize $O$};
-\node[font=\scriptsize] at (0.9,1.2) {$\ker f$}; \draw[-{Stealth}] (0.6,1.05) to[bend right=25] (0.2,0.55);
+\fill (0.26,-0.1) circle (1pt); \node[right=-1pt] at (0.26,-0.1) {$O$};
+\node at (0.9,1.2) {$\ker f$}; \draw[-{Stealth}] (0.6,1.05) to[bend right=25] (0.2,0.55);
 \draw (6.2,-0.2) circle (2.5);
 \node at (6.05,2.37) {$W$}; \draw[-{Stealth}] (6.25,2.3) to[bend left=30] (6.4,1.82);
 \draw plot[smooth cycle] coordinates {(5.15,-0.2) (5.5,0.7) (6.4,0.9) (7.4,0.4) (7.6,-0.4) (6.9,-1.3) (5.8,-1.2)};
-\fill (6.38,-0.3) circle (1pt); \node[right=-1pt] at (6.38,-0.3) {\scriptsize $O$};
-\node[font=\scriptsize] at (7.5,1.0) {$\operatorname{im} f$}; \draw[-{Stealth}] (7.3,0.85) to[bend left=25] (6.95,0.3);
+\fill (6.38,-0.3) circle (1pt); \node[right=-1pt] at (6.38,-0.3) {$O$};
+\node at (7.5,1.0) {$\operatorname{im} f$}; \draw[-{Stealth}] (7.3,0.85) to[bend left=25] (6.95,0.3);
 \draw[-{Stealth}] (0.45,2.28) to[bend left=3] (5.96,0.74);
 \draw[-{Stealth}] (0.51,0.92) to[bend left=3] (6.3,-0.28);
 \draw[-{Stealth}] (1.03,-1.06) to[bend right=8] (6.3,-0.32);
 \draw[-{Stealth}] (1.03,-2.3) to[bend right=6] (6.73,-1.41);
-\node[font=\scriptsize] at (3.0,1.9) {$f$}; \node[font=\scriptsize] at (3.04,0.51) {$f$}; \node[font=\scriptsize] at (3.0,-0.62) {$f$};
+\node at (3.0,1.9) {$f$}; \node at (3.04,0.51) {$f$}; \node at (3.0,-0.62) {$f$};
 \end{tikzpicture}
 \end{lfigure}
 
@@ -363,9 +367,10 @@ Basic theorem (important):
 \[
 \fbox{$\dim\ker f+\dim\operatorname{im} f=\dim V$}\qquad\qquad\text{Context: }f\colon V\to W,\ \begin{array}{l}\text{linear map.}\\ \text{field }K\ (=\mathbb{R}\text{ or }\mathbb{C})\end{array}
 \]
-\emph{Proof}: \ Let $\{g_1,\dots,g_r\}$ be a basis for $\ker f$ \quad ($g_i\in V$)
-
-\hspace{2.6em}Let $\{h_1',\dots,h_s'\}$ be a basis for $\operatorname{im} f$ \quad ($h_i'\in W$).
+\noindent\emph{Proof}: \ \begin{tabular}[t]{@{}l@{}}
+Let $\{g_1,\dots,g_r\}$ be a basis for $\ker f$ \quad ($g_i\in V$)\\
+Let $\{h_1',\dots,h_s'\}$ be a basis for $\operatorname{im} f$ \quad ($h_i'\in W$).
+\end{tabular}
 
 Let $v=$ any vector in $V$.
 Note $f(v)\in\operatorname{im} f$, so it can be expanded in the basis $\{h_i'\}$:
@@ -431,10 +436,14 @@ Let $\alpha$ be a linear map, $\alpha\colon V\to K$.
 \qquad This is a special case of a linear map, where $W=K$ (a one-dimensional space).
 Such maps are called \emph{dual vectors} or \emph{covectors}.
 
-\noindent\fbox{\parbox{0.94\textwidth}{\emph{Def}. The \emph{dual space} to $V$, denoted $V^*$, is the set of all such linear maps: (dual vectors).
+\begin{center}
+\fbox{\begin{minipage}{0.9\textwidth}
+\emph{Def}. The \emph{dual space} to $V$, denoted $V^*$, is the set of all such linear maps: (dual vectors).
 \[
 V^*=\{\alpha\mid\alpha\colon V\to K,\ \text{linear}\}.
-\]}}
+\]
+\end{minipage}}
+\end{center}
 
 First note that $V^*$ (like $V$) is a vector space, under the obvious definition of multiplication of maps by scalars and the addition of maps:
 \[
@@ -509,14 +518,14 @@ But to be safe I'd prefer not to call this an ``inner product'' because we will 
 \emph{Remark}: \ How to visualize a covector.
 To visualize a vector $v\in V$ is easy, e.g.\ if $V=\mathbb{R}^3$,
 \begin{lfigure}
-\begin{tikzpicture}[scale=1.5]
-\draw (0,0) -- (0,1.3) node[above] {\scriptsize $z$};
-\draw (0,0) -- (1.6,-0.1) node[right] {\scriptsize $y$};
-\draw (0,0) -- (-0.9,-0.85) node[below left] {\scriptsize $x$};
-\draw[-{Stealth}] (0,0) -- (1.4,0.55) node[right] {\scriptsize $v$};
+\begin{tikzpicture}[scale=1.0]
+\draw (0,0) -- (0,1.3) node[above] {$z$};
+\draw (0,0) -- (1.6,-0.1) node[right] {$y$};
+\draw (0,0) -- (-0.9,-0.85) node[below left] {$x$};
+\draw[-{Stealth}] (0,0) -- (1.4,0.55) node[right] {$v$};
 \end{tikzpicture}
 \end{lfigure}
-But what about $\alpha\in V^*$, i.e.\ $\alpha\colon V\to\mathbb{R}$ (we'll take $K=\mathbb{R}$ for this discussion).
+\noindent But what about $\alpha\in V^*$, i.e.\ $\alpha\colon V\to\mathbb{R}$ (we'll take $K=\mathbb{R}$ for this discussion).
 $\alpha$ of course is a vector in $V^*$, but how can we visualize it in $V$?
 
 Well, $\alpha$ is a real-valued function on $V$, so we can look at its contour surfaces (level sets), $\alpha(v)=$ const.
@@ -531,11 +540,11 @@ Can easily show that if $\alpha\ne0$, then $\ker\alpha$ is an $(n-1)$-dimensiona
 \draw (-1.1,-0.95) -- (0.1,0.15);
 \draw (0.1,0.15) -- (2.0,0.15);
 \fill (0.1,0.15) circle (1.3pt);
-\node[anchor=west] at (0.7,-0.95) {\scriptsize $\alpha(v)=0$};
+\node[anchor=west] at (0.7,-0.95) {$\alpha(v)=0$};
 \draw (0.7,-0.9) -- (0.6,-0.75);
 \end{tikzpicture}
 \end{lfigure}
-And the surfaces $\alpha(v)=$ const $\ne0$ are other hyperplanes parallel to this one.
+\noindent And the surfaces $\alpha(v)=$ const $\ne0$ are other hyperplanes parallel to this one.
 So if you specify $\ker\alpha$ (the hyperplane), and the value of $\alpha$ on any parallel (but different) hyperplane, you have specified $\alpha$.
 These hyperplanes, especially $\ker\alpha$, are part of the geometrical interpretation of covectors.
 
@@ -550,13 +559,13 @@ This action on forms, going from $W^*\to V^*$, is called the \emph{pull-back}.
 Suppose we are given $f\colon V\to W$ and some $\beta\in W^*$, that is $\beta\colon W\to K$ (the scalars).
 Picture of the maps:
 \begin{lfigure}
-\begin{tikzpicture}[scale=1.4]
+\begin{tikzpicture}[scale=1.0]
 \node (V) at (0,0) {$V$}; \node (W) at (2.2,0) {$W$}; \node (K) at (1.2,-1.8) {$K$};
 \draw[-{Stealth}] (0.3,0) -- node[above=1pt] {$f$} (1.9,0);
 \draw[-{Stealth}] (2.0,-0.4) -- node[right=1pt] {$\beta$} (1.3,-1.45);
 \end{tikzpicture}
 \end{lfigure}
-The picture makes it obvious that we can go directly from $V$ to $K$ by composing the maps, that is, let $\alpha\in V^*$ be defined by
+\noindent The picture makes it obvious that we can go directly from $V$ to $K$ by composing the maps, that is, let $\alpha\in V^*$ be defined by
 \[
 \alpha=\beta\circ f\ ,\qquad\alpha\colon V\to K.
 \]
@@ -606,7 +615,7 @@ Then the quantity $g(u,v)$ is the \emph{inner product} of 2 vectors, which we ma
 Let $\{e_i\}$ be a basis in $V$.
 Then we define
 \[
-g_{ij}=g(e_i,e_j)=\ \underset{\text{given basis.}}{\text{\emph{component matrix} of $g$ in the}}
+g_{ij}=g(e_i,e_j)=\ \text{\emph{component matrix} of $g$ in the given basis.}
 \]
 Condition 2 implies that $g_{ij}$ is a positive definite matrix, hence that $\det g_{ij}\ne0$ ($g_{ij}$ is nonsingular, since all of its eigenvalues are positive.)
 
@@ -659,7 +668,7 @@ u^i=\sum_jg^{ij}\alpha_j.
 \]
 One often writes $\alpha^i$ instead of $u^i$ (same symbol, but with an upper index) and speaks of \emph{raising an index}.
 
-\emph{Summary}: \ A metric $g$ on $\overset{\substack{\text{real vector space.}\\ \swarrow}}{V}$ induces an (linear) isomorphism between $V$ and $V^*$.
+\emph{Summary}: \ A metric $g$ on $V$ (real vector space.) induces an (linear) isomorphism between $V$ and $V^*$.
 
 \topicbreak
 
@@ -675,6 +684,6 @@ Then we have the following picture of maps and spaces,
 \draw[-{Stealth}] (0,1.65) -- node[left=2pt] {$g$} (0,0.4);
 \draw[-{Stealth}] (3.2,1.65) -- node[right=2pt] {$G$} (3.2,0.4);
 \draw[-{Stealth}] (2.8,0) -- node[above=1pt] {$f^*$} (0.45,0);
-\node[align=left,anchor=west] at (4.3,1.0) {notice that there is\\ a route to get from\\ $W$ to $V$, since $g$ and\\ $G$ are invertible.};
+\node[align=left,anchor=west] at (3.9,1.0) {notice that there is\\ a route to get from\\ $W$ to $V$, since $g$ and\\ $G$ are invertible.};
 \end{tikzpicture}
 \end{lfigure}

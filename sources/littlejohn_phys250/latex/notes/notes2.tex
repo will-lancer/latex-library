@@ -97,7 +97,7 @@ In general (for a non-Abelian group), operations $L_a$ and $L_b$ do not commute,
 We now develop some notation to distinguish the tangent map at a point from the tangent map acting on vector fields.
 
 \begin{lfigure}
-\begin{minipage}[t]{2.95in}
+\begin{minipage}[t]{2.85in}
 \centering
 \begin{tikzpicture}[x=0.0077in,y=-0.0077in,line width=0.4pt]
 \draw[thick] plot[smooth cycle] coordinates {(48,70)(75,25)(120,12)(165,30)(195,70)(197,110)(170,160)(120,175)(85,168)(68,135)(68,100)(52,88)};
@@ -109,7 +109,7 @@ We now develop some notation to distinguish the tangent map at a point from the 
 \node at (220,48) {$F$};
 \end{tikzpicture}
 \lcaption{A map $F$ between two manifolds, $F\colon M\to N$.}
-\end{minipage}\hspace{0.05in}\begin{minipage}[t]{2.95in}
+\end{minipage}\hfill\begin{minipage}[t]{2.85in}
 \centering
 \begin{tikzpicture}[x=0.0077in,y=-0.0077in,line width=0.4pt]
 \draw[thick] plot[smooth cycle] coordinates {(452,70)(475,25)(520,12)(565,30)(595,70)(598,110)(570,160)(520,175)(485,168)(468,135)(468,100)(455,88)};
@@ -167,34 +167,34 @@ for all $a\in G$, where $X\in\mathfrak{X}(G)$.  Everything that can be done with
 for all $a,g\in G$, which comes from evaluating both sides of Eq.~(13a) at $ag$ and using Eq.~(12).  When we map the vector $X|_g$ attached to point $g\in G$ using $L_{a*}$, we get a new vector attached to point $ag$, which, if $X$ is a LIVF, equals the vector field $X$ evaluated at that point.  Intuitively, the mapping $L_{a*}$ proceeds by acting on both the base and the tip of the infinitesimal arrow by $L_a$ (see Fig.~3).
 
 \begin{lfigure}
-\begin{minipage}[t]{2.95in}
+\begin{minipage}[t]{2.85in}
 \centering
 \begin{tikzpicture}[x=0.0077in,y=-0.0077in,line width=0.4pt]
-\draw plot[smooth cycle] coordinates {(90,215)(125,150)(185,110)(240,87)(310,92)(360,120)(362,170)(325,240)(280,300)(220,345)(160,370)(115,340)(88,270)};
-\node at (201,100) {$G$};
-\fill (266,302) circle (1.3);\node at (287,302) {$e$};
+\draw plot[smooth cycle] coordinates {(90,215)(125,150)(185,110)(240,87)(310,92)(360,120)(368,180)(350,255)(305,325)(235,362)(160,372)(115,340)(88,270)};
+\node at (215,122) {$G$};
+\fill (250,300) circle (1.3);\node at (266,304) {$e$};
 \fill (188,288) circle (1.3);\node at (202,291) {$g$};\node at (167,298) {$X$};
 \node at (306,173) {$ag$};\node at (298,150) {$Y$};
-\node at (180,203) {$L_a$};\node at (236,224) {$L_a$};
+\node at (180,203) {$L_a$};\node at (252,236) {$L_a$};
 \draw[-{Stealth[length=1.6mm,width=1mm]}] (188,288) .. controls (205,235) and (250,200) .. (290,170);
 \draw[dashed,-{Stealth[length=1.6mm,width=1mm]}] (165,282) .. controls (170,225) and (230,170) .. (278,150);
 \draw[-{Stealth[length=1.6mm,width=1mm]}] (188,288) -- (165,282);
 \draw[-{Stealth[length=1.6mm,width=1mm]}] (290,170) -- (278,150);
 \end{tikzpicture}
 \lcaption{A Lie group $G$ is a differentiable manifold with a privileged point $e$ (the identity).  Since $L_a\colon g\mapsto ag$, $L_{a*}|_g$ maps $T_gG$ to $T_{ag}G$.  Intuitively, the tangent map proceeds by mapping both the base and tip of an infinitesimal displacement at $g$ (the vector $X$ in the figure) by the map $L_a$, to produce an infinitesimal displacement at $ag$ (the vector $Y$ in the figure).}
-\end{minipage}\hspace{0.05in}\begin{minipage}[t]{2.95in}
+\end{minipage}\hfill\begin{minipage}[t]{2.85in}
 \centering
 \begin{tikzpicture}[x=0.0077in,y=-0.0077in,line width=0.4pt]
-\draw plot[smooth cycle] coordinates {(494,215)(529,150)(589,110)(644,87)(714,92)(764,120)(766,170)(729,240)(684,300)(624,345)(564,370)(519,340)(492,270)};
-\node at (603,100) {$G$};
+\draw plot[smooth cycle] coordinates {(494,215)(529,150)(589,110)(644,87)(714,92)(764,120)(772,180)(762,255)(722,325)(640,362)(564,372)(519,340)(492,270)};
+\node at (617,122) {$G$};
 \node at (620,165) {$L_{a*}|_eV=X|_a$};
 \node at (567,215) {$a$};\fill (593,207) circle (1.3);
 \fill (668,302) circle (1.3);\node at (678,318) {$e$};
 \draw[-{Stealth[length=1.6mm,width=1mm]}] (668,302) .. controls (665,250) and (640,230) .. (598,208);
-\draw[dashed,-{Stealth[length=1.6mm,width=1mm]}] (722,290) .. controls (720,240) and (680,215) .. (617,187);
+\draw[dashed,-{Stealth[length=1.6mm,width=1mm]}] (697,289) .. controls (705,240) and (675,212) .. (617,187);
 \draw[-{Stealth[length=1.6mm,width=1mm]}] (668,302) -- (695,291);
 \draw[-{Stealth[length=1.6mm,width=1mm]}] (593,207) -- (612,186);
-\node at (678,222) {$L_a$};\node at (632,257) {$L_a$};\node at (713,287) {$V$};
+\node at (712,226) {$L_a$};\node at (632,257) {$L_a$};\node at (708,300) {$V$};
 \end{tikzpicture}
 \lcaption{By left-translating a vector $V$ at the identity, we can create a vector field on $G$.  This vector field is left-invariant.}
 \end{minipage}
@@ -269,6 +269,8 @@ See Fig.~5.  Then it turns out that other integral curves of $X_V$ passing throu
 % scan p. 9
 
 \begin{lfigure}
+\begin{minipage}{\linewidth}
+\centering
 \begin{tikzpicture}[x=0.0077in,y=-0.0077in,line width=0.4pt]
 \draw plot[smooth cycle] coordinates {(280,190)(300,125)(335,95)(355,50)(390,32)(450,33)(520,55)(558,95)(560,150)(535,210)(480,265)(420,300)(375,320)(330,290)(295,240)};
 \node at (396,46) {$G$};
@@ -281,6 +283,7 @@ See Fig.~5.  Then it turns out that other integral curves of $X_V$ passing throu
 \node at (398,212) {$g$};\node at (413,230) {$V$};\node at (431,251) {$e$};
 \end{tikzpicture}
 \lcaption{A left-invariant vector field $X$ is illustrated, corresponding to $V\in\mathfrak{g}$.  The integral curve passing through $e$ at $t=0$ is $\sigma(t)$, and the one passing through $g$ at $t=0$ is $\psi(t)$.}
+\end{minipage}
 \end{lfigure}
 
 To prove this we use the following fact.  If $F\colon M\to N$ is a diffeomorphism between manifolds $M$ and $N$, and $X\in\mathfrak{X}(M)$, so that $F_*X\in\mathfrak{X}(N)$, and if $\Phi_t$ is the advance map for $X$ and $\Psi_t$ is the advance map for $F_*X$, then
@@ -325,6 +328,8 @@ Thus the integral curve $\sigma\colon\mathbb{R}\to G$ of $X_V$ passing through $
 Conversely, any one-parameter subgroup $\sigma\colon\mathbb{R}\to G$ has a tangent vector $V=\sigma'(0)\in\mathfrak{g}$ at $t=0$, associated with a LIVF $X_V$ of which $\sigma$ is an integral curve.  Altogether, we see that there is a one-to-one association between vectors in the Lie algebra $\mathfrak{g}$, left-invariant vector fields, and one-parameter subgroups.
 
 \begin{lfigure}
+\begin{minipage}{\linewidth}
+\centering
 \begin{tikzpicture}[x=0.0077in,y=-0.0077in,line width=0.4pt]
 \draw (413,312) circle (132);
 \draw[dashed] (281,312) arc (180:360:132 and 36);\draw (281,312) arc (180:0:132 and 36);
@@ -339,6 +344,7 @@ Conversely, any one-parameter subgroup $\sigma\colon\mathbb{R}\to G$ has a tange
 \draw (420,152) -- (496,152);
 \end{tikzpicture}
 \lcaption{The group $SO(3)$ is represented as the 3-disk $D^3$ with antipodal points on the surface identified.  The identity element is in the center, and a 1-parameter subgroup is a straight line that proceeds from the center to the surface, continuing from the antipodal point back to the center again.  The one-parameter subgroup consists of rotations about a fixed axis, specified by $V$; the subgroup itself is $SO(2)$ (a circle).}
+\end{minipage}
 \end{lfigure}
 
 It is easy to visualize the one-parameter subgroups in the case of $SO(3)$.  We use the 3-disk model of $SO(3)$, in which $SO(3)$ is $D^3$ of radius $\pi$ in $\bm{\theta}=(\theta_x,\theta_y,\theta_z)$-space with antipodal points on the surface $S^2$ identified (see Fig.~6).  Then the identity element is at the center and the one-parameter subgroups are straight lines passing through the identity, progressing to the surface whereupon they reappear at the antipodal point, and continuing on a straight line until they return to the identity.  Topologically, these subgroups are circles.  The vector $V\in\mathfrak{g}$ indicates the initial direction of the line, and its magnitude indicates the rate at which the one-parameter subgroup is traversed.  Geometrically, the subgroup is the $SO(2)$ subgroup of rotations about the axis indicated by $V$.  The picture with $SU(2)$ is similar, except the sphere has radius $2\pi$ and all points on the $S^2$ surface of

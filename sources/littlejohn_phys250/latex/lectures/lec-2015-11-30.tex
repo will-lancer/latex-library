@@ -112,15 +112,11 @@ only be 0 or 2.  In fact, in the coordinates $(q,p,t)$,
 we have
 \[
 (\omega|_C)_{\mu\nu} =
-\begin{array}{r@{\;}c}
- & \begin{array}{ccc} \makebox[3.2em]{$q$} & \makebox[3.2em]{$p$} & \makebox[3.2em]{$t$} \end{array} \\[2pt]
-\begin{array}{c} q \\[1.4em] p \\[1.4em] t \end{array} &
-\left(\begin{array}{ccc}
-\makebox[3.2em]{$0$} & \makebox[3.2em]{$-1$} & \makebox[3.2em]{$-\partial H/\partial q$} \\[4pt]
-1 & 0 & -\partial H/\partial p \\[4pt]
-\dfrac{\partial H}{\partial q} & \dfrac{\partial H}{\partial p} & 0
-\end{array}\right)
-\end{array}
+\bordermatrix{
+ & q & p & t\cr
+q & 0 & -1 & -\partial H/\partial q\cr\noalign{\vskip3pt}
+p & 1 & 0 & -\partial H/\partial p\cr\noalign{\vskip3pt}
+t & \dfrac{\partial H}{\partial q} & \dfrac{\partial H}{\partial p} & 0}
 \tag{40}
 \]
 In this case, $\operatorname{rank}(\omega|_C)_{\mu\nu} = 2$, so $\dim\ker\omega_{\mu\nu} = 1$ everywhere
@@ -139,12 +135,16 @@ on whatever manifold $\omega$ is defined on.  If the rank of $\omega$
 $(=2n)$ is constant, then $\ker\omega$ is a $k$-dimensional
 \emph{distribution}, where $2n + k = \dim$ of the manifold.  For
 example, (40) specifies a 2-form $\omega = d(p\,dq - H\,dt)$
-which has rank 2 everywhere on $\underset{\substack{\uparrow\\ \text{a 3d space}}}{T^*M \times \mathbb{R}}$, that is,
+which has rank 2 everywhere on
+\[
+\underset{\substack{\uparrow\\ \text{a 3d space}}}{T^*M \times \mathbb{R}},
+\]
+that is,
 $\dim\ker\omega = 1$ everywhere.  This a 1-dimensional
 distribution, and it looks like this:
 
 \begin{lfigure}
-\begin{tikzpicture}[x=0.02cm,y=-0.02cm]
+\begin{tikzpicture}[x=0.016cm,y=-0.016cm]
 \draw (205,505) -- (205,615) -- (490,615);
 \draw (205,615) -- (150,688);
 \node[left] at (205,503) {$p$};
@@ -160,18 +160,17 @@ distribution, and it looks like this:
 }
 \end{tikzpicture}
 \end{lfigure}
-
-a 1-dimensional distribution on any space is integrable, and
+\noindent a 1-dimensional distribution on any space is integrable, and
 the integral manifolds are similar to integral curves of a
 vector field.  In fact, if we choose a smooth vector field
 $X$ lying in the distribution, then the integral curves of $X$
 are the integral manifolds of the distribution.  In this example
-on $T^*M \times \mathbb{R}$, the are the classical orbits in the time-
-extended phase space:
+on $T^*M \times \mathbb{R}$, the are the classical orbits in the
+time-extended phase space:
 
 % scan p. 6
 \begin{lfigure}
-\begin{tikzpicture}[x=0.02cm,y=-0.02cm]
+\begin{tikzpicture}[x=0.012cm,y=-0.012cm]
 \draw (178,45) -- (178,200);
 \draw[-{Stealth[length=2mm]}] (178,200) -- (515,200);
 \draw (178,200) -- (130,300);
@@ -183,8 +182,7 @@ extended phase space:
 \draw[-{Stealth[length=2mm]}] (215,260) .. controls (290,235) and (350,275) .. (430,262);
 \end{tikzpicture}
 \end{lfigure}
-
-The distribution itself does not give a privileged parametrization
+\noindent The distribution itself does not give a privileged parametrization
 of the curves; the integral manifolds of a 1-d distribution
 are unparametrized curves.  But $t$ is one of the
 coordinates in $T^*M \times \mathbb{R}$, and if we use $t$ as a
@@ -235,14 +233,13 @@ dimension $2n$ (where $\operatorname{rank}\omega_{\mu\nu} = 2n$, $\dim\ker\omega
 and $2n + k = \dim M$).
 
 \begin{lfigure}
-\begin{tikzpicture}[x=0.024cm,y=-0.024cm]
+\begin{tikzpicture}[x=0.015cm,y=-0.015cm]
 % three stacked sheets
 \foreach \d in {0,12,24} {
  \draw (258+\d,250-\d) -- (300+\d,108-\d) -- (408+\d,125-\d) -- (362+\d,262-\d) -- cycle;
 }
 \draw[decorate,decoration={brace,amplitude=8pt,mirror}] (200,100) -- (200,270);
-\node at (125,200) {$M$};
-\node at (125,235) {$\dim M = 2n+k$};
+\node[left,align=center] at (190,215) {$M$\\ $\dim M = 2n+k$};
 \draw[decorate,decoration={brace,amplitude=4pt}] (440,112) -- (448,70);
 \node[right,align=left] at (452,92) {leaves of foliation of $M$ by $\ker\omega$\\ $\dim\text{ leaf} = k$};
 \draw[dashed,-{Stealth[length=2mm]}] (262,255) -- (262,420);
@@ -257,8 +254,7 @@ and $2n + k = \dim M$).
 \node[right] at (470,425) {$M/\ker\omega\,$, $\dim = 2n$};
 \end{tikzpicture}
 \end{lfigure}
-
-Each point of $M/\ker\omega$ represents a $k$-dimensional leaf
+\noindent Each point of $M/\ker\omega$ represents a $k$-dimensional leaf
 of the foliation.
 
 Then it becomes possible to effectively ``project'' the 2-form
@@ -278,13 +274,13 @@ is a diagram in which the leaves are sketched as if they were
 one-dimensional:
 
 \begin{lfigure}
-\begin{tikzpicture}[x=0.024cm,y=-0.024cm]
+\begin{tikzpicture}[x=0.016cm,y=-0.016cm]
 \draw (330,100) .. controls (430,90) and (540,100) .. (570,140) .. controls (590,200) and (560,260) .. (500,265) .. controls (420,270) and (330,265) .. (295,255) .. controls (280,200) and (290,130) .. (330,100);
 \foreach \a/\b/\c/\d in {320/130/320/265, 365/115/360/265, 405/110/395/265, 450/115/445/265, 490/130/485/265} {\draw (\a,\b) -- (\c,\d);}
 \fill (397,183) circle (2);
 \node[left] at (390,188) {$x$};
 \draw[-{Stealth}] (397,183) -- (440,168);
-\node at (418,160) {$X$};
+\node[above right] at (412,170) {$X$};
 \node at (205,185) {$M$};
 \draw[decorate,decoration={brace,amplitude=5pt,mirror}] (265,115) -- (265,250);
 \draw[dashed] (397,275) -- (397,335);
@@ -300,11 +296,10 @@ one-dimensional:
 \node[right] at (545,385) {$M/\ker\omega$};
 \end{tikzpicture}
 \end{lfigure}
-
-Now we do the same thing for a second vector $\tilde Y$:
+\noindent Now we do the same thing for a second vector $\tilde Y$:
 
 \begin{lfigure}
-\begin{tikzpicture}[x=0.024cm,y=-0.024cm]
+\begin{tikzpicture}[x=0.016cm,y=-0.016cm]
 \draw (385,540) -- (385,695);
 \draw (430,540) -- (430,695);
 \draw (458,540) -- (458,695);
@@ -323,14 +318,13 @@ Now we do the same thing for a second vector $\tilde Y$:
 \fill (385,740) circle (1.5);
 \draw[-{Stealth}] (385,740) -- (430,725);
 \draw[-{Stealth}] (385,740) -- (455,748);
-\node at (410,708) {$\tilde X$};
-\node at (440,765) {$\tilde Y$};
+\node[above] at (408,730) {$\tilde X$};
+\node[right] at (456,752) {$\tilde Y$};
 \node[left] at (360,745) {$\tilde x$};
 \node[right] at (580,740) {$M/\ker\omega$};
 \end{tikzpicture}
 \end{lfigure}
-
-Now we wish to define $\tilde\omega \in \Omega^2(M/\ker\omega)$ by
+\noindent Now we wish to define $\tilde\omega \in \Omega^2(M/\ker\omega)$ by
 \[
 \tilde\omega|_{\tilde x}(\tilde X,\tilde Y) = \omega|_x(X,Y) \quad (?)
 \tag{45}
@@ -345,7 +339,7 @@ are not unique).  Here are 2 vectors $X,X' \in T_xM$ that project
 onto the same $\tilde X \in T_{\tilde x}(M/\ker\omega)$:
 
 \begin{lfigure}
-\begin{tikzpicture}[x=0.024cm,y=-0.024cm]
+\begin{tikzpicture}[x=0.016cm,y=-0.016cm]
 \draw (325,210) -- (325,375);
 \draw (378,210) -- (378,375);
 \fill (325,285) circle (2);
@@ -365,8 +359,7 @@ onto the same $\tilde X \in T_{\tilde x}(M/\ker\omega)$:
 \node[right] at (500,270) {$\pi_*X = \pi_*X' = \tilde X$};
 \end{tikzpicture}
 \end{lfigure}
-
-Vectors $X,X'$ differ by a vector $Z \in \ker\omega$,
+\noindent Vectors $X,X'$ differ by a vector $Z \in \ker\omega$,
 \[
 X' = X + Z, \qquad Z \in \ker\omega.
 \tag{46}
@@ -411,11 +404,11 @@ Thus the formula (45) does define a 2-form $\tilde\omega \in \Omega^2(M/\ker\ome
 With some extraeffort we can show that it is closed and
 nondegenerate, that is, $\tilde\omega$ is a symplectic form on $M/\ker\omega$.
 
-{\emergencystretch=2em In summary, this construction requires that $\operatorname{rank}\omega_{\mu\nu}$
+In summary, this construction requires that $\operatorname{rank}\omega_{\mu\nu}$
 be constant on $M$; that foliation of $M$ by $\ker\omega$ be global; and that
 the leaves be connected.  Under these circumstances, $M/\ker\omega$
 % scan p. 12
-is a symplectic manifold.\par}
+is a symplectic manifold.
 
 For example, on the space $T^*M \times \mathbb{R}$, with coordinates $(q,p,t)$,
 we had the 1-form

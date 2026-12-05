@@ -18,7 +18,7 @@ Note, also have
 
 \topicbreak
 
-Now we turn to the \emph{transformation properties} of the connection coefficients $\Gamma^\mu{}_{\alpha\beta}$.  Basic fact is that $\Gamma^\mu{}_{\alpha\beta}$ is \underline{not a tensor}.  A tensor is a mapping of vectors and covectors onto scalars, that is point-wise linear (linear at each point).  We can think of $\Gamma$ as such a mapping,
+Now we turn to the \emph{transformation properties} of the connection coefficients $\Gamma^\mu{}_{\alpha\beta}$.  Basic fact is that $\Gamma^\mu{}_{\alpha\beta}$ is \emph{not a tensor}.  A tensor is a mapping of vectors and covectors onto scalars, that is point-wise linear (linear at each point).  We can think of $\Gamma$ as such a mapping,
 \begin{align*}
 &\Gamma\colon\mathfrak{X}^*(M)\times\mathfrak{X}(M)\times\mathfrak{X}(M)\to\mathcal{F}(M)\colon(\alpha,X,Y)\mapsto\alpha(\nabla_XY),\\
 &\Gamma^\mu{}_{\alpha\beta} = dx^\mu\left(\nabla_\alpha e_\beta\right)\qquad e_\beta=\frac{\partial}{\partial x^\beta}.
@@ -27,39 +27,39 @@ But it is not point-wise linear in the $Y$ operand ( it depends on
 % scan p. 2
 the derivatives of $Y$ as well as the value of $Y$ at a point).  Here are various ways to see this.
 
-\textcircled{1} \ Consider the parallel transport of $Y$ from $x$ to $x+\Delta x$,
+\textcircled{1}\enspace Consider the parallel transport of $Y$ from $x$ to $x+\Delta x$,
 
 \begin{lfigure}
-\begin{tikzpicture}[scale=1.6]
-\draw[-{Stealth[length=3pt]}] (0,0) -- (-0.5,0.7);
-\node at (-0.7,0.8) {$Y$};
-\draw[-{Stealth[length=3pt]}] (0,0) -- (1.2,0.5);
-\node at (0.8,0.05) {$\Delta x$};
-\draw[-{Stealth[length=3pt]}] (1.2,0.5) -- (1.2,1.4);
-\node at (1.4,1.55) {$Y'$};
-\node at (1.9,0.45) {$x+\Delta x$};
-\node at (0.0,-0.35) {$x$};
+\begin{tikzpicture}[scale=1.0]
+\draw[-Stealth] (0,0) -- (-0.5,0.7);
+\node[left] at (-0.5,0.7) {$Y$};
+\draw[-Stealth] (0,0) -- (1.2,0.5);
+\node[below right] at (0.6,0.25) {$\Delta x$};
+\draw[-Stealth] (1.2,0.5) -- (1.2,1.4);
+\node[above] at (1.2,1.4) {$Y'$};
+\node[right] at (1.2,0.5) {$x+\Delta x$};
+\node[below] at (0,0) {$x$};
 \end{tikzpicture}
 \end{lfigure}
-We have
+\noindent We have
 \[
 Y'^\mu = \underbrace{\left(\delta^\mu{}_\nu-\Delta x^\alpha\,\Gamma^\mu{}_{\alpha\nu}\right)}_{}Y^\nu
 \]
-\noindent\hspace{2em}$\hookrightarrow$ a near-identity element of $\mathrm{GL}(n,\mathbb{R})$, so we can think of
+\noindent$\hookrightarrow$ a near-identity element of $\mathrm{GL}(n,\mathbb{R})$, so we can think of
+\[
+\Gamma^\mu{}_{\cdot\nu} = dx^\alpha\,\Gamma^\mu{}_{\alpha\nu} \quad\text{as a $\mathfrak{gl}(n,\mathbb{R})$-valued 1-form.}
+\]
 
-$\Gamma^\mu{}_{\cdot\nu} = dx^\alpha\,\Gamma^\mu{}_{\alpha\nu}$ \ as a $\mathfrak{gl}(n,\mathbb{R})$-valued 1-form.
+But notice that the \emph{components} of this 1-form depend on the basis chosen in \emph{two different} tangent spaces (at $x$ and $x+\Delta x$).  You can change one without changing the other.  Hence $\Gamma^\mu{}_{\alpha\nu}$ does not transform as a tensor.
 
-\begingroup\emergencystretch=3em
-But notice that the \underline{components} of this 1-form depend on the basis chosen in \underline{two different} tangent spaces (at $x$ and $x+\Delta x$).  You can change one without changing the other.  Hence $\Gamma^\mu{}_{\alpha\nu}$ does not transform as a tensor.\par\endgroup
-
-To emphasize this, consider the following fact: The \underline{difference} between two connections, say, $\Gamma-\bar\Gamma$, \underline{is a tensor}.  That's because $\Gamma-\bar\Gamma$ can be thought of as specifying the parallel transport from $x$ to $x+\Delta x$, using $\Gamma$, then back again, using $\bar\Gamma$.  The vector is transported from one tangent space back to the \underline{same} tangent space.  (Say, $Y\to Y'\to Y''$).  Then
+To emphasize this, consider the following fact: The \emph{difference} between two connections, say, $\Gamma-\bar\Gamma$, \emph{is a tensor}.  That's because $\Gamma-\bar\Gamma$ can be thought of as specifying the parallel transport from $x$ to $x+\Delta x$, using $\Gamma$, then back again, using $\bar\Gamma$.  The vector is transported from one tangent space back to the \emph{same} tangent space.  (Say, $Y\to Y'\to Y''$).  Then
 \[
 Y''^\mu = \left(\delta^\mu{}_\nu+dx^\alpha\,\Gamma^\mu{}_{\alpha\nu}-dx^\alpha\,\bar\Gamma^\mu{}_{\alpha\nu}\right)Y^\nu .
 \]
 % scan p. 3
 Thus, only one basis (in $T_xM$) need be chosen to specify the near-identity element of $\mathrm{GL}(n,\mathbb{R})$ mapping $Y$ to $Y''$.
 
-\textcircled{2} \ Just do a brute-force transformation of the connection coefficients.  Let
+\textcircled{2}\enspace Just do a brute-force transformation of the connection coefficients.  Let
 \[
 e_\alpha=\frac{\partial}{\partial x^\alpha}\qquad e'_\mu=\frac{\partial}{\partial x'^\mu}, \qquad\qquad \nabla_\alpha=\nabla_{e_\alpha},\quad\nabla'_\mu=\nabla_{e'_\mu}
 \]
@@ -73,14 +73,12 @@ Transformation laws like this are familiar for the gauge potential $A^a_\mu$ of 
 
 \topicbreak
 
-\noindent\hspace{12em}$\searrow$ besides subtracting $\Gamma-\bar\Gamma$
-
-
-Notice that another way to cancel the first term is to \underline{antisymmetrize} in $(\beta,\gamma)$.  This leads to a tensor called the \underline{torsion}:
+\noindent$\searrow$ besides subtracting $\Gamma-\bar\Gamma$\par
+Notice that another way to cancel the first term is to \emph{antisymmetrize} in $(\beta,\gamma)$.  This leads to a tensor called the \emph{torsion}:
 \[
 T^\alpha{}_{\cdot\beta\gamma} = \Gamma^\alpha{}_{\beta\gamma}-\Gamma^\alpha{}_{\gamma\beta}.
 \]
-This is the \underline{component} definition of the torsion.  The \underline{coordinate-free} definition is
+This is the \emph{component} definition of the torsion.  The \emph{coordinate-free} definition is
 % scan p. 4
 \[
 T\colon\mathfrak{X}(M)\times\mathfrak{X}(M)\to\mathfrak{X}(M)\colon(X,Y)\mapsto\nabla_XY-\nabla_YX-[X,Y]
@@ -101,45 +99,44 @@ T(e_\alpha,e_\beta) &= T^\mu{}_{\cdot\alpha\beta}\,e_\mu\\
 where $c^\mu{}_{\alpha\beta}$ are the ``structure constants'', i.e.\ $[e_\alpha,e_\beta]=c^\mu{}_{\alpha\beta}\,e_\mu$.  (Really $c^\mu{}_{\alpha\beta}$ depend on $x$, in general).  This agrees with earlier coordinate-based definition of $T$, where we used a coordinate basis so that $c^\mu{}_{\alpha\beta}=0$.
 % scan p. 5
 
-Now we take up \underline{curvature} and \underline{holonomy}.  Consider the parallel transport of a vector $Z\in T_{x_0}M$ around a loop $c$
+Now we take up \emph{curvature} and \emph{holonomy}.  Consider the parallel transport of a vector $Z\in T_{x_0}M$ around a loop $c$
 % UNCLEAR: a pen stroke runs through the lower part of the word "based" (strike-out or underline?); word kept
 based at $x_0$:
 
 \begin{lfigure}
-\begin{tikzpicture}[scale=1.8]
+\begin{tikzpicture}[scale=1.3]
 \draw plot[smooth cycle] coordinates {(0,0) (-0.2,0.7) (0.4,1.2) (1.1,1.0) (1.4,0.4) (1.0,-0.05) (0.5,-0.1)};
-\draw[-{Stealth[length=3pt]}] (0.85,-0.07) -- (1.1,-0.02);
+\draw[-Stealth] (0.85,-0.07) -- (1.1,-0.02);
 \fill (0,0) circle (1.2pt);
-\node at (-0.3,-0.3) {$x_0$};
-\draw[-{Stealth[length=3pt]}] (0,0) -- (0.6,0.8);
-\draw[-{Stealth[length=3pt]}] (0,0) -- (0.9,0.25);
-\node at (0.72,1.0) {$Z'$};
-\node at (1.05,0.4) {$Z$};
-\node at (1.65,-0.05) {$c$};
+\node[below left] at (0,0) {$x_0$};
+\draw[-Stealth] (0,0) -- (0.6,0.8);
+\draw[-Stealth] (0,0) -- (0.9,0.25);
+\node[above] at (0.6,0.8) {$Z'$};
+\node[right] at (0.9,0.25) {$Z$};
+\node[right] at (1.3,-0.05) {$c$};
 \end{tikzpicture}
 \end{lfigure}
-This produces a linear map: $T_{x_0}M\to T_{x_0}M\colon Z\mapsto Z'$ (in the picture).  The map is invertible, since each infinitesimal step of the parallel transport is an invertible map between neighboring tangent spaces.  Thus, the map is an element of $\mathrm{GL}(n,\mathbb{R})$.  Call the map $P_c$ (it is parameterized by the loop $c$.)  $P_c$ is called the \underline{holonomy} of the loop.
+\noindent This produces a linear map: $T_{x_0}M\to T_{x_0}M\colon Z\mapsto Z'$ (in the picture).  The map is invertible, since each infinitesimal step of the parallel transport is an invertible map between neighboring tangent spaces.  Thus, the map is an element of $\mathrm{GL}(n,\mathbb{R})$.  Call the map $P_c$ (it is parameterized by the loop $c$.)  $P_c$ is called the \emph{holonomy} of the loop.
 % scan p. 6
 
-\begingroup\emergencystretch=3em
-Notice in general $P_c\in\mathrm{GL}(n,\mathbb{R})$, but if a metric exists and a metric connection is employed, then $P_c$ preserves scalar products, i.e., $P_c\colon T_xM\to T_xM$ is an \underline{orthogonal transformation} (a member of $\mathrm{SO}(n)$ for an orientable, Riemannian manifold, or $\mathrm{SO}(n,m)$ for an oriented, pseudo-Riem.\ manifold).  In general, the set of all possible holonomies of all possible loops based at $x_0$ is a subgroup of $\mathrm{GL}(n,\mathbb{R})$, called the \underline{holonomy group at $x_0$}, denoted $H(x_0)$.  Like the fundamental group, elements of the holonomy group depend on the loop, but they are not invariant under continuous deformation.  If points $x_0$ and $x_1$ can be connected by a curve as above, then $H(x_0)$ and $H(x_1)$ are conjugate groups, $H(x_0)=\tau H(x_1)\tau^{-1}$.  as abstract groups they are the same.  Then one can speak of the holonomy group of the manifold.  For example, the holonomy group of the 2-sphere (under the Levi-Civita connection and the obvious metric) is $\mathrm{SO}(2)$.\par\endgroup
+Notice in general $P_c\in\mathrm{GL}(n,\mathbb{R})$, but if a metric exists and a metric connection is employed, then $P_c$ preserves scalar products, i.e., $P_c\colon T_xM\to T_xM$ is an \emph{orthogonal transformation} (a member of $\mathrm{SO}(n)$ for an orientable, Riemannian manifold, or $\mathrm{SO}(n,m)$ for an oriented, pseudo-Riem.\ manifold).  In general, the set of all possible holonomies of all possible loops based at $x_0$ is a subgroup of $\mathrm{GL}(n,\mathbb{R})$, called the \emph{holonomy group at $x_0$}, denoted $H(x_0)$.  Like the fundamental group, elements of the holonomy group depend on the loop, but they are not invariant under continuous deformation.  If points $x_0$ and $x_1$ can be connected by a curve as above, then $H(x_0)$ and $H(x_1)$ are conjugate groups, $H(x_0)=\tau H(x_1)\tau^{-1}$.  as abstract groups they are the same.  Then one can speak of the holonomy group of the manifold.  For example, the holonomy group of the 2-sphere (under the Levi-Civita connection and the obvious metric) is $\mathrm{SO}(2)$.
 
 \topicbreak
 
-If the loop is \underline{infinitesimal} then we get an infinitesimal element of the holonomy group, i.e., an element of the Lie algebra.  E.g., consider an infinitesimal parallelogram defined by vectors $X$ and $Y$:
+If the loop is \emph{infinitesimal} then we get an infinitesimal element of the holonomy group, i.e., an element of the Lie algebra.  E.g., consider an infinitesimal parallelogram defined by vectors $X$ and $Y$:
 
 \begin{lfigure}
-\begin{tikzpicture}[scale=1.8]
+\begin{tikzpicture}[scale=1.4]
 \draw (0,0) -- (1.0,0) -- (1.4,1.0) -- (0.4,1.0) -- cycle;
-\draw[-{Stealth[length=3pt]}] (0.6,0.0) -- (0.9,0.0);
-\draw[-{Stealth[length=3pt]}] (0.18,0.45) -- (0.25,0.65);
+\draw[-Stealth] (0.6,0.0) -- (0.9,0.0);
+\draw[-Stealth] (0.18,0.45) -- (0.25,0.65);
 \fill (0,0) circle (1pt);
-\node at (-0.25,-0.1) {$x$};
-\node at (1.05,-0.3) {$X$};
-\node at (0.2,1.3) {$Y$};
+\node[left] at (0,0) {$x$};
+\node[below] at (0.75,0) {$X$};
+\node[left] at (0.2,0.55) {$Y$};
 \end{tikzpicture}
 \end{lfigure}
-Then the Lie algebra element you get upon parallel transporting around the small loop depends on the area element (it is linear and antisymmetric in $X,Y$), i.e., it is a \underline{Lie algebra-valued 2-form}:
+\noindent Then the Lie algebra element you get upon parallel transporting around the small loop depends on the area element (it is linear and antisymmetric in $X,Y$), i.e., it is a \emph{Lie algebra-valued 2-form}:
 \[
 R\colon\underbrace{T_xM\times T_xM}_{\text{antisymm.}}\to\text{Lie algebra, e.g.,}\ \ \overset{\mathfrak{gl}(n,\mathbb{R})}{\mathfrak{so}(n).}\qquad\text{of }H(x)
 \]
@@ -151,36 +148,33 @@ Z'^\mu = \left[\delta^\mu{}_\nu-R(X,Y)^\mu{}_{\cdot\nu}\right]Z^\mu \qquad\siden
 \]
 for the parallel transport of $Z$ around the $X$-$Y$ parallelogram (along $X$ first, then $Y$).  The correction term is linear and antisymmetric in $X,Y$, hence
 \[
-R(X,Y)^\mu{}_{\cdot\nu} = \underbrace{R^\mu{}_{\cdot\nu\alpha\beta}}_{}\,X^\alpha Y^\beta .
+R(X,Y)^\mu{}_{\cdot\nu} = \underbrace{R^\mu{}_{\cdot\nu\alpha\beta}}_{\mathclap{\hookrightarrow\text{ curvature tensor.}}}\,X^\alpha Y^\beta .
 \]
-\noindent\hspace{6em}$\hookrightarrow$ curvature tensor.
-
 where $R^\mu{}_{\cdot\nu\alpha\beta}=-R^\mu{}_{\cdot\nu\beta\alpha}$.
 
 How to calculate $R^\mu{}_{\cdot\nu\alpha\beta}$ in a coordinate basis $e_\mu=\partial/\partial x^\mu$.  change notation slightly, write $\xi,\eta$ instead of $X,Y$ ($\xi,\eta$ are infinitesimals).  These define an infinitesimal parallelogram in the given coordinates,
 
 \begin{lfigure}
-\begin{tikzpicture}[scale=1.4]
+\begin{tikzpicture}[scale=1.1]
 \draw (0,0) -- (1.0,0) -- (1.6,1.0) -- (0.6,1.0) -- cycle;
-\draw[-{Stealth[length=3pt]}] (0,0) -- (0.6,0.0);
-\draw[-{Stealth[length=3pt]}] (0,0) -- (0.35,0.6);
-\draw[-{Stealth[length=3pt]}] (0.6,1.0) -- (0.5,1.0);
+\draw[-Stealth] (0,0) -- (0.6,0.0);
+\draw[-Stealth] (0,0) -- (0.35,0.6);
+\draw[-Stealth] (0.6,1.0) -- (0.5,1.0);
 \fill (0,0) circle (1pt);
-\node at (-0.25,-0.3) {$x_0$};
-\node at (0.5,-0.3) {$\xi$};
-\node at (0.0,0.55) {$\eta$};
-\node at (1.95,-0.3) {$x_1=x_0+\xi$};
-\node at (0.3,1.35) {$x_3=x_0+\eta$};
-\node at (2.9,1.0) {$x_2=x_0+\xi+\eta$};
+\node[below] at (0,0) {$x_0$};
+\node[below] at (0.5,0) {$\xi$};
+\node[left] at (0.2,0.5) {$\eta$};
+\node[below right] at (0.95,0) {$x_1=x_0+\xi$};
+\node[above] at (0.6,1.0) {$x_3=x_0+\eta$};
+\node[right] at (1.65,1.0) {$x_2=x_0+\xi+\eta$};
 \end{tikzpicture}
 \end{lfigure}
-The sides of the parallelogram are straight lines in the given coordinates.  Thus, on transporting a vector $Z$ along the first leg $x_0\to x_1$, we create a curve parametrized by $t$, \quad $x^\mu(t)=x_0^\mu+t\xi^\mu$, \quad $0\le t\le1$.
+\noindent The sides of the parallelogram are straight lines in the given coordinates.  Thus, on transporting a vector $Z$ along the first leg $x_0\to x_1$, we create a curve parametrized by $t$, \quad $x^\mu(t)=x_0^\mu+t\xi^\mu$, \quad $0\le t\le1$.
 
-Notation: \ Let $(\xi\cdot\Gamma)$ be the $n\times n$ matrix with components,
+Notation: Let $(\xi\cdot\Gamma)$ be the $n\times n$ matrix with components,
 \[
-(\xi\cdot\Gamma)^\mu{}_{\cdot\nu} = \xi^\alpha\,\Gamma^\mu{}_{\alpha\nu} .
+\underset{\mathclap{\text{or }\Gamma_\xi\qquad\hookrightarrow\ (\Gamma_\xi)^\mu{}_{\cdot\nu}}}{(\xi\cdot\Gamma)^\mu{}_{\cdot\nu}} = \xi^\alpha\,\Gamma^\mu{}_{\alpha\nu} .
 \]
-\noindent or $\Gamma_\xi$ \hspace{3em} $\hookrightarrow$ $(\Gamma_\xi)^\mu{}_{\cdot\nu}$
 % scan p. 8
 
 Eqn.\ of parallel transport is
@@ -189,10 +183,8 @@ Eqn.\ of parallel transport is
 \]
 so
 \[
-\frac{dZ^\mu}{dt} = -(\Gamma_\xi)^\mu{}_{\cdot\beta}Z^\beta ,
+\frac{dZ^\mu}{dt} = -\underset{\mathclap{\hookrightarrow\text{ eval.\ at }x(t).}}{(\Gamma_\xi)^\mu{}_{\cdot\beta}}Z^\beta ,
 \]
-\noindent\hspace{6em}$\hookrightarrow$ eval.\ at $x(t)$.
-
 or
 \[
 \frac{dZ}{dt} = -\Gamma_\xi(x_0+t\xi)Z \qquad\text{for shod.}\ = Z'
@@ -213,9 +205,8 @@ Z_1 = \left[\mathrm{Id}-\Gamma_\xi+\frac{1}{2}\left(-\xi\cdot\nabla\Gamma_\xi+\G
 \]
 everything in $[\ ]$ eval at $x_0$.  $Z_1=$ value of $Z$, parallel transported from $x_0$ to $x_1$.  To transport $x_1\to x_2$, replace $Z_0\to Z_1\to Z_2$, $\xi\to\eta$, $x_0\to x_1=x_0+\xi$.  Thus,
 \[
-Z_2 = \left[\mathrm{Id}\,\underbrace{-\,\Gamma_\eta(x_0+\xi)}_{}+\frac{1}{2}\left(-\eta\cdot\nabla\Gamma_\eta+\Gamma_\eta^2\right)\right]Z_1
+Z_2 = \left[\mathrm{Id}\,\underbrace{-\,\Gamma_\eta(x_0+\xi)}_{\mathclap{\hookrightarrow\ -\Gamma_\eta(x_0)-\xi\cdot\nabla\Gamma_\eta}}+\frac{1}{2}\left(-\eta\cdot\nabla\Gamma_\eta+\Gamma_\eta^2\right)\right]Z_1
 \]
-\noindent\hspace{5em}$\hookrightarrow$ $-\Gamma_\eta(x_0)-\xi\cdot\nabla\Gamma_\eta$
 % scan p. 9
 
 Summary\ldots
@@ -225,26 +216,26 @@ Computation of curvature tensor.  Given manifold $M$ with connection $\nabla$, b
 \begin{lfigure}
 \begin{tikzpicture}[scale=1.0]
 \fill (0,0) circle (1pt);
-\node at (-0.2,-0.3) {$x_0$};
+\node[below] at (0,0) {$x_0$};
 \draw (0,0) -- (2.6,0);
 \draw (2.6,0) -- (3.8,1.5);
 \draw (0,0) -- (1.2,1.5);
 \draw (1.2,1.5) -- (3.8,1.5);
-\draw[-{Stealth[length=3pt]}] (2.0,0) -- (2.5,0.0);
-\draw[-{Stealth[length=3pt]}] (0.9,1.1) -- (1.1,1.35);
-\draw[-{Stealth[length=3pt]}] (3.4,1.5) -- (3.8,1.5);
-\draw[-{Stealth[length=3pt]}] (0,0) -- (-0.5,0.9);
-\draw[-{Stealth[length=3pt]}] (0,0) -- (-0.1,1.0);
-\node at (-0.8,1.1) {$Z_4$};
-\node at (0.15,1.25) {$Z_0$};
+\draw[-Stealth] (2.0,0) -- (2.5,0.0);
+\draw[-Stealth] (0.9,1.1) -- (1.1,1.35);
+\draw[-Stealth] (3.4,1.5) -- (3.8,1.5);
+\draw[-Stealth] (0,0) -- (-0.5,0.9);
+\draw[-Stealth] (0,0) -- (-0.1,1.0);
+\node[left] at (-0.5,0.9) {$Z_4$};
+\node[above] at (-0.1,1.0) {$Z_0$};
 \node at (0.75,0.55) {$\eta$};
-\node at (1.3,-0.3) {$\xi$};
-\node at (1.3,1.8) {$x_3=x_0+\eta$};
+\node[below] at (1.3,0) {$\xi$};
+\node[above] at (1.2,1.5) {$x_3=x_0+\eta$};
 \node[anchor=west] at (3.95,1.5) {$x_2=x_0+\xi+\eta$};
-\node[anchor=west] at (2.75,-0.3) {$x_1=x_0+\xi$};
+\node[below right] at (2.6,0) {$x_1=x_0+\xi$};
 \end{tikzpicture}
 \end{lfigure}
-The transport $Z_0\to Z_4$ must be linear and near-identity (since the parallelogram is small).  Write it
+\noindent The transport $Z_0\to Z_4$ must be linear and near-identity (since the parallelogram is small).  Write it
 \[
 Z_4^\mu = \left[\mathrm{Id}-R(\xi,\eta)\right]^\mu{}_{\cdot\nu}Z_0^\nu
 \]
@@ -252,19 +243,17 @@ where $R(\xi,\eta)^\mu{}_{\cdot\nu}$ is linear in $\xi,\eta$, so
 \[
 R(\xi,\eta)^\mu{}_{\cdot\nu} = R^\mu{}_{\cdot\nu\alpha\beta}\,\xi^\alpha\eta^\beta
 \]
-defines the components $R^\mu{}_{\cdot\nu\alpha\beta}$ of the \underline{curvature tensor}.  It is anti-symmetric in $\xi,\eta$, since if $\xi=\eta$, then you are parallel transporting along a line and back again, which cancels (gives $R(\xi,\xi)=0$).  Thus we expect
+defines the components $R^\mu{}_{\cdot\nu\alpha\beta}$ of the \emph{curvature tensor}.  It is anti-symmetric in $\xi,\eta$, since if $\xi=\eta$, then you are parallel transporting along a line and back again, which cancels (gives $R(\xi,\xi)=0$).  Thus we expect
 \[
 R^\mu{}_{\cdot\nu\alpha\beta} = -R^\mu{}_{\cdot\nu\beta\alpha} .
 \]
-Equivalently, $R$ is a \underline{Lie-algebra valued 2-form}.  of course we must verify these expected properties of $R$ (such as the fact that it is a tensor).
+Equivalently, $R$ is a \emph{Lie-algebra valued 2-form}.  of course we must verify these expected properties of $R$ (such as the fact that it is a tensor).
 % scan p. 10
 
 On the leg $x_0\to x_1$, the //-transport equation can be solved in a Taylor series in the small displacement $\xi$, which we expand through 2nd order:
 \[
-Z_1 = \left[\mathrm{Id}-\Gamma_\xi(x_0)+\frac{1}{2}\left(-\xi\cdot\nabla\Gamma_\xi+\Gamma_\xi^2\right)\right]Z_0 \qquad\text{shorthand for}\quad Z_1^\mu=[\ ]^\mu{}_{\cdot\nu}Z_0^\nu
+Z_1 = \left[\mathrm{Id}-\Gamma_\xi(x_0)+\frac{1}{2}\left(-\xi\cdot\smash[b]{\underset{\substack{\uparrow\\ \mathclap{\text{not covariant deriv., just shorthand.}}}}{\nabla}}\Gamma_\xi+\Gamma_\xi^2\right)\right]Z_0\vphantom{\underset{\substack{\uparrow\\ \text{x}}}{\nabla}} \qquad\text{shorthand for}\quad Z_1^\mu=[\ ]^\mu{}_{\cdot\nu}Z_0^\nu
 \]
-\noindent\hspace{9em}$\uparrow$ not covariant deriv., just shorthand.
-
 where
 \begin{align*}
 (\Gamma_\xi)^\mu{}_{\cdot\nu} &= \xi^\alpha\,\Gamma^\mu{}_{\alpha\nu}\\
@@ -342,7 +331,7 @@ T_2 &= T_1\text{ with }X\leftrightarrow Y,\text{ minus sign.}\\
 \[
 T_3 = -([X,Y]f)Z-f\nabla_{[X,Y]}Z
 \]
-add em up, get \quad $fR(X,Y)Z$.
+add em up, get $fR(X,Y)Z$.
 
 So $R$ is a tensor.
 
@@ -379,18 +368,18 @@ agrees with earlier calculation in coord.\ basis, for which $c^\sigma{}_{\alpha\
 
 \topicbreak
 
-In the case of the Levi-Civita connection on a (pseudo)-Riemannian manifold, the curvature tensor is also called the \underline{Riemann tensor}.  I'm not sure if that is appropriate in other cases.
+In the case of the Levi-Civita connection on a (pseudo)-Riemannian manifold, the curvature tensor is also called the \emph{Riemann tensor}.  I'm not sure if that is appropriate in other cases.
 
 \topicbreak
 
-The curvature tensor has various \underline{symmetries}, depending on the assumptions.  In the most general case (manifold $M$ + connection $\nabla$, nothing else) we have the symmetry,
+The curvature tensor has various \emph{symmetries}, depending on the assumptions.  In the most general case (manifold $M$ + connection $\nabla$, nothing else) we have the symmetry,
 \[
 R(X,Y)=-R(Y,X)\qquad\text{or}\qquad R^\mu{}_{\cdot\nu\alpha\beta}=-R^\mu{}_{\cdot\nu\beta\alpha}.
 \]
-This just says that $R$ is a \underline{2-form} (indices $\alpha,\beta$).  That's all in this case.
+This just says that $R$ is a \emph{2-form} (indices $\alpha,\beta$).  That's all in this case.
 % scan p. 15
 
-If in addition we assume torsion $T=0$, then there are two further symmetries, called the 1st and 2nd \underline{Bianchi identities}.  The first Bianchi identity is an algebraic condition on $R$.  In components it is
+If in addition we assume torsion $T=0$, then there are two further symmetries, called the 1st and 2nd \emph{Bianchi identities}.  The first Bianchi identity is an algebraic condition on $R$.  In components it is
 \[
 R^\mu{}_{\cdot[\nu\alpha\beta]}=0\qquad\text{where $[\ ]$ means complete antisymmetrization,}
 \]
@@ -400,23 +389,19 @@ R(X,Y)Z+\circlearrowleft\ =0
 \]
 where $\circlearrowleft$ means to cycle $X,Y,Z$ ($X,Y$ correspond to indices $\alpha\beta$, the 2-form indices, while $Z$ corresponds to $\nu$, in $R^\mu{}_{\cdot\nu\alpha\beta}$).  We will prove this in coordinate free form.  First use the definition of $R(X,Y)$ to write
 \[
-R(X,Y)Z+\circlearrowleft\ = \nabla_X\boxed{\nabla_YZ}-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z\ .
+R(X,Y)Z+\circlearrowleft\ = \nabla_X\underset{\substack{\uparrow\\ \text{substitute}}}{\boxed{\nabla_YZ}}-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z\ .
 \]
-\noindent\hspace{11em}$\uparrow$ substitute
-
-But since $T=0$, \ $T(Y,Z)=\nabla_YZ-\nabla_ZY-[Y,Z]=0$, so
+But since $T=0$, $T(Y,Z)=\nabla_YZ-\nabla_ZY-[Y,Z]=0$, so
 \[
-\text{RHS}=\underbrace{\nabla_X\nabla_ZY}_{}+\nabla_X[Y,Z]-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z+\circlearrowleft
+\text{RHS}=\underbrace{\nabla_X\nabla_ZY}_{\mathclap{(X\to Y\to Z\ \ \hookrightarrow\text{ becomes }\nabla_Y\nabla_XZ)}}+\nabla_X[Y,Z]\underset{\mathclap{\text{cancel.}}}{-\nabla_Y\nabla_XZ}-\nabla_{[X,Y]}Z+\circlearrowleft
 \]
-\noindent\hspace{3em}($X\to Y\to Z$ \ \ $\hookrightarrow$ becomes $\nabla_Y\nabla_XZ$) \hspace{4em} cancel.
 \[
 \text{RHS}=\nabla_X[Y,Z]-\nabla_{[X,Y]}Z+\circlearrowleft
 \]
-But \quad $T(X,[Y,Z])=\nabla_X[Y,Z]-\nabla_{[Y,Z]}X-[X,[Y,Z]]=0$ \ so
+But $T(X,[Y,Z])=\nabla_X[Y,Z]-\nabla_{[Y,Z]}X-[X,[Y,Z]]=0$ so
 \[
-\text{RHS}=\nabla_{[Y,Z]}X-\underbrace{\nabla_{[X,Y]}Z}_{}+[X,[Y,Z]]+\circlearrowleft
+\text{RHS}=\underset{\mathclap{\text{cancel}}}{\nabla_{[Y,Z]}X}-\underbrace{\nabla_{[X,Y]}Z}_{\mathclap{\hookrightarrow\ \nabla_{[Y,Z]}X}}+\overset{\mathclap{(\to0\text{ Jacobi})}}{[X,[Y,Z]]}+\circlearrowleft
 \]
-\noindent\hspace{3em}cancel \hspace{2em}$\hookrightarrow$ $\nabla_{[Y,Z]}X$ \hspace{4em} ($\to0$ Jacobi)
 \[
 =0\qquad\text{QED.}
 \]
@@ -456,11 +441,9 @@ In coordinate free form this is
 \]
 where $X,Y$ correspond to $\alpha\beta$ and $Z$ to $\gamma$.  To prove this, let $W$ be a vector field so that $R(X,Y)W$ is another vector field, apply $\nabla_Z$ to the latter and use Leibnitz:
 \begin{align*}
-\nabla_ZR(X,Y)W &= (\nabla_ZR)(X,Y)W+R(\nabla_ZX,Y)W+R(X,\nabla_ZY)W\\
+\nabla_ZR(X,Y)W &= (\nabla_ZR)(X,Y)W+R(\nabla_ZX,Y)W+\overset{\text{swap, change sign}}{R(X,\nabla_ZY)W}\\
 &\qquad+R(X,Y)\nabla_ZW .
 \end{align*}
-\noindent\hspace{14em}swap, change sign
-
 Now cancel $W$ to get an equation among operators acting on vector fields, and rewrite it as
 \[
 (\nabla_ZR)(X,Y) = \left[\nabla_Z,R(X,Y)\right]-R(\nabla_ZX,Y)+R(\nabla_ZY,X)

@@ -6,21 +6,21 @@ Look at e.g.\ 1-simplex.
 \begin{tikzpicture}
 \node at (0,0.3) {$\langle p_0p_1\rangle\ =$};
 \draw (1.9,0) -- (2.5,0.7); \fill (1.9,0) circle (1pt); \fill (2.5,0.7) circle (1pt);
-\node[font=\scriptsize,below] at (1.9,-0.05) {$p_0$}; \node[font=\scriptsize,above right] at (2.5,0.7) {$p_1$};
+\node[below] at (1.9,-0.05) {$p_0$}; \node[above right] at (2.5,0.7) {$p_1$};
 \node at (3.7,0.3) {$=\ \langle p_1p_0\rangle$};
 \node[anchor=west] at (5.0,0.3) {unordered.};
 \end{tikzpicture}
 \end{lfigure}
-Change of notation, write $(p_0p_1)$ for ordered simplex,
+\noindent Change of notation, write $(p_0p_1)$ for ordered simplex,
 \begin{lfigure}
 \begin{tikzpicture}
 \node at (0,0.3) {$(p_0\,p_1)\ =$};
 \draw (1.9,0) -- (2.5,0.7); \draw[-{Stealth}] (2.1,0.23) -- (2.2,0.35); \fill (1.9,0) circle (1pt); \fill (2.5,0.7) circle (1pt);
-\node[font=\scriptsize,below] at (1.9,-0.05) {$p_0$}; \node[font=\scriptsize,above right] at (2.5,0.7) {$p_1$};
+\node[below] at (1.9,-0.05) {$p_0$}; \node[above right] at (2.5,0.7) {$p_1$};
 \node at (4.0,0.3) {$=\ -(p_1p_0).$};
 \end{tikzpicture}
 \end{lfigure}
-For 2-simplexes, have 3 points, $(p_0p_1p_2)$.
+\noindent For 2-simplexes, have 3 points, $(p_0p_1p_2)$.
 Declare that this changes sign if points subjected to an odd permutation.
 Generally,
 \[
@@ -28,9 +28,7 @@ Generally,
 \]
 where $\pm=$ sign of permutation $\begin{pmatrix}0&1&\dots&n\\ i_0&i_1&\dots&i_n\end{pmatrix}.$
 
-Special case of 0-dimension. \quad $\langle p_0\rangle=\bullet$ \ a point.
-
-\hspace{2.5em}$(p_0)=$ ``oriented'' point.
+Special case of 0-dimension. \quad \begin{tabular}[t]{@{}l@{}}$\langle p_0\rangle=\bullet$ \ a point.\\ $(p_0)=$ ``oriented'' point.\end{tabular}
 
 As discussed previously, motivation for oriented simplexes is use in integrals, e.g., Stokes' thm.
 Here is what we mean by a ``0-dimensional integral'':
@@ -68,10 +66,10 @@ Start with an oriented 2-simplex $(p_0p_1p_2)$
 \coordinate (p0) at (0,0); \coordinate (p1) at (1.3,0); \coordinate (p2) at (0.7,0.9);
 \draw (p0) -- (p1) -- (p2) -- cycle;
 \draw[-{Stealth}] (0.75,0.28) arc (-60:230:0.14);
-\node[font=\scriptsize,below left] at (p0) {$p_0$}; \node[font=\scriptsize,below right] at (p1) {$p_1$}; \node[font=\scriptsize,above] at (p2) {$p_2$};
+\node[below left] at (p0) {$p_0$}; \node[below right] at (p1) {$p_1$}; \node[above] at (p2) {$p_2$};
 \end{tikzpicture}
 \end{lfigure}
-The arrow is a convenient way of specifying this orientation, since any cyclic permutation of $(p_0p_1p_2)$ is an even permutation.
+\noindent The arrow is a convenient way of specifying this orientation, since any cyclic permutation of $(p_0p_1p_2)$ is an even permutation.
 (The opposite direction would reverse the sign.)
 We define the boundary operator in this example by writing
 \begin{lfigure}
@@ -81,14 +79,14 @@ We define the boundary operator in this example by writing
 \coordinate (p0) at (0,0); \coordinate (p1) at (1.1,0); \coordinate (p2) at (0.55,0.8);
 \draw (p0) -- (p1) -- (p2) -- cycle;
 \draw[-{Stealth}] (0.6,0.25) arc (-60:230:0.12);
-\node[font=\scriptsize,below left] at (p0) {$p_0$}; \node[font=\scriptsize,below right] at (p1) {$p_1$}; \node[font=\scriptsize,above] at (p2) {$p_2$};
+\node[below left] at (p0) {$p_0$}; \node[below right] at (p1) {$p_1$}; \node[above] at (p2) {$p_2$};
 \end{scope}
 \node at (1.9,0.4) {$=$};
 \begin{scope}[xshift=3.0cm]
 \coordinate (p0) at (0,0); \coordinate (p1) at (1.1,0); \coordinate (p2) at (0.55,0.8);
 \draw (p0) -- (p1) -- (p2) -- cycle;
 \draw[-{Stealth}] (0.4,0) -- (0.6,0); \draw[-{Stealth}] (0.85,0.4) -- (0.75,0.57); \draw[-{Stealth}] (0.3,0.55) -- (0.2,0.4);
-\node[font=\scriptsize,below left] at (p0) {$p_0$}; \node[font=\scriptsize,below right] at (p1) {$p_1$}; \node[font=\scriptsize,above] at (p2) {$p_2$};
+\node[below left] at (p0) {$p_0$}; \node[below right] at (p1) {$p_1$}; \node[above] at (p2) {$p_2$};
 \end{scope}
 \node at (5.7,0.4) {or};
 \end{tikzpicture}
@@ -107,16 +105,16 @@ Another example, the boundary of a 1-simplex:
 \begin{tikzpicture}
 \node at (-1.0,0.35) {$\partial$};
 \draw (-0.6,0) -- (0,0.7); \draw[-{Stealth}] (-0.4,0.23) -- (-0.3,0.35); \fill (-0.6,0) circle (1pt); \fill (0,0.7) circle (1pt);
-\node[font=\scriptsize,below right] at (-0.6,0) {$p_0$}; \node[font=\scriptsize,above] at (0,0.7) {$p_1$};
+\node[below right] at (-0.6,0) {$p_0$}; \node[above] at (0,0.7) {$p_1$};
 \node at (1.3,0.35) {$=$};
-\fill (2.4,0.55) circle (1pt); \node[font=\scriptsize,right] at (2.55,0.55) {$p_1$};
-\fill (2.2,0.1) circle (1pt); \node[font=\scriptsize,below right] at (2.2,0.0) {$-p_0$};
+\fill (2.4,0.55) circle (1pt); \node[right] at (2.55,0.55) {$p_1$};
+\fill (2.2,0.1) circle (1pt); \node[below right] at (2.2,0.0) {$-p_0$};
 \end{tikzpicture}
 \end{lfigure}
-In general, we define \ $\partial_r\colon C_r(K)\to C_{r-1}(K)$ by giving its action on an $r$-simplex and then extending in the obvious way to linear combinations.
+\noindent In general, we define \ $\partial_r\colon C_r(K)\to C_{r-1}(K)$ by giving its action on an $r$-simplex and then extending in the obvious way to linear combinations.
 If $\sigma_r=(p_0,\dots,p_r)$ is an oriented $r$-simplex, then we define
 \[
-\partial_r\sigma_r\ =\ \sum_{i=0}^r(-1)^i\,(p_0\dots\underset{\substack{\nwarrow\\ \text{hat means omit this point.}}}{\hat p_i}\dots p_r)
+\partial_r\sigma_r\ =\ \sum_{i=0}^r(-1)^i\,(p_0\dots\underset{\mathclap{\substack{\nwarrow\\ \text{hat means omit this point.}}}}{\hat p_i}\dots p_r)
 \]
 E.g., \quad $\partial_2(p_0p_1p_2)=(p_1p_2)-(p_0p_2)+(p_0p_1)$, \quad same answer as before since $-(p_0p_2)=+(p_2p_0)$.
 
@@ -152,7 +150,7 @@ A cycle is a chain without a \emph{boundary}.
 \coordinate (p0) at (0,0); \coordinate (p1) at (1.2,-0.05); \coordinate (p2) at (0.55,0.95);
 \draw (p0) -- (p1) -- (p2) -- cycle;
 \draw[-{Stealth}] (0.5,-0.0) -- (0.75,-0.02); \draw[-{Stealth}] (0.95,0.4) -- (0.8,0.62); \draw[-{Stealth}] (0.3,0.6) -- (0.18,0.4);
-\node[font=\scriptsize,below left] at (p0) {$p_0$}; \node[font=\scriptsize,below right] at (p1) {$p_1$}; \node[font=\scriptsize,above] at (p2) {$p_2$};
+\node[below left] at (p0) {$p_0$}; \node[below right] at (p1) {$p_1$}; \node[above] at (p2) {$p_2$};
 \node[anchor=west] at (2.5,0.7) {$c=(p_0p_1)+(p_1p_2)+(p_2p_0)$};
 \end{tikzpicture}
 \end{lfigure}
@@ -170,9 +168,7 @@ Z_r(K)=\{c\in C_r(K)\mid\partial_rc=0\}=\ker\partial_r
 is the \emph{r-th cycle group}.
 It is obviously a subgroup of $C_r(K)$, which means (see notes with HW 3) that it is a sublattice of $C_r(K)$ and that it (like $C_r(K)$) is a free, finitely generated Abelian group.
 
-\emph{Special case}: \qquad $Z_0(K)=C_0(K)$ \quad (all 0-chains are cycles).
-
-\hspace{3.6em}$(r=0)$
+\begin{tabular}[t]{@{}l@{}}\emph{Special case}:\\ \quad$(r=0)$\end{tabular} \qquad $Z_0(K)=C_0(K)$ \quad (all 0-chains are cycles).
 
 % scan p. 5
 \emph{Def}: \ The set
@@ -189,22 +185,17 @@ $B_r(K)$ is obviously a subgroup of $C_r(K)$, hence it is a free, finitely gener
 
 \emph{Thm}: \qquad $\partial_r\partial_{r+1}=0$. \qquad\qquad The boundary of a boundary vanishes.
 
-{\emergencystretch=3em \emph{Proof}: \ It suffices to consider an $(r+1)$-simplex (a basis vector in $C_{r+1}(K)$), $(p_0,\dots,p_{r+1})$:\par}
-\[
-\partial_{r+1}(p_0,\dots,p_{r+1})=\sum_{i=0}^{r+1}(-1)^i\,(p_0\dots\hat p_i\dots p_{r+1})
-\]
-\begin{multline*}
-\partial_r\partial_{r+1}(p_0,\dots,p_{r+1})=\sum_{i=0}^{r+1}(-1)^i\Biggl[\sum_{j=0}^{i-1}(-1)^j\,(p_0\dots\hat p_j\dots\hat p_i\dots p_{r+1})\\ % keep-big
-+\sum_{j=i+1}^{r+1}(-1)^{j+1}\,(p_0\dots\hat p_i\dots\hat p_j\dots p_{r+1})\Biggr]\ =\ 2\text{ terms} % keep-big
-\end{multline*}
-
+\emph{Proof}: It suffices to consider an $(r+1)$-simplex (a basis vector in $C_{r+1}(K)$), $(p_0,\dots,\allowbreak p_{r+1})$:
+\begin{align*}
+\partial_{r+1}(p_0,\dots,p_{r+1})&=\sum_{i=0}^{r+1}(-1)^i\,(p_0\dots\hat p_i\dots p_{r+1})\\[6pt]
+\partial_r\partial_{r+1}(p_0,\dots,p_{r+1})&=\sum_{i=0}^{r+1}(-1)^i\Biggl[\sum_{j=0}^{i-1}(-1)^j\,(p_0\dots\hat p_j\dots\hat p_i\dots p_{r+1})\\ % keep-big
+&\qquad+\sum_{j=i+1}^{r+1}(-1)^{j+1}\,(p_0\dots\hat p_i\dots\hat p_j\dots p_{r+1})\Biggr]\ =\ 2\text{ terms} % keep-big
+\end{align*}
 % scan p. 6
-\[
-\text{1st term}\ =\ \sum_{i>j}(-1)^{i+j}\,(p_0\dots\hat p_j\dots\hat p_i\dots p_{r+1})
-\]
-\[
-\text{2nd term}\ =\ -\sum_{i<j}(-1)^{i+j}\,(p_0\dots\hat p_i\dots\hat p_j\dots p_{r+1})\ =\ -\ \text{1st term by swapping }i,j.
-\]
+\begin{align*}
+\text{1st term}\ &=\ \sum_{i>j}(-1)^{i+j}\,(p_0\dots\hat p_j\dots\hat p_i\dots p_{r+1})\\
+\text{2nd term}\ &=\ -\sum_{i<j}(-1)^{i+j}\,(p_0\dots\hat p_i\dots\hat p_j\dots p_{r+1})\ =\ -\ \text{1st term by swapping }i,j.
+\end{align*}
 QED.
 
 \topicbreak
@@ -250,7 +241,7 @@ As noted above, all 0-simplexes $(p)$ are automatically cycles.
 
 Note that the boundary of a 1-simplex is always the difference between the endpoints,
 \[
-\partial\left(\ \begin{tikzpicture}[baseline=0pt]\draw[-{Stealth}] (0,-0.1) -- (0.4,0.3); \fill (0,-0.1) circle (1pt); \fill (0.4,0.3) circle (1pt); \node[font=\tiny] at (0.45,0.38) {$q$}; \node[font=\tiny] at (0.1,-0.28) {$p$};\end{tikzpicture}\ \right)=(q)-(p),
+\partial\left(\ \begin{tikzpicture}[baseline=0pt]\draw[-{Stealth}] (0,-0.1) -- (0.4,0.3); \fill (0,-0.1) circle (1pt); \fill (0.4,0.3) circle (1pt); \node at (0.45,0.38) {$q$}; \node at (0.1,-0.28) {$p$};\end{tikzpicture}\ \right)=(q)-(p),
 \]
 which shows that any two 0-simplexes $(p)$ and $(q)$ are homologous if the points $p$ and $q$ can be connected by a curve.
 \[
@@ -261,26 +252,29 @@ So if a manifold $M$ consists of $N$ disconnected pieces,
 \begin{lfigure}
 \begin{tikzpicture}
 \draw plot[smooth cycle] coordinates {(0,0.3) (0.5,0.8) (1.2,0.7) (1.5,0.2) (1.0,-0.3) (0.3,-0.3)};
-\fill (0.6,0.1) circle (1pt); \node[font=\scriptsize,right] at (0.6,0.1) {$P_1$};
+\fill (0.6,0.1) circle (1pt); \node[right] at (0.6,0.1) {$P_1$};
 \draw plot[smooth cycle] coordinates {(2.2,0.7) (2.7,0.8) (3.0,0.3) (2.8,0.0) (3.1,-0.3) (2.7,-0.45) (2.3,-0.2) (2.3,0.3)};
-\fill (2.75,-0.15) circle (1pt); \node[font=\scriptsize,right] at (2.75,-0.15) {$P_2$};
+\fill (2.75,-0.15) circle (1pt); \node[right] at (2.75,-0.15) {$P_2$};
 \draw plot[smooth cycle] coordinates {(3.8,0.3) (4.2,0.8) (4.9,0.7) (5.1,0.1) (4.7,-0.35) (4.0,-0.3)};
 \draw (4.55,0.45) circle (0.12);
-\fill (4.4,0.0) circle (1pt); \node[font=\scriptsize,right] at (4.4,0.0) {$P_3$};
+\fill (4.4,0.0) circle (1pt); \node[right] at (4.4,0.0) {$P_3$};
 \node at (5.7,0.2) {$\cdot\ \cdot\ \cdot$};
 \draw plot[smooth cycle] coordinates {(6.4,0.3) (6.8,0.8) (7.5,0.8) (7.8,0.2) (7.5,-0.4) (6.8,-0.4)};
 \draw (7.2,0.5) circle (0.1); \draw (7.2,0.1) circle (0.1);
-\fill (7.1,-0.2) circle (1pt); \node[font=\scriptsize,right] at (7.1,-0.2) {$P_N$};
+\fill (7.1,-0.2) circle (1pt); \node[right] at (7.1,-0.2) {$P_N$};
 \end{tikzpicture}
 \end{lfigure}
-Then all 0-simplexes $(p)$ where $p$ belongs to one piece are homologous to all other simplexes $(q)$ where $q$ belongs to the same piece.
+\noindent Then all 0-simplexes $(p)$ where $p$ belongs to one piece are homologous to all other simplexes $(q)$ where $q$ belongs to the same piece.
 So the equivalence classes of cycles are generated by $[(P_1)],\dots,[(P_N)]$ where $P_1,\dots,P_N$ are taken from each piece.
 Thus, a general element of $H_0(M)$ has the form,
 \begin{align*}
 &h\in H_0(M),\\
 &h=\sum_{i=1}^Nn_i\,[(P_i)],
 \end{align*}
-and \ $\fbox{$H_0(M)=\mathbb{Z}^N$, \quad $N=\#$ of disconnected pieces of $M$.}$
+and
+\[
+\boxed{H_0(M)=\mathbb{Z}^N,\quad N=\#\text{ of disconnected pieces of }M.}
+\]
 
 In particular, for a connected manifold, \quad $H_0(M)=\mathbb{Z}$.
 
@@ -289,9 +283,10 @@ In particular, for a connected manifold, \quad $H_0(M)=\mathbb{Z}$.
 \[
 H_r(K)=\frac{Z_r(K)}{B_r(K)}\ .\qquad\text{(cycles modulo boundaries)}
 \]
-\emph{Special case} $r=0$: \qquad $Z_0(K)=C_0(K)$, \ hence \ $H_0(K)=C_0(K)/B_0(K)$.
-
-\hspace{4.6em}In fact, \ $H_0(K)=\mathbb{Z}^N$, \quad $N=\#$ of connected components of $K$.
+\noindent\begin{tabular}{@{}l@{\qquad}l@{}}
+\emph{Special case} $r=0$: & $Z_0(K)=C_0(K)$, \ hence \ $H_0(K)=C_0(K)/B_0(K)$.\\
+& In fact, \ $H_0(K)=\mathbb{Z}^N$, \quad $N=\#$ of connected components of $K$.
+\end{tabular}
 
 \emph{Special case} $r=n=\dim K$: \qquad $B_n(K)=\{0\}$, \qquad $H_n(K)=Z_n(K)$.
 
@@ -310,12 +305,16 @@ Picture for example two 1-cycles,
 \node at (0,-0.8) {$C_1$}; \node at (3.2,-0.8) {$C_2$};
 \end{tikzpicture}
 \end{lfigure}
-as $C_1$ deforms into $C_2$ it sweeps out a 2-chain $d$, with $C_1-C_2=\partial d$.
+\noindent as $C_1$ deforms into $C_2$ it sweeps out a 2-chain $d$, with $C_1-C_2=\partial d$.
 Hence $C_1$ and $C_2$ are homologous.
 Of course, in our approach to homology theory, the 1-cycles and the 2-chain should be made up out of the simplexes of a triangulation.
 But the principle is the same:
 
-\noindent\fbox{\parbox{0.96\textwidth}{\hspace{3em}Two cycles that can be continuously deformed into one another (are freely homotopic) are homologous.}}
+\begin{center}
+\fbox{\begin{minipage}{0.92\textwidth}
+Two cycles that can be continuously deformed into one another (are freely homotopic) are homologous.
+\end{minipage}}
+\end{center}
 
 The converse however is not true, see the HW.
 
@@ -333,16 +332,14 @@ We always understand $H_r(K)=\{0\}$ for $r>n=\dim K$.
 \begin{lfigure}
 \begin{tikzpicture}
 \draw (0,0) -- (0.5,0.7); \fill (0,0) circle (1pt); \fill (0.5,0.7) circle (1pt);
-\node[font=\scriptsize,below right] at (0,0) {$p_0$}; \node[font=\scriptsize,above right] at (0.5,0.7) {$p_1$};
+\node[below right] at (0,0) {$p_0$}; \node[above right] at (0.5,0.7) {$p_1$};
 \node[anchor=west] at (3.0,0.3) {$K=\{(p_0p_1),(p_0),(p_1)\}$.};
 \end{tikzpicture}
 \end{lfigure}
-\[
-H_0(K)=\mathbb{Z}\qquad\text{(one connected component).}
-\]
-\[
-H_1(K)=\frac{Z_1(K)}{B_1(K)}=Z_1(K)\qquad\text{since }B_1(K)=\{0\}.
-\]
+\begin{align*}
+H_0(K)&=\mathbb{Z}\qquad\text{(one connected component).}\\
+H_1(K)&=\frac{Z_1(K)}{B_1(K)}=Z_1(K)\qquad\text{since }B_1(K)=\{0\}.
+\end{align*}
 So we need $Z_1(K)$.
 First what is $C_1(K)$?
 There is only one 1-simplex in $K$, $(p_0p_1)$, so
@@ -375,7 +372,7 @@ The latter (correct) expression is perfectly well defined; each group contains o
 \coordinate (p0) at (0,0); \coordinate (p1) at (1.2,-0.1); \coordinate (p2) at (0.65,0.8);
 \draw (p0) -- (p1) -- (p2) -- cycle;
 \fill (p0) circle (1pt); \fill (p1) circle (1pt); \fill (p2) circle (1pt);
-\node[font=\scriptsize,left] at (p0) {$p_0$}; \node[font=\scriptsize,right] at (p1) {$p_1$}; \node[font=\scriptsize,above] at (p2) {$p_2$};
+\node[left] at (p0) {$p_0$}; \node[right] at (p1) {$p_1$}; \node[above] at (p2) {$p_2$};
 \node[align=left,anchor=east] at (-0.9,0.3) {A triangle,\\ $\uparrow$\\ (the boundary of)};
 \node[anchor=west] at (2.4,0.4) {$n=\dim K=1$.};
 \end{tikzpicture}
@@ -397,13 +394,10 @@ C_1(K)&=\operatorname{gen}\{(p_0p_1),(p_1p_2),(p_2p_0)\}\\
 Now demand that an arbitrary element of $C_1(K)$ be a cycle:
 \begin{align*}
 0&=\partial\left[n_2(p_0p_1)+n_0(p_1p_2)+n_1(p_2p_0)\right]\\
-&=(n_1-n_2)(p_0)+(n_2-n_0)(p_1)+(n_0-n_1)(p_2)
-\end{align*}
-
+&=(n_1-n_2)(p_0)+(n_2-n_0)(p_1)+(n_0-n_1)(p_2)\\
 % scan p. 11
-\[
-=0\quad\text{iff}\quad\left.\begin{aligned}n_1&=n_2\\ n_2&=n_0\\ n_0&=n_1\end{aligned}\right\}\ \text{i.e.}\qquad n_0=n_1=n_2.
-\]
+&=0\quad\text{iff}\quad\left.\begin{aligned}n_1&=n_2\\ n_2&=n_0\\ n_0&=n_1\end{aligned}\right\}\ \text{i.e.}\qquad n_0=n_1=n_2.
+\end{align*}
 So,
 \[
 Z_1(K)=\operatorname{gen}\{(p_0p_1)+(p_1p_2)+(p_2p_0)\}\cong\mathbb{Z},
@@ -432,7 +426,7 @@ H_1(S^1)&=\mathbb{Z}.
 \draw (p0) -- (p1) -- (p2) -- cycle;
 \foreach \i in {0.3,0.5,0.7} \draw ($(p0)!\i!(p1)$) -- ($(p0)!\i!(p2)$);
 \fill (p0) circle (1pt); \fill (p1) circle (1pt); \fill (p2) circle (1pt);
-\node[font=\scriptsize,below left] at (p0) {$p_0$}; \node[font=\scriptsize,right] at (p1) {$p_1$}; \node[font=\scriptsize,above] at (p2) {$p_2$};
+\node[below left] at (p0) {$p_0$}; \node[right] at (p1) {$p_1$}; \node[above] at (p2) {$p_2$};
 \end{tikzpicture}
 \end{lfigure}
 \[
@@ -489,12 +483,12 @@ Another way is to note that the common edges of any 2 adjacent triangles (faces)
 \begin{tikzpicture}
 \coordinate (p0) at (0,0); \coordinate (p1) at (1.9,-0.05); \coordinate (p2) at (0.3,1.1); \coordinate (p3) at (1.0,1.6);
 \draw (p0) -- (p1) -- (p3) -- (p2) -- cycle; \draw (p0) -- (p3); \draw (p2) -- (p1);
-\node[font=\scriptsize,below] at (p0) {$p_0$}; \node[font=\scriptsize,below right] at (p1) {$p_1$}; \node[font=\scriptsize,left] at (p2) {$p_2$}; \node[font=\scriptsize,above] at (p3) {$p_3$};
+\node[below] at (p0) {$p_0$}; \node[below right] at (p1) {$p_1$}; \node[left] at (p2) {$p_2$}; \node[above] at (p3) {$p_3$};
 \draw[-{Stealth}] (0.55,0.95) arc (-30:240:0.12);
 \draw[-{Stealth}] (0.95,0.65) arc (150:-150:0.2 and 0.28);
 \end{tikzpicture}
 \end{lfigure}
-So the common edge cancels when we take the boundary.
+\noindent So the common edge cancels when we take the boundary.
 In fact, the most general 2-chain is a linear combination of these 4 triangles, and the only way that its boundary can vanish is if the coefficients of all adjacent triangles (hence all triangles) are equal.
 Thus, every 2-cycle is a multiple of $(S^2)$ itself, confirming our intuition.
 Hence $Z_2(K)=\mathbb{Z}=H_2(K)$.
@@ -524,10 +518,10 @@ Notice two examples of spheres so far, dim 1 and 2:
 \node at (2.0,0.2) {$H_0(K)$}; \node at (3.3,0.2) {$H_1(K)$}; \node at (4.6,0.2) {$H_2(K)$};
 \node at (0.3,-0.6) {$S^1$}; \node at (2.0,-0.6) {$\mathbb{Z}$}; \node at (3.3,-0.6) {$\mathbb{Z}$};
 \node at (0.3,-1.4) {$S^2$}; \node at (2.0,-1.4) {$\mathbb{Z}$}; \node at (3.3,-1.4) {$\{0\}$}; \node at (4.6,-1.4) {$\mathbb{Z}.$};
-\node[anchor=north west,font=\scriptsize] at (3.9,-1.55) {$\nearrow$ means $S^2$ is ``closed''.};
+\node[anchor=north west] at (3.9,-1.55) {$\nearrow$ means $S^2$ is ``closed''.};
 \end{tikzpicture}
 \end{lfigure}
-Can generalize, show that for $S^n$, \ $H_0(S^n)=\mathbb{Z}=H_n(S^n)$, and $H_r(S^n)=\{0\}$ for $0<r<n$.
+\noindent Can generalize, show that for $S^n$, \ $H_0(S^n)=\mathbb{Z}=H_n(S^n)$, and $H_r(S^n)=\{0\}$ for $0<r<n$.
 Intuitively the reason for the triviality of $H_r(S^n)$ for $1\le r\le n-1$ is the same as that for $H_1(S^2)$: The $r$-cycles on the face of $S^n$ are contractible to a point.
 
 \fbox{6} \ The M\"obius strip.
@@ -542,11 +536,11 @@ Regard it as a square with opposite sides identified (in reverse order), and tri
   \draw[-{Stealth}] (\x+0.1,0.62) arc (30:330:0.1);
   \draw[-{Stealth}] (\x+0.55,0.25) arc (30:330:0.1);
 }
-\node[font=\scriptsize,above left] at (0,0.9) {$p_0$}; \node[font=\scriptsize,above] at (1.4,0.9) {$p_2$}; \node[font=\scriptsize,above] at (2.8,0.9) {$p_3$}; \node[font=\scriptsize,above right] at (4.2,0.9) {$p_1$};
-\node[font=\scriptsize,below] at (0,0) {$p_1$}; \node[font=\scriptsize,below] at (1.4,0) {$p_4$}; \node[font=\scriptsize,below] at (2.8,0) {$p_5$}; \node[font=\scriptsize,below] at (4.2,0) {$p_0$};
+\node[above left] at (0,0.9) {$p_0$}; \node[above] at (1.4,0.9) {$p_2$}; \node[above] at (2.8,0.9) {$p_3$}; \node[above right] at (4.2,0.9) {$p_1$};
+\node[below] at (0,0) {$p_1$}; \node[below] at (1.4,0) {$p_4$}; \node[below] at (2.8,0) {$p_5$}; \node[below] at (4.2,0) {$p_0$};
 \end{tikzpicture}
 \end{lfigure}
-orient the triangles as shown.
+\noindent orient the triangles as shown.
 
 % scan p. 15
 Case $r=0$ easy (as always), \quad $H_0(K)=\mathbb{Z}$.
@@ -564,12 +558,12 @@ A guess for what the edge of M\"o would be is
 \draw (0,0) rectangle (4.2,0.9);
 \draw[line width=1.6pt] (0,0.9) -- (4.2,0.9); \draw[line width=1.6pt] (0,0) -- (4.2,0);
 \draw[-{Stealth}] (1.8,0.9) -- (2.1,0.9); \draw[-{Stealth}] (1.8,0) -- (2.1,0);
-\node[font=\scriptsize,above left] at (0,0.9) {$p_0$}; \node[font=\scriptsize,above right] at (4.2,0.9) {$p_1$};
-\node[font=\scriptsize,below] at (0,0) {$p_1$}; \node[font=\scriptsize,below right] at (4.2,0) {$p_0$};
-\node[align=center,anchor=west,font=\scriptsize] at (5.4,0.5) {Heavy lines are the\\ path.};
+\node[above left] at (0,0.9) {$p_0$}; \node[above right] at (4.2,0.9) {$p_1$};
+\node[below] at (0,0) {$p_1$}; \node[below right] at (4.2,0) {$p_0$};
+\node[align=center,anchor=west] at (5.4,0.5) {Heavy lines are the\\ path.};
 \end{tikzpicture}
 \end{lfigure}
-i.e., $p_0\to p_1\to p_0$ back again along the obvious ``edge'' you would see if you constructed a M\"obius strip out of paper.
+\noindent i.e., $p_0\to p_1\to p_0$ back again along the obvious ``edge'' you would see if you constructed a M\"obius strip out of paper.
 But this is not what you get when you take $\partial(\text{M\"o})$ where
 \[
 (\text{M\"o})=\sum\ (\text{six shown 2-cycles}),
@@ -588,7 +582,7 @@ Instead you get
 \node at (9.7,0.45) {$+\ 2$};
 \draw[-{Stealth}] (10.2,0.1) -- (10.6,0.55);
 \fill (10.2,0.1) circle (1pt); \fill (10.6,0.55) circle (1pt);
-\node[font=\scriptsize,below right] at (10.2,0.1) {$p_0$}; \node[font=\scriptsize,right] at (10.6,0.55) {$p_1$};
+\node[below right] at (10.2,0.1) {$p_0$}; \node[right] at (10.6,0.55) {$p_1$};
 \end{tikzpicture}
 \end{lfigure}
 
@@ -608,23 +602,23 @@ Inspection suggests one candidate,
 \draw (0,0.9) -- (4.2,0);
 \draw[-{Stealth}] (3.0,0.257) -- (3.25,0.203);
 \draw[-{Stealth}] (0,0.6) -- (0,0.3); \draw[-{Stealth}] (4.2,0.3) -- (4.2,0.6);
-\node[font=\scriptsize,above left] at (0,0.9) {$p_0$}; \node[font=\scriptsize,above right] at (4.2,0.9) {$p_1$};
-\node[font=\scriptsize,below] at (0,0) {$p_1$}; \node[font=\scriptsize,below right] at (4.2,0) {$p_0$};
+\node[above left] at (0,0.9) {$p_0$}; \node[above right] at (4.2,0.9) {$p_1$};
+\node[below] at (0,0) {$p_1$}; \node[below right] at (4.2,0) {$p_0$};
 \end{tikzpicture}
 \end{lfigure}
-(the diagonal line).
+\noindent (the diagonal line).
 This is drawn without regard to the triangulation, but by contin.\ deformation we can make it run along the available 1-simplexes (edges):
 \begin{lfigure}
 \begin{tikzpicture}
 \draw (0,0) rectangle (4.2,0.9);
 \draw[line width=1.6pt] (0,0.9) -- (4.2,0.9); \draw[line width=1.6pt] (4.2,0.9) -- (4.2,0);
 \draw[-{Stealth}] (1.8,0.9) -- (2.2,0.9); \draw[-{Stealth}] (4.2,0.6) -- (4.2,0.2);
-\node[font=\scriptsize,above left] at (0,0.9) {$p_0$}; \node[font=\scriptsize,above right] at (4.2,0.9) {$p_1$};
-\node[font=\scriptsize,below] at (0,0) {$p_1$}; \node[font=\scriptsize,below right] at (4.2,0) {$p_0$};
-\node[font=\scriptsize,anchor=west] at (4.8,0.4) {$\leftarrow$ call this cycle ``$z$.''};
+\node[above left] at (0,0.9) {$p_0$}; \node[above right] at (4.2,0.9) {$p_1$};
+\node[below] at (0,0) {$p_1$}; \node[below right] at (4.2,0) {$p_0$};
+\node[anchor=west] at (4.8,0.4) {$\leftarrow$ call this cycle ``$z$.''};
 \end{tikzpicture}
 \end{lfigure}
-This cycle is not a boundary.
+\noindent This cycle is not a boundary.
 If it were, it would have to be the boundary of a sum of triangles that at a minimum would include those with edges along the top:
 \begin{lfigure}
 \begin{tikzpicture}
@@ -632,7 +626,7 @@ If it were, it would have to be the boundary of a sum of triangles that at a min
 \draw (0,0) -- (1.4,0.9); \draw (1.4,0) -- (2.8,0.9); \draw (2.8,0) -- (4.2,0.9);
 \draw (1.4,0) -- (1.4,0.9); \draw (2.8,0) -- (2.8,0.9);
 \foreach \x in {0.45,1.85,3.25} {\draw[-{Stealth}] (\x-0.067,0.55) arc (210:-20:0.1);}
-\node[font=\scriptsize,above left] at (0,0.9) {$p_0$}; \node[font=\scriptsize,above right] at (4.2,0.9) {$p_1$};
-\node[font=\scriptsize,below] at (0,0) {$p_1$}; \node[font=\scriptsize,below right] at (4.2,0) {$p_0$};
+\node[above left] at (0,0.9) {$p_0$}; \node[above right] at (4.2,0.9) {$p_1$};
+\node[below] at (0,0) {$p_1$}; \node[below right] at (4.2,0) {$p_0$};
 \end{tikzpicture}
 \end{lfigure}

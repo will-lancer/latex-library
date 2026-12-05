@@ -24,16 +24,17 @@ $r=0$ \ is a \emph{scalar}, or 0-form considered to be antisymmetric in its
 nonexistent operand.
 
 $r=1$ \ is a \emph{covector}, or 1-form considered to be antisymmetric in its
-one operand, \quad $\alpha\colon\mathfrak{X}(M)\to\mathcal{F}(M)$ \quad (as a field)
+one operand,
+\[
+\alpha\colon\mathfrak{X}(M)\to\mathcal{F}(M) \qquad\text{(as a field)}
+\]
 
 $r=2$ \ is a \emph{2-form}, an antisymmetric tensor acting on two
 vector fields,
-\[
-\omega\colon\mathfrak{X}(M)\times\mathfrak{X}(M)\to\mathcal{F}(M),
-\]
-\[
+\begin{gather*}
+\omega\colon\mathfrak{X}(M)\times\mathfrak{X}(M)\to\mathcal{F}(M),\\
 \omega(X,Y)=-\omega(Y,X).
-\]
+\end{gather*}
 % scan p. 2
 \noindent Cases $r=0,1,2$
 
@@ -68,12 +69,10 @@ completely antisymmetric map of $n$ vectors to scalars,
 \phi\colon\mathfrak{X}(M)\times\cdots\times\mathfrak{X}(M)\to\mathcal{F}(M)
 \]
 with components
-\[
-\phi_{i_1\ldots i_n}(x)=\text{ completely antisymmetric in indices }(i_1,\ldots,i_n).
-\]
-\[
-=\phi(e_{i_1},\ldots,e_{i_n})
-\]
+\begin{align*}
+\phi_{i_1\ldots i_n}(x)&=\text{ completely antisymmetric in indices }(i_1,\ldots,i_n).\\
+&=\phi(e_{i_1},\ldots,e_{i_n})
+\end{align*}
 % scan p. 3
 Thus, a $n$-form on an $n$-dimensional manifold
 has components in any given chart that have the form
@@ -122,14 +121,14 @@ Can also write this as
 \]
 \topicbreak
 \emph{Properties}:
-
-\hspace*{1.5em}1)\quad $\alpha^1\wedge\cdots\wedge\alpha^r$ is completely antisymmetric,
+\begin{enumerate}
+\item[1)] $\alpha^1\wedge\cdots\wedge\alpha^r$ is completely antisymmetric,
 \[
 \alpha^{P_1}\wedge\cdots\wedge\alpha^{P_r}=(-1)^P\,\alpha^1\wedge\cdots\wedge\alpha^r.
 \]
 in particular, \ $\alpha\wedge\beta=-\beta\wedge\alpha$ \quad ($\alpha,\beta\in\Omega^1(M)$).
-
-\hspace*{1.5em}2)\quad If $\alpha^i=\alpha^j$ for any $i\ne j$, then $\alpha^1\wedge\cdots\wedge\alpha^r=0$.
+\item[2)] If $\alpha^i=\alpha^j$ for any $i\ne j$, then $\alpha^1\wedge\cdots\wedge\alpha^r=0$.
+\end{enumerate}
 
 \topicbreak
 A general $r$-form is not the exterior product of a set of $r$
@@ -159,7 +158,9 @@ Let $\alpha\in\Omega^r(M)$, $\beta\in\Omega^s(M)$.  Then $\alpha\wedge\beta\in\O
 \[
 (\alpha\wedge\beta)(X_1,\ldots,X_{r+s})=\frac{1}{r!\,s!}\sum_{P\in S_{r+s}}(-1)^P\,\alpha(X_{P_1},\ldots,X_{P_r})\,\beta(X_{P_{r+1}},\ldots,X_{P_{r+s}}).
 \]
-\hfill {\itshape Can simplify this.}\hspace{3em}
+\begin{flushright}
+\itshape Can simplify this.
+\end{flushright}
 
 \emph{Properties}:
 \begin{align*}
@@ -172,7 +173,9 @@ Let $\alpha\in\Omega^r(M)$, $\beta\in\Omega^s(M)$.  Then $\alpha\wedge\beta\in\O
 
 Note special case, $r=0$, $\alpha=$ 0-form $\equiv f$.  Then $f\wedge\beta=f\beta$ (ord.\ mult.)
 
-\hspace*{1.5em}3)\quad $f^*(\alpha\wedge\beta)=f^*\alpha\wedge f^*\beta$ \qquad where $f\colon M\to N$.
+\begin{enumerate}
+\item[3)] $f^*(\alpha\wedge\beta)=f^*\alpha\wedge f^*\beta$ \qquad where $f\colon M\to N$.
+\end{enumerate}
 % scan p. 6
 
 Behavior of differential forms under maps.  Let $f\colon M\to N$ be a smooth map
@@ -191,7 +194,7 @@ $x\in M$ and let $y=f(x)\in N$.
 \node[above] at (5.7,3.4) {$f$};
 \end{tikzpicture}
 \end{lfigure}
-Let $\omega\in\Omega^r(N)$.  Thus $\omega$ evaluated at $y=f(x)$, denoted
+\noindent Let $\omega\in\Omega^r(N)$.  Thus $\omega$ evaluated at $y=f(x)$, denoted
 $\omega|_y=\omega|_{f(x)}$, is an operator acting on $r$ tangent vectors $\in T_yN$.  Now we
 define $f^*\omega\in\Omega^r(M)$ by showing its action on vectors $X_1,\ldots,X_r\in T_xM$.
 Note that these are vectors \emph{at a point}, not vector \emph{fields}.  Then the definition is
@@ -232,7 +235,9 @@ But, since $\omega$ is antisymmetric, we also have
 \[
 \boxed{\omega=\frac{1}{r!}\,\omega_{\mu_1\ldots\mu_r}\,dx^{\mu_1}\wedge\cdots\wedge dx^{\mu_r}.}
 \]
+\begin{center}
 \fbox{\itshape This is a standard way of writing a diff.\ form in terms of its components.}
+\end{center}
 
 Here the (implied) sum is, each $\mu_i=1,\ldots,m$ \ ($m=\dim M$).  If you restrict
 to a definite order, you can drop the $1/r!$\,.  Thus,
@@ -253,7 +258,7 @@ $\alpha$ around a small parallelogram defined by two \emph{small} vectors $\xi,\
 \node at (3.6,0.3) {$\displaystyle\oint\alpha=\oint\alpha_\mu\,dx^\mu$};
 \end{tikzpicture}
 \end{lfigure}
-Opposite sides obviously cancel to lowest order, so answer must involve
+\noindent Opposite sides obviously cancel to lowest order, so answer must involve
 derivatives of $\alpha_\mu(x)$.  In fact, you find,
 \[
 \oint\alpha=\frac{1}{2}\underbrace{(\alpha_{\nu,\mu}-\alpha_{\mu,\nu})}_{\hookrightarrow\text{ antisymmetric in }\mu,\nu.}(\xi^\mu\eta^\nu-\xi^\nu\eta^\mu)+\text{higher orders.}
@@ -274,6 +279,6 @@ d\alpha=\frac{1}{r!}\,\alpha_{\mu_1\ldots\mu_r,\nu}\,dx^\nu\wedge dx^{\mu_1}\wed
 \]
 \emph{Examples}:\quad Let $f\in\mathcal{F}(M)=\Omega^0(M)$.
 \[
-df=f_{,\mu}\,dx^\mu\,. \qquad\text{This is the covector $df$, the}
+df=f_{,\mu}\,dx^\mu\,.
 \]
-``differential of a function'' defined earlier.
+This is the covector $df$, the ``differential of a function'' defined earlier.
