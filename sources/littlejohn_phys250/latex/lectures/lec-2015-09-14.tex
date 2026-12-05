@@ -5,7 +5,7 @@ Look at e.g.\ 1-simplex.
 \begin{lfigure}
 \begin{tikzpicture}
 \node at (0,0.3) {$\langle p_0p_1\rangle\ =$};
-\draw (1.9,0) -- (2.5,0.7); \fill (1.9,0) circle (1pt); \fill (2.5,0.7) circle (1pt);
+\draw (1.9,0) -- (2.5,0.7); \path (1.9,0) node[dot]{}; \path (2.5,0.7) node[dot]{};
 \node[below] at (1.9,-0.05) {$p_0$}; \node[above right] at (2.5,0.7) {$p_1$};
 \node at (3.7,0.3) {$=\ \langle p_1p_0\rangle$};
 \node[anchor=west] at (5.0,0.3) {unordered.};
@@ -15,7 +15,7 @@ Look at e.g.\ 1-simplex.
 \begin{lfigure}
 \begin{tikzpicture}
 \node at (0,0.3) {$(p_0\,p_1)\ =$};
-\draw (1.9,0) -- (2.5,0.7); \draw[-{Stealth}] (2.1,0.23) -- (2.2,0.35); \fill (1.9,0) circle (1pt); \fill (2.5,0.7) circle (1pt);
+\draw (1.9,0) -- (2.5,0.7); \draw[->] (2.1,0.23) -- (2.2,0.35); \path (1.9,0) node[dot]{}; \path (2.5,0.7) node[dot]{};
 \node[below] at (1.9,-0.05) {$p_0$}; \node[above right] at (2.5,0.7) {$p_1$};
 \node at (4.0,0.3) {$=\ -(p_1p_0).$};
 \end{tikzpicture}
@@ -65,7 +65,7 @@ Start with an oriented 2-simplex $(p_0p_1p_2)$
 \begin{tikzpicture}
 \coordinate (p0) at (0,0); \coordinate (p1) at (1.3,0); \coordinate (p2) at (0.7,0.9);
 \draw (p0) -- (p1) -- (p2) -- cycle;
-\draw[-{Stealth}] (0.75,0.28) arc (-60:230:0.14);
+\draw[->] (0.75,0.28) arc (-60:230:0.14);
 \node[below left] at (p0) {$p_0$}; \node[below right] at (p1) {$p_1$}; \node[above] at (p2) {$p_2$};
 \end{tikzpicture}
 \end{lfigure}
@@ -78,14 +78,14 @@ We define the boundary operator in this example by writing
 \begin{scope}
 \coordinate (p0) at (0,0); \coordinate (p1) at (1.1,0); \coordinate (p2) at (0.55,0.8);
 \draw (p0) -- (p1) -- (p2) -- cycle;
-\draw[-{Stealth}] (0.6,0.25) arc (-60:230:0.12);
+\draw[->] (0.6,0.25) arc (-60:230:0.12);
 \node[below left] at (p0) {$p_0$}; \node[below right] at (p1) {$p_1$}; \node[above] at (p2) {$p_2$};
 \end{scope}
 \node at (1.9,0.4) {$=$};
 \begin{scope}[xshift=3.0cm]
 \coordinate (p0) at (0,0); \coordinate (p1) at (1.1,0); \coordinate (p2) at (0.55,0.8);
 \draw (p0) -- (p1) -- (p2) -- cycle;
-\draw[-{Stealth}] (0.4,0) -- (0.6,0); \draw[-{Stealth}] (0.85,0.4) -- (0.75,0.57); \draw[-{Stealth}] (0.3,0.55) -- (0.2,0.4);
+\draw[->] (0.4,0) -- (0.6,0); \draw[->] (0.85,0.4) -- (0.75,0.57); \draw[->] (0.3,0.55) -- (0.2,0.4);
 \node[below left] at (p0) {$p_0$}; \node[below right] at (p1) {$p_1$}; \node[above] at (p2) {$p_2$};
 \end{scope}
 \node at (5.7,0.4) {or};
@@ -104,11 +104,11 @@ Another example, the boundary of a 1-simplex:
 \begin{lfigure}
 \begin{tikzpicture}
 \node at (-1.0,0.35) {$\partial$};
-\draw (-0.6,0) -- (0,0.7); \draw[-{Stealth}] (-0.4,0.23) -- (-0.3,0.35); \fill (-0.6,0) circle (1pt); \fill (0,0.7) circle (1pt);
+\draw (-0.6,0) -- (0,0.7); \draw[->] (-0.4,0.23) -- (-0.3,0.35); \path (-0.6,0) node[dot]{}; \path (0,0.7) node[dot]{};
 \node[below right] at (-0.6,0) {$p_0$}; \node[above] at (0,0.7) {$p_1$};
 \node at (1.3,0.35) {$=$};
-\fill (2.4,0.55) circle (1pt); \node[right] at (2.55,0.55) {$p_1$};
-\fill (2.2,0.1) circle (1pt); \node[below right] at (2.2,0.0) {$-p_0$};
+\path (2.4,0.55) node[dot]{}; \node[right] at (2.55,0.55) {$p_1$};
+\path (2.2,0.1) node[dot]{}; \node[below right] at (2.2,0.0) {$-p_0$};
 \end{tikzpicture}
 \end{lfigure}
 \noindent In general, we define \ $\partial_r\colon C_r(K)\to C_{r-1}(K)$ by giving its action on an $r$-simplex and then extending in the obvious way to linear combinations.
@@ -149,7 +149,7 @@ A cycle is a chain without a \emph{boundary}.
 \begin{tikzpicture}
 \coordinate (p0) at (0,0); \coordinate (p1) at (1.2,-0.05); \coordinate (p2) at (0.55,0.95);
 \draw (p0) -- (p1) -- (p2) -- cycle;
-\draw[-{Stealth}] (0.5,-0.0) -- (0.75,-0.02); \draw[-{Stealth}] (0.95,0.4) -- (0.8,0.62); \draw[-{Stealth}] (0.3,0.6) -- (0.18,0.4);
+\draw[->] (0.5,-0.0) -- (0.75,-0.02); \draw[->] (0.95,0.4) -- (0.8,0.62); \draw[->] (0.3,0.6) -- (0.18,0.4);
 \node[below left] at (p0) {$p_0$}; \node[below right] at (p1) {$p_1$}; \node[above] at (p2) {$p_2$};
 \node[anchor=west] at (2.5,0.7) {$c=(p_0p_1)+(p_1p_2)+(p_2p_0)$};
 \end{tikzpicture}
@@ -206,7 +206,7 @@ If $b\in B_r(K)$, then $b=\partial c$, some $c\in C_{r+1}(K)$.
 
 Hence $\partial b=\partial\partial c=0$ \ hence $b\in Z_r(K)$.
 
-Altogether, \qquad $\fbox{$B_r(K)\subseteq Z_r(K)\subseteq C_r(K)$}$
+Altogether, \qquad $\boxed{B_r(K)\subseteq Z_r(K)\subseteq C_r(K)}$
 
 Actually $\subseteq$ means ``subgroup''.
 all 3 groups are free, finitely generated Abelian group.
@@ -241,7 +241,7 @@ As noted above, all 0-simplexes $(p)$ are automatically cycles.
 
 Note that the boundary of a 1-simplex is always the difference between the endpoints,
 \[
-\partial\left(\ \begin{tikzpicture}[baseline=0pt]\draw[-{Stealth}] (0,-0.1) -- (0.4,0.3); \fill (0,-0.1) circle (1pt); \fill (0.4,0.3) circle (1pt); \node at (0.45,0.38) {$q$}; \node at (0.1,-0.28) {$p$};\end{tikzpicture}\ \right)=(q)-(p),
+\partial\left(\ \begin{tikzpicture}[baseline=0pt]\draw[->] (0,-0.1) -- (0.4,0.3); \path (0,-0.1) node[dot]{}; \path (0.4,0.3) node[dot]{}; \node at (0.45,0.38) {$q$}; \node at (0.1,-0.28) {$p$};\end{tikzpicture}\ \right)=(q)-(p),
 \]
 which shows that any two 0-simplexes $(p)$ and $(q)$ are homologous if the points $p$ and $q$ can be connected by a curve.
 \[
@@ -252,16 +252,16 @@ So if a manifold $M$ consists of $N$ disconnected pieces,
 \begin{lfigure}
 \begin{tikzpicture}
 \draw plot[smooth cycle] coordinates {(0,0.3) (0.5,0.8) (1.2,0.7) (1.5,0.2) (1.0,-0.3) (0.3,-0.3)};
-\fill (0.6,0.1) circle (1pt); \node[right] at (0.6,0.1) {$P_1$};
+\path (0.6,0.1) node[dot]{}; \node[right] at (0.6,0.1) {$P_1$};
 \draw plot[smooth cycle] coordinates {(2.2,0.7) (2.7,0.8) (3.0,0.3) (2.8,0.0) (3.1,-0.3) (2.7,-0.45) (2.3,-0.2) (2.3,0.3)};
-\fill (2.75,-0.15) circle (1pt); \node[right] at (2.75,-0.15) {$P_2$};
+\path (2.75,-0.15) node[dot]{}; \node[right] at (2.75,-0.15) {$P_2$};
 \draw plot[smooth cycle] coordinates {(3.8,0.3) (4.2,0.8) (4.9,0.7) (5.1,0.1) (4.7,-0.35) (4.0,-0.3)};
 \draw (4.55,0.45) circle (0.12);
-\fill (4.4,0.0) circle (1pt); \node[right] at (4.4,0.0) {$P_3$};
+\path (4.4,0.0) node[dot]{}; \node[right] at (4.4,0.0) {$P_3$};
 \node at (5.7,0.2) {$\cdot\ \cdot\ \cdot$};
 \draw plot[smooth cycle] coordinates {(6.4,0.3) (6.8,0.8) (7.5,0.8) (7.8,0.2) (7.5,-0.4) (6.8,-0.4)};
 \draw (7.2,0.5) circle (0.1); \draw (7.2,0.1) circle (0.1);
-\fill (7.1,-0.2) circle (1pt); \node[right] at (7.1,-0.2) {$P_N$};
+\path (7.1,-0.2) node[dot]{}; \node[right] at (7.1,-0.2) {$P_N$};
 \end{tikzpicture}
 \end{lfigure}
 \noindent Then all 0-simplexes $(p)$ where $p$ belongs to one piece are homologous to all other simplexes $(q)$ where $q$ belongs to the same piece.
@@ -300,8 +300,8 @@ Picture for example two 1-cycles,
 \draw (0,0) ellipse (0.25 and 0.4); \draw (3.2,0) ellipse (0.25 and 0.4);
 \draw (0,0.4) .. controls (1.0,0.55) and (2.2,0.55) .. (3.2,0.4);
 \draw (0,-0.4) .. controls (1.0,-0.55) and (2.2,-0.55) .. (3.2,-0.4);
-\draw[-{Stealth}] (-0.25,-0.05) -- (-0.25,0.05);
-\draw[-{Stealth}] (3.45,0.05) -- (3.45,-0.05);
+\draw[->] (-0.25,-0.05) -- (-0.25,0.05);
+\draw[->] (3.45,0.05) -- (3.45,-0.05);
 \node at (0,-0.8) {$C_1$}; \node at (3.2,-0.8) {$C_2$};
 \end{tikzpicture}
 \end{lfigure}
@@ -310,28 +310,26 @@ Hence $C_1$ and $C_2$ are homologous.
 Of course, in our approach to homology theory, the 1-cycles and the 2-chain should be made up out of the simplexes of a triangulation.
 But the principle is the same:
 
-\begin{center}
-\fbox{\begin{minipage}{0.92\textwidth}
+\begin{lbox}
 Two cycles that can be continuously deformed into one another (are freely homotopic) are homologous.
-\end{minipage}}
-\end{center}
+\end{lbox}
 
 The converse however is not true, see the HW.
 
 % scan p. 9
-Now do some examples of homology groups.
+Now do some examples of homology groups.\nopagebreak
 
-\fbox{1.} \ Single point, \ $\bullet p_0$, \qquad $K=\{(p_0)\}$.
+\boxnum{1.} \ Single point, \ $\bullet p_0$, \qquad $K=\{(p_0)\}$.
 \begin{align*}
 H_0(K)&=\mathbb{Z}\qquad\text{(one connected component).}\\
 H_r(K)&=\{0\},\quad r\ge1.
 \end{align*}
 We always understand $H_r(K)=\{0\}$ for $r>n=\dim K$.
 
-\fbox{2.} \ a line segment.
+\boxnum{2.} \ a line segment.
 \begin{lfigure}
 \begin{tikzpicture}
-\draw (0,0) -- (0.5,0.7); \fill (0,0) circle (1pt); \fill (0.5,0.7) circle (1pt);
+\draw (0,0) -- (0.5,0.7); \path (0,0) node[dot]{}; \path (0.5,0.7) node[dot]{};
 \node[below right] at (0,0) {$p_0$}; \node[above right] at (0.5,0.7) {$p_1$};
 \node[anchor=west] at (3.0,0.3) {$K=\{(p_0p_1),(p_0),(p_1)\}$.};
 \end{tikzpicture}
@@ -366,12 +364,12 @@ H_1(K)=\frac{\{0\}}{\{0\}}=\frac{Z_1(K)}{B_1(K)}\qquad\text{in this example}
 He would write $0/0$ instead of $\{0\}/\{0\}$.
 The latter (correct) expression is perfectly well defined; each group contains one element.
 
-\fbox{3.} \ A triangle,
+\boxnum{3.} \ A triangle,
 \begin{lfigure}
 \begin{tikzpicture}
 \coordinate (p0) at (0,0); \coordinate (p1) at (1.2,-0.1); \coordinate (p2) at (0.65,0.8);
 \draw (p0) -- (p1) -- (p2) -- cycle;
-\fill (p0) circle (1pt); \fill (p1) circle (1pt); \fill (p2) circle (1pt);
+\path (p0) node[dot]{}; \path (p1) node[dot]{}; \path (p2) node[dot]{};
 \node[left] at (p0) {$p_0$}; \node[right] at (p1) {$p_1$}; \node[above] at (p2) {$p_2$};
 \node[align=left,anchor=east] at (-0.9,0.3) {A triangle,\\ $\uparrow$\\ (the boundary of)};
 \node[anchor=west] at (2.4,0.4) {$n=\dim K=1$.};
@@ -385,7 +383,7 @@ Note, $|K|$ is homeomorphic to a circle $S^1$.
 Again, case $r=0$ is easy, $H_0(K)=\mathbb{Z}$.
 
 For $r=1$ we have $H_1(K)=Z_1(K)$.
-Intuitively obvious that there is one 1-cycle, $(p_0p_1)+(p_1p_2)+(p_2p_0)$, $\tikz[baseline=0pt]{\draw (0,0) -- (0.5,0) -- (0.25,0.4) -- cycle; \draw[-{Stealth}] (0.15,0) -- (0.3,0);}$, and that all 1-cycles are linear combinations of this one (i.e.\ multiples of this one).
+Intuitively obvious that there is one 1-cycle, $(p_0p_1)+(p_1p_2)+(p_2p_0)$, $\tikz[baseline=0pt]{\draw (0,0) -- (0.5,0) -- (0.25,0.4) -- cycle; \draw[->] (0.15,0) -- (0.3,0);}$, and that all 1-cycles are linear combinations of this one (i.e.\ multiples of this one).
 But to prove it, first look at $C_1(K)$:
 \begin{align*}
 C_1(K)&=\operatorname{gen}\{(p_0p_1),(p_1p_2),(p_2p_0)\}\\
@@ -406,7 +404,7 @@ as expected, and
 \[
 H_1(K)=\mathbb{Z}.
 \]
-\emph{Note} the difference between $\tikz[baseline=0pt]{\draw (0,0) -- (0.3,0.35); \fill (0,0) circle (0.8pt); \fill (0.3,0.35) circle (0.8pt);}$ and $\tikz[baseline=0pt]{\draw (0,0) -- (0.5,0) -- (0.25,0.4) -- cycle;}$: both are 1-dimensional, but
+\emph{Note} the difference between $\tikz[baseline=0pt]{\draw (0,0) -- (0.3,0.35); \path (0,0) node[dot]{}; \path (0.3,0.35) node[dot]{};}$ and $\tikz[baseline=0pt]{\draw (0,0) -- (0.5,0) -- (0.25,0.4) -- cycle;}$: both are 1-dimensional, but
 \begin{align*}
 H_1(\tikz[baseline=0pt]{\draw (0,0) -- (0.3,0.35);})&=\{0\}\\
 H_1(\tikz[baseline=0pt]{\draw (0,0) -- (0.5,0) -- (0.25,0.4) -- cycle;})&=\mathbb{Z}.
@@ -419,13 +417,13 @@ It indicates the existence of a ``hole'' in the space.
 H_0(S^1)&=\mathbb{Z},\\
 H_1(S^1)&=\mathbb{Z}.
 \end{align*}
-\fbox{4.} \ A triangle (the full 2D object):
+\boxnum{4.} \ A triangle (the full 2D object):
 \begin{lfigure}
 \begin{tikzpicture}
 \coordinate (p0) at (0,0); \coordinate (p1) at (1.2,-0.1); \coordinate (p2) at (0.65,0.8);
 \draw (p0) -- (p1) -- (p2) -- cycle;
 \foreach \i in {0.3,0.5,0.7} \draw ($(p0)!\i!(p1)$) -- ($(p0)!\i!(p2)$);
-\fill (p0) circle (1pt); \fill (p1) circle (1pt); \fill (p2) circle (1pt);
+\path (p0) node[dot]{}; \path (p1) node[dot]{}; \path (p2) node[dot]{};
 \node[below left] at (p0) {$p_0$}; \node[right] at (p1) {$p_1$}; \node[above] at (p2) {$p_2$};
 \end{tikzpicture}
 \end{lfigure}
@@ -458,9 +456,9 @@ So,
 \[
 H_1(K)=\frac{Z_1(K)}{B_1(K)}\cong\frac{\mathbb{Z}}{\mathbb{Z}}\cong\{0\}.
 \]
-The reason $H_1(K)$ changed from $\mathbb{Z}$ to $\{0\}$ on going from example \fbox{3} to \fbox{4} is because the hole disappeared.
+The reason $H_1(K)$ changed from $\mathbb{Z}$ to $\{0\}$ on going from example \boxnum{3} to \boxnum{4} is because the hole disappeared.
 
-\fbox{5.} \ A tetrahedron (i.e., surface of a tetrahedron), a 2-dim.\ simplicial complex, $\tikz[baseline=0pt]{\coordinate (a) at (0,0); \coordinate (b) at (0.5,0); \coordinate (c) at (0.3,0.4); \coordinate (d) at (0.1,0.3); \draw (a)--(b)--(c)--cycle; \draw (d)--(a); \draw (d)--(c); \draw[dashed] (d)--(b);}$, homeo to 2-sphere $S^2$.
+\boxnum{5.} \ A tetrahedron (i.e., surface of a tetrahedron), a 2-dim.\ simplicial complex, $\tikz[baseline=0pt]{\coordinate (a) at (0,0); \coordinate (b) at (0.5,0); \coordinate (c) at (0.3,0.4); \coordinate (d) at (0.1,0.3); \draw (a)--(b)--(c)--cycle; \draw (d)--(a); \draw (d)--(c); \draw[dashed] (d)--(b);}$, homeo to 2-sphere $S^2$.
 We'll use some intuition and general principles.
 
 First, $r=0$.
@@ -484,8 +482,8 @@ Another way is to note that the common edges of any 2 adjacent triangles (faces)
 \coordinate (p0) at (0,0); \coordinate (p1) at (1.9,-0.05); \coordinate (p2) at (0.3,1.1); \coordinate (p3) at (1.0,1.6);
 \draw (p0) -- (p1) -- (p3) -- (p2) -- cycle; \draw (p0) -- (p3); \draw (p2) -- (p1);
 \node[below] at (p0) {$p_0$}; \node[below right] at (p1) {$p_1$}; \node[left] at (p2) {$p_2$}; \node[above] at (p3) {$p_3$};
-\draw[-{Stealth}] (0.55,0.95) arc (-30:240:0.12);
-\draw[-{Stealth}] (0.95,0.65) arc (150:-150:0.2 and 0.28);
+\draw[->] (0.55,0.95) arc (-30:240:0.12);
+\draw[->] (0.95,0.65) arc (150:-150:0.2 and 0.28);
 \end{tikzpicture}
 \end{lfigure}
 \noindent So the common edge cancels when we take the boundary.
@@ -524,17 +522,17 @@ Notice two examples of spheres so far, dim 1 and 2:
 \noindent Can generalize, show that for $S^n$, \ $H_0(S^n)=\mathbb{Z}=H_n(S^n)$, and $H_r(S^n)=\{0\}$ for $0<r<n$.
 Intuitively the reason for the triviality of $H_r(S^n)$ for $1\le r\le n-1$ is the same as that for $H_1(S^2)$: The $r$-cycles on the face of $S^n$ are contractible to a point.
 
-\fbox{6} \ The M\"obius strip.
+\boxnum{6} \ The M\"obius strip.
 Regard it as a square with opposite sides identified (in reverse order), and triangulate it as we did the cylinder.
 \begin{lfigure}
 \begin{tikzpicture}
 \draw (0,0) rectangle (4.2,0.9);
 \draw (0,0) -- (1.4,0.9); \draw (1.4,0) -- (2.8,0.9); \draw (2.8,0) -- (4.2,0.9);
 \draw (1.4,0) -- (1.4,0.9); \draw (2.8,0) -- (2.8,0.9);
-\draw[-{Stealth}] (0,0.55) -- (0,0.3); \draw[-{Stealth}] (4.2,0.3) -- (4.2,0.55);
+\draw[->] (0,0.55) -- (0,0.3); \draw[->] (4.2,0.3) -- (4.2,0.55);
 \foreach \x in {0.45,1.85,3.25} {
-  \draw[-{Stealth}] (\x+0.1,0.62) arc (30:330:0.1);
-  \draw[-{Stealth}] (\x+0.55,0.25) arc (30:330:0.1);
+  \draw[->] (\x+0.1,0.62) arc (30:330:0.1);
+  \draw[->] (\x+0.55,0.25) arc (30:330:0.1);
 }
 \node[above left] at (0,0.9) {$p_0$}; \node[above] at (1.4,0.9) {$p_2$}; \node[above] at (2.8,0.9) {$p_3$}; \node[above right] at (4.2,0.9) {$p_1$};
 \node[below] at (0,0) {$p_1$}; \node[below] at (1.4,0) {$p_4$}; \node[below] at (2.8,0) {$p_5$}; \node[below] at (4.2,0) {$p_0$};
@@ -556,8 +554,8 @@ A guess for what the edge of M\"o would be is
 \begin{lfigure}
 \begin{tikzpicture}
 \draw (0,0) rectangle (4.2,0.9);
-\draw[line width=1.6pt] (0,0.9) -- (4.2,0.9); \draw[line width=1.6pt] (0,0) -- (4.2,0);
-\draw[-{Stealth}] (1.8,0.9) -- (2.1,0.9); \draw[-{Stealth}] (1.8,0) -- (2.1,0);
+\draw[thick] (0,0.9) -- (4.2,0.9); \draw[thick] (0,0) -- (4.2,0);
+\draw[->] (1.8,0.9) -- (2.1,0.9); \draw[->] (1.8,0) -- (2.1,0);
 \node[above left] at (0,0.9) {$p_0$}; \node[above right] at (4.2,0.9) {$p_1$};
 \node[below] at (0,0) {$p_1$}; \node[below right] at (4.2,0) {$p_0$};
 \node[align=center,anchor=west] at (5.4,0.5) {Heavy lines are the\\ path.};
@@ -574,14 +572,14 @@ Instead you get
 \begin{tikzpicture}
 \node at (-0.2,0.45) {$\partial(\text{M\"o})=$};
 \draw (1.6,0) rectangle (5.2,0.9);
-\draw[-{Stealth}] (3.2,0.9) -- (3.6,0.9); \draw[-{Stealth}] (3.6,0) -- (3.2,0);
-\draw[-{Stealth}] (1.6,0.3) -- (1.6,0.55); \draw[-{Stealth}] (5.2,0.55) -- (5.2,0.3);
+\draw[->] (3.2,0.9) -- (3.6,0.9); \draw[->] (3.6,0) -- (3.2,0);
+\draw[->] (1.6,0.3) -- (1.6,0.55); \draw[->] (5.2,0.55) -- (5.2,0.3);
 \node at (5.8,0.45) {$=$};
 \draw (6.4,0) rectangle (9.0,0.9);
-\draw[-{Stealth}] (7.5,0.9) -- (7.9,0.9); \draw[-{Stealth}] (7.9,0) -- (7.5,0);
+\draw[->] (7.5,0.9) -- (7.9,0.9); \draw[->] (7.9,0) -- (7.5,0);
 \node at (9.7,0.45) {$+\ 2$};
-\draw[-{Stealth}] (10.2,0.1) -- (10.6,0.55);
-\fill (10.2,0.1) circle (1pt); \fill (10.6,0.55) circle (1pt);
+\draw[->] (10.2,0.1) -- (10.6,0.55);
+\path (10.2,0.1) node[dot]{}; \path (10.6,0.55) node[dot]{};
 \node[below right] at (10.2,0.1) {$p_0$}; \node[right] at (10.6,0.55) {$p_1$};
 \end{tikzpicture}
 \end{lfigure}
@@ -600,8 +598,8 @@ Inspection suggests one candidate,
 \begin{tikzpicture}
 \draw (0,0) rectangle (4.2,0.9);
 \draw (0,0.9) -- (4.2,0);
-\draw[-{Stealth}] (3.0,0.257) -- (3.25,0.203);
-\draw[-{Stealth}] (0,0.6) -- (0,0.3); \draw[-{Stealth}] (4.2,0.3) -- (4.2,0.6);
+\draw[->] (3.0,0.257) -- (3.25,0.203);
+\draw[->] (0,0.6) -- (0,0.3); \draw[->] (4.2,0.3) -- (4.2,0.6);
 \node[above left] at (0,0.9) {$p_0$}; \node[above right] at (4.2,0.9) {$p_1$};
 \node[below] at (0,0) {$p_1$}; \node[below right] at (4.2,0) {$p_0$};
 \end{tikzpicture}
@@ -611,8 +609,8 @@ This is drawn without regard to the triangulation, but by contin.\ deformation w
 \begin{lfigure}
 \begin{tikzpicture}
 \draw (0,0) rectangle (4.2,0.9);
-\draw[line width=1.6pt] (0,0.9) -- (4.2,0.9); \draw[line width=1.6pt] (4.2,0.9) -- (4.2,0);
-\draw[-{Stealth}] (1.8,0.9) -- (2.2,0.9); \draw[-{Stealth}] (4.2,0.6) -- (4.2,0.2);
+\draw[thick] (0,0.9) -- (4.2,0.9); \draw[thick] (4.2,0.9) -- (4.2,0);
+\draw[->] (1.8,0.9) -- (2.2,0.9); \draw[->] (4.2,0.6) -- (4.2,0.2);
 \node[above left] at (0,0.9) {$p_0$}; \node[above right] at (4.2,0.9) {$p_1$};
 \node[below] at (0,0) {$p_1$}; \node[below right] at (4.2,0) {$p_0$};
 \node[anchor=west] at (4.8,0.4) {$\leftarrow$ call this cycle ``$z$.''};
@@ -625,7 +623,7 @@ If it were, it would have to be the boundary of a sum of triangles that at a min
 \draw (0,0) rectangle (4.2,0.9);
 \draw (0,0) -- (1.4,0.9); \draw (1.4,0) -- (2.8,0.9); \draw (2.8,0) -- (4.2,0.9);
 \draw (1.4,0) -- (1.4,0.9); \draw (2.8,0) -- (2.8,0.9);
-\foreach \x in {0.45,1.85,3.25} {\draw[-{Stealth}] (\x-0.067,0.55) arc (210:-20:0.1);}
+\foreach \x in {0.45,1.85,3.25} {\draw[->] (\x-0.067,0.55) arc (210:-20:0.1);}
 \node[above left] at (0,0.9) {$p_0$}; \node[above right] at (4.2,0.9) {$p_1$};
 \node[below] at (0,0) {$p_1$}; \node[below right] at (4.2,0) {$p_0$};
 \end{tikzpicture}

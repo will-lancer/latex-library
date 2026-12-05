@@ -27,15 +27,15 @@ But it is not point-wise linear in the $Y$ operand ( it depends on
 % scan p. 2
 the derivatives of $Y$ as well as the value of $Y$ at a point).  Here are various ways to see this.
 
-\textcircled{1}\enspace Consider the parallel transport of $Y$ from $x$ to $x+\Delta x$,
+\circnum{1}\enspace Consider the parallel transport of $Y$ from $x$ to $x+\Delta x$,
 
 \begin{lfigure}
 \begin{tikzpicture}[scale=1.0]
-\draw[-Stealth] (0,0) -- (-0.5,0.7);
+\draw[->] (0,0) -- (-0.5,0.7);
 \node[left] at (-0.5,0.7) {$Y$};
-\draw[-Stealth] (0,0) -- (1.2,0.5);
+\draw[->] (0,0) -- (1.2,0.5);
 \node[below right] at (0.6,0.25) {$\Delta x$};
-\draw[-Stealth] (1.2,0.5) -- (1.2,1.4);
+\draw[->] (1.2,0.5) -- (1.2,1.4);
 \node[above] at (1.2,1.4) {$Y'$};
 \node[right] at (1.2,0.5) {$x+\Delta x$};
 \node[below] at (0,0) {$x$};
@@ -59,7 +59,7 @@ Y''^\mu = \left(\delta^\mu{}_\nu+dx^\alpha\,\Gamma^\mu{}_{\alpha\nu}-dx^\alpha\,
 % scan p. 3
 Thus, only one basis (in $T_xM$) need be chosen to specify the near-identity element of $\mathrm{GL}(n,\mathbb{R})$ mapping $Y$ to $Y''$.
 
-\textcircled{2}\enspace Just do a brute-force transformation of the connection coefficients.  Let
+\circnum{2}\enspace Just do a brute-force transformation of the connection coefficients.  Let
 \[
 e_\alpha=\frac{\partial}{\partial x^\alpha}\qquad e'_\mu=\frac{\partial}{\partial x'^\mu}, \qquad\qquad \nabla_\alpha=\nabla_{e_\alpha},\quad\nabla'_\mu=\nabla_{e'_\mu}
 \]
@@ -106,11 +106,11 @@ based at $x_0$:
 \begin{lfigure}
 \begin{tikzpicture}[scale=1.3]
 \draw plot[smooth cycle] coordinates {(0,0) (-0.2,0.7) (0.4,1.2) (1.1,1.0) (1.4,0.4) (1.0,-0.05) (0.5,-0.1)};
-\draw[-Stealth] (0.85,-0.07) -- (1.1,-0.02);
-\fill (0,0) circle (1.2pt);
+\draw[->] (0.85,-0.07) -- (1.1,-0.02);
+\path (0,0) node[dot]{};
 \node[below left] at (0,0) {$x_0$};
-\draw[-Stealth] (0,0) -- (0.6,0.8);
-\draw[-Stealth] (0,0) -- (0.9,0.25);
+\draw[->] (0,0) -- (0.6,0.8);
+\draw[->] (0,0) -- (0.9,0.25);
 \node[above] at (0.6,0.8) {$Z'$};
 \node[right] at (0.9,0.25) {$Z$};
 \node[right] at (1.3,-0.05) {$c$};
@@ -128,9 +128,9 @@ If the loop is \emph{infinitesimal} then we get an infinitesimal element of the 
 \begin{lfigure}
 \begin{tikzpicture}[scale=1.4]
 \draw (0,0) -- (1.0,0) -- (1.4,1.0) -- (0.4,1.0) -- cycle;
-\draw[-Stealth] (0.6,0.0) -- (0.9,0.0);
-\draw[-Stealth] (0.18,0.45) -- (0.25,0.65);
-\fill (0,0) circle (1pt);
+\draw[->] (0.6,0.0) -- (0.9,0.0);
+\draw[->] (0.18,0.45) -- (0.25,0.65);
+\path (0,0) node[dot]{};
 \node[left] at (0,0) {$x$};
 \node[below] at (0.75,0) {$X$};
 \node[left] at (0.2,0.55) {$Y$};
@@ -157,10 +157,10 @@ How to calculate $R^\mu{}_{\cdot\nu\alpha\beta}$ in a coordinate basis $e_\mu=\p
 \begin{lfigure}
 \begin{tikzpicture}[scale=1.1]
 \draw (0,0) -- (1.0,0) -- (1.6,1.0) -- (0.6,1.0) -- cycle;
-\draw[-Stealth] (0,0) -- (0.6,0.0);
-\draw[-Stealth] (0,0) -- (0.35,0.6);
-\draw[-Stealth] (0.6,1.0) -- (0.5,1.0);
-\fill (0,0) circle (1pt);
+\draw[->] (0,0) -- (0.6,0.0);
+\draw[->] (0,0) -- (0.35,0.6);
+\draw[->] (0.6,1.0) -- (0.5,1.0);
+\path (0,0) node[dot]{};
 \node[below] at (0,0) {$x_0$};
 \node[below] at (0.5,0) {$\xi$};
 \node[left] at (0.2,0.5) {$\eta$};
@@ -215,17 +215,17 @@ Computation of curvature tensor.  Given manifold $M$ with connection $\nabla$, b
 
 \begin{lfigure}
 \begin{tikzpicture}[scale=1.0]
-\fill (0,0) circle (1pt);
+\path (0,0) node[dot]{};
 \node[below] at (0,0) {$x_0$};
 \draw (0,0) -- (2.6,0);
 \draw (2.6,0) -- (3.8,1.5);
 \draw (0,0) -- (1.2,1.5);
 \draw (1.2,1.5) -- (3.8,1.5);
-\draw[-Stealth] (2.0,0) -- (2.5,0.0);
-\draw[-Stealth] (0.9,1.1) -- (1.1,1.35);
-\draw[-Stealth] (3.4,1.5) -- (3.8,1.5);
-\draw[-Stealth] (0,0) -- (-0.5,0.9);
-\draw[-Stealth] (0,0) -- (-0.1,1.0);
+\draw[->] (2.0,0) -- (2.5,0.0);
+\draw[->] (0.9,1.1) -- (1.1,1.35);
+\draw[->] (3.4,1.5) -- (3.8,1.5);
+\draw[->] (0,0) -- (-0.5,0.9);
+\draw[->] (0,0) -- (-0.1,1.0);
 \node[left] at (-0.5,0.9) {$Z_4$};
 \node[above] at (-0.1,1.0) {$Z_0$};
 \node at (0.75,0.55) {$\eta$};
@@ -339,13 +339,13 @@ So $R$ is a tensor.
 
 Now compute the component of $R$ (starting from coordinate-free definition) and compare to earlier coordinate-based calculation.  For variety do this in a non-coordinate basis $e_\mu$ ($\ne\partial/\partial x^\mu$).  Define:
 
-\textcircled{1} \quad $f_{,\mu}=(e_\mu f)$ \quad when $f\in\mathcal{F}(M)$, generalizes notation $f_{,\mu}=e_\mu f=\partial f/\partial x^\mu$ for a coordinate basis.
+\circnum{1} \quad $f_{,\mu}=(e_\mu f)$ \quad when $f\in\mathcal{F}(M)$, generalizes notation $f_{,\mu}=e_\mu f=\partial f/\partial x^\mu$ for a coordinate basis.
 
-\textcircled{2} \quad $\nabla_\mu=\nabla_{e_\mu}$
+\circnum{2} \quad $\nabla_\mu=\nabla_{e_\mu}$
 
-\textcircled{3} \quad $\nabla_\alpha e_\beta=\Gamma^\mu{}_{\alpha\beta}\,e_\mu$
+\circnum{3} \quad $\nabla_\alpha e_\beta=\Gamma^\mu{}_{\alpha\beta}\,e_\mu$
 
-\textcircled{4} \quad $R(e_\alpha,e_\beta)e_\nu=R^\mu{}_{\cdot\nu\alpha\beta}\,e_\mu$
+\circnum{4} \quad $R(e_\alpha,e_\beta)e_\nu=R^\mu{}_{\cdot\nu\alpha\beta}\,e_\mu$
 
 \noindent[Be careful!  $\nabla_\mu$ notation is widely used in GR literature for something slightly different from this.]
 % scan p. 14

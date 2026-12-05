@@ -137,16 +137,16 @@ It's just a vector space, sketch here as 2D, with a subspace of exact forms $E=B
 \begin{tikzpicture}[scale=0.75]
 \draw (0,0) rectangle (3.3,2.8);
 \draw (1.45,-0.45) -- (1.45,3.25);
-\fill (1.45,1.3) circle (0.04);
+\path (1.45,1.3) node[dot]{};
 \node[above] at (1.45,3.25) {$E$};
 \draw (2.35,-0.75) -- (2.35,3.1);
-\fill (2.35,2.4) circle (0.04);
+\path (2.35,2.4) node[dot]{};
 \node[right] at (2.45,2.4) {$\omega$};
 \node[above right] at (2.6,3.25) {$[\omega]$};
-\draw[-{Stealth[length=3pt]}] (2.6,3.25) -- (2.4,3.1);
+\draw[->] (2.6,3.25) -- (2.4,3.1);
 \node[below] at (2.35,-0.75) {$[\omega]$};
 \node[anchor=east] at (0.9,3.7) {$C=\text{whole plane}$};
-\draw[-{Stealth[length=3pt]}] (0.55,3.5) .. controls (0.5,3.2) and (0.4,3.0) .. (0.25,2.85);
+\draw[->] (0.55,3.5) .. controls (0.5,3.2) and (0.4,3.0) .. (0.25,2.85);
 \end{tikzpicture}
 \end{lfigure}
 Then an equivalence class is seen geometrically as a plane (line) parallel to $E$, containing representative element $\omega$, see picture.
@@ -161,19 +161,17 @@ Now when we add a metric, we can talk about the orthogonal space in $C$, which i
 \node[above] at (2.7,2.7) {$[\omega]$};
 \draw (-0.6,0.9) -- (3.5,0.9);
 \node[right] at (3.5,0.9) {$H$};
-\fill (1.5,0.9) circle (0.04);
-\fill (2.35,0.9) circle (0.04);
+\path (1.5,0.9) node[dot]{};
+\path (2.35,0.9) node[dot]{};
 \node[above right] at (2.35,0.9) {$\omega$};
 \end{tikzpicture}
 \end{lfigure}
 and there appears a privileged choice for a representative element of a cohomology class, namely, a harmonic form:
-\[
-\boxed{\begin{array}{l}
-\text{Every cohomology class $\in H^r(M)$ contains a \emph{unique}}\\
-\text{Harmonic form $\omega$. This is the form in the cohomology class}\\
-\text{that minimizes $\langle\omega,\omega\rangle$.}
-\end{array}}
-\]
+\begin{lbox}
+Every cohomology class $\in H^r(M)$ contains a \emph{unique}
+Harmonic form $\omega$. This is the form in the cohomology class
+that minimizes $\langle\omega,\omega\rangle$.
+\end{lbox}
 % scan p. 6
 An immediate corollary is that $\mathrm{Harm}^r(M)$ is isomorphic to $H^r(M)$,
 \[
@@ -212,11 +210,11 @@ At each point of this region we consider the planes (or small pieces of planes) 
   \foreach \y/\dx in {0.9/0.1,1.55/0.15,2.2/0.3}{
     \begin{scope}[shift={(\x+\dx,\y)},rotate=-12]
       \draw (-0.18,-0.18) rectangle (0.18,0.18);
-      \fill (0,0) circle (0.02);
+      \path (0,0) node[dot]{};
     \end{scope}
   }
 }
-\draw[-{Stealth[length=4pt]}] (0.55,2.95) -- (0.8,3.3);
+\draw[->] (0.55,2.95) -- (0.8,3.3);
 \node[right] at (0.8,3.35) {$\bm{B}$};
 \end{tikzpicture}
 \end{lfigure}
@@ -231,12 +229,12 @@ If so, $\bm{B}$ is everywhere $\perp$ to the surfaces.
 \foreach \x in {-0.5,0.4,1.3}{
   \draw (\x-0.1,-1.5) -- (\x-0.05,-0.55);
   \draw (\x-0.05,0.0) .. controls (\x,0.5) and (\x+0.15,0.9) .. (\x+0.35,1.35);
-  \draw[-{Stealth[length=4pt]}] (\x-0.05,0.1) -- (\x,0.55);
+  \draw[->] (\x-0.05,0.1) -- (\x,0.55);
   \draw (\x-0.2,0.1) -- (\x-0.2,-0.05) -- (\x,-0.05);
 }
 \node at (-0.85,0.5) {$\bm{B}$};
 \node[right] at (2.6,-0.3) {$S(\bm{x})=\text{const.}$};
-\draw[-{Stealth[length=3pt]}] (2.6,-0.5) -- (2.3,-0.65);
+\draw[->] (2.6,-0.5) -- (2.3,-0.65);
 \end{tikzpicture}
 \end{lfigure}
 % scan p. 9
@@ -265,13 +263,13 @@ Such vector fields need not commute, but if the distribution is
 integrable, then $[X,Y]$ should lie in $\Delta$.
 (Another fairly intuitive fact.)
 These ideas make plausible the following theorem:
+\begin{lbox}
+\underline{Thm.}\ \ A distribution $\Delta$ is integrable iff $X,Y\subset\Delta$ ($X,Y$
+vector fields on $M$) implies
 \[
-\boxed{\begin{array}{l}
-\underline{\text{Thm.}}\ \text{ A distribution $\Delta$ is integrable iff $X,Y\subset\Delta$ ($X,Y$}\\
-\text{vector fields on $M$) implies}\\
-\qquad\qquad[X,Y]\subset\Delta.
-\end{array}}
+[X,Y]\subset\Delta.
 \]
+\end{lbox}
 This is the \emph{Frobenius theorem}.
 It has several versions.
 If we specify an $r$-distribution by $r$ linearly indep.\ vector fields $X_1,\dots,X_r$, then $\Delta$ is integrable iff
@@ -297,9 +295,9 @@ To set up the variational principle, we start with two points in the $q$-$t$ pla
 \coordinate (a) at (1.0,0.55);
 \coordinate (b) at (3.2,1.7);
 \draw (a) .. controls (1.3,1.2) and (2.0,1.5) .. (b);
-\draw[-{Stealth[length=3pt]}] (2.2,1.5) -- (2.5,1.58);
-\fill (a) circle (0.04);
-\fill (b) circle (0.04);
+\draw[->] (2.2,1.5) -- (2.5,1.58);
+\path (a) node[dot]{};
+\path (b) node[dot]{};
 \node[below] at (a) {$(q_0,t_0)$};
 \node[right] at (b) {$(q_1,t_1)$};
 \node[above] at (2.3,1.55) {$q(t)$};
@@ -335,10 +333,10 @@ must belong to $\mathcal{P}$; this means $\delta q(t_0)=\delta q(t_1)=0$.
 \coordinate (b) at (3.2,1.9);
 \draw (a) .. controls (1.2,1.3) and (2.0,1.6) .. (b);
 \draw (a) .. controls (1.9,0.55) and (2.5,1.1) .. (b);
-\draw[-{Stealth[length=3pt]}] (2.0,1.5) -- (2.2,1.58);
-\draw[-{Stealth[length=3pt]}] (2.2,0.95) -- (2.4,1.05);
-\fill (a) circle (0.04);
-\fill (b) circle (0.04);
+\draw[->] (2.0,1.5) -- (2.2,1.58);
+\draw[->] (2.2,0.95) -- (2.4,1.05);
+\path (a) node[dot]{};
+\path (b) node[dot]{};
 \node[below] at (a) {$(q_0,t_0)$};
 \node[right] at (b) {$(q_1,t_1)$};
 \node[above left] at (1.9,1.5) {$q(t)+\delta q(t)$};
@@ -392,10 +390,10 @@ The solutions $q(t),v(t)$ of these equations can be visualized in $qvt$-space (g
 \coordinate (B) at (770,745);
 \draw (A) .. controls (600,700) and (700,740) .. (B);
 \draw (A) .. controls (570,735) and (640,765) .. (B);
-\draw[-{Stealth[length=3pt]}] (650,712) -- (690,730);
-\draw[-{Stealth[length=3pt]}] (600,732) -- (640,742);
-\fill (A) circle (0.035);
-\fill (B) circle (0.035);
+\draw[->] (650,712) -- (690,730);
+\draw[->] (600,732) -- (640,742);
+\path (A) node[dot]{};
+\path (B) node[dot]{};
 \node at (420,660) {$(q_0,t_0)$};
 \node at (670,682) {$q(t)$};
 \node at (665,805) {$q(t)+\delta q(t)$};
@@ -407,12 +405,12 @@ The solutions $q(t),v(t)$ of these equations can be visualized in $qvt$-space (g
 \coordinate (C) at (535,358);
 \coordinate (D) at (745,376);
 \draw (C) .. controls (600,335) and (650,380) .. (D);
-\draw[-{Stealth[length=3pt]}] (640,358) -- (685,375);
-\fill (C) circle (0.035);
-\fill (D) circle (0.035);
+\draw[->] (640,358) -- (685,375);
+\path (C) node[dot]{};
+\path (D) node[dot]{};
 \node at (655,405) {$q(t),v(t)$};
 \draw (532,318) .. controls (600,305) and (650,345) .. (745,340);
-\draw[-{Stealth[length=3pt]}] (640,322) -- (680,335);
+\draw[->] (640,322) -- (680,335);
 \node[anchor=west] at (755,322) {$q+\delta q,v+\delta v$};
 \end{tikzpicture}
 \end{lfigure}
@@ -478,9 +476,9 @@ To represent the lifted variational principle geometrically, we need a space in 
 This
 \begin{lfigure}
 \begin{tikzpicture}[x=0.0085cm,y=-0.0085cm]
-\draw[-{Stealth[length=4pt]}] (468,368) -- (408,92);
+\draw[->] (468,368) -- (408,92);
 \node at (395,62) {$p$};
-\draw[-{Stealth[length=4pt]}] (468,368) -- (522,88);
+\draw[->] (468,368) -- (522,88);
 \node at (512,60) {$v$};
 \draw (468,368) -- (985,368);
 \node at (1012,370) {$t$};
@@ -492,10 +490,10 @@ This
 \coordinate (B) at (802,520);
 \draw (A) .. controls (680,470) and (740,510) .. (B);
 \draw (A) .. controls (650,510) and (730,525) .. (B);
-\draw[-{Stealth[length=3pt]}] (715,485) -- (748,500);
-\draw[-{Stealth[length=3pt]}] (700,517) -- (735,521);
-\fill (A) circle (0.035);
-\fill (B) circle (0.035);
+\draw[->] (715,485) -- (748,500);
+\draw[->] (700,517) -- (735,521);
+\path (A) node[dot]{};
+\path (B) node[dot]{};
 \node at (555,462) {$(q_0,t_0)$};
 \node at (700,452) {$q(t)$};
 \node at (690,557) {$q(t)+\delta q(t)$};
@@ -504,16 +502,16 @@ This
 \node at (872,337) {$t_1$};
 \draw[dotted] (680,372) -- (632,452);
 \draw[dotted] (870,375) -- (805,512);
-\fill (632,175) circle (0.03);
+\path (632,175) node[dot]{};
 \draw (632,175) .. controls (690,160) and (740,180) .. (800,182);
-\draw[-{Stealth[length=3pt]}] (715,168) -- (752,175);
-\fill (635,212) circle (0.03);
-\fill (800,222) circle (0.03);
+\draw[->] (715,168) -- (752,175);
+\path (635,212) node[dot]{};
+\path (800,222) node[dot]{};
 \draw (635,212) .. controls (690,205) and (740,225) .. (800,222);
-\draw[-{Stealth[length=3pt]}] (710,213) -- (748,218);
+\draw[->] (710,213) -- (748,218);
 \node[anchor=west] at (808,222) {$q(t),v(t),p(t)$};
 \node at (800,80) {$q+\delta q,\ v+\delta v,\ p+\delta v$};
-\draw[-{Stealth[length=3pt]}] (748,113) -- (748,148);
+\draw[->] (748,113) -- (748,148);
 \end{tikzpicture}
 \end{lfigure}
 space is $B\times\mathbb{R}$, where $\mathbb{R}$ represents time and $B$ is a bundle over
@@ -532,9 +530,9 @@ Therefore let us henceforth write $\bar q(t),\bar v(t),\bar p(t)$ for the test f
 Let us denote the curve $\bar q(t),\bar v(t),\bar p(t)$ in $qvpt$-space by $\gamma$, and likewise denote the curve $\bar q+\delta\bar q$, $\bar v+\delta\bar v$, $\bar p+\delta\bar p$ by $\gamma+\delta\gamma$, as shown.
 \begin{lfigure}
 \begin{tikzpicture}[x=0.0115cm,y=-0.0115cm]
-\draw[-{Stealth[length=4pt]}] (380,935) -- (352,728);
+\draw[->] (380,935) -- (352,728);
 \node at (352,700) {$p$};
-\draw[-{Stealth[length=4pt]}] (380,935) -- (428,712);
+\draw[->] (380,935) -- (428,712);
 \node at (428,688) {$v$};
 \draw (380,935) -- (715,935);
 \node at (742,935) {$t$};
@@ -543,9 +541,9 @@ Let us denote the curve $\bar q(t),\bar v(t),\bar p(t)$ in $qvpt$-space by $\gam
 \draw (470,765) -- (470,985);
 \draw (590,765) -- (592,1040);
 \draw (470,792) .. controls (510,780) and (550,800) .. (590,805);
-\draw[-{Stealth[length=3pt]}] (520,790) -- (545,797);
+\draw[->] (520,790) -- (545,797);
 \draw (470,826) .. controls (510,818) and (550,835) .. (590,838);
-\draw[-{Stealth[length=3pt]}] (520,826) -- (545,832);
+\draw[->] (520,826) -- (545,832);
 \node at (525,768) {$\gamma+\delta\gamma$};
 \node at (528,872) {$\gamma$};
 \node[anchor=west] at (610,810) {$\leftarrow\bar q+\delta\bar q,\bar v+\delta\bar v,\bar p+\delta\bar p$};
@@ -554,10 +552,10 @@ Let us denote the curve $\bar q(t),\bar v(t),\bar p(t)$ in $qvpt$-space by $\gam
 \coordinate (B) at (592,1040);
 \draw (A) .. controls (510,1000) and (555,1030) .. (B);
 \draw (A) .. controls (495,1030) and (550,1045) .. (B);
-\draw[-{Stealth[length=3pt]}] (535,1012) -- (555,1022);
-\draw[-{Stealth[length=3pt]}] (530,1038) -- (552,1040);
-\fill (A) circle (0.035);
-\fill (B) circle (0.035);
+\draw[->] (535,1012) -- (555,1022);
+\draw[->] (530,1038) -- (552,1040);
+\path (A) node[dot]{};
+\path (B) node[dot]{};
 \node at (425,1000) {$(q_0,t_0)$};
 \node at (565,998) {$\bar q(t)$};
 \node at (505,1065) {$\bar q+\delta\bar q$};
@@ -631,15 +629,15 @@ This difference is the integral along $\gamma+\delta\gamma$ of $\theta$ in a for
 \draw (578,318) -- (578,478);
 \draw (728,318) -- (728,478);
 \draw (578,355) .. controls (630,340) and (680,372) .. (728,372);
-\draw[-{Stealth[length=3pt]}] (640,350) -- (668,362);
+\draw[->] (640,350) -- (668,362);
 \draw (578,395) .. controls (630,382) and (680,405) .. (728,402);
-\draw[-{Stealth[length=3pt]}] (690,402) -- (660,398);
-\draw[-{Stealth[length=3pt]}] (578,392) -- (578,362);
-\draw[-{Stealth[length=3pt]}] (728,375) -- (728,400);
+\draw[->] (690,402) -- (660,398);
+\draw[->] (578,392) -- (578,362);
+\draw[->] (728,375) -- (728,400);
 \node at (668,322) {$\gamma+\delta\gamma$};
 \node at (630,438) {$\gamma$};
 \node at (618,285) {strip};
-\draw[-{Stealth[length=3pt]}] (640,300) .. controls (610,320) and (610,350) .. (640,372);
+\draw[->] (640,300) .. controls (610,320) and (610,350) .. (640,372);
 \end{tikzpicture}
 \end{lfigure}
 But the integral of $\theta$ along the vertical segments is zero, on since $dq=dt=0$ on these segments.
@@ -670,15 +668,15 @@ Let $Y$ be a vector field defined on $\gamma$, such that the base and the tip of
 \draw (1455,30) -- (1455,250);
 \draw (905,205) .. controls (960,195) and (1000,165) .. (1050,172) .. controls (1150,185) and (1250,190) .. (1350,190) .. controls (1400,190) and (1430,170) .. (1455,160);
 \draw (895,112) .. controls (960,92) and (1050,90) .. (1120,100) .. controls (1250,110) and (1350,85) .. (1455,60);
-\fill (905,205) circle (0.03);
-\fill (895,112) circle (0.03);
+\path (905,205) node[dot]{};
+\path (895,112) node[dot]{};
 \foreach \x/\ya/\yb in {960/185/95, 1100/178/105, 1230/188/110, 1300/190/108, 1370/190/100, 1410/178/85}{
-  \draw[-{Stealth[length=3pt]}] (\x,\ya) -- (\x+15,\yb);
+  \draw[->] (\x,\ya) -- (\x+15,\yb);
 }
-\draw[-{Stealth[length=3pt]}] (1030,172) -- (1085,100);
-\draw[-{Stealth[length=3pt]}] (940,200) -- (1000,172);
-\draw[-{Stealth[length=3pt]}] (1120,182) -- (1210,188);
-\draw[-{Stealth[length=3pt]}] (1310,190) -- (1340,190);
+\draw[->] (1030,172) -- (1085,100);
+\draw[->] (940,200) -- (1000,172);
+\draw[->] (1120,182) -- (1210,188);
+\draw[->] (1310,190) -- (1340,190);
 \node at (1215,60) {$\gamma+\delta\gamma$};
 \node at (1115,135) {$Y$};
 \node at (985,215) {$X$};
@@ -732,13 +730,13 @@ Thus $C$ is the graph of the Legendre transformation.
 We can visualize it as a 3D surface in $B\times\mathbb{R}=qvpt$-space.
 \begin{lfigure}
 \begin{tikzpicture}[x=0.0058cm,y=-0.0058cm]
-\draw[-{Stealth[length=4pt]}] (280,462) -- (222,125);
+\draw[->] (280,462) -- (222,125);
 \node at (200,85) {$v$};
-\draw[-{Stealth[length=4pt]}] (280,462) -- (355,120);
+\draw[->] (280,462) -- (355,120);
 \node at (340,80) {$p$};
-\draw[-{Stealth[length=4pt]}] (280,462) -- (875,485);
+\draw[->] (280,462) -- (875,485);
 \node at (915,488) {$t$};
-\draw[-{Stealth[length=4pt]}] (280,462) -- (85,620);
+\draw[->] (280,462) -- (85,620);
 \node at (60,655) {$q$};
 \draw (460,157) .. controls (540,135) and (600,100) .. (668,60);
 \draw (668,60) .. controls (720,200) and (700,350) .. (618,440);

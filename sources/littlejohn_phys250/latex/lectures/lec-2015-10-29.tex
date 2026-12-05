@@ -2,9 +2,9 @@
 % scan p. 1
 these lines:
 
-\textcircled{1} \ Show that the Cartan formula works for $r=0$ and $r=1$.
+\circnum{1} \ Show that the Cartan formula works for $r=0$ and $r=1$.
 
-\textcircled{2} \ Show that $i_Xd+di_X$ is a \emph{derivation} (obeys Leibnitz) when acting on $\wedge$ products.
+\circnum{2} \ Show that $i_Xd+di_X$ is a \emph{derivation} (obeys Leibnitz) when acting on $\wedge$ products.
 
 These steps are straightforward.  They prove the Cartan formula because an arbitrary form can be represented as a linear combination of $\wedge$ products of 1-forms and 0-forms.
 
@@ -15,7 +15,7 @@ Now an introduction to the integration of differential forms.  General idea is t
 First, integration over a manifold is not meaningful unless the manifold is orientable.  Consider 2 charts that overlap.  ($m=\dim M$).
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth,scale=0.6]
+\begin{tikzpicture}[scale=0.6]
 \draw (0,0) circle (1.55); \draw (2.2,0) circle (1.55);
 \node at (-0.2,0.85) {$U_i$}; \node at (2.4,0.85) {$U_j$};
 \node at (0,-0.85) {$x^\mu$}; \node at (2.4,-0.85) {$y^\mu$};
@@ -27,7 +27,7 @@ First, integration over a manifold is not meaningful unless the manifold is orie
 that have the same orientation are said to be \emph{orientable}.  For some manifolds, however, this cannot be done.
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth,scale=0.85]
+\begin{tikzpicture}[scale=0.85]
 \foreach \a/\s in {90/$+$,45/$+$,0/$+$,-45/$+$,-90/$+$,-135/$+$,180/$-$,135/$+$} {
   \draw ({1.15*cos(\a)},{0.95*sin(\a)}) circle (0.5);
   \node at ({1.15*cos(\a)},{0.95*sin(\a)}) {\s};
@@ -65,7 +65,7 @@ Let $\omega\in\Omega^m(M)$, and suppose we have an oriented atlas chosen.
 Let $\phi\colon U\to V\subset\mathbb{R}^m$ be a chart containing a region $R$ ($R\subset U$) over which we wish to integrate $\omega$.
 % scan p. 4
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth,scale=0.62]
+\begin{tikzpicture}[scale=0.62]
 \draw[smooth cycle] plot coordinates {(4.38,7.78) (4.00,9.11) (5.33,10.00) (7.33,10.00) (8.89,8.44) (8.67,6.22) (7.33,4.44) (5.56,3.89) (4.44,4.67)};
 \draw (6.56,7.22) circle (1.4);
 \draw (5.8,7.1) -- (7.4,7.75) -- (7.4,6.6) -- cycle;
@@ -73,7 +73,7 @@ Let $\phi\colon U\to V\subset\mathbb{R}^m$ be a chart containing a region $R$ ($
 \draw[smooth cycle] plot coordinates {(1.56,2.89) (2.11,3.56) (3.11,3.44) (3.56,2.67) (3.33,1.78) (2.56,1.44) (1.78,1.78)};
 \draw (2.11,3.00) -- (2.84,2.67) -- (2.33,2.18) -- cycle;
 \node at (2.0,3.75) {$V$};
-\draw (0.96,3.44) -- (1.11,1.22) -- (3.89,1.29); \draw (1.11,1.22) -- (0.00,0.22);
+\draw (1.11,3.44) -- (1.11,1.22) -- (3.89,1.22); \draw (1.11,1.22) -- (-0.08,0.33);
 \node at (0.6,4.0) {$\mathbb{R}^m$};
 \draw[->] (6.4,7.0) -- (2.6,2.85);
 \node at (4.1,5.4) {$\phi$};
@@ -102,8 +102,8 @@ We will take the following approach to integrating differential forms:
 \emph{Step 1.} \ Let $\omega\in\Omega^m(\mathbb{R}^m)$, and let $R$ be a ``nice'' region of $\mathbb{R}^m$.
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth,scale=0.75]
-\draw (0.00,2.16) -- (0.00,0.00) -- (-0.93,-0.93); \draw (0.00,0.00) -- (1.11,-0.18);
+\begin{tikzpicture}[scale=0.75]
+\draw (0.00,2.16) -- (0.00,0.00) -- (-1.05,-0.78); \draw (0.00,0.00) -- (1.11,0.00);
 \node at (0.58,2.33) {$\mathbb{R}^m$};
 \draw[smooth cycle] plot coordinates {(1.62,1.67) (2.07,2.11) (2.96,2.00) (3.29,1.33) (2.96,0.78) (2.18,0.67) (1.62,1.00)};
 \node at (2.40,1.33) {$R.$};
@@ -127,7 +127,7 @@ where the latter integral is an ordinary Riemann integral
 \]
 where the integral over one region $R$ is given by
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth,scale=0.62]
+\begin{tikzpicture}[scale=0.62]
 \draw[smooth cycle] plot coordinates {(4.89,7.67) (4.60,8.56) (5.89,9.11) (8.11,9.11) (9.89,7.56) (9.78,5.56) (8.56,3.78) (6.78,3.44) (5.22,4.44)};
 \draw (7.22,6.67) circle (1.4);
 \draw (6.45,6.4) -- (8.1,7.05) -- (8.1,5.9) -- cycle;
@@ -135,7 +135,7 @@ where the integral over one region $R$ is given by
 \draw[smooth cycle] plot coordinates {(2.33,2.89) (3.00,3.33) (4.56,3.38) (5.67,2.89) (5.56,1.89) (4.44,1.44) (2.89,1.44) (2.33,1.89)};
 \draw (3.33,2.51) -- (4.38,2.78) -- (4.11,1.89) -- cycle;
 \node at (2.85,2.75) {$V$};
-\draw (1.60,4.18) -- (1.71,1.22) -- (6.3,1.33); \draw (1.71,1.22) -- (0.6,0.1);
+\draw (1.71,4.18) -- (1.71,1.22) -- (6.3,1.22); \draw (1.71,1.22) -- (0.45,0.28);
 \node at (0.9,4.3) {$\mathbb{R}^m$};
 \draw[->] (6.7,6.3) -- (3.85,2.6);
 \node at (4.9,5.0) {$\phi$};
@@ -151,7 +151,7 @@ The latter formula is the integral of an $m$-form over $\mathbb{R}^m$, which was
 \emph{Step 3}. \ Let $S$ be an orientable, $s$-dimensional submanifold of an $m$-dimensional manifold $M$.  ($s\le m$).  A submanifold of a manifold is a subset that is also a manifold.  Let $\omega\in\Omega^s(M)$.  Note that $\omega$ has $\binom{m}{s}$ indep.\ components in some chart.
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth,scale=0.5]
+\begin{tikzpicture}[scale=0.5]
 \draw[smooth cycle] plot coordinates {(-4.22,5.56) (-2.44,6.22) (0.00,6.11) (1.89,5.00) (2.11,3.11) (1.56,1.33) (0.00,0.33) (-2.22,0.22) (-3.78,0.89) (-4.27,2.89) (-4.29,4.78)};
 \node at (-2.00,5.67) {$M$};
 \draw[smooth cycle] plot coordinates {(-3.00,3.11) (-2.11,3.33) (-1.11,3.56) (0.00,3.44) (0.33,2.89) (-0.22,1.89) (-0.89,1.44) (-2.00,1.60) (-2.78,2.22)};
@@ -160,9 +160,9 @@ The latter formula is the integral of an $m$-form over $\mathbb{R}^m$, which was
 \draw[->] (-0.22,2.07) .. controls (1.78,2.11) and (2.89,1.33) .. (4.22,0.71); \node at (2.56,1.89) {$\psi$};
 \draw[->] (-0.84,1.89) .. controls (-1.78,0.44) and (-3.11,-0.89) .. (-3.96,-2.07); \node at (-3.67,-0.40) {$\phi$};
 \node at (5.44,1.27) {$\mathbb{R}^s$};
-\draw (5.04,0.84) -- (5.29,-0.78) -- (4.33,-1.89); \draw (5.29,-0.78) -- (6.67,-0.93);
+\draw (5.29,0.84) -- (5.29,-0.78) -- (4.11,-1.66); \draw (5.29,-0.78) -- (6.67,-0.78);
 \node at (-5.56,-1.82) {$\mathbb{R}^m$};
-\draw (-4.89,-2.22) -- (-4.78,-3.67) -- (-2.56,-3.67); \draw (-4.78,-3.67) -- (-5.67,-4.56);
+\draw (-4.78,-2.22) -- (-4.78,-3.67) -- (-2.56,-3.67); \draw (-4.78,-3.67) -- (-5.79,-4.42);
 \end{tikzpicture}
 \end{lfigure}
 % UNCLEAR: stray "u^alpha =" written just above the next line; placement and meaning uncertain
@@ -210,7 +210,7 @@ The integrand ($\downarrow$) can also be written,
 which is $\omega$ acting on the set of basis vectors on the submanifold $S$ induced by the coordinates $u^\alpha$.
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth,scale=0.65]
+\begin{tikzpicture}[scale=0.65]
 \draw[smooth cycle] plot coordinates {(0.33,3.00) (0.00,4.44) (1.78,5.89) (4.89,6.44) (7.56,6.00) (8.84,4.44) (8.67,2.78) (7.11,1.22) (4.44,0.67) (1.56,1.22)};
 \node at (5.56,5.82) {$S$};
 \draw (3.33,4.98) .. controls (4.00,4.67) and (5.33,4.44) .. (6.62,3.87);
@@ -235,12 +235,12 @@ that is, two atlases of the same orientation give the same answer, one of the op
 \emph{Step 4}. \ Even in simple examples, it is easy to see that integrating over manifolds or submanifolds is not sufficient for real problems.  Consider for example the work required to move an electron from one place to another in an electric field.  This is a line integral (one-dimensional, using 1-forms).  The path of the electron need not be a submanifold (one-dimensional).  It may have self-intersections, the path may retrace or repeat itself, or the electron may stop for a while.
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth,scale=0.75]
-\draw (-2.20,0.80) -- (-2.10,-1.30) -- (0.95,-1.42); \draw (-2.10,-1.30) -- (-3.10,-2.15);
+\begin{tikzpicture}[scale=0.75]
+\draw (-2.10,0.80) -- (-2.10,-1.30) -- (0.95,-1.30); \draw (-2.10,-1.30) -- (-3.15,-2.08);
 \node at (-1.45,0.85) {$\mathbb{R}^3$};
 \draw plot[smooth] coordinates {(0.20,0.17) (0.85,0.60) (1.40,0.45) (1.30,0.20) (1.08,0.40) (1.10,0.80) (1.60,1.20) (2.15,1.22) (2.50,0.90) (2.25,0.52) (2.05,0.80) (2.30,1.15) (3.00,1.30) (3.60,1.30) (4.10,1.15) (4.25,0.80) (3.90,0.55) (3.62,0.80) (3.80,1.15) (4.40,1.30) (5.20,1.25) (5.85,0.98)};
 \draw (5.37,0.25) .. controls (5.37,0.60) and (5.55,0.85) .. (5.85,0.98);
-\fill (0.20,0.17) circle (1.2pt);
+\path (0.20,0.17) node[dot]{};
 \node at (0.50,-0.42) {electron};
 \draw[->] (3.65,-0.05) -- (3.65,0.25); \node at (3.85,-0.38) {5 times};
 \draw[<-] (6.10,1.00) -- (6.75,1.05);
@@ -257,14 +257,14 @@ and it is this \emph{map} that we want to integrate over.  The map $f$ need not 
 We have seen that integrating $r$-forms over $r$-dimensional submanifolds is not general enough.  For example, with $r=1$, we need to integrate over paths, that is, \emph{functions}
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth,scale=0.6]
+\begin{tikzpicture}[scale=0.6]
 \node[anchor=east,align=left] at (-0.5,-2.0) {$f\colon I\to M$\\ $I=[0,1]=$ standard region $\subset\mathbb{R}$};
 \draw[smooth cycle] plot coordinates {(0.71,-1.44) (0.22,-0.78) (1.56,-0.11) (3.33,0.00) (4.27,-1.22) (4.11,-2.78) (2.89,-4.22) (1.33,-4.38) (0.56,-3.44) (0.78,-2.33)};
 \node at (1.9,-0.75) {$M$};
-\fill (1.51,-1.51) circle (1pt);
+\path (1.51,-1.51) node[dot]{};
 \draw[->] (1.56,-1.51) -- (2.18,-1.47);
 \draw (2.18,-1.47) .. controls (2.78,-0.78) and (3.22,-1.67) .. (2.78,-2.00) .. controls (2.44,-2.22) and (2.56,-1.33) .. (3.22,-1.44);
-\fill (3.56,-2.33) circle (1pt); \node[right] at (3.56,-2.33) {$1$};
+\path (3.56,-2.33) node[dot]{}; \node[right] at (3.56,-2.33) {$1$};
 \end{tikzpicture}
 \end{lfigure}
 \noindent If $\omega=\omega_\mu(x)\,dx^\mu$ is a 1-form on $M$ (in chart $x^\mu$ on $M$), then the integral we want is
@@ -305,7 +305,7 @@ considered earlier, except now they include singular cubes, and now they are $\i
 We now define the boundary operator $\partial$, when acting on singular $r$-cubes.  Once that is defined, $\partial$ becomes defined on chains by linearity.  Consider e.g.\ $r=3$.
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth,scale=0.67]
+\begin{tikzpicture}[scale=0.67]
 \draw (-0.05,2.50) -- (0.00,0.00) -- (2.05,0.00) -- (2.50,0.00);
 \draw (0.00,1.97) -- (2.05,1.97) -- (2.05,0.00);
 \node at (0.05,3.00) {$u^2$}; \node at (2.90,-0.03) {$u^1$};
@@ -319,7 +319,7 @@ We now define the boundary operator $\partial$, when acting on singular $r$-cube
 \draw (5.85,0.45) -- (8.50,0.43); \node at (9.10,0.43) {$x^2$};
 \draw (5.85,0.45) -- (4.55,-1.10); \node at (4.00,-1.50) {$x^1$};
 \draw (7.00,0.80) -- (7.50,1.20); \draw (7.10,0.45) -- (7.60,0.85); \draw (7.20,0.15) -- (7.75,0.55);
-\fill (7.40,0.93) circle (1.2pt); \draw[->] (7.40,0.93) -- (8.75,0.95); \node at (8.55,1.30) {$n$};
+\path (7.40,0.93) node[dot]{}; \draw[->] (7.40,0.93) -- (8.75,0.95); \node at (8.55,1.30) {$n$};
 \draw[->] (1.40,1.55) .. controls (2.45,2.90) and (5.45,2.85) .. (7.25,1.10); \node at (3.55,3.03) {$g_i$};
 \draw[->] (8.35,2.00) .. controls (9.95,2.95) and (11.95,2.75) .. (13.30,2.10); \node at (10.70,3.10) {$f$};
 \draw[smooth cycle] plot coordinates {(12.05,2.50) (12.55,1.70) (12.45,0.35) (13.05,-0.60) (14.65,-0.97) (15.95,-0.50) (16.50,0.75) (16.35,2.15) (15.35,3.20) (13.95,3.65) (12.75,3.25)};

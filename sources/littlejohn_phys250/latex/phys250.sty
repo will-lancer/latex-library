@@ -1,18 +1,23 @@
 % phys250.sty -- page style for Littlejohn's Physics 250 (Fall 2015) collection.
 %
 % Two layouts, measured from Littlejohn's own PDFs:
-%   * Notes layout (typed Notes 1 and 2, and the typed-up handwritten lecture
+%   * Notes layout (typed Notes 1, and the typed-up handwritten lecture
 %     notes): plain TeX at \magnification=\magstephalf, i.e. Computer Modern
-%     at 10.95pt on a 16.43pt baseline, 6in measure, bold running head with
-%     the folio at the outer edge.
-%   * Homework layout: Computer Modern at 10pt on a 15pt baseline, 6in
-%     measure, folio "-n-" centred at the top, no running head.
+%     at 10.95pt on a 16.43pt baseline, bold running head with the folio at
+%     the outer edge.
+%   * Homework layout (the homework sets and Notes 2): Computer Modern at
+%     10pt on a 15pt baseline, folio "-n-" centred at the top, no running
+%     head.
+% Both have a text block of 6in by 8in.  The typed units are set with flush
+% page bottoms and plain TeX's display glue, as he set them; the lectures are
+% set ragged bottom, because their figures do not float.
 % The master loads fix-cm before \documentclass so that every size scales.
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{phys250}[2026/12/05 Physics 250 notes layout]
 
 \RequirePackage{amsmath,amssymb,mathtools,bm}
 \RequirePackage{graphicx}
+\RequirePackage{varwidth}
 \RequirePackage{tikz,tikz-cd}
 \usetikzlibrary{arrows.meta,calc,decorations.pathreplacing,decorations.markings,
   decorations.pathmorphing,patterns,positioning,shapes.geometric,intersections,
@@ -24,23 +29,25 @@
 \setlength\paperheight{11in}
 \setlength\hoffset{0pt}
 \setlength\voffset{0pt}
-\setlength\textwidth{432pt}
+\setlength\textwidth{6in}
 \setlength\oddsidemargin{0pt}
 \setlength\evensidemargin{0pt}
 \setlength\marginparwidth{0pt}
 \setlength\marginparsep{0pt}
 \setlength\headheight{12pt}
-% head baseline 79.5pt from the top of the paper; text block top 113.65pt
-\setlength\topmargin{-4.5pt}
-\setlength\headsep{34.15pt}
-\setlength\textheight{576pt}
+% The head and the top of the text block are placed by \notesmode and
+% \hwmode below, since the two layouts differ by a point or so.
+\setlength\topmargin{-3.8pt}
+\setlength\headsep{33.85pt}
+\setlength\textheight{8in}
 \setlength\footskip{30pt}
 \setlength\parskip{0pt plus 1pt}
 \pdfpagewidth=\paperwidth
 \pdfpageheight=\paperheight
-% Figures sit in place (no floats), so pages are not stretched to full
-% height: stretching opened large gaps between paragraphs.
 \raggedbottom
+% A paragraph that cannot be set within the tolerance gets a third pass
+% with a little extra stretch, rather than a line that sticks out.
+\emergencystretch 3pt
 
 % ---------------------------------------------------------------- sizes
 % Notes text: cmr10 magnified by 1.095 (\magstephalf); scripts cmr7, cmr5
@@ -51,31 +58,40 @@
 \DeclareMathSizes{9}{9}{6.5}{5}
 
 \newif\ifphys@hw
+\newif\ifphys@lecture
 
 % \normalsize follows the current layout; \notesmode and \hwmode switch it.
+% The display glue is plain TeX's (magnified by 1.095 in the notes layout).
 \renewcommand\normalsize{%
   \ifphys@hw
-    \@setfontsize\normalsize{10}{14.95}%
-    \abovedisplayskip 12pt plus 3pt minus 6pt
-    \belowdisplayskip 12pt plus 3pt minus 6pt
+    \@setfontsize\normalsize{10}{15}%
+    \abovedisplayskip 12pt plus 3pt minus 9pt
+    \belowdisplayskip 12pt plus 3pt minus 9pt
     \abovedisplayshortskip 0pt plus 3pt
     \belowdisplayshortskip 7pt plus 3pt minus 4pt
   \else
     \@setfontsize\normalsize{10.95}{16.43}%
-    \abovedisplayskip 13.1pt plus 3.3pt minus 6.6pt
-    \belowdisplayskip 13.1pt plus 3.3pt minus 6.6pt
+    \abovedisplayskip 13.15pt plus 3.3pt minus 9.86pt
+    \belowdisplayskip 13.15pt plus 3.3pt minus 9.86pt
     \abovedisplayshortskip 0pt plus 3.3pt
     \belowdisplayshortskip 7.7pt plus 3.3pt minus 4.4pt
   \fi
   \let\@listi\@listI}
+% Notes layout: head baseline 80.5pt from the top of the paper, first
+% baseline of the text 125.3pt.
 \newcommand\notesmode{%
   \phys@hwfalse\normalsize
+  \setlength\topmargin{-3.8pt}%
+  \setlength\headsep{33.85pt}%
   \setlength\parindent{21.9pt}%
   \setlength\topskip{10.95pt}%
   \def\phys@sectionbefore{19pt plus 4pt minus 2pt}%
   \def\phys@sectionafter{7.5pt plus 2pt}}
+% Homework layout: head baseline 78.9pt from the top, first baseline 124.7pt.
 \newcommand\hwmode{%
   \phys@hwtrue\normalsize
+  \setlength\topmargin{-5.4pt}%
+  \setlength\headsep{35.85pt}%
   \setlength\parindent{19.92pt}%
   \setlength\topskip{10pt}%
   \def\phys@sectionbefore{18pt plus 4pt minus 2pt}%
@@ -83,6 +99,29 @@
 % caption size: cmr at 8.33pt magnified by 1.095
 \newcommand\captionfont{\fontsize{9.125}{11.5}\selectfont}
 \newcommand\figfont{\fontsize{9.125}{11}\selectfont}
+
+% Page breaking.  A typed unit breaks as plain TeX broke it: flush bottom,
+% plain's club and widow penalties.  A lecture is ragged bottom, never
+% leaves a single line of a paragraph at the foot or head of a page, and
+% keeps a figure or boxed statement on the page of the line that leads to it.
+% The space around a section heading in the typed units is fitted to the
+% originals over pages of different stretch: 10pt plus 5pt above and 5pt
+% plus 1.8pt below at 10pt, the same magnified by 1.095 in the notes
+% layout.  (Measured on one stretched page it looks like 19pt and 7.5pt,
+% which is what the lectures use, being ragged bottom.)
+\newcommand\phys@typedpages{%
+  \phys@lecturefalse\flushbottom
+  \clubpenalty150 \@clubpenalty\clubpenalty \widowpenalty150
+  \ifphys@hw
+    \def\phys@sectionbefore{10pt plus 5pt}%
+    \def\phys@sectionafter{5pt plus 1.8pt}%
+  \else
+    \def\phys@sectionbefore{10.95pt plus 5.5pt}%
+    \def\phys@sectionafter{5.4pt plus 2pt}%
+  \fi}
+\newcommand\phys@lecturepages{%
+  \phys@lecturetrue\raggedbottom
+  \clubpenalty\@M \@clubpenalty\clubpenalty \widowpenalty\@M }
 
 \AtBeginDocument{\notesmode}
 
@@ -100,8 +139,8 @@
 \def\ps@firstpage{\def\@oddhead{}\def\@evenhead{}\def\@oddfoot{}\def\@evenfoot{}}
 
 % ---------------------------------------------------------------- titles
-% \phys@titleblock{line}{line}... centred bold lines, first at the top of
-% the text block.
+% \phys@titlelines{line\\ line ...}: centred bold lines, the first at the
+% top of the text block.
 \newcommand\phys@titlelines[1]{%
   \begingroup\centering\bfseries #1\par\endgroup}
 
@@ -109,13 +148,28 @@
 \newcommand\phys@toc[2]{% #1 kind (lecture/notes/homework), #2 text
   \phantomsection
   \addcontentsline{toc}{#1}{#2}}
+% A contents line: lectures upright, the two typed Notes bold, homework
+% sets italic and indented under the lecture of the day they were posted.
 \newcommand\l@lecture[2]{\phys@tocline{0pt}{#1}{#2}}
 \newcommand\l@notes[2]{\phys@tocline{0pt}{\textbf{#1}}{#2}}
-\newcommand\l@homework[2]{\phys@tocline{21.9pt}{\textit{#1}}{#2}}
+\newcommand\l@homework[2]{\phys@tocline{2em}{\textit{#1}}{#2}}
 \newcommand\phys@tocline[3]{%
-  \par\noindent\hangindent=#1\hskip #1\relax
+  \par\noindent\hskip #1\relax
   #2\nobreak\leaders\hbox to 0.8em{\hss.\hss}\hfill\nobreak
   \hbox to 2em{\hss #3}\par}
+% \contentspage: the contents on a page of its own, under a title line like
+% a unit's, set small enough (10pt on 13pt) for the whole list to fit and
+% in a column narrower than the measure so that the leaders stay short.
+\newcommand\contentspage{%
+  \clearpage
+  \phys@titlelines{Contents}%
+  \vskip 16.43pt\relax
+  \begingroup
+  \fontsize{10}{13}\selectfont
+  \leftskip 0.6in \rightskip\leftskip \parskip\z@skip
+  \@starttoc{toc}%
+  \par\endgroup
+  \clearpage}
 
 % Equation numbers restart in every unit; figures too.
 \newcommand\phys@newunit{%
@@ -130,7 +184,7 @@
 % \lecture{Thursday}{August 27, 2015}
 \newcommand\lecture[2]{%
   \phys@newunit
-  \notesmode
+  \notesmode\phys@lecturepages
   \pagestyle{notes}\thispagestyle{firstpage}%
   \gdef\phys@runninghead{Lecture Notes: #1, #2}%
   \phys@toc{lecture}{Lecture Notes: #1, #2}%
@@ -140,33 +194,37 @@
   \phys@afterheading}
 
 % \notes{1}{Manifolds, Tangent Vectors and Covectors}
+% In the original the first heading of Notes 1 is followed by one blank
+% line more than the others; \ifphys@firstsect reproduces that.
+\newif\ifphys@firstsect
 \newcommand\notes[2]{%
   \phys@newunit
-  \notesmode
+  \notesmode\phys@typedpages
   \pagestyle{notes}\thispagestyle{firstpage}%
   \gdef\phys@runninghead{Notes #1: #2}%
   \phys@toc{notes}{Notes #1: #2}%
   \pdfbookmark[0]{Notes #1: #2}{notes:#1}%
   \phys@titlelines{Physics 250\\ Fall 2015\\ Notes #1\\ #2}%
-  \vskip 44pt plus 6pt minus 6pt\relax
+  \vskip 24.1pt plus 10pt\relax
+  \global\phys@firstsecttrue
   \phys@afterheading}
 
 % \hwnotes{2}{Differential Geometry of Lie Groups}: a typed Notes set that
 % Littlejohn printed in the homework layout (10pt, folio -n- at the top).
 \newcommand\hwnotes[2]{%
   \phys@newunit
-  \hwmode
+  \hwmode\phys@typedpages
   \pagestyle{homework}\thispagestyle{firstpage}%
   \phys@toc{notes}{Notes #1: #2}%
   \pdfbookmark[0]{Notes #1: #2}{notes:#1}%
   \phys@titlelines{Physics 250\\ Fall 2015\\ Notes #1\\ #2}%
-  \vskip 14.5pt plus 4pt minus 4pt\relax
+  \vskip 22pt plus 9pt\relax
   \phys@afterheading}
 
 % \homework{Homework and Notes 1}{Due Friday, September 4, 2015}
 \newcommand\homework[2]{%
   \phys@newunit
-  \hwmode
+  \hwmode\phys@typedpages
   \pagestyle{homework}\thispagestyle{firstpage}%
   \phys@toc{homework}{#1, #2}%
   \pdfbookmark[0]{#1}{hw:#1}%
@@ -185,29 +243,37 @@
 % handwritten chapter and section headings, e.g. \sect{Chapter 2.
 % Mathematical preliminaries.}
 \newcommand\sect[1]{%
-  \par\addvspace{\phys@sectionbefore}%
-  \penalty-200
+  \par\addpenalty{-200}\addvspace{\phys@sectionbefore}%
   {\noindent\bfseries #1\par}\nobreak
   \vskip\phys@sectionafter\relax
+  \ifphys@firstsect \global\phys@firstsectfalse \vskip\baselineskip \fi
   \phys@afterheading}
 % \topic{Classification of maps.}: a smaller heading for the handwritten
 % underlined topic labels that stand on their own line.
 \newcommand\topic[1]{%
-  \par\addvspace{8pt plus 3pt minus 2pt}%
-  \penalty-100
+  \par\addpenalty{-100}\addvspace{10pt plus 3pt minus 2pt}%
   {\noindent\bfseries #1\par}\nobreak
-  \vskip 2pt\relax
+  \vskip 3pt\relax
   \phys@afterheading}
 % \runin{About Homework:} bold run-in label at the start of a paragraph.
 \newcommand\runin[1]{\par\addvspace{6.6pt plus 2pt}\noindent\textbf{#1}\ \ignorespaces}
 % \topicbreak: the horizontal rule Littlejohn draws across the page between
-% topics in the handwritten notes.
+% topics in the handwritten notes, set as a short centred rule.
 % The rule is set as vertical leaders, which are glue: at a page break it is
-% discarded, so it never appears alone at the top of a page.
+% discarded, so it never appears alone at the top of a page.  (\cleaders,
+% not \leaders: aligned leaders show nothing in a space this small.)
+% The space below is measured to the top of whatever follows (no interline
+% glue), so the rule sits midway whether text or a display comes next.
+% A page may break before the space above the rule, never between the rule
+% and what follows it; after a line that ends with \nopagebreak (a label
+% such as "Summary:") it may not break there either.
 \newcommand\topicbreak{%
-  \par\addvspace{10pt plus 3pt minus 3pt}%
-  \leaders\hbox to\hsize{\hfil\vrule width 1.5in height 0.4pt\hfil}\vskip0.4pt
-  \addvspace{10pt plus 3pt minus 3pt}%
+  \par
+  \ifnum\lastpenalty<\@M \addpenalty{-50}\fi
+  \addvspace{11pt plus 3pt minus 3pt}%
+  \cleaders\hbox to\hsize{\hfil\vrule width 1in height 0.4pt\hfil}\vskip 0.4pt
+  \vskip 11pt plus 3pt minus 3pt\relax
+  \prevdepth-\@m\p@
   \phys@afterheading}
 
 % ---------------------------------------------------------------- homework
@@ -227,11 +293,56 @@
 % for an uncaptioned figure, or
 %   \begin{lfigure} ... \lcaption{text} \end{lfigure}
 % for a numbered "Fig. n." caption as in the typed notes.
+%
+% \phys@blockskip{glue} is \addvspace for a figure or box: it leaves at least
+% the given space, and in a lecture it forbids a page break between the
+% block and the line before it.
+\newcommand\phys@blockskip[1]{%
+  \@tempskipb#1\relax
+  \@tempskipa\lastskip
+  \ifdim\@tempskipa=\z@\else\vskip-\@tempskipa\fi
+  \ifphys@lecture\nobreak\fi
+  \ifdim\@tempskipa>\@tempskipb\vskip\@tempskipa\else\vskip\@tempskipb\fi}
+% In a lecture the figure stands exactly where it is.  In a typed unit it
+% behaves like plain TeX's \midinsert, which is what Littlejohn used: it
+% stands here if the page has room for it, and otherwise goes to the top of
+% the next page while the text runs on, so that flush pages stay full.
+\RequirePackage{flafter}
+\setlength\textfloatsep{12pt plus 4pt minus 4pt}
+\setlength\floatsep{12pt plus 4pt minus 4pt}
+\newbox\phys@figbox
+\newif\ifphys@figfits
 \newenvironment{lfigure}{%
-  \par\addvspace{12pt plus 4pt minus 4pt}%
-  \begingroup\centering\figfont
+  \par
+  \ifphys@lecture
+    \phys@blockskip{12pt plus 4pt minus 4pt}%
+    \begingroup
+  \else
+    \setbox\phys@figbox\vbox\bgroup
+    \hsize\textwidth \linewidth\hsize \@parboxrestore
+  \fi
+  \centering\figfont
   \tikzset{every picture/.append style={font=\figfont}}}{%
-  \par\endgroup\addvspace{9.3pt plus 4pt minus 3pt}}
+  \par
+  \ifphys@lecture
+    \endgroup\addvspace{9.3pt plus 4pt minus 3pt}%
+  \else
+    \egroup
+    \phys@figfitstrue
+    \ifdim\pagetotal>\z@
+      \dimen@\ht\phys@figbox \advance\dimen@\dp\phys@figbox
+      \advance\dimen@ 12pt \advance\dimen@\pagetotal
+      \advance\dimen@-\pageshrink
+      \ifdim\dimen@>\pagegoal \phys@figfitsfalse \fi
+    \fi
+    \ifphys@figfits
+      \phys@blockskip{12pt plus 4pt minus 4pt}%
+      \box\phys@figbox
+      \addvspace{9.3pt plus 4pt minus 3pt}%
+    \else
+      \@float{figure}[!t]\unvbox\phys@figbox\end@float
+    \fi
+  \fi}
 % The no-indent setting must come after the environment's own group closes,
 % or it is undone; hence the hook rather than the end code.
 \AddToHook{env/lfigure/after}{\phys@afterfigure}
@@ -244,6 +355,21 @@
   \parindent0pt #1\par\endgroup}
 \renewcommand\thefigure{\arabic{figure}}
 
+% Drawing conventions, shared by every picture in the volume (they are the
+% conventions of the figures in Littlejohn's typed notes):
+%   * lines 0.4pt with round caps and joins; a line he drew heavy is
+%     `thick' (0.8pt); nothing else;
+%   * one arrow tip, a small filled stealth, written -> (or <-, <->);
+%   * labels in the text's math font at caption size (\figfont);
+%   * a marked point is a filled dot of one size, \path (p) node[dot]{};
+%   * R^n is drawn as three axis stubs from a corner: one straight up, one
+%     straight to the right, one down to the left with slope 3 in 4.
+\tikzset{
+  every picture/.append style={line width=0.4pt,line cap=round,line join=round,
+    >={Stealth[length=1.8mm,width=1.25mm]}},
+  dot/.style={circle,fill,inner sep=0pt,outer sep=0pt,minimum size=2.6pt},
+}
+
 % Equation numbers: (1), (2), ... per unit; homework sets may use (10.1)
 % style by \setcounter{equation}{...}\renewcommand\theequation{...} locally.
 \renewcommand\theequation{\arabic{equation}}
@@ -251,6 +377,47 @@
 % A note set beside a display, for Littlejohn's handwritten side remarks:
 %   x = ay \sidenote{a = real, a \ne 0.}
 \newcommand\sidenote[1]{\qquad\text{#1}}
+
+% ---------------------------------------------------------------- boxes
+% Littlejohn boxes results and definitions by hand.  A boxed formula is
+% \boxed{...} in a display; a boxed statement in words is
+%   \begin{lbox} ... \end{lbox}
+% a frame around the text, as wide as the text needs and never wider than
+% the measure less a paragraph indent on each side, centred.  (No \parskip
+% inside: varwidth would move the text off centre.  A display or list that
+% ends the statement leaves no space below itself.)
+\setlength\fboxsep{4pt}
+\newsavebox\phys@lbox
+\newenvironment{lbox}{%
+  \par\phys@blockskip{10pt plus 3pt minus 2pt}%
+  \begin{lrbox}{\phys@lbox}%
+  \begin{varwidth}{\dimexpr\linewidth-2\parindent-16pt-2\fboxrule\relax}%
+  \abovedisplayskip 7pt plus 2pt minus 2pt
+  \belowdisplayskip\abovedisplayskip
+  \abovedisplayshortskip\abovedisplayskip
+  \belowdisplayshortskip\abovedisplayskip
+  \ignorespaces}{%
+  \par\ifdim\lastskip>\z@\unskip\fi
+  \end{varwidth}\end{lrbox}%
+  \hbox to\hsize{\hfil{\fboxsep6pt\fbox{\hskip2pt\usebox\phys@lbox\hskip2pt}}\hfil}%
+  \par\addvspace{10pt plus 3pt minus 2pt}%
+  \@endpetrue}
+% \boxnum{3.} the boxed number of an example; \circnum{2} a circled step
+% number.
+\newcommand\boxnum[1]{{\fboxsep2.5pt\fbox{#1}}}
+\newcommand\circnum[1]{%
+  \tikz[baseline=(phys@c.base)]\node[draw,circle,inner sep=0.9pt,
+    minimum size=1.25em,font=\small](phys@c){#1};}
+
+% ---------------------------------------------------------------- lists
+% Numbered lists in the lectures: items a little apart, no extra space
+% between the paragraphs of an item.
+\def\@listI{\leftmargin\leftmargini
+  \topsep 6pt plus 2pt minus 2pt
+  \itemsep 2pt plus 1pt minus 1pt
+  \parsep 0pt plus 1pt}
+\let\@listi\@listI
+\@listi
 
 % ---------------------------------------------------------------- misc
 \newcommand\DTB{(DTB)}

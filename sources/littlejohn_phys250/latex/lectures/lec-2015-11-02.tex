@@ -33,7 +33,7 @@ If $X\in\mathfrak{X}(M)$ is a vector field and $\Phi_t=e^{tX}$ the corresponding
 \node at (0.85,0.15) {$S_t$};
 \draw (-1.2,1.0) .. controls (-0.5,1.15) .. (0.8,1.0);
 \draw (-1.3,-0.8) .. controls (-0.4,-0.65) .. (1.0,-0.8);
-\foreach \y in {0.6,0.2,-0.2,-0.55} \draw[-Stealth] (-0.95,\y) -- (0.25,\y);
+\foreach \y in {0.6,0.2,-0.2,-0.55} \draw[->] (-0.95,\y) -- (0.25,\y);
 \node[anchor=west] at (3.6,0.2) {$S_t=\Phi_tS_0$};
 \end{tikzpicture}
 \end{lfigure}
@@ -181,8 +181,8 @@ where $x^i$ are coordinates on $M$.  Coordinates on $TM$ are $(x^i,\alpha_i)$.  
 \draw plot[smooth cycle] coordinates {(-3.2,0.0) (-2.8,0.5) (-1.2,0.7) (1.0,0.65) (2.6,0.5) (3.1,0.0) (2.6,-0.5) (1.0,-0.7) (-1.2,-0.7) (-2.8,-0.5)};
 \node at (1.9,-0.1) {$M$};
 \foreach \x in {-2.0,-0.9,0.2,1.3} \draw (\x,-0.15) -- (\x,2.4);
-\foreach \x/\y in {-2.0/-0.35,-0.9/-0.5,0.2/-0.35,1.3/-0.45} \fill (\x,\y) circle (1pt);
-\fill (0.2,1.0) circle (1.4pt);
+\foreach \x/\y in {-2.0/-0.35,-0.9/-0.5,0.2/-0.35,1.3/-0.45} \path (\x,\y) node[dot]{};
+\path (0.2,1.0) node[dot]{};
 \node[right] at (0.2,1.0) {$\alpha$};
 \node[above] at (0.2,2.4) {$T_x^*M$};
 \node at (0.2,-0.95) {$x$};
@@ -394,7 +394,7 @@ Now an application to the \emph{integral invariants} of Poincar\'e.
 Let $c_0\in C_2(P)$ (a 2-chain on phase space).  You can think of this as a piece of a 2D submanifold of $P$.  In the case $n=1$ (one degree of freedom), this is a region of the $x$-$p$ plane (assuming $M=\mathbb{R}$, for a particle in 1D).
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth,scale=0.8]
+\begin{tikzpicture}[scale=0.8]
 \draw (0,0) -- (0,2.6);
 \draw (-0.2,0.0) -- (4.6,0.0);
 \node at (-0.3,2.4) {$p$};
@@ -406,8 +406,8 @@ Let $c_0\in C_2(P)$ (a 2-chain on phase space).  You can think of this as a piec
 \draw (1.2,1.55) .. controls (2.0,2.0) and (2.6,2.1) .. (3.3,2.1);
 \draw (1.2,0.65) .. controls (2.0,0.5) and (2.6,0.9) .. (3.3,1.0);
 \draw (1.7,1.1) -- (3.0,1.5);
-\draw[-Stealth] (3.3,2.1) -- (3.7,2.0);
-\draw[-Stealth] (4.0,1.6) -- (4.3,1.5);
+\draw[->] (3.3,2.1) -- (3.7,2.0);
+\draw[->] (4.0,1.6) -- (4.3,1.5);
 \end{tikzpicture}
 \end{lfigure}
 \noindent Now let each point of $c_0$ flow under the Hamiltonian advance map $\Phi_t$, to produce a new chain $c_t=\Phi_t\circ c_0$.  Then

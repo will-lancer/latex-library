@@ -11,7 +11,9 @@ A differentiable manifold is basically a topological manifold that has ``coordin
 
 Generally speaking it is impossible to cover a manifold with a single coordinate system, so we work in ``patches,'' technically \emph{charts}.  Given a topological manifold $M$ of dimension $m$, a \emph{chart} on $M$ is a pair $(U,\phi)$, where $U\subset M$ is an open set and $\phi\colon U\to V\subset\mathbb{R}^m$ is a homeomorphism.  See Fig.~1.  Since $\phi$ is a homeomorphism, $V$ is also open (in $\mathbb{R}^m$), and $\phi^{-1}\colon V\to U$ exists.  If $p\in U$ is a point in the domain of $\phi$, then $\phi(p)=(x^1,\ldots,x^m)$ is the set of \emph{coordinates} of $p$ with respect to the given chart.  We use upper (contravariant) indices for the coordinates.  Note that the number of coordinates $m$ is the dimension of $M$ (otherwise $\phi$ cannot be a homeomorphism).
 
-Given a chart, it becomes possible to talk about the smoothness of a scalar field on $M$, that is, a function $f\colon M\to\mathbb{R}$.  That is, we just express $f$ as a function of the coordinates $f(x^1,\ldots,x^m)$, and declare that $f$ is smooth if this coordinate function is smooth.  Actually, this is abuse of notation, since $f$ depends on points $p$ of $M$, not on coordinate $m$-tuples.  We should really write $f\circ\phi^{-1}$ instead of $f$ above, that is, $f\circ\phi^{-1}\colon V\to\mathbb{R}$ is a real-valued
+% The \pagebreak in this paragraph is the page break of the original, which
+% ends its first page two lines early because Fig. 1 is held over.
+Given a chart, it becomes possible to talk about the smoothness of a scalar field on $M$, that is, a function $f\colon M\to\mathbb{R}$.  That is, we just express $f$ as a function of the coordinates $f(x^1,\ldots,x^m)$, and declare that $f$ is smooth if this coordinate function is smooth.  Actually, this is abuse of notation, since $f$ depends on points $p$ of $M$, not on coordinate $m$-tuples.  We should really\pagebreak\ write $f\circ\phi^{-1}$ instead of $f$ above, that is, $f\circ\phi^{-1}\colon V\to\mathbb{R}$ is a real-valued
 % scan p. 2
 
 \begin{lfigure}
@@ -19,7 +21,7 @@ Given a chart, it becomes possible to talk about the smoothness of a scalar fiel
 \draw[thick] plot[smooth cycle] coordinates {(242,136)(262,128)(290,132)(315,152)(327,180)(315,210)(285,228)(258,222)(240,200)(248,175)(240,152)};
 \draw[thick] plot[smooth cycle] coordinates {(265,165)(278,159)(290,166)(288,182)(276,188)(264,182)};
 \node at (270,143) {$M$};\node at (277,166) {$U$};
-\draw[-{Stealth[length=2mm,width=1.2mm]}] (283,175) to[out=10,in=125] (392,257);
+\draw[->] (283,175) to[out=10,in=125] (392,257);
 \node at (362,200) {$\phi$};
 \draw[thick] plot[smooth cycle] coordinates {(380,250)(392,236)(406,240)(410,256)(398,268)(383,264)};
 \node at (399,245) {$V$};
@@ -58,15 +60,15 @@ Then by mapping coordinates to points and back to coordinates again we can defin
 \draw[thick] plot[smooth cycle] coordinates {(250,60)(290,32)(340,45)(400,70)(445,110)(455,160)(430,205)(370,240)(300,252)(255,225)(250,180)(270,140)(255,100)(240,75)};
 \draw[thick] (338,118) circle (48);\draw[thick] (390,118) circle (48);
 \node at (287,52) {$M$};\node at (315,100) {$U_i$};\node at (361,103) {$p$};\fill (361,117) circle (1.2);\node at (411,108) {$U_j$};
-\draw[-{Stealth[length=1.6mm,width=1mm]}] (320,155) .. controls (270,175) and (230,215) .. (192,255);
-\draw[-{Stealth[length=1.6mm,width=1mm]}] (400,152) -- (503,255);
+\draw[->] (320,155) .. controls (270,175) and (230,215) .. (192,255);
+\draw[->] (400,152) -- (503,255);
 \node at (207,198) {$\phi_i$};\node at (481,201) {$\phi_j$};
 \draw[thick] (178,289) circle (55);\draw[thick] (505,305) circle (55);
 \draw[thick] (207,243) .. controls (180,262) and (180,318) .. (207,336);
 \draw[thick] (479,255) .. controls (503,278) and (503,330) .. (471,347);
 \node at (149,272) {$V_i$};\node at (212,285) {$W_i$};
 \node at (470,298) {$W_j$};\node at (528,274) {$V_j$};
-\draw[thick,-{Stealth[length=1.6mm,width=1mm]}] (222,308) .. controls (300,318) and (380,326) .. (468,323);
+\draw[thick,->] (222,308) .. controls (300,318) and (380,326) .. (468,323);
 \node at (335,305) {$\psi_{ij}$};
 \draw (93,283) -- (93,362) -- (188,362);\draw (93,362) -- (30,408);
 \draw (586,263) -- (586,346) -- (682,346);\draw (586,346) -- (523,391);
@@ -130,10 +132,10 @@ is an $m\times n$ matrix.  It is rectangular (not square) if the dimensions of $
 \draw (141,137) circle (33);\draw (373,137) circle (33);
 \fill (141,137) circle (1.5);\fill (373,137) circle (1.5);
 \node at (141,153) {$x$};\node at (373,153) {$y$};
-\draw[-{Stealth[length=1.6mm,width=1mm]}] (155,130) .. controls (230,100) and (320,85) .. (362,125);
+\draw[->] (155,130) .. controls (230,100) and (320,85) .. (362,125);
 \node at (250,88) {$f$};
-\draw[-{Stealth[length=1.6mm,width=1mm]}] (160,153) .. controls (195,220) and (195,270) .. (181,312);
-\draw[-{Stealth[length=1.6mm,width=1mm]}] (392,153) .. controls (425,220) and (425,270) .. (413,312);
+\draw[->] (160,153) .. controls (195,220) and (195,270) .. (181,312);
+\draw[->] (392,153) .. controls (425,220) and (425,270) .. (413,312);
 \node at (203,240) {$\phi$};\node at (434,237) {$\psi$};
 \draw (173,322) circle (33);\draw (405,322) circle (33);
 \draw (115,295) -- (115,375) -- (209,375);\draw (115,375) -- (50,422);
@@ -160,7 +162,7 @@ smooth, the image of $c$, that is, the curve itself as a subset of $M$, may have
 \node at (337,42) {$M$};
 \draw[thick] (60,158) -- (152,158);\fill (60,158) circle (2);\fill (152,158) circle (2);
 \node at (60,175) {$a$};\node at (152,176) {$b$};
-\draw[-{Stealth[length=1.6mm,width=1mm]}] (142,145) .. controls (180,118) and (260,105) .. (335,115);
+\draw[->] (142,145) .. controls (180,118) and (260,105) .. (335,115);
 \node at (225,98) {$c$};
 \draw (355,148) .. controls (385,130) and (410,105) .. (398,95) .. controls (385,88) and (365,110) .. (385,125) .. controls (395,133) and (405,138) .. (411,143);
 \fill (355,148) circle (2);\fill (411,143) circle (2);
@@ -184,12 +186,12 @@ The word ``vector'' has many different meanings.  The original meaning of the wo
 \begin{tikzpicture}[x=0.00625in,y=-0.00625in,line width=0.4pt]
 \draw (117,143) -- (117,225) -- (213,225);\draw (117,225) -- (53,270);
 \fill (117,225) circle (1.3);\fill (160,164) circle (1.3);
-\draw[-{Stealth[length=1.6mm,width=1mm]}] (117,225) -- (159,166);
+\draw[->] (117,225) -- (159,166);
 \node at (162,147) {$p_1$};\node at (118,242) {$p$};\node at (66,185) {$\mathbb{R}^n$};
 \draw (358,194) circle (78);
 \draw[dashed] (280,194) arc (180:360:78 and 25);\draw (280,194) arc (180:0:78 and 25);
 \fill (332,214) circle (1.3);\fill (339,139) circle (1.3);
-\draw[-{Stealth[length=1.6mm,width=1mm]}] (332,214) .. controls (326,180) and (334,160) .. (339,141);
+\draw[->] (332,214) .. controls (326,180) and (334,160) .. (339,141);
 \node at (332,231) {$p$};\node at (357,132) {$p_1$};
 \end{tikzpicture}
 \end{minipage}\hfill\begin{minipage}[t]{2.85in}
@@ -239,7 +241,7 @@ Here we are being careful to indicate the convective derivative of a scalar fiel
 \node at (130,40) {$M$};
 \draw (125,148) to[out=15,in=225] (172,119) to[out=45,in=195] (222,100);
 \draw (150,170) to[out=75,in=225] (172,119) to[out=45,in=255] (196,66);
-\draw[-{Stealth[length=1.6mm,width=1mm]}] (172,119) -- (213,78);
+\draw[->] (172,119) -- (213,78);
 \fill (172,119) circle (1.3);
 \node at (190,56) {$c'$};\node at (226,70) {$X$};\node at (236,100) {$c$};\node at (184,133) {$p$};
 \end{tikzpicture}
@@ -294,7 +296,7 @@ where the partial derivatives are evaluated at the point $p$.  This is what woul
 \draw plot[smooth] coordinates {(453,358)(441,332)(428,308)(414,284)(399,262)(383,240)(367,218)(350,198)(332,178)(313,159)(294,141)(273,123)(252,106)};
 \draw plot[smooth] coordinates {(498,320)(486,294)(473,270)(459,246)(444,224)(429,202)(413,180)(396,160)(378,140)(359,121)(339,103)(319,85)(298,68)};
 \draw plot[smooth] coordinates {(547,286)(535,260)(522,236)(508,212)(493,190)(478,168)(462,146)(445,126)(427,106)(408,87)(388,69)(368,51)(347,34)};
-\draw[thick,-{Stealth[length=1.6mm,width=1mm]}] (352,200) -- (322,167);\draw[thick,-{Stealth[length=1.6mm,width=1mm]}] (352,200) -- (386,171);
+\draw[thick,->] (352,200) -- (322,167);\draw[thick,->] (352,200) -- (386,171);
 \fill (352,200) circle (1.5);
 \node at (350,226) {$p$};
 \node[anchor=east] at (345,197) {$\partial/\partial x^2$};\node[anchor=west] at (359,197) {$\partial/\partial x^1$};

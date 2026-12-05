@@ -6,17 +6,17 @@
 \begin{lfigure}
 \begin{tikzpicture}[scale=0.75]
 \node at (-0.2,1.6) {$\mathbb{R}^m$};
-\draw (0.3,1.4) -- (0.3,0.3) -- (-0.4,-0.3);
-\draw (0.3,0.3) -- (1.0,0.2);
+\draw (0.3,1.4) -- (0.3,0.3) -- (-0.44,-0.25);
+\draw (0.3,0.3) -- (1.0,0.3);
 \draw (0.3,0.3) circle (0.6);
 \node at (1.25,1.15) {$m$-ball};
-\draw[-Stealth] (4.3,0.7) .. controls (3.2,1.1) and (2.0,1.0) .. (0.95,0.4);
+\draw[->] (4.3,0.7) .. controls (3.2,1.1) and (2.0,1.0) .. (0.95,0.4);
 \node at (2.6,1.75) {$\phi$};
 \draw plot[smooth cycle] coordinates {(4.2,2.2) (4.5,3.0) (5.5,3.4) (6.6,3.0) (6.8,1.6) (6.0,0.4) (4.8,0.1) (4.0,0.5) (4.4,1.4)};
 \node at (5.6,3.1) {$M$};
 \draw (5.3,1.5) circle (0.6);
 \node at (5.3,1.95) {$U$};
-\fill (5.3,1.6) circle (0.8pt);
+\path (5.3,1.6) node[dot]{};
 \node[below] at (5.3,1.6) {$p$};
 \end{tikzpicture}
 \end{lfigure}
@@ -62,15 +62,15 @@ We will prove a version of this on manifolds.  Let $R$ be a simply connected reg
 \begin{tikzpicture}[scale=0.9]
 \draw (0,0) .. controls (-0.3,1.0) and (0.6,1.9) .. (1.5,2.1);
 \draw (0,0) .. controls (0.9,0.5) and (1.4,1.4) .. (1.5,2.1);
-\fill (0,0) circle (1pt);
-\fill (1.5,2.1) circle (1pt);
+\path (0,0) node[dot]{};
+\path (1.5,2.1) node[dot]{};
 \node[above right] at (1.5,2.1) {$x$};
 \node[below] at (0,0) {$y$};
 \node at (0.0,1.45) {$C$};
 \node at (0.75,1.1) {$B$};
 \node at (1.55,1.0) {$C'$};
-\draw[-Stealth] (0.6,1.7) -- (0.85,1.8);
-\draw[-Stealth] (1.15,1.15) -- (1.3,1.45);
+\draw[->] (0.6,1.7) -- (0.85,1.8);
+\draw[->] (1.15,1.15) -- (1.3,1.45);
 \end{tikzpicture}
 \end{lfigure}
 \noindent and
@@ -86,10 +86,10 @@ that is, it depends only on the endpoints.  Now let $X_0$ be a specific vector i
 \begin{lfigure}
 \begin{tikzpicture}[scale=0.9]
 \draw (0,0) .. controls (0.2,1.0) and (1.0,1.7) .. (1.9,1.9);
-\fill (0,0) circle (1pt);
-\fill (1.9,1.9) circle (1pt);
-\draw[-Stealth] (1.9,1.9) -- (2.1,1.4);
-\draw[-Stealth] (0.9,1.45) -- (1.05,1.52);
+\path (0,0) node[dot]{};
+\path (1.9,1.9) node[dot]{};
+\draw[->] (1.9,1.9) -- (2.1,1.4);
+\draw[->] (0.9,1.45) -- (1.05,1.52);
 \node[above] at (1.9,1.9) {$x$};
 \node[right] at (2.1,1.4) {$X_0$};
 \node at (0.55,1.6) {$C$};
@@ -105,19 +105,19 @@ Promote $X_0$ into a smooth vector field such that $X=X_0$ at $x$, and $X=0$ at 
 \begin{tikzpicture}[scale=1.0]
 \draw (0,0) .. controls (0.3,0.9) and (1.2,1.5) .. (2.2,1.7);
 \draw (0,0) .. controls (0.9,0.3) and (1.9,0.5) .. (2.5,1.1);
-\draw[-Stealth] (2.2,1.7) .. controls (2.55,1.6) and (2.6,1.4) .. (2.5,1.1);
-\fill (0,0) circle (1pt);
-\fill (2.2,1.7) circle (1pt);
-\fill (2.5,1.1) circle (1pt);
+\draw[->] (2.2,1.7) .. controls (2.55,1.6) and (2.6,1.4) .. (2.5,1.1);
+\path (0,0) node[dot]{};
+\path (2.2,1.7) node[dot]{};
+\path (2.5,1.1) node[dot]{};
 \node[above] at (2.2,1.7) {$x$};
 \node at (0.2,1.0) {$C$};
 \node at (1.6,0.1) {$\Phi_t\circ C$};
 \node[right] at (2.55,1.0) {$\Phi_tx$};
 \node[below left] at (0,0) {$y$};
 \foreach \a/\b in {0.33/0.62, 0.9/1.11, 1.48/1.48} {
-  \draw[-Stealth] (\a,\b) -- ++(0.12,-0.4);
+  \draw[->] (\a,\b) -- ++(0.12,-0.4);
 }
-\draw[-Stealth] (1.3,0.43) -- (1.5,0.47);
+\draw[->] (1.3,0.43) -- (1.5,0.47);
 \end{tikzpicture}
 \end{lfigure}
 \noindent The point $y$ does not move under the flow since $X|_y=0$.  To compute $f(\Phi_tx)$ we can use any path connecting $y$ to $\Phi_tx$.  The path $\Phi_t\circ C$ is convenient.  Thus,
@@ -169,18 +169,18 @@ Let $\omega\in\Omega^r(M)$, $c\in C_r(M)$.  We will draw the chain $c$ as if it 
 \draw plot[smooth cycle] coordinates {(135,265) (170,235) (240,250) (297,325) (280,400) (200,420) (135,375)};
 \draw plot[smooth cycle] coordinates {(430,130) (470,105) (540,125) (575,190) (540,265) (490,285) (445,230)};
 \draw (170,235) -- (430,118);
-\draw[-Stealth] (289,181) -- (300,176);
+\draw[->] (289,181) -- (300,176);
 \draw (133,357) -- (445,236);
-\draw[-Stealth] (278,301) -- (289,296);
+\draw[->] (278,301) -- (289,296);
 \draw (268,268) -- (412,208);
-\draw[-Stealth] (329,243) -- (340,238);
+\draw[->] (329,243) -- (340,238);
 \draw (280,405) -- (495,285);
-\draw[-Stealth] (377,351) -- (388,345);
+\draw[->] (377,351) -- (388,345);
 \draw (450,190) -- (555,145);
-\draw[-Stealth] (512,163) -- (524,158);
-\draw[-Stealth] (230,445) .. controls (270,440) and (275,415) .. (245,385);
+\draw[->] (512,163) -- (524,158);
+\draw[->] (230,445) .. controls (270,440) and (275,415) .. (245,385);
 \node at (210,455) {$c$};
-\draw[-Stealth] (640,235) .. controls (645,215) and (600,215) .. (550,215);
+\draw[->] (640,235) .. controls (645,215) and (600,215) .. (550,215);
 \node at (610,290) {$\Phi_Tc$};
 \end{tikzpicture}
 \end{lfigure}
@@ -193,12 +193,12 @@ Let $(u^1,\ldots,u^r)$ be coordinates on $c$,
 \begin{lfigure}
 \begin{tikzpicture}[scale=1.1]
 \draw plot[smooth cycle] coordinates {(-1.1,0.2) (-0.9,0.9) (-0.2,1.2) (0.7,1.0) (1.1,0.2) (0.6,-0.5) (-0.3,-0.6)};
-\draw[-Stealth] (0.0,0.0) -- (0.1,0.6);
-\draw[-Stealth] (0.0,0.0) -- (0.6,0.35);
+\draw[->] (0.0,0.0) -- (0.1,0.6);
+\draw[->] (0.0,0.0) -- (0.6,0.35);
 \node[left] at (0.1,0.62) {$\partial/\partial u^2$};
 \node[anchor=west] at (0.55,0.58) {$\partial/\partial u^1$};
 \node[below] at (0.0,0.0) {$x(u)$};
-\draw[-Stealth] (0.6,-0.95) .. controls (0.95,-1.0) and (1.0,-0.8) .. (0.8,-0.55);
+\draw[->] (0.6,-0.95) .. controls (0.95,-1.0) and (1.0,-0.8) .. (0.8,-0.55);
 \node[left] at (0.6,-0.95) {$c$};
 \end{tikzpicture}
 \end{lfigure}
@@ -273,10 +273,10 @@ Let's apply the boxed formula in another extreme.  Suppose the surface $c$ is a 
 \draw (70,190) .. controls (200,160) and (400,135) .. (525,128);
 \draw (555,38) -- (545,75) -- (520,102);
 \draw (545,32) -- (545,75);
-\draw[-Stealth] (70,190) -- (108,157);
-\draw[-Stealth] (70,190) -- (55,152);
-\draw[-Stealth] (330,140) -- (385,128);
-\draw[-Stealth] (500,100) -- (510,60);
+\draw[->] (70,190) -- (108,157);
+\draw[->] (70,190) -- (55,152);
+\draw[->] (330,140) -- (385,128);
+\draw[->] (500,100) -- (510,60);
 \node[below] at (70,190) {$x$};
 \node at (520,140) {$y$};
 \end{tikzpicture}
@@ -294,11 +294,11 @@ Now suppose the flow generates a deformation retract to the point $y$.  Then it 
 \draw (65,208) .. controls (230,190) and (450,200) .. (600,232);
 \draw (93,276) .. controls (250,265) and (450,250) .. (600,232);
 \draw (50,318) .. controls (250,290) and (450,265) .. (600,232);
-\fill (600,232) circle (1.2pt);
-\fill (50,318) circle (1.2pt);
-\draw[-Stealth] (50,318) -- (91,278);
-\draw[-Stealth] (50,318) -- (24,252);
-\draw[-Stealth] (400,258) -- (440,252);
+\path (600,232) node[dot]{};
+\path (50,318) node[dot]{};
+\draw[->] (50,318) -- (91,278);
+\draw[->] (50,318) -- (24,252);
+\draw[->] (400,258) -- (440,252);
 \node[below] at (50,318) {$x$};
 \node[below] at (600,236) {$y$};
 \end{tikzpicture}
@@ -329,7 +329,7 @@ A third application of the boxed formula concerns the behavior of cohomology gro
 \node at (0,0) {$M$};
 \draw (2.6,0) circle (0.8);
 \node at (2.6,0) {$N$};
-\draw[-Stealth] (-0.4,0.7) .. controls (0.4,1.5) and (1.8,1.5) .. (2.4,0.75);
+\draw[->] (-0.4,0.7) .. controls (0.4,1.5) and (1.8,1.5) .. (2.4,0.75);
 \node at (1.2,1.5) {$f$};
 \end{tikzpicture}
 \end{lfigure}
@@ -348,8 +348,8 @@ Now let $f,g$ be two maps $\colon M\to N$.  Suppose they are \emph{homotopic} $(
 \node at (-0.5,0.7) {$M$};
 \draw (-0.3,-0.35) circle (0.2);
 \node[below] at (-0.3,-0.55) {$c$};
-\draw[-Stealth] (-0.1,-0.25) .. controls (0.8,0.5) and (1.9,0.8) .. (3.05,0.6);
-\draw[-Stealth] (-0.1,-0.4) .. controls (0.8,-0.1) and (1.9,0.0) .. (3.05,-0.5);
+\draw[->] (-0.1,-0.25) .. controls (0.8,0.5) and (1.9,0.8) .. (3.05,0.6);
+\draw[->] (-0.1,-0.4) .. controls (0.8,-0.1) and (1.9,0.0) .. (3.05,-0.5);
 \node at (1.5,0.95) {$f$};
 \node at (1.5,0.05) {$g$};
 \node at (1.5,-0.75) {$f\sim g$};
@@ -414,10 +414,10 @@ In general, on a manifold there is no \emph{natural} way to identify two tangent
 \draw plot[smooth cycle] coordinates {(0,0) (0.1,1.4) (1.0,2.2) (2.2,2.1) (3.0,1.2) (2.9,0.0) (1.8,-0.7) (0.6,-0.6)};
 \node at (1.5,1.9) {$M$};
 \draw (0.4,0.9) rectangle (1.0,1.5);
-\fill (0.7,1.25) circle (0.8pt);
+\path (0.7,1.25) node[dot]{};
 \node[below] at (0.7,1.25) {$x$};
 \draw (1.8,0.4) rectangle (2.6,0.9);
-\fill (2.0,0.65) circle (0.8pt);
+\path (2.0,0.65) node[dot]{};
 \node[right] at (2.0,0.65) {$x_1$};
 \end{tikzpicture}
 \end{lfigure}
@@ -428,13 +428,13 @@ In general, on a manifold there is no \emph{natural} way to identify two tangent
 \node at (-1.6,1.6) {$M=\mathbb{R}^2$};
 \draw (0,-0.5) -- (0,2.6);
 \draw (-0.9,0.4) -- (3.2,0.4);
-\fill (0.9,1.7) circle (1pt);
+\path (0.9,1.7) node[dot]{};
 \node at (0.65,1.55) {$x$};
-\draw[-Stealth] (0.9,1.7) -- (1.25,2.2);
-\draw[dashed,-Stealth] (1.0,1.6) -- (2.0,1.2);
-\fill (2.3,1.1) circle (1pt);
+\draw[->] (0.9,1.7) -- (1.25,2.2);
+\draw[dashed,->] (1.0,1.6) -- (2.0,1.2);
+\path (2.3,1.1) node[dot]{};
 \node at (2.3,0.8) {$x_1$};
-\draw[-Stealth] (2.3,1.1) -- (2.65,1.6);
+\draw[->] (2.3,1.1) -- (2.65,1.6);
 \end{tikzpicture}
 \end{lfigure}
 \noindent Another example to think about is the case of a submanifold $M$ ($\dim M=m$) of Euclidean $\mathbb{R}^n$ ($n\ge m$).  For now we speak intuitively (use infinitesimals, etc.)
@@ -442,20 +442,20 @@ In general, on a manifold there is no \emph{natural} way to identify two tangent
 \begin{lfigure}
 \begin{tikzpicture}[scale=1.0]
 \draw (0,0.2) -- (0,2.0);
-\draw (0,0.2) -- (-0.9,-0.6);
-\draw (0,0.2) -- (1.0,0.1);
+\draw (0,0.2) -- (-0.96,-0.52);
+\draw (0,0.2) -- (1.0,0.2);
 \node at (-0.2,2.2) {$\mathbb{R}^n$};
 \draw plot[smooth cycle] coordinates {(1.0,1.1) (1.4,2.0) (2.5,2.2) (3.4,1.5) (3.4,0.5) (2.4,-0.1) (1.4,0.1)};
 \node at (2.4,2.4) {$M$};
 \draw (1.7,1.1) rectangle (2.3,1.6);
 \draw (2.3,1.1) rectangle (2.9,1.6);
-\fill (1.85,1.35) circle (0.7pt);
-\fill (2.45,1.35) circle (0.7pt);
+\path (1.85,1.35) node[dot]{};
+\path (2.45,1.35) node[dot]{};
 \node at (2.05,1.35) {$x$};
 \node at (2.7,1.35) {$x_1$};
 \end{tikzpicture}
 \end{lfigure}
-\noindent In this case you can use the geometry (vector space + Euclidean) of $\mathbb{R}^n$ to create an isomorphism between tangent space at nearby (infinitesimally separated) points $x$ and $x_1$ on $M$.  The rule is the following.  \textcircled{1}.  Take a vector $Y\in T_xM$ and move it parallel to itself (in $\mathbb{R}^n$) over to the nearby point $x_1=x+\Delta x$.  Unfortunately, this transported vector is not tangent to $M$ at $x_1$ (it belongs to $T_{x_1}\mathbb{R}^n$, but not $T_{x_1}M$).  To fix this, \textcircled{2} use the metric in $\mathbb{R}^n$ to project the vector onto the tangent plane at $x_1$, producing $Y'\in T_{x_1}M$.
+\noindent In this case you can use the geometry (vector space + Euclidean) of $\mathbb{R}^n$ to create an isomorphism between tangent space at nearby (infinitesimally separated) points $x$ and $x_1$ on $M$.  The rule is the following.  \circnum{1}.  Take a vector $Y\in T_xM$ and move it parallel to itself (in $\mathbb{R}^n$) over to the nearby point $x_1=x+\Delta x$.  Unfortunately, this transported vector is not tangent to $M$ at $x_1$ (it belongs to $T_{x_1}\mathbb{R}^n$, but not $T_{x_1}M$).  To fix this, \circnum{2} use the metric in $\mathbb{R}^n$ to project the vector onto the tangent plane at $x_1$, producing $Y'\in T_{x_1}M$.
 
 You could use this construction to identify tangent spaces to $M$ at remote points, but it would not be a useful definition.  Instead, it's best to identify distant tangent spaces by linking them by a chain of infinitesimal increments.  Then you find that the identification is
 % scan p. 15
@@ -530,16 +530,16 @@ agrees with earlier calculation of $(\nabla_XY)^\mu$.  Shows or indicates equiva
 \begin{lfigure}
 \begin{tikzpicture}[x=1.9cm,y=1.3cm]
 \draw (0,0) .. controls (0.4,-0.3) and (0.9,0.3) .. (1.5,0.55) .. controls (2.0,0.7) and (2.9,0.75) .. (3.2,0.9);
-\fill (0,0) circle (1pt);
-\fill (1.5,0.55) circle (1pt);
-\fill (2.4,0.7) circle (1pt);
-\fill (3.2,0.9) circle (1pt);
-\draw[-Stealth] (2.9,0.8) -- (3.15,0.88);
+\path (0,0) node[dot]{};
+\path (1.5,0.55) node[dot]{};
+\path (2.4,0.7) node[dot]{};
+\path (3.2,0.9) node[dot]{};
+\draw[->] (2.9,0.8) -- (3.15,0.88);
 \node[below] at (0,0) {$x_0$};
-\draw[-Stealth] (0,0) -- (-0.3,0.3);
+\draw[->] (0,0) -- (-0.3,0.3);
 \node[left] at (-0.3,0.3) {$Y_0$};
-\draw[-Stealth] (1.5,0.55) -- (1.5,1.0);
-\draw[-Stealth] (2.4,0.7) -- (2.4,1.1);
+\draw[->] (1.5,0.55) -- (1.5,1.0);
+\draw[->] (2.4,0.7) -- (2.4,1.1);
 \node[above] at (1.5,1.0) {$Y(s)$};
 \node[above] at (2.5,1.1) {$Y(s+\Delta s)$};
 \node[below] at (1.45,0.5) {$x^\mu(s)$};

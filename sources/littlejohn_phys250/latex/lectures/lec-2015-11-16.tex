@@ -40,7 +40,7 @@ We just define
 \node at (1.0,0.52) {$M$};
 \draw plot[smooth cycle] coordinates {(0.3,-0.05) (0.45,0.32) (1.0,0.34) (1.2,0.02) (0.9,-0.28) (0.45,-0.25)};
 \node at (0.95,0.1) {$S$};
-\fill (0.55,0.02) circle (0.02);
+\path (0.55,0.02) node[dot]{};
 \node at (0.7,-0.05) {$x$};
 \end{tikzpicture}
 \end{lfigure}
@@ -91,12 +91,12 @@ Let $Y,Z\in T_xM$ be two vectors parallel transported along $\epsilon X$ to a ne
 \begin{tikzpicture}[scale=1.5]
 \coordinate (x) at (0,0);
 \coordinate (xe) at (2.2,0.1);
-\draw[-{Stealth[length=4pt]}] (x) -- (-0.45,0.55) node[above left] {$Y$};
-\draw[-{Stealth[length=4pt]}] (x) -- (0.0,0.7) node[above] {$Z$};
-\draw[-{Stealth[length=4pt]}] (xe) -- (1.85,0.65) node[above] {$Y'$};
-\draw[-{Stealth[length=4pt]}] (xe) -- (2.55,0.55) node[above] {$Z'$};
+\draw[->] (x) -- (-0.45,0.55) node[above left] {$Y$};
+\draw[->] (x) -- (0.0,0.7) node[above] {$Z$};
+\draw[->] (xe) -- (1.85,0.65) node[above] {$Y'$};
+\draw[->] (xe) -- (2.55,0.55) node[above] {$Z'$};
 \draw (x) .. controls (0.8,-0.05) and (1.5,0.2) .. (xe);
-\fill (x) circle (0.03);
+\path (x) node[dot]{};
 \node[below] at (x) {$x$};
 \node[below] at (1.1,-0.05) {$\epsilon X$};
 \end{tikzpicture}
@@ -107,13 +107,13 @@ Similarly, if $Y(s),Z(s)$ are the parallel transports of $Y_0,Z_0\in T_{x_0}M$ a
 \begin{tikzpicture}[scale=1.5]
 \coordinate (x0) at (0,0);
 \coordinate (xs) at (2.2,0.1);
-\draw[-{Stealth[length=4pt]}] (x0) -- (-0.4,0.5) node[above left] {$Y_0$};
-\draw[-{Stealth[length=4pt]}] (x0) -- (0.0,0.65) node[above] {$Z_0$};
+\draw[->] (x0) -- (-0.4,0.5) node[above left] {$Y_0$};
+\draw[->] (x0) -- (0.0,0.65) node[above] {$Z_0$};
 \draw (x0) .. controls (0.8,-0.25) and (1.5,0.2) .. (xs) .. controls (2.7,0.0) and (3.0,0.3) .. (3.3,0.65);
-\fill (3.3,0.65) circle (0.03);
-\draw[-{Stealth[length=4pt]}] (xs) -- (1.95,0.7) node[above left] {$Y(s)$};
-\draw[-{Stealth[length=4pt]}] (xs) -- (2.5,0.7) node[above right] {$Z(s)$};
-\fill (x0) circle (0.03);
+\path (3.3,0.65) node[dot]{};
+\draw[->] (xs) -- (1.95,0.7) node[above left] {$Y(s)$};
+\draw[->] (xs) -- (2.5,0.7) node[above right] {$Z(s)$};
+\path (x0) node[dot]{};
 \node[below] at (x0) {$x_0$};
 \node[below] at (xs) {$x(s)$};
 \end{tikzpicture}
@@ -266,7 +266,7 @@ Can those coordinates somehow be extended to make coordinates on $M$ itself?
 \begin{tikzpicture}[scale=1.3]
 \draw plot[smooth cycle] coordinates {(0,0) (0.6,0.9) (1.5,1.0) (2.1,0.4) (1.9,-0.5) (1.0,-0.9) (0.2,-0.6)};
 \draw (0.75,-0.3) rectangle (1.35,0.3);
-\fill (1.05,0) circle (0.025);
+\path (1.05,0) node[dot]{};
 \node[below] at (1.05,0) {$x_0$};
 \end{tikzpicture}
 \end{lfigure}
@@ -276,9 +276,9 @@ Can those coordinates somehow be extended to make coordinates on $M$ itself?
 \draw plot[smooth cycle] coordinates {(0,0) (0.4,1.3) (1.5,1.8) (2.7,1.3) (3.1,0) (2.5,-1.2) (1.3,-1.5) (0.3,-1.0)};
 \node at (2.1,1.1) {$M$};
 \draw (0.6,-0.5) rectangle (1.6,0.4);
-\fill (1.05,-0.1) circle (0.03);
+\path (1.05,-0.1) node[dot]{};
 \node[below] at (1.05,-0.1) {$x_0$};
-\draw[-{Stealth[length=4pt]}] (1.05,-0.1) -- (1.4,0.1);
+\draw[->] (1.05,-0.1) -- (1.4,0.1);
 \node at (1.12,0.2) {$V$};
 \draw (1.6,0.35) .. controls (2.0,0.7) and (2.5,0.85) .. (3.0,1.05);
 \node[right] at (3.0,1.05) {$x(s)$};
@@ -362,15 +362,15 @@ Let $y=f(x)$, some $x\in M$, and let $X_1,X_2\in T_xM$.
 \begin{tikzpicture}[scale=1.1]
 \coordinate (x) at (0,0);
 \coordinate (y) at (4.0,0.1);
-\draw[-{Stealth[length=4pt]}] (x) -- (-0.4,0.7) node[above left] {$X_1$};
-\draw[-{Stealth[length=4pt]}] (x) -- (0.0,0.8) node[above right] {$X_2$};
-\fill (x) circle (0.03);
+\draw[->] (x) -- (-0.4,0.7) node[above left] {$X_1$};
+\draw[->] (x) -- (0.0,0.8) node[above right] {$X_2$};
+\path (x) node[dot]{};
 \node[below] at (x) {$x$};
-\draw[-{Stealth[length=4pt]}] (0.35,0.15) .. controls (1.2,0.55) and (2.6,0.5) .. (3.4,0.25);
+\draw[->] (0.35,0.15) .. controls (1.2,0.55) and (2.6,0.5) .. (3.4,0.25);
 \node[above] at (1.9,0.55) {$f$};
-\draw[-{Stealth[length=4pt]}] (y) -- (4.35,0.95) node[above] {$f_*X_1$};
-\draw[-{Stealth[length=4pt]}] (y) -- (4.9,0.5) node[right] {$f_*X_2$};
-\fill (y) circle (0.03);
+\draw[->] (y) -- (4.35,0.95) node[above] {$f_*X_1$};
+\draw[->] (y) -- (4.9,0.5) node[right] {$f_*X_2$};
+\path (y) node[dot]{};
 \node[below] at (y) {$y=f(x)$};
 \end{tikzpicture}
 \end{lfigure}
@@ -742,12 +742,12 @@ Similarly, we have
 R_{\mu\nu} = -R_{\nu\mu} \sidenote{($R_{\mu\nu}=\eta_{\mu\alpha}\,R^\alpha{}_{\cdot\nu}$, Riemann-Cartan tensor)}
 \]
 for the same reason.
+\begin{lbox}
+Also note, if in addition $T=0$ (L.C.\ connection) then
 \[
-\boxed{\begin{array}{l}
-\text{Also note, if in addition $T=0$ (L.C.\ connection) then}\\[2pt]
-\Gamma^\alpha_{\mu\nu} = +\dfrac{1}{2}\left(c^\alpha{}_{\mu\nu} + c_\mu{}^\alpha{}_{\cdot\nu} + c_\nu{}^\alpha{}_{\cdot\mu}\right)
-\end{array}}
+\Gamma^\alpha_{\mu\nu} = +\frac{1}{2}\left(c^\alpha{}_{\mu\nu} + c_\mu{}^\alpha{}_{\cdot\nu} + c_\nu{}^\alpha{}_{\cdot\mu}\right)
 \]
+\end{lbox}
 Now we consider a change of basis for an orthonormal vielbein.
 To be specific, we'll assume the pseudo-Riemannian $(1+3)$ case, with $g_{\mu\nu}=\eta_{\mu\nu}$.
 A change of basis maps one orthonormal vielbein to another.

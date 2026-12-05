@@ -32,16 +32,16 @@ Define \emph{image of $f$} $=$ $\operatorname{im} f\subseteq Y$ by
 \begin{lfigure}
 \begin{tikzpicture}[scale=0.9]
 \draw plot[smooth cycle] coordinates {(-0.65,0.5) (-0.1,0.9) (0.7,0.7) (0.85,-0.1) (0.5,-0.8) (-0.3,-0.9) (-0.85,-0.3)};
-\fill (0.1,0) circle (1pt); \node at (0.07,-0.28) {$x$};
+\path (0.1,0) node[dot]{}; \node at (0.07,-0.28) {$x$};
 \node at (0.13,-1.3) {$X$};
 \draw plot[smooth cycle] coordinates {(3.0,0.6) (3.7,1.0) (4.5,0.8) (4.8,0) (4.4,-0.8) (3.7,-0.95) (3.1,-0.5)};
 \draw plot[smooth cycle] coordinates {(3.5,0.1) (3.8,0.5) (4.2,0.5) (4.45,0) (4.2,-0.4) (3.8,-0.4)};
 \node at (4.05,-1.5) {$Y$};
-\draw[-{Stealth}] (0.1,0) to[bend left=25] (3.65,0.1);
+\draw[->] (0.1,0) to[bend left=25] (3.65,0.1);
 \node at (1.6,1.15) {$f$};
 \node at (4.0,-0.05) {$y$};
 \node[anchor=west] at (5.3,1.05) {$\operatorname{im} f.$};
-\draw[-{Stealth}] (5.3,0.95) -- (4.35,0.3);
+\draw[->] (5.3,0.95) -- (4.35,0.3);
 \end{tikzpicture}
 \end{lfigure}
 \noindent In general, $\operatorname{im} f$ is a (proper) subset of $Y$.
@@ -52,26 +52,26 @@ Define \emph{image of $f$} $=$ $\operatorname{im} f\subseteq Y$ by
 \begin{lfigure}
 \begin{tikzpicture}[scale=1.1]
 \draw plot[smooth cycle] coordinates {(-0.9,0.2) (-0.6,0.9) (0.2,1.0) (0.5,0.3) (0.4,-0.5) (-0.3,-0.8) (-0.9,-0.4)};
-\fill (-0.3,0.4) circle (1pt) node[left=1pt] {$x$};
-\fill (-0.3,-0.2) circle (1pt) node[left=1pt] {$x'$};
+\path (-0.3,0.4) node[dot]{} node[left=1pt] {$x$};
+\path (-0.3,-0.2) node[dot]{} node[left=1pt] {$x'$};
 \node at (-0.2,-1.2) {$X$};
 \draw plot[smooth cycle] coordinates {(1.9,0.2) (2.2,0.9) (3.0,1.0) (3.3,0.3) (3.2,-0.5) (2.5,-0.8) (1.9,-0.4)};
-\fill (2.7,0.45) circle (1pt) node[right=1pt] {$y$};
-\fill (2.7,-0.2) circle (1pt) node[right=1pt] {$y'$};
+\path (2.7,0.45) node[dot]{} node[right=1pt] {$y$};
+\path (2.7,-0.2) node[dot]{} node[right=1pt] {$y'$};
 \node at (2.5,-1.2) {$Y$};
-\draw[-{Stealth}] (-0.3,0.4) to[bend left=15] (2.6,0.45);
-\draw[-{Stealth}] (-0.3,-0.2) to[bend left=10] (2.6,-0.2);
+\draw[->] (-0.3,0.4) to[bend left=15] (2.6,0.45);
+\draw[->] (-0.3,-0.2) to[bend left=10] (2.6,-0.2);
 \node at (1.2,0.85) {$f$}; \node at (1.2,0.15) {$f$};
 \begin{scope}[xshift=5.2cm]
 \draw plot[smooth cycle] coordinates {(-0.9,0.2) (-0.6,0.9) (0.2,1.0) (0.5,0.3) (0.4,-0.5) (-0.3,-0.8) (-0.9,-0.4)};
-\fill (-0.3,0.4) circle (1pt) node[left=1pt] {$x$};
-\fill (-0.3,-0.2) circle (1pt) node[left=1pt] {$x'$};
+\path (-0.3,0.4) node[dot]{} node[left=1pt] {$x$};
+\path (-0.3,-0.2) node[dot]{} node[left=1pt] {$x'$};
 \node at (-0.2,1.3) {$X$};
 \draw plot[smooth cycle] coordinates {(2.1,0.2) (2.4,0.9) (3.2,1.0) (3.5,0.3) (3.4,-0.5) (2.7,-0.8) (2.1,-0.4)};
 \node at (2.9,1.3) {$Y$};
-\fill (3.0,0.2) circle (1pt);
-\draw[-{Stealth}] (-0.3,0.4) to[bend left=10] (2.9,0.2);
-\draw[-{Stealth}] (-0.3,-0.2) to[bend right=10] (2.9,0.15);
+\path (3.0,0.2) node[dot]{};
+\draw[->] (-0.3,0.4) to[bend left=10] (2.9,0.2);
+\draw[->] (-0.3,-0.2) to[bend right=10] (2.9,0.15);
 \node at (1.3,0.75) {$f$}; \node at (1.3,-0.1) {$f$};
 \node[align=left,anchor=north west] at (1.0,-1.0) {can't happen\\ with injective maps.};
 \end{scope}
@@ -110,9 +110,9 @@ Notice that a \emph{bijection} between two spaces places the points of those spa
 \begin{lfigure}
 \begin{tikzpicture}
 \node (X) at (0,0) {$X$}; \node (Y) at (1.6,0) {$Y$}; \node (Z) at (3.2,0) {$Z$};
-\draw[-{Stealth}] (0.3,0) -- node[above=1pt] {$f$} (1.3,0);
-\draw[-{Stealth}] (1.9,0) -- node[above=1pt] {$g$} (2.9,0);
-\draw[-{Stealth}] (0.1,-0.3) to[out=-40,in=-140] node[below=1pt] {$g\circ f$} (3.1,-0.3);
+\draw[->] (0.3,0) -- node[above=1pt] {$f$} (1.3,0);
+\draw[->] (1.9,0) -- node[above=1pt] {$g$} (2.9,0);
+\draw[->] (0.1,-0.3) to[out=-40,in=-140] node[below=1pt] {$g\circ f$} (3.1,-0.3);
 \node[align=left,anchor=west] at (3.9,-0.3) {(Note order\\ of factors.)};
 \node[align=left,anchor=west] at (5.9,-0.2) {(associative:\\ $(h\circ g)\circ f=$\\ $h\circ(g\circ f)$)};
 \end{tikzpicture}
@@ -123,8 +123,8 @@ Notice that a \emph{bijection} between two spaces places the points of those spa
 \begin{lfigure}
 \begin{tikzpicture}
 \node at (0,0) {$X$}; \node at (2,0) {$Y$};
-\draw[-{Stealth}] (0.3,0) -- node[above=1pt] {$f$} (1.7,0);
-\draw[-{Stealth}] (1.7,-0.25) to[bend left=25] node[below=1pt] {$f^{-1}$} (0.3,-0.25);
+\draw[->] (0.3,0) -- node[above=1pt] {$f$} (1.7,0);
+\draw[->] (1.7,-0.25) to[bend left=25] node[below=1pt] {$f^{-1}$} (0.3,-0.25);
 \end{tikzpicture}
 \par\nopagebreak\vspace{10pt}
 {\normalsize $\begin{aligned}
@@ -241,8 +241,8 @@ Then $X\times X=\mathbb{R}\times\mathbb{R}=\mathbb{R}^2=$ the plane,
 % scan p. 7
 \begin{lfigure}
 \begin{tikzpicture}
-\draw[-{Stealth}] (-2.4,0) -- (2.6,0) node[right] {$x$};
-\draw[-{Stealth}] (0,-1.8) -- (0,1.6) node[above] {$y$};
+\draw[->] (-2.4,0) -- (2.6,0) node[right] {$x$};
+\draw[->] (0,-1.8) -- (0,1.6) node[above] {$y$};
 \draw[dashed] (-1.8,-1.6) -- (1.6,1.5);
 \node[anchor=east] at (-1.2,1.2) {region $x<y$};
 \foreach \a/\b in {-0.9/1.3, -1.5/0.9, -2.0/0.5} {
@@ -311,7 +311,7 @@ Then
 \]
 In other words, each point of the quotient space corresponds to a whole equivalence class of points in $X$.
 
-\emph{Examples}.
+\emph{Examples}.\nopagebreak
 
 \emph{Ex.\ 1}. \ Let $X=\mathbb{R}^3$ and let 2 points be equivalent if they have the same $r$ coordinate.
 Then $x\sim y$ if $x$ and $y$ are same distance from origin, i.e.\ they lie on a sphere of a given radius.
@@ -319,10 +319,10 @@ In fact, the equivalence classes are spheres.
 \begin{lfigure}
 \begin{tikzpicture}[scale=1.1]
 \draw (0,0) circle (0.3); \draw (0,0) circle (0.65); \draw (0,0) circle (1.05);
-\fill (0,0) circle (1pt);
+\path (0,0) node[dot]{};
 \coordinate (x) at (0.45,1.0); \coordinate (y) at (1.0,-0.3);
 \draw (0,0) -- (x); \draw (0,0) -- (y);
-\fill (x) circle (1pt); \fill (y) circle (1pt);
+\path (x) node[dot]{}; \path (y) node[dot]{};
 \node[above] at (x) {$x$}; \node[right] at (y) {$y$};
 \node[anchor=west] at (1.4,0.9) {$[x]=[y]=$ a sphere};
 \end{tikzpicture}
@@ -331,8 +331,8 @@ In fact, the equivalence classes are spheres.
 Since each sphere is characterized by its radius $(r\ge0)$, the quotient space is the radial $1/2$-line,
 \begin{lfigure}
 \begin{tikzpicture}
-\fill (0,0) circle (2pt);
-\draw[-{Stealth}] (0,0) -- (3.2,0) node[right] {$r$};
+\path (0,0) node[dot]{};
+\draw[->] (0,0) -- (3.2,0) node[right] {$r$};
 \node[below] at (0,-0.05) {$r=0$};
 \end{tikzpicture}
 \end{lfigure}
@@ -347,11 +347,11 @@ It need not be straight.
 \begin{lfigure}
 \begin{tikzpicture}[scale=1.05]
 \draw (0,0) circle (0.35); \draw (0,0) circle (0.75); \draw (0,0) circle (1.2);
-\draw[-{Stealth}] (0,0) .. controls (0.1,0.15) and (0.25,-0.1) .. (0.35,0)
+\draw[->] (0,0) .. controls (0.1,0.15) and (0.25,-0.1) .. (0.35,0)
   .. controls (0.5,0.1) and (0.6,-0.2) .. (0.75,-0.05)
   .. controls (0.9,-0.1) and (1.0,0.15) .. (1.2,-0.05)
   .. controls (1.5,-0.1) and (1.8,0.2) .. (2.2,0.35);
-\fill (0,0) circle (1pt); \fill (0.35,0) circle (1pt); \fill (0.75,-0.05) circle (1pt); \fill (1.2,-0.05) circle (1pt);
+\path (0,0) node[dot]{}; \path (0.35,0) node[dot]{}; \path (0.75,-0.05) node[dot]{}; \path (1.2,-0.05) node[dot]{};
 \end{tikzpicture}
 \end{lfigure}
 \noindent This line intersects each equivalence class (sphere) in one point, which can be taken as a representative element for that equiv.\ class.
@@ -415,14 +415,14 @@ The addition table is
 Let $X=\mathbb{R}$ and let $x\sim y$ if $x-y=2\pi n$, $n\in\mathbb{Z}$.
 \begin{lfigure}
 \begin{tikzpicture}
-\draw[-{Stealth}] (-0.3,0) -- (7.6,0) node[right] {$\mathbb{R}$};
+\draw[->] (-0.3,0) -- (7.6,0) node[right] {$\mathbb{R}$};
 \foreach \x/\l in {0.4/{-2\pi}, 2.4/{0}, 4.4/{2\pi}, 6.4/{4\pi}} {
   \draw (\x,-0.08) -- (\x,0.08);
   \node[below=3pt] at (\x,0) {$\l$};
 }
 \draw (0.4,0.9) -- (6.4,0.9);
-\foreach \x in {0.4,2.4,4.4,6.4} { \draw[-{Stealth}] (\x,0.9) -- (\x,0.35); }
-\draw[-{Stealth}] (2.6,-0.75) -- (2.6,-0.25);
+\foreach \x in {0.4,2.4,4.4,6.4} { \draw[->] (\x,0.9) -- (\x,0.35); }
+\draw[->] (2.6,-0.75) -- (2.6,-0.25);
 \node at (2.6,-0.95) {$x$};
 \end{tikzpicture}
 \end{lfigure}
@@ -446,8 +446,8 @@ But the equivalence classes $[\epsilon]$ and $[2\pi-\epsilon]$ \emph{are} close 
 \foreach \x/\l in {0.8/{-2\pi}, 2.3/{0}, 3.8/{2\pi}, 5.3/{4\pi}} {
   \draw (\x,-0.06) -- (\x,0.06);
   \node[font=\scriptsize] at (\x+0.05,-0.27) {$\l$};
-  \draw[-{Stealth}] (\x+0.13,0.6) -- (\x+0.13,0.08);
-  \draw[-{Stealth}] (\x-0.17,-0.7) -- (\x-0.17,-0.4);
+  \draw[->] (\x+0.13,0.6) -- (\x+0.13,0.08);
+  \draw[->] (\x-0.17,-0.7) -- (\x-0.17,-0.4);
 }
 \node[anchor=west] at (5.85,0.6) {$[\epsilon]$};
 \node[anchor=west] at (6.1,-0.7) {$[2\pi-\epsilon]$};
@@ -507,7 +507,7 @@ Since $|\bm{k}|=\omega/c$, the magnitude of $\bm{k}$ is known as well as its dir
 \begin{lfigure}
 \begin{tikzpicture}
 \draw (0,0) -- (0,2.0) node[above,pos=1.02] {$z$};
-\draw[line width=1.2pt,-{Stealth}] (0,0) -- (0,1.2);
+\draw[thick,->] (0,0) -- (0,1.2);
 \node[right] at (0.05,1.0) {$\bm{k}$};
 \draw (0,0) -- (1.5,0) node[right] {$y$};
 \draw (0,0) -- (-1.0,-0.95) node[below left] {$x$};
@@ -553,7 +553,7 @@ in $\mathbb{C}^2-\{0\}$ or $\mathbb{R}^4-\{0\}$, for example, in $\mathbb{R}^2-\
 \draw (0,0) circle (0.07);
 \foreach \x/\y in {-0.6/1.05, -1.16/0.54, 0.74/1.17, 1.5/0.76, 1.44/-0.39, 0.98/-0.85, -0.35/-1.15, -0.89/-0.75} {
   \draw (\x*0.07,\y*0.07) -- (\x,\y);
-  \draw[-{Stealth}] (\x*0.5,\y*0.5) -- (\x*0.62,\y*0.62);
+  \draw[->] (\x*0.5,\y*0.5) -- (\x*0.62,\y*0.62);
 }
 \end{tikzpicture}
 \end{lfigure}
@@ -564,8 +564,8 @@ in $\mathbb{C}^2-\{0\}$ or $\mathbb{R}^4-\{0\}$, for example, in $\mathbb{R}^2-\
 \draw (-1.36,0) -- (1.4,0);
 \draw (-0.17,1.11) -- (0.09,-0.86);
 \foreach \x/\y/\a in {-0.66/0.88/125, -1.53/0.39/163, -1.17/-0.88/227, 0.84/-0.71/315, 1.01/0.94/45} {
-  \draw[-{Stealth}] (0,0) -- (\x,\y);
-  \fill (\a:0.75) circle (1.3pt);
+  \draw[->] (0,0) -- (\x,\y);
+  \path (\a:0.75) node[dot]{};
 }
 \end{tikzpicture}
 \end{lfigure}
@@ -626,14 +626,14 @@ In optics, the sphere (called the Poincar\'e sphere) looks like this:
 \draw (0,0) circle (1.0);
 \draw (-1.0,0) arc (180:360:1.0 and 0.28);
 \draw[dashed] (-1.0,0) arc (180:0:1.0 and 0.28);
-\fill (0,1.0) circle (1.2pt); \fill (0,-1.0) circle (1.2pt);
+\path (0,1.0) node[dot]{}; \path (0,-1.0) node[dot]{};
 \node[anchor=west] at (-0.4,1.35) {$N=$ right circular polariz};
 \node[anchor=north] at (0,-1.1) {$S=$ left circular polariz};
-\draw[-{Stealth}] (1.9,0) -- (1.05,0);
+\draw[->] (1.9,0) -- (1.05,0);
 \node[anchor=west] at (1.95,0) {equator $=$ lin.\ polariz};
 \node[align=left,anchor=east] at (-2.1,0) {elliptic\\ polariz.};
-\draw[-{Stealth}] (-2.0,0.3) to[bend left=25] (-1.05,0.15);
-\draw[-{Stealth}] (-2.0,-0.3) to[bend right=40] (-1.0,-0.65);
+\draw[->] (-2.0,0.3) to[bend left=25] (-1.05,0.15);
+\draw[->] (-2.0,-0.3) to[bend right=40] (-1.0,-0.65);
 \end{tikzpicture}
 \end{lfigure}
 \noindent This is the space of polarization states.

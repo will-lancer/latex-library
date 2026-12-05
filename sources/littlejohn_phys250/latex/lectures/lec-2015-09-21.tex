@@ -8,12 +8,12 @@
 I will just prove (c), which is the hardest.  A picture gives the idea:
 
 \begin{lfigure}
-\begin{tikzpicture}[scale=0.95,>=Stealth]
+\begin{tikzpicture}[scale=0.95]
 \coordinate (x0) at (0,0);
 \draw[smooth cycle,tension=0.8] plot coordinates {(0,0) (-0.05,0.55) (0.55,0.9) (1.1,0.65) (1.1,0.25) (0.6,0.0)};
 \draw[smooth cycle,tension=0.8] plot coordinates {(0,0) (-0.1,0.9) (0.5,1.7) (1.4,1.85) (2.4,1.3) (2.65,0.5) (2.0,-0.3) (1.1,-0.45) (0.5,-0.25)};
 \draw[smooth cycle,tension=0.8] plot coordinates {(0,0) (-0.5,1.3) (0.4,2.4) (2,2.65) (3.8,1.9) (4.65,0.2) (3.6,-1.0) (2,-1.4) (0.7,-0.9) (0.2,-0.4)};
-\fill (x0) circle (1.5pt);
+\path (x0) node[dot]{};
 \node[left] at (-0.1,-0.05) {$x_0$};
 \draw[->] (0.15,0.02) -- (0.85,0.1); \node at (0.45,0.2) {$\alpha$};
 \draw[->] (0.1,-0.1) -- (0.95,-0.35); \node at (1.05,-0.2) {$\beta$};
@@ -42,7 +42,7 @@ for representative element).  That is, let $\alpha'\sim\alpha$ and $\beta'\sim\b
 that $\alpha'*\beta' \sim \alpha*\beta$.  Draw a picture, makes it obvious:
 
 \begin{lfigure}
-\begin{tikzpicture}[scale=0.9,>=Stealth]
+\begin{tikzpicture}[scale=0.9]
 \draw (0,0) .. controls (0.3,0.7) and (1.1,0.5) .. (1.5,0) .. controls (1.9,0.5) and (2.7,0.7) .. (3.1,0);
 \draw (0,0) .. controls (0.3,-0.7) and (1.1,-0.5) .. (1.5,0) .. controls (1.9,-0.5) and (2.7,-0.7) .. (3.1,0);
 \draw[<->] (0.5,-0.4) -- (0.5,0.4); \node[right] at (0.5,-0.1) {$F_1$};
@@ -84,11 +84,11 @@ I will just prove the associative law (the others are easy).  A picture
 makes it obvious, and also shows how to construct the formal proof:
 
 \begin{lfigure}
-\begin{tikzpicture}[scale=0.8,>=Stealth]
+\begin{tikzpicture}[scale=0.8]
 \draw[->] (0,0) .. controls (0.2,0.9) and (1.0,0.8) .. (1.5,0.3);
 \draw[->] (1.5,0.3) .. controls (1.8,-0.5) and (2.7,-0.5) .. (3.0,0.3);
 \draw[->] (3.0,0.3) .. controls (3.5,1.0) and (4.5,0.8) .. (4.8,0.3);
-\fill (1.5,0.3) circle (1.2pt); \fill (3.0,0.3) circle (1.2pt);
+\path (1.5,0.3) node[dot]{}; \path (3.0,0.3) node[dot]{};
 \node at (0.2,0.85) {$\alpha$}; \node at (2.25,0.4) {$\beta$}; \node at (3.8,1.0) {$\gamma$};
 \end{tikzpicture}
 \end{lfigure}
@@ -101,7 +101,7 @@ makes it obvious, and also shows how to construct the formal proof:
 \end{minipage}\hfill
 \begin{minipage}[b]{0.4\textwidth}
 \centering
-\begin{tikzpicture}[scale=1.0,>=Stealth]
+\begin{tikzpicture}[scale=1.0]
 \node[align=center] at (1.5,2.35) {deform according\\ to this picture.};
 \draw[->] (1.0,2.0) -- (1.0,1.75);
 \draw[->] (0,0) -- (0,1.9); \node[above] at (0.0,1.9) {$t$};
@@ -130,15 +130,15 @@ connected space} (which for us is just a connected space), in which
 a path $\eta\colon [0,1]\to X$, $\eta(0)=x_0$, $\eta(1)=x_1$ always exists.
 
 \begin{lfigure}
-\begin{tikzpicture}[scale=1.1,>=Stealth]
+\begin{tikzpicture}[scale=1.1]
 \draw[smooth cycle,tension=0.8] plot coordinates {(0,0.1) (-0.55,0.7) (-0.2,1.4) (0.5,1.5) (0.95,1.0) (0.9,0.55)};
 \draw[->] (0.9,0.6) -- (0.9,0.9); \node[right] at (0.95,0.95) {$\alpha$};
-\fill (0,0) circle (1.5pt); \node[left] at (-0.1,-0.1) {$x_0$};
+\path (0,0) node[dot]{}; \node[left] at (-0.1,-0.1) {$x_0$};
 \draw (0.1,0.05) -- (1.3,-0.75);
 \draw (0.0,-0.1) -- (1.2,-0.9);
 \draw[->] (0.75,-0.45) -- (0.45,-0.25);
 \draw[->] (0.5,-0.55) -- (0.9,-0.82);
-\fill (1.3,-0.9) circle (1.2pt); \node[right] at (1.35,-0.9) {$x_1$};
+\path (1.3,-0.9) node[dot]{}; \node[right] at (1.35,-0.9) {$x_1$};
 \node[right] at (0.85,-0.2) {$\eta^{-1}$}; \node[below left] at (0.45,-0.55) {$\eta$};
 \end{tikzpicture}
 \end{lfigure}
@@ -182,10 +182,10 @@ not a \emph{natural} isomorphism, because it depends on the choice
 of $\eta$ connecting $x_0$ and $x_1$.
 
 \begin{lfigure}
-\begin{tikzpicture}[scale=1.1,>=Stealth]
+\begin{tikzpicture}[scale=1.1]
 \draw[smooth cycle,tension=0.8] plot coordinates {(0,0) (-0.1,0.9) (0.6,1.7) (1.7,1.8) (2.4,1.2) (2.2,0.4) (1.9,-0.3) (1.1,-0.35)};
 \draw[->] (0,0) -- (0.9,-0.3);
-\fill (0,0) circle (1.5pt); \fill (1.9,-0.3) circle (1.5pt);
+\path (0,0) node[dot]{}; \path (1.9,-0.3) node[dot]{};
 \node[left] at (-0.1,-0.15) {$x_0$}; \node[right] at (2.0,-0.4) {$x_1$};
 \node[below] at (1.0,-0.4) {$\eta$}; \node at (2.7,1.25) {$\eta'$};
 \draw[->] (2.3,1.0) -- (2.15,0.6);
@@ -206,11 +206,11 @@ deformed into one another.  The map that does the deformation is called
 the \emph{homotopy}.
 
 \begin{lfigure}
-\begin{tikzpicture}[scale=1.1,>=Stealth]
+\begin{tikzpicture}[scale=1.1]
 \draw[smooth cycle,tension=0.8] plot coordinates {(0,0) (-0.5,0.2) (-1.0,0.7) (-0.9,1.3) (-0.4,1.6) (0.4,1.5) (0.8,1.0)};
 \draw[pattern=north east lines,pattern color=black] (-0.45,0.9) circle (0.35);
 \draw[fill=white] (-0.45,0.9) ellipse (0.33 and 0.18); \node at (-0.45,0.9) {hole};
-\fill (0,0) circle (1.5pt); \node[below] at (0,-0.1) {$x_0$};
+\path (0,0) node[dot]{}; \node[below] at (0,-0.1) {$x_0$};
 \draw[->] (0,0) -- (1.4,0.55); \node[above right] at (1.3,0.5) {$\alpha$};
 \draw (0,0) .. controls (1.0,0.2) and (2.2,0.2) .. (2.4,-0.3) .. controls (2.4,-0.6) and (1.0,-0.4) .. (0,0);
 \draw[->] (0.9,0.6) -- (0.5,0.2);
@@ -244,12 +244,12 @@ Let $X=$ 2-disk $D^2$, $Y=$ single point $y_0$  Let $f\colon X\to Y$ be the cons
 $f(x)=y_0$, $\forall x\in X$.  Let $g\colon Y\to X$ map $y_0$ onto a certain point $x_0\in X$.
 
 \begin{lfigure}
-\begin{tikzpicture}[scale=0.9,>=Stealth]
+\begin{tikzpicture}[scale=0.9]
 \draw (0,0) circle (1.3 and 1.0);
 \node[above] at (0.1,1.1) {$X$}; \node[above] at (4.0,0.3) {$Y$};
-\fill (-0.5,0.4) circle (1.2pt); \node[right] at (-0.45,0.4) {$x$};
-\fill (-0.5,-0.3) circle (1.2pt); \node[right] at (-0.45,-0.3) {$x_0$};
-\fill (4.0,0) circle (1.2pt); \node[right] at (4.05,0) {$y_0$};
+\path (-0.5,0.4) node[dot]{}; \node[right] at (-0.45,0.4) {$x$};
+\path (-0.5,-0.3) node[dot]{}; \node[right] at (-0.45,-0.3) {$x_0$};
+\path (4.0,0) node[dot]{}; \node[right] at (4.05,0) {$y_0$};
 \draw[->] (0.2,0.4) -- (3.5,0.05); \node[above] at (2.2,0.28) {$f$};
 \draw[<-] (0.2,-0.3) -- (3.5,-0.05); \node[below] at (2.2,-0.4) {$g$};
 \draw[->] (-1.55,1.05) -- (-1.25,0.7);
@@ -282,11 +282,11 @@ Choose $x_0\in X$, let $y_0=f(x_0)\in Y$, and let $\alpha\colon I\to X$ be
 a loop at $x_0$.  Let $\beta$ be the image of $\alpha$ under $f$,
 
 \begin{lfigure}
-\begin{tikzpicture}[scale=0.9,>=Stealth]
-\fill (0,0) circle (1.2pt); \node[below left] at (0,-0.05) {$x_0$};
+\begin{tikzpicture}[scale=0.9]
+\path (0,0) node[dot]{}; \node[below left] at (0,-0.05) {$x_0$};
 \draw (0,0) .. controls (-0.8,0.9) and (0.2,1.5) .. (0.5,0.8) .. controls (0.6,0.5) and (0.4,0.3) .. (0,0);
 \draw[->] (0.3,0.3) -- (0.45,0.5); \node[right] at (0.6,0.6) {$\alpha$};
-\fill (6.0,0) circle (1.2pt); \node[right] at (6.1,0.1) {$y_0$};
+\path (6.0,0) node[dot]{}; \node[right] at (6.1,0.1) {$y_0$};
 \draw (6.0,0) .. controls (5.2,0.9) and (6.2,1.5) .. (6.5,0.8) .. controls (6.6,0.5) and (6.4,0.3) .. (6.0,0);
 \draw[->] (6.3,0.3) -- (6.45,0.5); \node[right] at (6.5,0.6) {$\beta$};
 \draw[->] (0.3,-0.1) .. controls (2.0,-0.7) and (4.0,-0.6) .. (5.7,-0.1);
@@ -301,8 +301,8 @@ $\alpha,\alpha'$ be two loops based at $x_0$, and let $\alpha\sim\alpha'$ ($\alp
 homotopic).  Also let $\beta=f\circ\alpha$, $\beta'=f\circ\alpha'$.  Are $\beta,\beta'$ homotopic?
 
 \begin{lfigure}
-\begin{tikzpicture}[scale=1.3,>=Stealth]
-\fill (0,0) circle (1.2pt); \node[below left] at (0,-0.05) {$x_0$};
+\begin{tikzpicture}[scale=1.3]
+\path (0,0) node[dot]{}; \node[below left] at (0,-0.05) {$x_0$};
 \draw (0,0) .. controls (-1.3,0.8) and (-1.0,2.0) .. (0,2.0) .. controls (1.0,2.0) and (1.3,0.8) .. (0,0);
 \draw (0,0) .. controls (-0.6,0.5) and (-0.5,1.4) .. (0,1.4) .. controls (0.5,1.4) and (0.6,0.5) .. (0,0);
 \node at (0,0.8) {$\alpha$}; \node at (1.15,0.75) {$\alpha'$};
@@ -312,7 +312,7 @@ homotopic).  Also let $\beta=f\circ\alpha$, $\beta'=f\circ\alpha'$.  Are $\beta,
 \draw[->] (0.3,1.55) -- (0.55,1.65);
 \draw[->] (0.3,0.4) -- (0.38,0.6);
 \draw[->] (0.85,0.65) -- (0.75,0.9);
-\fill (6.0,0) circle (1.2pt); \node[below right] at (6.1,-0.05) {$y_0$};
+\path (6.0,0) node[dot]{}; \node[below right] at (6.1,-0.05) {$y_0$};
 \draw (6.0,0) .. controls (4.8,0.8) and (5.0,2.0) .. (6.0,2.0) .. controls (7.0,2.0) and (7.2,0.8) .. (6.0,0);
 \draw (6.0,0) .. controls (5.4,0.5) and (5.5,1.4) .. (6.0,1.4) .. controls (6.5,1.4) and (6.6,0.5) .. (6.0,0);
 \node at (6.2,0.8) {$\beta$}; \node at (7.1,0.8) {$\beta'$};
@@ -362,24 +362,23 @@ z = g(y_0) = (g\circ f)(x_0).
 \]
 
 \begin{lfigure}
-\begin{tikzpicture}[scale=1.15,>=Stealth]
-\fill (0,3.0) circle (1.2pt); \node[below left] at (0,2.95) {$z$};
+\begin{tikzpicture}[scale=0.95]
+\path (0,3.0) node[dot]{}; \node[below left] at (0,2.95) {$z$};
 \draw (0,3.0) .. controls (-1.2,3.8) and (-1.0,5.0) .. (0,5.0) .. controls (1.0,5.0) and (1.2,3.8) .. (0,3.0);
 \draw (0,3.0) .. controls (-0.5,3.5) and (-0.4,4.2) .. (0,4.2) .. controls (0.4,4.2) and (0.5,3.5) .. (0,3.0);
 \node at (0,3.8) {$\gamma$}; \node at (1.15,4.2) {$\gamma'$};
 \draw[->] (0.2,3.4) -- (0.35,3.65); \draw[->] (0.7,3.7) -- (0.75,3.95);
-\fill (-2.0,0) circle (1.2pt); \node[below left] at (-2.0,-0.05) {$x_0$};
+\path (-2.0,0) node[dot]{}; \node[below left] at (-2.0,-0.05) {$x_0$};
 \draw (-2.0,0) .. controls (-3.1,0.7) and (-3.0,1.8) .. (-2.0,1.8) .. controls (-1.0,1.8) and (-0.9,0.7) .. (-2.0,0);
 \draw (-2.0,0) .. controls (-2.6,0.4) and (-2.5,1.1) .. (-2.0,1.1) .. controls (-1.5,1.1) and (-1.4,0.4) .. (-2.0,0);
 \node at (-1.6,0.7) {$\alpha$}; \node at (-0.9,0.7) {$\alpha'$};
 \draw[->] (-1.8,0.4) -- (-1.7,0.6); \draw[->] (-1.2,0.4) -- (-1.15,0.6);
-\fill (5.0,0.4) circle (1.2pt); \node[below right] at (5.1,0.35) {$y_0$};
+\path (5.0,0.4) node[dot]{}; \node[below right] at (5.1,0.35) {$y_0$};
 \draw (5.0,0.4) .. controls (3.9,1.1) and (4.0,2.2) .. (5.0,2.2) .. controls (6.0,2.2) and (6.1,1.1) .. (5.0,0.4);
 \draw (5.0,0.4) .. controls (4.4,0.8) and (4.5,1.5) .. (5.0,1.5) .. controls (5.5,1.5) and (5.6,0.8) .. (5.0,0.4);
 \node at (5.4,1.1) {$\beta$}; \node at (6.15,1.1) {$\beta'$};
 \draw[->] (5.15,0.8) -- (5.25,1.0); \draw[->] (5.75,0.8) -- (5.8,1.0);
 \draw[->] (4.4,0.4) .. controls (3.5,2.0) and (1.0,3.0) .. (0.1,2.9);
-\draw[<-] (0.1,2.9) .. controls (1.0,3.0) and (3.5,2.0) .. (4.4,0.4);
 \node[below left] at (2.5,1.8) {$g$};
 \draw[->] (-1.7,-0.1) .. controls (0.0,-0.9) and (2.5,-0.8) .. (4.7,0.2);
 \node[below] at (1.8,-0.65) {$f$};
@@ -396,13 +395,13 @@ by $\eta(t)=M_t x_0$.  Then $\eta(0)=z$, $\eta(1)=x_0$:
 \medskip\noindent
 \begin{minipage}[t]{0.42\textwidth}
 \centering
-\begin{tikzpicture}[scale=1.0,>=Stealth,baseline=(current bounding box.north)]
-\fill (0,3.0) circle (1.2pt); \node[right] at (0.05,2.8) {$z$};
+\begin{tikzpicture}[scale=1.0,baseline=(current bounding box.north)]
+\path (0,3.0) node[dot]{}; \node[right] at (0.05,2.8) {$z$};
 \draw (0,3.0) .. controls (-0.9,3.6) and (-0.7,4.4) .. (0,4.4) .. controls (0.7,4.4) and (0.9,3.6) .. (0,3.0);
 \draw (0,3.0) .. controls (-0.4,3.3) and (-0.3,3.7) .. (0,3.7) .. controls (0.3,3.7) and (0.4,3.3) .. (0,3.0);
 \node[right] at (0.1,3.5) {$\gamma$}; \node[right] at (0.55,3.55) {$\gamma'$};
 \draw[->] (0.15,3.25) -- (0.3,3.5); \draw[->] (0.5,3.3) -- (0.6,3.55);
-\fill (0,0) circle (1.2pt); \node[below] at (0,-0.1) {$x_0$};
+\path (0,0) node[dot]{}; \node[below] at (0,-0.1) {$x_0$};
 \draw (0,0) .. controls (-1.0,0.6) and (-0.9,1.7) .. (0,1.7) .. controls (0.9,1.7) and (1.0,0.6) .. (0,0);
 \draw (0,0) .. controls (-0.5,0.4) and (-0.4,1.0) .. (0,1.0) .. controls (0.4,1.0) and (0.5,0.4) .. (0,0);
 \node at (0.25,0.65) {$\alpha$}; \node at (1.1,0.6) {$\alpha'$};
@@ -475,7 +474,7 @@ imbedding space), we talk about deforming \emph{maps}.
 Other examples of same homotopy type spaces:
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth,scale=1.1]
+\begin{tikzpicture}[scale=1.1]
 \node at (0.0,1.55) {$X$}; \node at (1.7,1.55) {$Y$};
 \draw (-0.5,1.3) -- (2.5,1.3);
 \node at (0.0,1.05) {$\mathbb{R}^n$}; \node[align=center] at (1.7,0.95) {$\{$one point$\}$};
@@ -512,7 +511,7 @@ Picture, example: & $X=$ annulus\\
 \end{tabular}
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth,scale=1.1]
+\begin{tikzpicture}[scale=1.1]
 \draw (0,0) circle (1.1 and 0.95);
 \draw (0,0) circle (0.28);
 \draw[dashed] (0,0) circle (0.7 and 0.62);
@@ -558,11 +557,11 @@ contractible (the space is simply connected).  This is obvious by
 drawing pictures,
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth,scale=1.1]
+\begin{tikzpicture}[scale=1.1]
 \draw (0,0) .. controls (-0.5,0.5) and (0.0,0.95) .. (0.5,0.95) .. controls (1.2,0.95) and (1.4,0.4) .. (0.9,0.05) .. controls (0.5,-0.2) and (0.1,-0.1) .. (0,0);
 \draw (0,0) .. controls (0.1,0.3) and (0.3,0.5) .. (0.7,0.5) .. controls (1.0,0.5) and (1.0,0.2) .. (0.8,0.12);
 \draw[->] (0.6,0.1) -- (0.95,0.18);
-\fill (0,0) circle (1.2pt); \node[below] at (0,-0.1) {$x_0$};
+\path (0,0) node[dot]{}; \node[below] at (0,-0.1) {$x_0$};
 \end{tikzpicture}
 \end{lfigure}
 \noindent (1a)  Note the special case $n=0$, $\mathbb{R}^0=$ one point$=\{0\}$,
@@ -577,11 +576,11 @@ argument below.
 $S^2$ (any closed loop on $S^2$ can be contracted to a point):
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth,scale=1.1]
+\begin{tikzpicture}[scale=1.1]
 \draw (0,0) circle (0.85);
 \draw[dashed] (-0.82,-0.2) .. controls (-0.3,-0.4) and (0.3,-0.4) .. (0.82,-0.2);
 \draw (-0.82,-0.2) .. controls (-0.3,-0.65) and (0.3,-0.65) .. (0.82,-0.2);
-\draw (-0.2,0.35) circle (0.13); \fill (-0.2,0.35) circle (0.05);
+\draw (-0.2,0.35) circle (0.13); \path (-0.2,0.35) node[dot]{};
 \draw[->] (0.15,0.95) -- (-0.1,0.5);
 \node[above right] at (0.1,0.85) {loop}; \node[right] at (0.5,0.5) {$S^2$};
 \end{tikzpicture}
@@ -592,7 +591,7 @@ $S^2$ (any closed loop on $S^2$ can be contracted to a point):
 by drawing pictures,
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth,scale=1.1]
+\begin{tikzpicture}[scale=1.1]
 \draw (0,0) ellipse (1.3 and 0.95);
 \draw (-0.65,0.1) .. controls (-0.3,-0.3) and (0.3,-0.3) .. (0.65,0.1);
 \draw (-0.5,-0.05) .. controls (-0.3,0.3) and (0.3,0.3) .. (0.5,-0.05);
@@ -601,7 +600,7 @@ by drawing pictures,
 \draw[->] (-0.48,0.15) -- (-0.4,0.35);
 \draw[dashed] (0.0,0.62) .. controls (0.9,0.75) and (1.0,0.2) .. (0.8,-0.2) .. controls (0.6,-0.6) and (0.2,-0.8) .. (-0.15,-0.62);
 \draw[->] (0.85,0.0) -- (0.8,-0.2);
-\fill (-0.2,-0.9) circle (1.2pt); \node[below] at (-0.2,-0.95) {$x_0$};
+\path (-0.2,-0.9) node[dot]{}; \node[below] at (-0.2,-0.95) {$x_0$};
 \end{tikzpicture}
 \end{lfigure}
 \noindent The homotopy class is determined by the two ``winding numbers''.
@@ -619,7 +618,7 @@ on an $n$-torus), since $T^n=S^1\times\cdots\times S^1$ ($n$ times).
 (5)  Take the case of $\mathbb{R}P^2$, disk with opposite bdry points identified.
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth]
+\begin{tikzpicture}
 \draw (0,0) circle (1.0);
 \draw[<->] (0.42,0.9) -- (-0.42,-0.9);
 \node[draw,ellipse,inner sep=0pt,fill=white,align=center] at (-0.25,0.05) {same\\ point};
@@ -627,16 +626,16 @@ on an $n$-torus), since $T^n=S^1\times\cdots\times S^1$ ($n$ times).
 \end{tikzpicture}
 \end{lfigure}
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth]
+\begin{tikzpicture}
 \draw (0,0) circle (0.8);
-\fill (0,-0.15) circle (1.2pt); \node[below] at (-0.05,-0.2) {$x_0$};
+\path (0,-0.15) node[dot]{}; \node[below] at (-0.05,-0.2) {$x_0$};
 \draw (0,-0.15) .. controls (0.1,0.2) and (0.7,0.1) .. (0.5,-0.15) .. controls (0.35,-0.3) and (0.15,-0.2) .. (0,-0.15);
 \draw[->] (0.45,0.0) -- (0.4,-0.1);
 \node at (0.35,0.28) {$\alpha$};
 \node at (1.9,0) {or};
 \begin{scope}[xshift=3.5cm]
 \draw (0,0) circle (0.8);
-\fill (0.4,0.65) circle (1.2pt); \node[above right] at (0.4,0.65) {$x_0$};
+\path (0.4,0.65) node[dot]{}; \node[above right] at (0.4,0.65) {$x_0$};
 \fill (-0.1,-0.8) circle (0pt); \node[below] at (0.15,-0.9) {$x_0$};
 \draw (0.4,0.65) .. controls (0.1,0.5) and (0.1,0.1) .. (0.4,0.2) .. controls (0.7,0.3) and (0.7,0.55) .. (0.4,0.65);
 \draw[->] (0.55,0.4) -- (0.5,0.3);
@@ -647,7 +646,7 @@ on an $n$-torus), since $T^n=S^1\times\cdots\times S^1$ ($n$ times).
 \noindent Here is a loop that is not contractible:
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth]
+\begin{tikzpicture}
 \draw (0,0) circle (1.0);
 \draw (0.33,0.94) -- (-0.33,-0.94);
 \draw[->] (0.05,0.15) -- (-0.05,-0.15);
@@ -662,7 +661,7 @@ Label the 2 traversals 1,2 to indicate order, and bow them out slightly
 to separate them:
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth]
+\begin{tikzpicture}
 \draw (0,0) circle (1.0);
 \draw (0.33,0.94) .. controls (-0.2,0.2) and (-0.2,-0.2) .. (-0.33,-0.94);
 \draw (0.33,0.94) .. controls (0.5,0.2) and (0.2,-0.2) .. (-0.33,-0.94);
@@ -677,10 +676,10 @@ back to $x_0$ a 3rd time.  Pull the path away from $x_0$ on the second
 encounter, like this:
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth]
+\begin{tikzpicture}
 \node at (-1.7,0.3) {$2$};
 \draw (0,0) .. controls (-0.5,0.8) and (-1.3,0.7) .. (-1.3,0.1) .. controls (-1.3,-0.5) and (-0.5,-0.5) .. (0,0) .. controls (0.5,0.5) and (1.3,0.6) .. (1.3,0.0) .. controls (1.3,-0.6) and (0.5,-0.5) .. (0,0);
-\fill (0,0) circle (1.2pt);
+\path (0,0) node[dot]{};
 \draw[->] (-0.85,0.5) -- (-1.0,0.45); \draw[->] (-0.8,-0.35) -- (-0.65,-0.28);
 \draw[->] (0.7,-0.45) -- (0.9,-0.4);
 \node[below] at (-0.1,-0.1) {$x_0$}; \node at (1.5,-0.3) {$1$};
@@ -689,7 +688,7 @@ encounter, like this:
 \draw (0,-0.1) .. controls (-0.6,0.3) and (-1.3,0.2) .. (-1.3,-0.3) .. controls (-1.3,-0.8) and (-0.5,-0.7) .. (0,-0.1);
 \draw (0,-0.1) .. controls (0.7,0.5) and (1.3,0.3) .. (1.3,-0.3) .. controls (1.3,-0.8) and (0.6,-0.7) .. (0,-0.1);
 \draw (-0.5,0.2) .. controls (-0.2,0.5) and (0.2,0.5) .. (0.5,0.2);
-\fill (0,-0.1) circle (1.2pt); \node[below] at (0,-0.15) {$x_0$};
+\path (0,-0.1) node[dot]{}; \node[below] at (0,-0.15) {$x_0$};
 \node[above] at (0,0.4) {$x_1$};
 \draw[->] (-0.3,0.4) -- (-0.45,0.3); \draw[->] (0.3,0.4) -- (0.45,0.3);
 \draw[->] (-0.8,-0.65) -- (-0.6,-0.55); \draw[->] (0.6,-0.6) -- (0.85,-0.65);
@@ -702,7 +701,7 @@ encounter, like this:
 \medskip\noindent
 \begin{minipage}[c]{0.4\textwidth}
 \centering
-\begin{tikzpicture}[>=Stealth,scale=0.9]
+\begin{tikzpicture}[scale=0.9]
 \draw (0,0) circle (1.0);
 \draw (0.2,0.98) .. controls (-0.2,0.2) and (-0.2,-0.2) .. (-0.25,-0.97);
 \draw (0.4,0.92) .. controls (0.5,0.2) and (0.2,-0.2) .. (0.1,-0.99);
@@ -717,10 +716,10 @@ Then deform further by moving $x_1$\\ around to meet $x_0$:
 \end{minipage}
 
 \medskip\noindent
-\begin{tikzpicture}[>=Stealth,scale=0.9]
+\begin{tikzpicture}[scale=0.9]
 \draw (0,0) circle (1.0);
-\fill (0,1.0) circle (1.2pt); \fill (-0.75,0.66) circle (1.2pt);
-\fill (0,-1.0) circle (1.2pt); \fill (0.75,-0.66) circle (1.2pt);
+\path (0,1.0) node[dot]{}; \path (-0.75,0.66) node[dot]{};
+\path (0,-1.0) node[dot]{}; \path (0.75,-0.66) node[dot]{};
 \draw (-0.75,0.66) .. controls (-0.5,0.4) and (-0.2,0.35) .. (0.0,0.4) .. controls (0.05,0.6) and (0.0,0.8) .. (0,1.0);
 \draw[->] (0.02,0.7) -- (0.02,0.5);
 \draw (0,-1.0) .. controls (-0.1,-0.7) and (-0.05,-0.45) .. (0.2,-0.4) .. controls (0.5,-0.4) and (0.7,-0.5) .. (0.75,-0.66);
@@ -731,7 +730,7 @@ Then deform further by moving $x_1$\\ around to meet $x_0$:
 \node at (1.9,0.0) {$\Rightarrow$};
 \begin{scope}[xshift=4.8cm]
 \draw (0,0) circle (1.1);
-\fill (0.0,1.1) circle (1.2pt); \fill (0.0,-1.1) circle (1.2pt);
+\path (0.0,1.1) node[dot]{}; \path (0.0,-1.1) node[dot]{};
 \draw (0.0,1.1) .. controls (-0.7,0.6) and (-0.2,0.2) .. (0.2,0.35) .. controls (0.45,0.5) and (0.25,0.85) .. (0.0,1.1);
 \draw[->] (0.28,0.5) -- (0.35,0.65);
 \draw (0.0,-1.1) .. controls (-0.7,-0.6) and (-0.2,-0.2) .. (0.2,-0.35) .. controls (0.45,-0.5) and (0.25,-0.85) .. (0.0,-1.1);
@@ -743,7 +742,7 @@ Then deform further by moving $x_1$\\ around to meet $x_0$:
 \end{tikzpicture}
 
 \medskip\noindent
-\begin{tikzpicture}[>=Stealth,scale=0.9]
+\begin{tikzpicture}[scale=0.9]
 \node at (-2.3,0) {$\Rightarrow$};
 \draw (0,0) circle (1.1);
 \draw (0.0,1.08) .. controls (-0.4,0.5) and (0.4,0.5) .. (0.0,1.08);
@@ -753,7 +752,7 @@ Then deform further by moving $x_1$\\ around to meet $x_0$:
 \begin{scope}[xshift=5.0cm]
 \draw (0,0) circle (1.1);
 \draw[->] (-0.4,1.03) -- (-0.3,1.06);
-\fill (0.2,1.08) circle (1pt); \node at (0.2,1.3) {$x_0$};
+\path (0.2,1.08) node[dot]{}; \node at (0.2,1.3) {$x_0$};
 \end{scope}
 \node[anchor=west] at (6.8,0.0) {(trivial loop at $x_0$).};
 \end{tikzpicture}
@@ -779,14 +778,14 @@ we get a circle with opposite points identified, or $D^1$, the 1-disk,
 which is a line segment with endpoints identified:
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth]
+\begin{tikzpicture}
 \node at (-1.55,0) {$\mathbb{R}P^1 =$};
 \draw (0,0) circle (0.8);
 \draw[<->] (0.4,0.69) -- (-0.4,-0.69);
 \node at (0,-1.2) {$S^1$}; \draw (-0.15,-1.35) -- (0.15,-1.35); \node at (0,-1.55) {$\sim$};
 \node at (1.5,0) {$=$};
 \draw (2.2,-0.1) .. controls (2.3,0.4) and (3.1,0.4) .. (3.2,-0.1);
-\fill (2.2,-0.1) circle (1.2pt); \fill (3.2,-0.1) circle (1.2pt);
+\path (2.2,-0.1) node[dot]{}; \path (3.2,-0.1) node[dot]{};
 \draw[<->] (2.35,-0.1) -- (3.05,-0.1);
 \node at (2.7,-1.2) {$D^1$}; \draw (2.55,-1.35) -- (2.85,-1.35); \node at (2.7,-1.55) {$\sim$};
 \node at (3.9,0) {$=$};

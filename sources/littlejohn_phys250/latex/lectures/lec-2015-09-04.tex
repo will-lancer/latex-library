@@ -108,16 +108,14 @@ Naively, it would seem that the concept of ``closeness'' requires a definition o
 Instead, all one needs is a definition of the \emph{open subsets} of the space (if it is to be a topological space).
 Here is the official definition:
 
-\begin{center}
-\fbox{\begin{minipage}{0.92\textwidth}
+\begin{lbox}
 A \emph{topological space} is a set $X$ plus a set $\{U_i\}$ of subsets, the ``open subsets'', such that
 \begin{enumerate}
 \item[1)] Both $X$ and $\phi$ (the empty set) are in $\{U_i\}$
 \item[2)] The union of any number (finite or infinite) of open subsets is open (i.e., it is in $\{U_i\}$)
 \item[3)] The intersection of any finite number of open sets is in $\{U_i\}$.
 \end{enumerate}
-\end{minipage}}
-\end{center}
+\end{lbox}
 
 We won't work at the level of this definition very much, but
 % scan p. 5
@@ -131,13 +129,13 @@ Thus we have a diagram like this:
 \begin{lfigure}
 \begin{tikzpicture}
 \node[draw,ellipse,align=center,inner sep=1pt] (set) at (0,2.9) {Set of pts\\ (no structure)};
-\draw (0,0) circle (1.35);
-\node[draw,circle,align=center,inner sep=1pt] (met) at (-0.5,-0.45) {Metric\\ spaces};
-\node[align=center] at (0.3,0.6) {Topological\\ Spaces.};
-\draw[-{Stealth}] (set.west) to[out=-125,in=125] (met.north west);
-\draw[-{Stealth}] (set.south) -- (0,1.35);
-\node[align=left,anchor=east] at (-1.85,1.55) {Add \underline{Distance}\\ \underline{function}};
-\node[anchor=west] at (0.15,1.8) {add defn of \underline{Open sets}};
+\draw (0,-0.3) circle (1.65);
+\node[draw,circle,align=center,inner sep=1pt] (met) at (-0.4,-0.95) {Metric\\ spaces};
+\node[align=center] at (0.2,0.5) {Topological\\ Spaces.};
+\draw[->] (set.west) to[out=-125,in=125] (met.north west);
+\draw[->] (set.south) -- (0,1.35);
+\node[align=left,anchor=east] at (-1.95,1.55) {Add \underline{Distance}\\ \underline{function}};
+\node[anchor=west] at (0.15,1.9) {add defn of \underline{Open sets}};
 \end{tikzpicture}
 \end{lfigure}
 \noindent The distance function has to satisfy certain requirements.
@@ -180,11 +178,11 @@ Now compactness, a property that is a little mysterious if you've never taken a 
 \emph{Example}, $\mathbb{Z}\in\mathbb{R}$.
 \begin{lfigure}
 \begin{tikzpicture}
-\draw[-{Stealth}] (-0.3,0) -- (4.8,0) node[right] {$\mathbb{R}$};
+\draw[->] (-0.3,0) -- (4.8,0) node[right] {$\mathbb{R}$};
 \foreach \x/\l in {0.4/{-1}, 1.4/{0}, 2.4/{1}, 3.4/{2}} {
   \node at (\x-0.25,0) {$($};
   \node at (\x+0.25,0) {$)$};
-  \fill (\x,0) circle (0.9pt);
+  \path (\x,0) node[dot]{};
   \node at (\x,-0.35) {$\l$};
 }
 \end{tikzpicture}
@@ -197,18 +195,16 @@ Therefore $\mathbb{Z}$ is not compact in $\mathbb{R}$.
 
 Important thm.\ for compactness in $\mathbb{R}^n$ (Heine-Borel):
 
-\begin{center}
-\fbox{\begin{minipage}{0.92\textwidth}
+\begin{lbox}
 \emph{Thm}. A subset of $\mathbb{R}^n$ is \emph{compact} if and only if it is closed and bounded.
-\end{minipage}}
-\end{center}
+\end{lbox}
 
 \begin{flushleft}
 \begin{tabular}{@{}l@{\quad}l@{\quad}l@{\qquad}c@{\quad}l@{}}
 \emph{Examples}: & 1) & Open interval in $\mathbb{R}$ &
-\tikz[baseline=-0.5ex]{\draw[-{Stealth}] (0,0) -- (1.8,0); \node at (0.3,0) {$($}; \node at (0.9,0) {$)$};} & noncompact.\\[4pt]
+\tikz[baseline=-0.5ex]{\draw[->] (0,0) -- (1.8,0); \node at (0.3,0) {$($}; \node at (0.9,0) {$)$};} & noncompact.\\[4pt]
 & 2) & Closed \ '' \ \ '' \ \ '' &
-\tikz[baseline=-0.5ex]{\draw[-{Stealth}] (0,0) -- (1.8,0); \node at (0.3,0) {$[$}; \node at (0.9,0) {$]$};} & compact.\\[4pt]
+\tikz[baseline=-0.5ex]{\draw[->] (0,0) -- (1.8,0); \node at (0.3,0) {$[$}; \node at (0.9,0) {$]$};} & compact.\\[4pt]
 & 3) & $S^1$ (circle) in $\mathbb{R}^2$: &
 \tikz[baseline={([yshift=-0.5ex]current bounding box.center)}]{\draw (-0.75,0) -- (0.75,0); \draw (0,-0.6) -- (0,0.6); \draw (0,0) circle (0.42);} & compact.\\[4pt]
 & 4) & Hyperbola in $\mathbb{R}^2$ &
@@ -238,13 +234,11 @@ Finally, $X$ is \emph{simply connected} if every closed loop can be continuously
 
 Now we turn to the principal notion of topological equivalence, namely, the \emph{homeomorphism}.
 
-\begin{center}
-\fbox{\begin{minipage}{0.92\textwidth}
+\begin{lbox}
 \emph{Def}. Given two topological spaces $X$ and $Y$.
 A map $f\colon X\to Y$ is said to be a \emph{homeomorphism} if it is continuous and possesses a continuous inverse $f^{-1}\colon Y\to X$.
 If such an $f$ exists, $X$ and $Y$ are said to be \emph{homeomorphic}.
-\end{minipage}}
-\end{center}
+\end{lbox}
 
 Nakahara discusses this concept in the framework of a \emph{continuous deformation} of one space into another (the coffee mug to the doughnut, for example).
 Continuous deformation, however, requires an embedding space (in which $X$ and $Y$ are subsets), and this plays no part in the definition of homeomorphism.
@@ -282,24 +276,24 @@ Finally, a differentiable manifold may be given additional structure (such as a 
 
 % scan p. 10
 \begin{lfigure}
-\begin{tikzpicture}[blob/.style={draw,ellipse,align=center,inner sep=0.5pt}]
+\begin{tikzpicture}[blob/.style={draw,ellipse,align=center,inner xsep=1pt,inner ysep=2pt}]
 \node[blob] (set) at (0,0) {Set\\ (no structure)};
-\draw (0,-2.25) ellipse (1.35 and 1.15);
-\node[align=center] at (0,-1.68) {Topological\\ Space};
-\node[blob] (met) at (0,-2.6) {Metric\\ Space};
-\node[blob] (tm) at (0,-5.0) {Topological\\ manifolds};
-\node[blob] (dm) at (0,-6.6) {Differentiable\\ manifolds};
-\node[blob] (rm) at (-2.5,-8.2) {Riemannian\\ manifolds};
-\node[blob] (cm) at (0,-8.3) {Complex\\ manifolds};
-\node[blob] (sm) at (2.5,-8.1) {Symplectic\\ manifolds};
-\draw[-{Stealth}] (set.south) -- node[right=1pt] {Open sets} (0,-1.15);
-\draw[-{Stealth}] (set.west) to[out=-165,in=175] node[pos=0.3,left=3pt,align=right] {distance\\ function\\ (metric)} (met.west);
-\draw[-{Stealth}] (0,-3.4) -- node[right=1pt,align=left] {Hausdorff,\\ locally homeomorphic\\ to $\mathbb{R}^n$} (tm.north);
-\draw[-{Stealth}] (tm.south) -- node[right=1pt] {differentiable structure} (dm.north);
-\draw[-{Stealth}] (dm.east) -- (2.4,-6.4) node[right] {etc.};
-\draw[-{Stealth}] (dm.south west) -- node[pos=0.35,left=4pt,align=right] {metric\\ tensor} (rm.north east);
-\draw[-{Stealth}] (dm.south) -- node[right=1pt,pos=0.4] {Complex} (cm.north);
-\draw[-{Stealth}] (dm.south east) -- (sm.north west);
+\draw (0,-2.6) ellipse (1.6 and 1.4);
+\node[align=center] at (0,-1.95) {Topological\\ Space};
+\node[blob] (met) at (0,-3.05) {Metric\\ Space};
+\node[blob] (tm) at (0,-6.1) {Topological\\ manifolds};
+\node[blob] (dm) at (0,-7.9) {Differentiable\\ manifolds};
+\node[blob] (rm) at (-2.9,-9.8) {Riemannian\\ manifolds};
+\node[blob] (cm) at (0,-9.9) {Complex\\ manifolds};
+\node[blob] (sm) at (2.9,-9.7) {Symplectic\\ manifolds};
+\draw[->] (set.south) -- node[right=1pt] {Open sets} (0,-1.2);
+\draw[->] (set.west) to[out=-165,in=175] node[pos=0.3,left=3pt,align=right] {distance\\ function\\ (metric)} (met.west);
+\draw[->] (0,-4.0) -- node[right=1pt,align=left] {Hausdorff,\\ locally homeomorphic\\ to $\mathbb{R}^n$} (tm.north);
+\draw[->] (tm.south) -- node[right=1pt] {differentiable structure} (dm.north);
+\draw[->] (dm.east) -- (2.7,-7.7) node[right] {etc.};
+\draw[->] (dm.south west) -- node[pos=0.4,left=8pt,align=right] {metric\\ tensor} (rm.north east);
+\draw[->] (dm.south) -- node[right=1pt,pos=0.5] {Complex} (cm.north);
+\draw[->] (dm.south east) -- (sm.north west);
 \end{tikzpicture}
 \end{lfigure}
 
@@ -313,7 +307,7 @@ Consider Stokes' Theorem in 3D \ ($\mathbb{R}^3$):
 \node at (0,0) {$\displaystyle\int_C\bm{F}\cdot d\bm{x}\ =\ \int_A\nabla\times\bm{F}\cdot d\bm{a}$};
 \draw (4.6,0) ellipse (0.35 and 0.3);
 \node at (4.5,0) {$A$};
-\draw[-{Stealth[length=5pt]}] (4.95,-0.12) -- (4.95,0.08);
+\draw[->] (4.95,-0.12) -- (4.95,0.08);
 \node at (5.2,-0.1) {$C$};
 \node[align=left,anchor=west] at (3.5,0.85) {Both $C$ and $A$ have an\\ \underline{orientation}.};
 \node[align=left,anchor=west] at (3.6,-0.8) {Curve $C$ is \underline{boundary} of\\ area $A$.};
@@ -334,8 +328,8 @@ The 2-torus, for example
 \draw (0,0) ellipse (1.2 and 0.85);
 \draw (-0.55,0.15) to[bend left=50] (0.55,0.15);
 \draw (-0.4,0.05) to[bend right=50] (0.4,0.05);
-\draw (0,-0.3) circle (0.17); \node at (0,-0.3) {$A$};
-\node at (0.38,-0.3) {$C$};
+\draw (0,-0.47) circle (0.21); \node at (0,-0.47) {$A$};
+\node at (0.42,-0.47) {$C$};
 \node at (0,-1.4) {$C=\partial A$};
 \begin{scope}[xshift=3.6cm]
 \draw (0,0) ellipse (1.2 and 0.85);
@@ -343,7 +337,7 @@ The 2-torus, for example
 \draw (-0.4,0.05) to[bend right=50] (0.4,0.05);
 \draw (-0.35,0.1) to[bend right=15] (-0.4,-0.65);
 \draw[dashed] (-0.35,0.1) to[bend left=15] (-0.4,-0.65);
-\draw[-{Stealth[length=4pt]}] (-0.38,-0.3) -- (-0.42,0.0);
+\draw[->] (-0.38,-0.3) -- (-0.42,0.0);
 \node at (0,-1.4) {$C\ne\partial A$};
 \end{scope}
 \end{tikzpicture}
@@ -384,7 +378,7 @@ But on the 2-torus, two 1-cycles are equivalent iff their ``winding numbers'' $n
 \draw (0,0) ellipse (1.3 and 0.95);
 \draw (-0.6,0.2) to[bend left=50] (0.6,0.2);
 \draw (-0.45,0.1) to[bend right=50] (0.45,0.1);
-\draw[-{Stealth}] (-1.0,-0.6) to[bend right=35] (0.9,-0.95);
+\draw[->] (-1.0,-0.6) to[bend right=35] (0.9,-0.95);
 \draw[dotted] (-1.0,-0.6) to[bend left=45] (-0.7,0.6);
 \node at (0,-0.75) {$C$};
 \node[anchor=west] at (1.75,0.55) {$C$ has winding numbers $(1,1)$.};
@@ -410,7 +404,7 @@ Can think of this as lattice of points in a plane:
 \begin{tikzpicture}[scale=1.4]
 \draw (-1.1,0) -- (2.0,0) node[right] {$n_1$};
 \draw (0,-1.15) -- (0,1.05) node[above right,pos=1.0] {$n_2$};
-\foreach \x in {-1,0,1,2,3} \foreach \y in {-1,0,1,2} \fill (0.5*\x,0.5*\y) circle (0.8pt);
+\foreach \x in {-1,0,1,2,3} \foreach \y in {-1,0,1,2} \path (0.5*\x,0.5*\y) node[dot]{};
 \end{tikzpicture}
 \end{lfigure}
 \noindent Can also think of it as an \emph{Abelian group}, with composition law
@@ -432,8 +426,8 @@ What does it mean to use expressions like $-C$, $C_1+C_2$, $C_1-C_2$, etc?
 Let $C=$ any oriented curve on a manifold $M$, (not necessarily a cycle).
 \begin{lfigure}
 \begin{tikzpicture}[scale=1.4]
-\draw[-{Stealth}] (0,0) to[out=60,in=200] (1.3,0.7);
-\fill (0,0) circle (1pt); \fill (1.3,0.7) circle (1pt);
+\draw[->] (0,0) to[out=60,in=200] (1.3,0.7);
+\path (0,0) node[dot]{}; \path (1.3,0.7) node[dot]{};
 \node[anchor=east] at (0,-0.2) {$x(0)$};
 \node[anchor=west] at (1.4,0.7) {$x(1)$};
 \end{tikzpicture}
@@ -447,12 +441,12 @@ where $\alpha=$ a differential 1-form (like $\bm{F}\cdot d\bm{x}$ on $\mathbb{R}
 Let $-C$ be the same curve traversed in the opposite direction,
 \begin{lfigure}
 \begin{tikzpicture}[scale=1.4]
-\draw (0,0) to[out=60,in=200] (1.3,0.7); \draw[-{Stealth[length=5pt]}] (0.45,0.2) -- (0.75,0.38);
-\fill (0,0) circle (1pt); \fill (1.3,0.7) circle (1pt);
+\draw (0,0) to[out=60,in=200] (1.3,0.7); \draw[->] (0.45,0.2) -- (0.75,0.38);
+\path (0,0) node[dot]{}; \path (1.3,0.7) node[dot]{};
 \node at (0.6,-0.5) {$C$};
 \begin{scope}[xshift=2.2cm]
-\draw (0,0) to[out=60,in=200] (1.3,0.7); \draw[-{Stealth[length=5pt]}] (0.75,0.38) -- (0.45,0.2);
-\fill (0,0) circle (1pt); \fill (1.3,0.7) circle (1pt);
+\draw (0,0) to[out=60,in=200] (1.3,0.7); \draw[->] (0.75,0.38) -- (0.45,0.2);
+\path (0,0) node[dot]{}; \path (1.3,0.7) node[dot]{};
 \node at (0.6,-0.5) {$-C$};
 \end{scope}
 \end{tikzpicture}
@@ -465,10 +459,10 @@ If you have several segments of a curve, (not necessarily concatenated) define t
 \begin{lfigure}
 \begin{tikzpicture}[scale=1.4]
 \draw (0,0) rectangle (1.6,1.3);
-\draw[-{Stealth[length=5pt]}] (0.55,1.3) -- (1.0,1.3);
-\draw[-{Stealth[length=5pt]}] (1.0,0) -- (0.55,0);
-\draw[-{Stealth[length=5pt]}] (0,0.45) -- (0,0.85);
-\draw[-{Stealth[length=5pt]}] (1.6,0.85) -- (1.6,0.45);
+\draw[->] (0.55,1.3) -- (1.0,1.3);
+\draw[->] (1.0,0) -- (0.55,0);
+\draw[->] (0,0.45) -- (0,0.85);
+\draw[->] (1.6,0.85) -- (1.6,0.45);
 \node at (0.8,1.55) {$C_2$}; \node at (-0.3,0.65) {$C_1$};
 \node at (1.9,0.65) {$C_3$}; \node at (0.8,-0.25) {$C_4$};
 \node[anchor=west] at (3.2,0.65) {$\displaystyle\int_{C_1+C_2+C_3+C_4}\alpha\ =\ \int_{C_1}\alpha+\int_{C_2}\alpha+\int_{C_3}\alpha+\int_{C_4}\alpha.$};
@@ -483,11 +477,9 @@ If you have several segments of a curve, (not necessarily concatenated) define t
 These linear combinations of 1-dimensional, oriented curves with integer coefficients are called \emph{1-chains}.
 They are things you integrate 1-forms over.
 
-\begin{center}
-\fbox{\begin{minipage}{0.92\textwidth}
+\begin{lbox}
 Thus a 1-chain is a \emph{formal linear combination} of oriented 1-curves with integer \emph{coefficients}.
-\end{minipage}}
-\end{center}
+\end{lbox}
 
 [Actually, in homology theory, one can choose the coefficients to be things other than integers.
 The favorite choices are $\mathbb{Z}$, $\mathbb{R}$ and $\mathbb{Z}_2$ (the spaces from which the coefficients are chosen).

@@ -183,13 +183,13 @@ between two manifolds (not necessarily of same dimensionality).  Let
 $x\in M$ and let $y=f(x)\in N$.
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth,scale=0.85,
-  arr/.style={postaction={decorate,decoration={markings,mark=at position 0.55 with {\arrow{Stealth}}}}}]
+\begin{tikzpicture}[scale=0.85,
+  arr/.style={postaction={decorate,decoration={markings,mark=at position 0.55 with {\arrow{>}}}}}]
 \draw[smooth cycle] plot coordinates {(0.14,3.4) (0.5,4.4) (1.7,4.7) (3.3,4.2) (4.14,2.8) (3.9,1.4) (2.7,0.5) (1.1,0.8) (0.14,2.0)};
 \draw[smooth cycle] plot coordinates {(6.7,4.0) (7.3,4.56) (8.9,4.64) (10.1,4.0) (10.46,2.6) (10.1,1.4) (8.9,0.7) (7.4,0.84) (6.74,1.8) (6.8,2.9)};
 \node at (1.94,4.2) {$M$}; \node at (8.4,4.2) {$N$};
-\fill (2.26,2.3) circle (1.2pt) node[below] {$x$};
-\fill (8.56,2.44) circle (1.2pt) node[below right] {$y=f(x)$};
+\path (2.26,2.3) node[dot]{} node[below] {$x$};
+\path (8.56,2.44) node[dot]{} node[below right] {$y=f(x)$};
 \draw[arr] (2.26,2.3) .. controls (2.6,3.0) and (4.5,3.4) .. (6.0,3.1) .. controls (7.0,2.9) and (7.9,2.6) .. (8.56,2.44);
 \node[above] at (5.7,3.4) {$f$};
 \end{tikzpicture}
@@ -235,9 +235,9 @@ But, since $\omega$ is antisymmetric, we also have
 \[
 \boxed{\omega=\frac{1}{r!}\,\omega_{\mu_1\ldots\mu_r}\,dx^{\mu_1}\wedge\cdots\wedge dx^{\mu_r}.}
 \]
-\begin{center}
-\fbox{\itshape This is a standard way of writing a diff.\ form in terms of its components.}
-\end{center}
+\begin{lbox}
+\itshape This is a standard way of writing a diff.\ form in terms of its components.
+\end{lbox}
 
 Here the (implied) sum is, each $\mu_i=1,\ldots,m$ \ ($m=\dim M$).  If you restrict
 to a definite order, you can drop the $1/r!$\,.  Thus,
@@ -251,7 +251,7 @@ Stoke's theorem, for which later.  For now just imagine integrating a 1-form
 $\alpha$ around a small parallelogram defined by two \emph{small} vectors $\xi,\eta$:
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth,scale=1.5]
+\begin{tikzpicture}[scale=1.5]
 \draw[->] (0,0) -- (0.8,0.8); \node[left] at (0.35,0.6) {$\eta$};
 \draw[->] (0,0) -- (1.0,-0.15); \node[below] at (0.7,-0.2) {$\xi$};
 \draw[dashed] (0.8,0.8) -- (1.7,0.6) -- (1.0,-0.15);

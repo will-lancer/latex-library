@@ -105,7 +105,7 @@ We now develop some notation to distinguish the tangent map at a point from the 
 \node at (120,22) {$M$};\node at (314,22) {$N$};
 \fill (125,105) circle (1.3);\fill (316,101) circle (1.3);
 \node at (122,121) {$x$};\node at (332,117) {$y=F(x)$};
-\draw[-{Stealth[length=1.6mm,width=1mm]}] (130,98) .. controls (170,70) and (240,55) .. (306,92);
+\draw[->] (130,98) .. controls (170,70) and (240,55) .. (306,92);
 \node at (220,48) {$F$};
 \end{tikzpicture}
 \lcaption{A map $F$ between two manifolds, $F\colon M\to N$.}
@@ -118,7 +118,7 @@ We now develop some notation to distinguish the tangent map at a point from the 
 \draw (514,86) rectangle (537,108);\draw (706,86) rectangle (729,108);
 \fill (525.5,97) circle (1.3);\fill (717.5,97) circle (1.3);
 \node at (525,73) {$T_xM$};\node at (717,73) {$T_yN$};
-\draw[-{Stealth[length=1.6mm,width=1mm]}] (540,110) .. controls (570,140) and (650,145) .. (703,113);
+\draw[->] (540,110) .. controls (570,140) and (650,145) .. (703,113);
 \node at (627,153) {$F_*|_x$};
 \end{tikzpicture}
 \lcaption{The tangent map $F_*|_x$ is a linear map between $T_xM$ and $T_yN$, where $y=F(x)$.  There is one such map for each $x\in M$.}
@@ -176,10 +176,10 @@ for all $a,g\in G$, which comes from evaluating both sides of Eq.~(13a) at $ag$ 
 \fill (188,288) circle (1.3);\node at (202,291) {$g$};\node at (167,298) {$X$};
 \node at (306,173) {$ag$};\node at (298,150) {$Y$};
 \node at (180,203) {$L_a$};\node at (252,236) {$L_a$};
-\draw[-{Stealth[length=1.6mm,width=1mm]}] (188,288) .. controls (205,235) and (250,200) .. (290,170);
-\draw[dashed,-{Stealth[length=1.6mm,width=1mm]}] (165,282) .. controls (170,225) and (230,170) .. (278,150);
-\draw[-{Stealth[length=1.6mm,width=1mm]}] (188,288) -- (165,282);
-\draw[-{Stealth[length=1.6mm,width=1mm]}] (290,170) -- (278,150);
+\draw[->] (188,288) .. controls (205,235) and (250,200) .. (290,170);
+\draw[dashed,->] (165,282) .. controls (170,225) and (230,170) .. (278,150);
+\draw[->] (188,288) -- (165,282);
+\draw[->] (290,170) -- (278,150);
 \end{tikzpicture}
 \lcaption{A Lie group $G$ is a differentiable manifold with a privileged point $e$ (the identity).  Since $L_a\colon g\mapsto ag$, $L_{a*}|_g$ maps $T_gG$ to $T_{ag}G$.  Intuitively, the tangent map proceeds by mapping both the base and tip of an infinitesimal displacement at $g$ (the vector $X$ in the figure) by the map $L_a$, to produce an infinitesimal displacement at $ag$ (the vector $Y$ in the figure).}
 \end{minipage}\hfill\begin{minipage}[t]{2.85in}
@@ -190,10 +190,10 @@ for all $a,g\in G$, which comes from evaluating both sides of Eq.~(13a) at $ag$ 
 \node at (620,165) {$L_{a*}|_eV=X|_a$};
 \node at (567,215) {$a$};\fill (593,207) circle (1.3);
 \fill (668,302) circle (1.3);\node at (678,318) {$e$};
-\draw[-{Stealth[length=1.6mm,width=1mm]}] (668,302) .. controls (665,250) and (640,230) .. (598,208);
-\draw[dashed,-{Stealth[length=1.6mm,width=1mm]}] (697,289) .. controls (705,240) and (675,212) .. (617,187);
-\draw[-{Stealth[length=1.6mm,width=1mm]}] (668,302) -- (695,291);
-\draw[-{Stealth[length=1.6mm,width=1mm]}] (593,207) -- (612,186);
+\draw[->] (668,302) .. controls (665,250) and (640,230) .. (598,208);
+\draw[dashed,->] (697,289) .. controls (705,240) and (675,212) .. (617,187);
+\draw[->] (668,302) -- (695,291);
+\draw[->] (593,207) -- (612,186);
 \node at (712,226) {$L_a$};\node at (632,257) {$L_a$};\node at (708,300) {$V$};
 \end{tikzpicture}
 \lcaption{By left-translating a vector $V$ at the identity, we can create a vector field on $G$.  This vector field is left-invariant.}
@@ -274,11 +274,11 @@ See Fig.~5.  Then it turns out that other integral curves of $X_V$ passing throu
 \begin{tikzpicture}[x=0.0077in,y=-0.0077in,line width=0.4pt]
 \draw plot[smooth cycle] coordinates {(280,190)(300,125)(335,95)(355,50)(390,32)(450,33)(520,55)(558,95)(560,150)(535,210)(480,265)(420,300)(375,320)(330,290)(295,240)};
 \node at (396,46) {$G$};
-\foreach \x/\y in {329/135,368/118,408/108,497/103,316/190,348/176,383/163,461/152,426/200,500/200,536/206,358/222,461/240,493/242}{\draw[thick,-{Stealth[length=1.4mm,width=0.9mm]}] (\x,\y) -- ++(6,-15);}
+\foreach \x/\y in {329/135,368/118,408/108,497/103,316/190,348/176,383/163,461/152,426/200,500/200,536/206,358/222,461/240,493/242}{\draw[thick,->] (\x,\y) -- ++(6,-15);}
 \draw[thick] (364,258) .. controls (390,190) and (430,130) .. (468,76);
 \draw[thick] (402,274) .. controls (440,220) and (490,170) .. (527,118);
-\draw[thick,-{Stealth[length=1.4mm,width=0.9mm]}] (396,198) -- ++(6,-12);\draw[thick,-{Stealth[length=1.4mm,width=0.9mm]}] (432,134) -- ++(6,-12);
-\draw[thick,-{Stealth[length=1.4mm,width=0.9mm]}] (433,245) -- ++(6,-9);\draw[thick,-{Stealth[length=1.4mm,width=0.9mm]}] (491,182) -- ++(6,-9);
+\draw[thick,->] (396,198) -- ++(6,-12);\draw[thick,->] (432,134) -- ++(6,-12);
+\draw[thick,->] (433,245) -- ++(6,-9);\draw[thick,->] (491,182) -- ++(6,-9);
 \node at (468,65) {$\psi(t)$};\node at (528,106) {$\sigma(t)$};
 \node at (398,212) {$g$};\node at (413,230) {$V$};\node at (431,251) {$e$};
 \end{tikzpicture}
@@ -334,9 +334,9 @@ Conversely, any one-parameter subgroup $\sigma\colon\mathbb{R}\to G$ has a tange
 \draw (413,312) circle (132);
 \draw[dashed] (281,312) arc (180:360:132 and 36);\draw (281,312) arc (180:0:132 and 36);
 \draw (347,428) -- (480,197);
-\draw[-{Stealth[length=1.4mm,width=0.9mm]}] (370,388) -- (376,378);
-\draw[-{Stealth[length=1.4mm,width=0.9mm]}] (458,235) -- (464,225);
-\draw[thick,-{Stealth[length=1.4mm,width=0.9mm]}] (413,312) -- (424,293);
+\draw[->] (370,388) -- (376,378);
+\draw[->] (458,235) -- (464,225);
+\draw[thick,->] (413,312) -- (424,293);
 \fill (413,312) circle (1.3);\fill (347,428) circle (1.3);\fill (480,197) circle (1.3);
 \node at (396,308) {$e$};\node at (438,297) {$V$};
 \node at (368,153) {$SO(3)=$};

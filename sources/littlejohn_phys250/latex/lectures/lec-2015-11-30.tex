@@ -156,7 +156,7 @@ distribution, and it looks like this:
  222/598/30/0, 300/597/22/3, 365/598/35/5,
  222/655/25/0, 380/636/28/0, 300/662/25/4, 380/669/30/0, 235/676/22/0} {
  \draw (\x,\y) -- ++(\w,{\s*0.5});
- \fill (\x+\w/2,{\y+\s/4}) circle (1.2);
+ \path (\x+\w/2,{\y+\s/4}) node[dot,minimum size=1.8pt]{};
 }
 \end{tikzpicture}
 \end{lfigure}
@@ -172,14 +172,14 @@ time-extended phase space:
 \begin{lfigure}
 \begin{tikzpicture}[x=0.012cm,y=-0.012cm]
 \draw (178,45) -- (178,200);
-\draw[-{Stealth[length=2mm]}] (178,200) -- (515,200);
+\draw[->] (178,200) -- (515,200);
 \draw (178,200) -- (130,300);
 \node[left] at (176,42) {$p$};
 \node[right] at (520,196) {$t$};
 \node at (127,310) {$q$};
-\draw[-{Stealth[length=2mm]}] (235,100) .. controls (320,95) and (380,140) .. (460,125);
-\draw[-{Stealth[length=2mm]}] (235,150) .. controls (300,148) and (370,185) .. (435,170);
-\draw[-{Stealth[length=2mm]}] (215,260) .. controls (290,235) and (350,275) .. (430,262);
+\draw[->] (235,100) .. controls (320,95) and (380,140) .. (460,125);
+\draw[->] (235,150) .. controls (300,148) and (370,185) .. (435,170);
+\draw[->] (215,260) .. controls (290,235) and (350,275) .. (430,262);
 \end{tikzpicture}
 \end{lfigure}
 \noindent The distribution itself does not give a privileged parametrization
@@ -242,11 +242,11 @@ and $2n + k = \dim M$).
 \node[left,align=center] at (190,215) {$M$\\ $\dim M = 2n+k$};
 \draw[decorate,decoration={brace,amplitude=4pt}] (440,112) -- (448,70);
 \node[right,align=left] at (452,92) {leaves of foliation of $M$ by $\ker\omega$\\ $\dim\text{ leaf} = k$};
-\draw[dashed,-{Stealth[length=2mm]}] (262,255) -- (262,420);
-\draw[dashed,-{Stealth[length=2mm]}] (320,255) -- (320,420);
-\draw[dashed,-{Stealth[length=2mm]}] (365,250) -- (365,420);
+\draw[dashed,->] (262,255) -- (262,420);
+\draw[dashed,->] (320,255) -- (320,420);
+\draw[dashed,->] (365,250) -- (365,420);
 \node at (470,300) {$\pi\colon M \to M/\ker\omega$};
-\draw[-{Stealth}] (470,325) -- (470,360);
+\draw[->] (470,325) -- (470,360);
 \draw (237,425) .. controls (230,385) and (350,370) .. (420,385) .. controls (460,410) and (450,470) .. (370,475) .. controls (290,480) and (240,470) .. (237,425);
 \fill (262,430) circle (1.5);
 \fill (320,432) circle (1.5);
@@ -279,18 +279,18 @@ one-dimensional:
 \foreach \a/\b/\c/\d in {320/130/320/265, 365/115/360/265, 405/110/395/265, 450/115/445/265, 490/130/485/265} {\draw (\a,\b) -- (\c,\d);}
 \fill (397,183) circle (2);
 \node[left] at (390,188) {$x$};
-\draw[-{Stealth}] (397,183) -- (440,168);
+\draw[->] (397,183) -- (440,168);
 \node[above right] at (412,170) {$X$};
 \node at (205,185) {$M$};
 \draw[decorate,decoration={brace,amplitude=5pt,mirror}] (265,115) -- (265,250);
 \draw[dashed] (397,275) -- (397,335);
 \draw[dashed] (435,275) -- (435,335);
 \node at (450,300) {$\pi$};
-\draw[-{Stealth}] (397,335) -- (397,345);
-\draw[-{Stealth}] (435,335) -- (435,345);
+\draw[->] (397,335) -- (397,345);
+\draw[->] (435,335) -- (435,345);
 \draw (260,400) .. controls (255,380) and (340,350) .. (450,360) .. controls (530,365) and (555,390) .. (520,405) .. controls (450,425) and (340,430) .. (290,420) .. controls (270,415) and (262,410) .. (260,400);
 \fill (392,385) circle (1.5);
-\draw[-{Stealth}] (392,385) -- (435,385);
+\draw[->] (392,385) -- (435,385);
 \node[right] at (440,385) {$\tilde X$};
 \node[below left] at (392,395) {$\tilde x$};
 \node[right] at (545,385) {$M/\ker\omega$};
@@ -305,9 +305,9 @@ one-dimensional:
 \draw (458,540) -- (458,695);
 \fill (385,578) circle (2);
 \node[left] at (360,585) {$x$};
-\draw[-{Stealth}] (385,578) -- (430,555);
+\draw[->] (385,578) -- (430,555);
 \node at (405,548) {$X$};
-\draw[-{Stealth}] (385,578) -- (458,576);
+\draw[->] (385,578) -- (458,576);
 \node at (415,595) {$Y$};
 \node at (590,590) {$M$.};
 \draw[decorate,decoration={brace,amplitude=5pt,mirror}] (540,520) -- (540,640);
@@ -316,8 +316,8 @@ one-dimensional:
 \draw[dashed] (458,695) -- (458,725);
 \draw (270,750) .. controls (240,720) and (400,685) .. (500,700) .. controls (555,710) and (555,745) .. (510,760) .. controls (420,785) and (290,785) .. (270,750);
 \fill (385,740) circle (1.5);
-\draw[-{Stealth}] (385,740) -- (430,725);
-\draw[-{Stealth}] (385,740) -- (455,748);
+\draw[->] (385,740) -- (430,725);
+\draw[->] (385,740) -- (455,748);
 \node[above] at (408,730) {$\tilde X$};
 \node[right] at (456,752) {$\tilde Y$};
 \node[left] at (360,745) {$\tilde x$};
@@ -344,15 +344,15 @@ onto the same $\tilde X \in T_{\tilde x}(M/\ker\omega)$:
 \draw (378,210) -- (378,375);
 \fill (325,285) circle (2);
 \node[left] at (300,290) {$x$};
-\draw[-{Stealth}] (325,285) -- (378,265);
-\draw[-{Stealth}] (325,285) -- (378,320);
+\draw[->] (325,285) -- (378,265);
+\draw[->] (325,285) -- (378,320);
 \node at (350,255) {$X'$};
 \node at (352,315) {$X$};
 \draw[dashed] (325,355) -- (325,395);
 \draw[dashed] (378,355) -- (378,395);
 \draw (240,420) .. controls (250,385) and (350,375) .. (440,390) .. controls (470,410) and (460,440) .. (420,450) .. controls (330,460) and (250,460) .. (240,420);
 \fill (325,413) circle (1.5);
-\draw[-{Stealth}] (325,413) -- (378,413);
+\draw[->] (325,413) -- (378,413);
 \node[left] at (310,418) {$\tilde x$};
 \node at (350,440) {$\tilde X$};
 \node[right] at (500,425) {$M/\ker\omega$};

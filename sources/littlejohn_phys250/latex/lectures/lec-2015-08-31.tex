@@ -18,9 +18,9 @@ Thus now the equivalence classes are 2 sided rays in $\mathbb{R}^{n+1}$, e.g.\ f
 \draw (0,-1.0) -- (0,1.2);
 \draw (0,0) circle (0.06);
 \draw (-1.2,-0.7) -- (1.7,0.8);
-\draw[-{Stealth}] (0.4,0.2) -- (0.6,0.3);
-\draw[-{Stealth}] (-0.6,-0.3) -- (-0.8,-0.4);
-\draw[-{Stealth}] (1.95,0.95) -- (1.75,0.82);
+\draw[->] (0.4,0.2) -- (0.6,0.3);
+\draw[->] (-0.6,-0.3) -- (-0.8,-0.4);
+\draw[->] (1.95,0.95) -- (1.75,0.82);
 \node[anchor=west] at (2.0,0.8) {2-sided ray.};
 \end{tikzpicture}
 \end{lfigure}
@@ -35,8 +35,8 @@ For example, with $n=1$, $\mathbb{R}P^1$ is $S^1$ with antipodal points identifi
 \begin{lfigure}
 \begin{tikzpicture}[scale=1.8]
 \draw (0,0) circle (0.7);
-\fill (0.5,0.5) circle (1.3pt); \fill (-0.5,-0.5) circle (1.3pt);
-\draw[Stealth-Stealth] (0.5,0.5) -- (-0.5,-0.5);
+\path (0.5,0.5) node[dot]{}; \path (-0.5,-0.5) node[dot]{};
+\draw[<->] (0.5,0.5) -- (-0.5,-0.5);
 \node[align=center] at (-0.2,0.15) {``same\\ pt.''};
 \end{tikzpicture}
 \end{lfigure}
@@ -45,12 +45,12 @@ For example, with $n=1$, $\mathbb{R}P^1$ is $S^1$ with antipodal points identifi
 \begin{tikzpicture}[scale=1.4]
 \draw (-0.7,0) arc (180:0:0.7);
 \draw (-0.7,0) -- (0.7,0);
-\draw[Stealth-Stealth] (-0.7,-0.12) -- (0.7,-0.12);
+\draw[<->] (-0.7,-0.12) -- (0.7,-0.12);
 \node at (0,-0.3) {ident};
-\draw[-{Stealth}] (1.4,0) -- (2.1,0);
+\draw[->] (1.4,0) -- (2.1,0);
 \draw (2.6,0.2) arc (200:-20:0.45);
-\fill (2.65,0.0) circle (1.3pt); \fill (3.35,0.0) circle (1.3pt);
-\draw[-{Stealth}] (3.8,0) -- (4.3,0);
+\path (2.65,0.0) node[dot]{}; \path (3.35,0.0) node[dot]{};
+\draw[->] (3.8,0) -- (4.3,0);
 \draw (4.9,0) circle (0.35);
 \end{tikzpicture}
 \end{lfigure}
@@ -68,7 +68,7 @@ By cutting $S^2$ at the equator and throwing away the southern hemisphere, we ge
 \draw (-0.8,0) arc (180:0:0.8);
 \draw (-0.8,0) arc (180:360:0.8 and 0.25);
 \draw[dashed] (-0.8,0) arc (180:0:0.8 and 0.25);
-\draw[Stealth-Stealth] (-0.3,-0.15) -- (0.3,-0.1);
+\draw[<->] (-0.3,-0.15) -- (0.3,-0.1);
 \end{tikzpicture}
 \end{lfigure}
 \noindent antipodal points on the equator are identified.
@@ -83,8 +83,8 @@ Here are some equivalence relations that are not produced by group actions.
 \begin{lfigure}
 \begin{tikzpicture}[scale=1.4]
 \draw (0,0) rectangle (1.6,1.5);
-\draw[-{Stealth[length=5pt]}] (0,0.5) -- (0,0.9);
-\draw[-{Stealth[length=5pt]}] (1.6,0.5) -- (1.6,0.9);
+\draw[->] (0,0.5) -- (0,0.9);
+\draw[->] (1.6,0.5) -- (1.6,0.9);
 \node[above left] at (0,1.5) {$B$}; \node[above right] at (1.6,1.5) {$B$};
 \node[below left] at (0,0) {$A$}; \node[below right] at (1.6,0) {$A$};
 \node at (2.4,0.75) {$=$};
@@ -101,27 +101,27 @@ Variations on this:
 \begin{lfigure}
 \begin{tikzpicture}[scale=1.4]
 \draw (0,0) rectangle (1.6,1.5);
-\draw[-{Stealth[length=5pt]}] (0,0.5) -- (0,0.9);
-\draw[-{Stealth[length=5pt]}] (1.6,0.9) -- (1.6,0.5);
+\draw[->] (0,0.5) -- (0,0.9);
+\draw[->] (1.6,0.9) -- (1.6,0.5);
 \node[above left] at (0,1.5) {$B$}; \node[above right] at (1.6,1.5) {$A$};
 \node[below left] at (0,0) {$A$}; \node[below right] at (1.6,0) {$B$};
 \node[align=left,anchor=west] at (2.0,0.75) {$=$ M\"obius\\ \phantom{$=$ }strip};
 \node at (5.0,1.1) {thick};
 \draw (4.2,0.4) rectangle (5.9,0.9);
-\draw[-{Stealth[length=5pt]}] (4.2,0.5) -- (4.2,0.75);
-\draw[-{Stealth[length=5pt]}] (5.9,0.75) -- (5.9,0.5);
+\draw[->] (4.2,0.5) -- (4.2,0.75);
+\draw[->] (5.9,0.75) -- (5.9,0.5);
 \end{tikzpicture}
 \end{lfigure}
 \begin{lfigure}
 \begin{tikzpicture}[scale=1.4]
 \draw (0,0) rectangle (1.6,1.5);
-\draw[-{Stealth[length=5pt]}] (0.65,1.5) -- (0.95,1.5);
-\draw[-{Stealth[length=5pt]}] (0.8,1.5) -- (1.1,1.5);
-\draw[-{Stealth[length=5pt]}] (0.65,0) -- (0.95,0);
-\draw[-{Stealth[length=5pt]}] (0.8,0) -- (1.1,0);
-\draw[-{Stealth[length=5pt]}] (0,0.5) -- (0,0.9);
-\draw[-{Stealth[length=5pt]}] (1.6,0.5) -- (1.6,0.9);
-\foreach \x/\y in {0/1.5,1.6/1.5,0/0,1.6/0} {\fill (\x,\y) circle (1pt);}
+\draw[->] (0.65,1.5) -- (0.95,1.5);
+\draw[->] (0.8,1.5) -- (1.1,1.5);
+\draw[->] (0.65,0) -- (0.95,0);
+\draw[->] (0.8,0) -- (1.1,0);
+\draw[->] (0,0.5) -- (0,0.9);
+\draw[->] (1.6,0.5) -- (1.6,0.9);
+\foreach \x/\y in {0/1.5,1.6/1.5,0/0,1.6/0} {\path (\x,\y) node[dot]{};}
 \node[above left] at (0,1.5) {$A$}; \node[above right] at (1.6,1.5) {$A$};
 \node[below left] at (0,0) {$A$}; \node[below right] at (1.6,0) {$A$};
 \node at (2.2,0.75) {$=$};
@@ -142,12 +142,12 @@ Other (interior) points are in 1-point equiv.\ classes.
 \begin{lfigure}
 \begin{tikzpicture}[scale=1.4]
 \draw (0,0) rectangle (1.6,1.5);
-\draw[-{Stealth[length=5pt]}] (0.65,1.5) -- (0.95,1.5);
-\draw[-{Stealth[length=5pt]}] (0.8,1.5) -- (1.1,1.5);
-\draw[-{Stealth[length=5pt]}] (0.65,0) -- (0.95,0);
-\draw[-{Stealth[length=5pt]}] (0.8,0) -- (1.1,0);
-\draw[-{Stealth[length=5pt]}] (0,0.5) -- (0,0.9);
-\draw[-{Stealth[length=5pt]}] (1.6,0.9) -- (1.6,0.5);
+\draw[->] (0.65,1.5) -- (0.95,1.5);
+\draw[->] (0.8,1.5) -- (1.1,1.5);
+\draw[->] (0.65,0) -- (0.95,0);
+\draw[->] (0.8,0) -- (1.1,0);
+\draw[->] (0,0.5) -- (0,0.9);
+\draw[->] (1.6,0.9) -- (1.6,0.5);
 \node[above left] at (0,1.5) {$A$}; \node[above right] at (1.6,1.5) {$A$};
 \node[below left] at (0,0) {$A$}; \node[below right] at (1.6,0) {$A$};
 \node at (2.3,0.75) {$=$};
@@ -158,15 +158,15 @@ Other (interior) points are in 1-point equiv.\ classes.
 \begin{lfigure}
 \begin{tikzpicture}[scale=1.4]
 \draw (0,0) rectangle (1.6,1.5);
-\draw[-{Stealth[length=5pt]}] (0.65,1.5) -- (0.95,1.5);
-\draw[-{Stealth[length=5pt]}] (0.8,1.5) -- (1.1,1.5);
-\draw[-{Stealth[length=5pt]}] (0.95,0) -- (0.65,0);
-\draw[-{Stealth[length=5pt]}] (1.1,0) -- (0.8,0);
-\draw[-{Stealth[length=5pt]}] (0,0.5) -- (0,0.9);
-\draw[-{Stealth[length=5pt]}] (1.6,0.9) -- (1.6,0.5);
+\draw[->] (0.65,1.5) -- (0.95,1.5);
+\draw[->] (0.8,1.5) -- (1.1,1.5);
+\draw[->] (0.95,0) -- (0.65,0);
+\draw[->] (1.1,0) -- (0.8,0);
+\draw[->] (0,0.5) -- (0,0.9);
+\draw[->] (1.6,0.9) -- (1.6,0.5);
 \node at (2.3,0.75) {$=$};
 \draw (3.4,0.75) circle (0.75);
-\draw[Stealth-Stealth] (2.95,0.25) -- (3.85,1.25);
+\draw[<->] (2.95,0.25) -- (3.85,1.25);
 \node[align=left,anchor=north] at (3.4,-0.1) {disk with opposite\\ points on boundary\\ identified};
 \node at (4.9,0.75) {$=$};
 \node[anchor=west] at (5.2,0.75) {$\mathbb{R}P^2$};
@@ -185,11 +185,11 @@ Then
 \node at (0,0.3) {$X/{\sim}$}; \node at (0.8,0.3) {$=$}; \node at (1.5,0.3) {$D^2/{\sim}$,};
 \draw (3.0,0.3) circle (0.45);
 \foreach \a in {-0.2,0,0.2} \draw (3.0+\a-0.1,0.05) -- (3.0+\a+0.1,0.5);
-\draw[-{Stealth}] (3.8,0.3) -- (4.3,0.3);
+\draw[->] (3.8,0.3) -- (4.3,0.3);
 \draw (5.1,0.3) circle (0.45);
 \draw (4.7,0.45) to[bend right=20] (5.5,0.45);
-\draw[-{Stealth}] (5.9,0.3) -- (6.4,0.3);
-\draw (7.1,0.3) circle (0.4); \fill (7.1,0.7) circle (1pt);
+\draw[->] (5.9,0.3) -- (6.4,0.3);
+\draw (7.1,0.3) circle (0.4); \path (7.1,0.7) node[dot]{};
 \node[anchor=west] at (7.7,0.3) {$=S^2$.};
 \end{tikzpicture}
 \end{lfigure}
@@ -276,11 +276,9 @@ But this implies
 $b^{-1}Hb=H$ (with the set theoretic interpretation of multiplying a group element times $H$).
 This leads to a definition:
 
-\begin{center}
-\fbox{\begin{minipage}{0.9\textwidth}
+\begin{lbox}
 \emph{Def}. A subgroup $H\subset G$ is said to be \emph{normal} if $b^{-1}Hb=H$, $\forall\ b\in G$.
-\end{minipage}}
-\end{center}
+\end{lbox}
 
 This does not mean that each individual element of $H$ is invariant under conjugation by $b\in G$, just that if you conjugate all the elements of $H$ by $b$, you get the same list all over again, perhaps in a different order.
 As we say, $H$ is an invariant subgroup under conjugation by any element of $G$.
@@ -345,19 +343,19 @@ Picture:
 \begin{lfigure}
 \begin{tikzpicture}[scale=0.8]
 \draw (0,0) circle (2.5);
-\node at (-0.94,2.33) {$V$}; \draw[-{Stealth}] (-0.75,2.3) to[bend left=30] (-0.47,1.9);
+\node at (-1.35,2.75) {$V$}; \draw[->] (-1.1,2.75) to[bend left=30] (-0.5,1.95);
 \draw plot[smooth cycle] coordinates {(-0.85,-0.1) (-0.5,0.8) (0.3,1.1) (1.1,0.6) (1.2,-0.4) (0.5,-1.1) (-0.5,-0.9)};
-\fill (0.26,-0.1) circle (1pt); \node[right=-1pt] at (0.26,-0.1) {$O$};
-\node at (0.9,1.2) {$\ker f$}; \draw[-{Stealth}] (0.6,1.05) to[bend right=25] (0.2,0.55);
+\path (0.26,-0.1) node[dot]{}; \node[right=-1pt] at (0.26,-0.1) {$O$};
+\node at (0.05,1.62) {$\ker f$}; \draw[->] (-0.1,1.38) to[bend right=20] (-0.15,0.6);
 \draw (6.2,-0.2) circle (2.5);
-\node at (6.05,2.37) {$W$}; \draw[-{Stealth}] (6.25,2.3) to[bend left=30] (6.4,1.82);
+\node at (5.2,2.65) {$W$}; \draw[->] (5.45,2.65) to[bend left=30] (6.05,1.8);
 \draw plot[smooth cycle] coordinates {(5.15,-0.2) (5.5,0.7) (6.4,0.9) (7.4,0.4) (7.6,-0.4) (6.9,-1.3) (5.8,-1.2)};
-\fill (6.38,-0.3) circle (1pt); \node[right=-1pt] at (6.38,-0.3) {$O$};
-\node at (7.5,1.0) {$\operatorname{im} f$}; \draw[-{Stealth}] (7.3,0.85) to[bend left=25] (6.95,0.3);
-\draw[-{Stealth}] (0.45,2.28) to[bend left=3] (5.96,0.74);
-\draw[-{Stealth}] (0.51,0.92) to[bend left=3] (6.3,-0.28);
-\draw[-{Stealth}] (1.03,-1.06) to[bend right=8] (6.3,-0.32);
-\draw[-{Stealth}] (1.03,-2.3) to[bend right=6] (6.73,-1.41);
+\path (6.38,-0.3) node[dot]{}; \node[right=-1pt] at (6.38,-0.3) {$O$};
+\node at (7.5,1.0) {$\operatorname{im} f$}; \draw[->] (7.3,0.85) to[bend left=25] (6.95,0.3);
+\draw[->] (0.45,2.28) to[bend left=3] (5.96,0.74);
+\draw[->] (0.51,0.92) to[bend left=3] (6.3,-0.28);
+\draw[->] (1.03,-1.06) to[bend right=8] (6.3,-0.32);
+\draw[->] (1.03,-2.3) to[bend right=6] (6.73,-1.41);
 \node at (3.0,1.9) {$f$}; \node at (3.04,0.51) {$f$}; \node at (3.0,-0.62) {$f$};
 \end{tikzpicture}
 \end{lfigure}
@@ -365,7 +363,7 @@ Picture:
 % scan p. 10
 Basic theorem (important):
 \[
-\fbox{$\dim\ker f+\dim\operatorname{im} f=\dim V$}\qquad\qquad\text{Context: }f\colon V\to W,\ \begin{array}{l}\text{linear map.}\\ \text{field }K\ (=\mathbb{R}\text{ or }\mathbb{C})\end{array}
+\boxed{\dim\ker f+\dim\operatorname{im} f=\dim V}\qquad\qquad\text{Context: }f\colon V\to W,\ \begin{array}{l}\text{linear map.}\\ \text{field }K\ (=\mathbb{R}\text{ or }\mathbb{C})\end{array}
 \]
 \noindent\emph{Proof}: \ \begin{tabular}[t]{@{}l@{}}
 Let $\{g_1,\dots,g_r\}$ be a basis for $\ker f$ \quad ($g_i\in V$)\\
@@ -436,14 +434,12 @@ Let $\alpha$ be a linear map, $\alpha\colon V\to K$.
 \qquad This is a special case of a linear map, where $W=K$ (a one-dimensional space).
 Such maps are called \emph{dual vectors} or \emph{covectors}.
 
-\begin{center}
-\fbox{\begin{minipage}{0.9\textwidth}
+\begin{lbox}
 \emph{Def}. The \emph{dual space} to $V$, denoted $V^*$, is the set of all such linear maps: (dual vectors).
 \[
 V^*=\{\alpha\mid\alpha\colon V\to K,\ \text{linear}\}.
 \]
-\end{minipage}}
-\end{center}
+\end{lbox}
 
 First note that $V^*$ (like $V$) is a vector space, under the obvious definition of multiplication of maps by scalars and the addition of maps:
 \[
@@ -452,7 +448,7 @@ First note that $V^*$ (like $V$) is a vector space, under the obvious definition
 \[
 (c_1\alpha_1+c_2\alpha_2)(v)=c_1\alpha_1(v)+c_2\alpha_2(v),\qquad v\in V.
 \]
-Now it turns out that $\fbox{$\dim V=\dim V^*$}$ (important fact).
+Now it turns out that $\boxed{\dim V=\dim V^*}$ (important fact).
 Easy way to see this:
 
 Let $\dim V=n$, let $\{e_i,\ i=1,\dots,n\}$ be a basis in $V$.
@@ -522,7 +518,7 @@ To visualize a vector $v\in V$ is easy, e.g.\ if $V=\mathbb{R}^3$,
 \draw (0,0) -- (0,1.3) node[above] {$z$};
 \draw (0,0) -- (1.6,-0.1) node[right] {$y$};
 \draw (0,0) -- (-0.9,-0.85) node[below left] {$x$};
-\draw[-{Stealth}] (0,0) -- (1.4,0.55) node[right] {$v$};
+\draw[->] (0,0) -- (1.4,0.55) node[right] {$v$};
 \end{tikzpicture}
 \end{lfigure}
 \noindent But what about $\alpha\in V^*$, i.e.\ $\alpha\colon V\to\mathbb{R}$ (we'll take $K=\mathbb{R}$ for this discussion).
@@ -539,7 +535,7 @@ Can easily show that if $\alpha\ne0$, then $\ker\alpha$ is an $(n-1)$-dimensiona
 \draw (0.1,0.15) -- (0.0,1.45);
 \draw (-1.1,-0.95) -- (0.1,0.15);
 \draw (0.1,0.15) -- (2.0,0.15);
-\fill (0.1,0.15) circle (1.3pt);
+\path (0.1,0.15) node[dot]{};
 \node[anchor=west] at (0.7,-0.95) {$\alpha(v)=0$};
 \draw (0.7,-0.9) -- (0.6,-0.75);
 \end{tikzpicture}
@@ -561,8 +557,8 @@ Picture of the maps:
 \begin{lfigure}
 \begin{tikzpicture}[scale=1.0]
 \node (V) at (0,0) {$V$}; \node (W) at (2.2,0) {$W$}; \node (K) at (1.2,-1.8) {$K$};
-\draw[-{Stealth}] (0.3,0) -- node[above=1pt] {$f$} (1.9,0);
-\draw[-{Stealth}] (2.0,-0.4) -- node[right=1pt] {$\beta$} (1.3,-1.45);
+\draw[->] (0.3,0) -- node[above=1pt] {$f$} (1.9,0);
+\draw[->] (2.0,-0.4) -- node[right=1pt] {$\beta$} (1.3,-1.45);
 \end{tikzpicture}
 \end{lfigure}
 \noindent The picture makes it obvious that we can go directly from $V$ to $K$ by composing the maps, that is, let $\alpha\in V^*$ be defined by
@@ -572,11 +568,11 @@ Picture of the maps:
 This specifies a mapping between $W^*$ and $V^*$ which we denote by $f^*\colon W^*\to V^*$, called the \emph{pull-back of $f$}.
 That is,
 \[
-\fbox{$f^*\colon W^*\to V^*\colon\beta\mapsto\beta\circ f.$}
+\boxed{f^*\colon W^*\to V^*\colon\beta\mapsto\beta\circ f.}
 \]
 An equivalent definition of the pull back is to specify $f^*\beta$ by its action on vectors in $V$:
 \[
-\fbox{$(f^*\beta)(v)=\beta(f(v))\ ,\quad\forall\ v\in V$}\qquad\text{defines }f^*\beta.
+\boxed{(f^*\beta)(v)=\beta(f(v))\ ,\quad\forall\ v\in V}\qquad\text{defines }f^*\beta.
 \]
 There is no natural way to define a map: $V^*\to W^*$ (a ``push-forward'') unless $f$ is invertible, whereupon you could use $f^{-1*}$.
 
@@ -680,10 +676,10 @@ Then we have the following picture of maps and spaces,
 \begin{tikzpicture}[scale=1.3]
 \node (V) at (0,2) {$V$}; \node (W) at (3.2,2) {$W$};
 \node (Vs) at (0,0) {$V^*$}; \node (Ws) at (3.2,0) {$W^*$};
-\draw[-{Stealth}] (0.4,2) -- node[above=1pt] {$f$} (2.8,2);
-\draw[-{Stealth}] (0,1.65) -- node[left=2pt] {$g$} (0,0.4);
-\draw[-{Stealth}] (3.2,1.65) -- node[right=2pt] {$G$} (3.2,0.4);
-\draw[-{Stealth}] (2.8,0) -- node[above=1pt] {$f^*$} (0.45,0);
+\draw[->] (0.4,2) -- node[above=1pt] {$f$} (2.8,2);
+\draw[->] (0,1.65) -- node[left=2pt] {$g$} (0,0.4);
+\draw[->] (3.2,1.65) -- node[right=2pt] {$G$} (3.2,0.4);
+\draw[->] (2.8,0) -- node[above=1pt] {$f^*$} (0.45,0);
 \node[align=left,anchor=west] at (3.9,1.0) {notice that there is\\ a route to get from\\ $W$ to $V$, since $g$ and\\ $G$ are invertible.};
 \end{tikzpicture}
 \end{lfigure}

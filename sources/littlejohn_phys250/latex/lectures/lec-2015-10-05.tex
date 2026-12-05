@@ -18,13 +18,13 @@ be a map between manifolds, let $p\in M$ and $q\in N$ be points
 such that $q=f(p)$.
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth]
+\begin{tikzpicture}
 \draw (0,0) .. controls (-0.4,0.8) and (0.0,2.2) .. (1.2,2.5) .. controls (2.3,2.7) and (3.0,2.0) .. (3.0,1.2) .. controls (3.0,0.2) and (2.3,-0.9) .. (1.2,-0.9) .. controls (0.4,-0.9) and (0.0,-0.6) .. (0,0);
-\node at (1.4,2.0) {$M$}; \fill (1.2,0.75) circle (0.8pt); \node[below] at (1.2,0.7) {$p$};
+\node at (1.4,2.0) {$M$}; \path (1.2,0.75) node[dot]{}; \node[below] at (1.2,0.7) {$p$};
 \node[below] at (2.0,-1.0) {$\dim M=m$};
 \draw (6.0,1.6) .. controls (6.0,2.4) and (6.8,2.8) .. (7.6,2.5) .. controls (8.5,2.2) and (8.8,1.2) .. (8.4,0.3) .. controls (8.0,-0.7) and (6.8,-0.8) .. (6.4,-0.4) .. controls (5.9,0.1) and (6.0,1.0) .. (6.0,1.6);
-\node at (7.2,2.2) {$N$}; \fill (7.4,1.0) circle (0.8pt); \node[below right] at (7.4,0.95) {$q$};
-\node[below] at (8.3,-0.4) {$\dim N=n$};
+\node at (7.2,2.2) {$N$}; \path (7.4,1.0) node[dot]{}; \node[below right] at (7.4,0.95) {$q$};
+\node[below] at (8.3,-0.8) {$\dim N=n$};
 \draw[->] (1.3,0.9) .. controls (2.5,2.3) and (5.0,2.3) .. (7.2,1.1); \node[above] at (4.3,2.2) {$f$};
 \draw[<->] (3.3,0.2) -- (5.7,0.2);
 \node[align=center] at (4.5,-0.4) {Don't have\\[-2pt]to have same\\[-2pt]dimensionality};
@@ -39,13 +39,13 @@ to get a new small arrow on $N$.  Both are understood to be
 displacements taking place in some elapsed parameter $\Delta t$.)
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth,scale=1.5]
+\begin{tikzpicture}[scale=1.5]
 \draw (0,0) rectangle (2.0,1.4); \node[above left] at (0.1,1.45) {$T_pM$};
 \draw[->] (0.1,1.45) -- (0.3,1.2);
-\fill (0.8,0.45) circle (0.8pt); \node[below] at (0.7,0.35) {$p$}; \draw[->] (0.8,0.45) -- (1.3,0.95); \node[right] at (1.25,0.85) {$p_1$};
+\path (0.8,0.45) node[dot]{}; \node[below] at (0.7,0.35) {$p$}; \draw[->] (0.8,0.45) -- (1.3,0.95); \node[right] at (1.25,0.85) {$p_1$};
 \draw (5.0,0) rectangle (7.0,1.4); \node[above] at (6.7,1.45) {$T_qN$};
 \draw[->] (6.5,1.45) -- (6.2,1.2);
-\fill (6.2,0.35) circle (0.8pt); \node[right] at (6.3,0.2) {$q$}; \draw[->] (6.2,0.4) -- (6.0,0.85); \node[right] at (6.1,0.9) {$q_1$};
+\path (6.2,0.35) node[dot]{}; \node[right] at (6.3,0.2) {$q$}; \draw[->] (6.2,0.4) -- (6.0,0.85); \node[right] at (6.1,0.9) {$q_1$};
 \draw[->] (0.95,0.9) .. controls (2.5,1.2) and (4.0,1.2) .. (5.7,0.85); \node[above] at (3.4,1.2) {$f$};
 \draw[->] (1.9,0.35) .. controls (3.0,0.1) and (4.3,0.15) .. (5.9,0.38); \node[below] at (3.4,0.1) {$f$};
 \end{tikzpicture}
@@ -54,13 +54,13 @@ displacements taking place in some elapsed parameter $\Delta t$.)
 just map the curves themselves:
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth,scale=1.6]
-\fill (0,0) circle (0.8pt); \node[below right] at (0.05,-0.05) {$p$};
+\begin{tikzpicture}[scale=1.6]
+\path (0,0) node[dot]{}; \node[below right] at (0.05,-0.05) {$p$};
 \draw (-0.5,-0.5) -- (0.5,0.5); \draw (-0.4,0.6) .. controls (-0.1,0.2) and (0.1,-0.2) .. (0.3,-0.6); \draw (-0.2,0.8) .. controls (0,0.3) and (0.0,-0.1) .. (-0.1,-0.6);
 \node at (-0.3,0.95) {$c''$}; \node at (0.2,0.85) {$c'$}; \node at (0.75,0.6) {$c$};
 \draw[->] (0.8,-0.4) .. controls (1.5,0.1) and (3.0,0.2) .. (4.0,-0.1); \node[above] at (2.4,0.3) {$f$};
 \begin{scope}[xshift=5.2cm]
-\fill (0.1,0) circle (0.8pt); \node[below right] at (0.2,-0.1) {$q$};
+\path (0.1,0) node[dot]{}; \node[below right] at (0.2,-0.1) {$q$};
 \draw (-0.5,0.6) .. controls (-0.1,0.2) and (0.2,-0.2) .. (0.6,-0.6); \draw (0.6,0.6) .. controls (0.2,0.2) and (-0.1,-0.2) .. (-0.5,-0.6);
 \node at (-0.9,0.8) {$f\circ c''$}; \node at (0.0,0.8) {$f\circ c$};
 \end{scope}
@@ -95,15 +95,15 @@ given a covector $\alpha\in T_q^*N$, we can associate it with another
 covector $\beta\in T_p^*M$.
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth,scale=1.4]
+\begin{tikzpicture}[scale=1.4]
 \draw (0.2,0.5) .. controls (-0.2,1.5) and (0.2,3.0) .. (1.6,3.2) .. controls (3.0,3.4) and (3.4,2.0) .. (3.2,1.0) .. controls (3.0,-0.2) and (2.0,-0.7) .. (1.0,-0.4) .. controls (0.5,-0.2) and (0.3,0.2) .. (0.2,0.5);
 \node at (1.6,2.8) {$M$};
-\fill (1.6,0.5) circle (0.8pt); \node[below] at (1.6,0.4) {$p$}; \draw[->] (1.6,0.55) -- (2.0,1.0); \node[right] at (2.0,1.05) {$X$};
+\path (1.6,0.5) node[dot]{}; \node[below] at (1.6,0.4) {$p$}; \draw[->] (1.6,0.55) -- (2.0,1.0); \node[right] at (2.0,1.05) {$X$};
 \node[anchor=east] at (2.1,1.55) {$\beta$ acts on these};
 \draw[->] (2.15,1.5) -- (2.05,1.15);
 \draw (6.3,2.8) .. controls (6.5,3.5) and (7.5,3.5) .. (8.2,3.0) .. controls (8.8,2.4) and (8.9,0.8) .. (8.3,0.1) .. controls (7.7,-0.5) and (6.6,-0.3) .. (6.3,0.5) .. controls (6.1,1.2) and (6.2,2.2) .. (6.3,2.8);
 \node at (7.6,3.1) {$N$};
-\fill (7.6,0.6) circle (0.8pt); \node[below right] at (7.65,0.55) {$q$}; \draw[->] (7.6,0.65) -- (7.4,1.1); \node[above right] at (7.5,1.05) {$Y$};
+\path (7.6,0.6) node[dot]{}; \node[below right] at (7.65,0.55) {$q$}; \draw[->] (7.6,0.65) -- (7.4,1.1); \node[above right] at (7.5,1.05) {$Y$};
 \node[anchor=east] at (8.5,1.9) {$\alpha$ acts on these,};
 \draw[->] (7.9,1.8) -- (7.55,1.25);
 \draw[->] (1.8,0.4) .. controls (3.0,-0.1) and (5.0,-0.1) .. (7.2,0.5); \node[below] at (4.3,-0.1) {$f$};
@@ -160,7 +160,7 @@ Behavior of $f^*$, $f_*$ under compositions.  Let $f\colon M\to N$,
 $g\colon N\to P$
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth]
+\begin{tikzpicture}
 \draw (0,1.0) .. controls (-0.1,2.0) and (1.0,2.6) .. (1.8,2.3) .. controls (2.7,2.0) and (2.8,0.5) .. (2.0,-0.1) .. controls (1.0,-0.7) and (0.0,-0.2) .. (0,1.0);
 \draw (2.9,1.1) .. controls (2.7,2.0) and (3.5,2.7) .. (4.4,2.5) .. controls (5.6,2.3) and (5.6,0.4) .. (4.6,-0.2) .. controls (3.6,-0.6) and (2.5,-0.2) .. (2.9,1.1);
 \draw (5.6,1.2) .. controls (5.5,2.0) and (6.2,2.5) .. (7.0,2.2) .. controls (7.8,1.9) and (7.9,0.5) .. (7.1,-0.1) .. controls (6.3,-0.6) and (5.7,0.2) .. (5.6,1.2);
@@ -202,15 +202,15 @@ $f_*$ is injective (the image of $M$ under $f$ is locally $m$-dimensional (dim $
 However, an immersion does not preclude self-intersections:
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth]
-\fill (0,0) circle (1pt); \fill (0.1,1.0) circle (1pt);
+\begin{tikzpicture}
+\path (0,0) node[dot]{}; \path (0.1,1.0) node[dot]{};
 \draw (0,0) .. controls (0.5,0.2) and (0.6,0.8) .. (0.1,1.0);
 \draw[->] (0.9,0.6) -- (2.2,0.6); \node[above] at (1.55,0.6) {$f$};
 \draw (2.5,0.6) .. controls (2.5,1.6) and (3.4,2.2) .. (4.3,2.0) .. controls (5.4,1.7) and (5.5,0.2) .. (4.6,-0.4) .. controls (3.6,-0.9) and (2.5,-0.3) .. (2.5,0.6);
 \node at (3.0,1.2) {$N$};
-\draw (3.4,0.6) -- (3.9,0.7); \fill (3.4,0.6) circle (0.8pt);
+\draw (3.4,0.6) -- (3.9,0.7); \path (3.4,0.6) node[dot]{};
 \draw (3.9,0.7) .. controls (4.2,1.1) and (4.6,1.1) .. (4.5,0.8) .. controls (4.4,0.5) and (4.1,0.5) .. (3.9,0.7);
-\draw (3.9,0.7) -- (4.0,0.3); \fill (4.0,0.3) circle (0.8pt);
+\draw (3.9,0.7) -- (4.0,0.3); \path (4.0,0.3) node[dot]{};
 \end{tikzpicture}
 \end{lfigure}
 \noindent To exclude self-intersections, we can demand that $f$ itself be an
@@ -225,12 +225,12 @@ attached to each point of $M$:
 % scan p. 7
 
 \begin{lfigure}
-\begin{tikzpicture}[>=Stealth]
+\begin{tikzpicture}
 \node[align=left,anchor=east] at (-0.6,1.8) {picture of\\ $X\in\mathfrak{X}(M)$};
 \draw (0.2,0.8) .. controls (0.1,2.2) and (1.2,3.6) .. (2.8,3.6) .. controls (4.4,3.6) and (5.0,2.5) .. (4.9,1.6) .. controls (4.8,0.4) and (3.5,-0.2) .. (2.4,-0.1) .. controls (1.0,0.0) and (0.3,0.0) .. (0.2,0.8);
 \node at (1.2,3.0) {$M$}; \draw[->] (1.5,2.95) -- (1.55,3.25);
 \foreach \x/\y/\a in {1.2/2.6/80, 2.2/3.0/55, 3.0/3.0/40, 3.9/2.8/20, 1.5/1.6/70, 2.7/1.9/50, 3.5/1.5/30, 2.0/0.7/60, 2.9/0.6/25, 1.3/0.7/70, 3.7/2.2/20} {\draw[->] (\x,\y) -- ++(\a:0.35);}
-\fill (1.3,0.9) circle (0.8pt); \node[below] at (1.3,0.45) {$x_0$};
+\path (1.3,0.9) node[dot]{}; \node[below] at (1.3,0.45) {$x_0$};
 \draw[->] (1.3,0.9) .. controls (1.8,1.6) and (2.4,2.2) .. (2.9,2.7);
 \node[align=left,anchor=west] at (5.4,2.8) {\underline{Idea}: Each point gets up and\\ moves a small amount in time\\ $\Delta t$.};
 \end{tikzpicture}
